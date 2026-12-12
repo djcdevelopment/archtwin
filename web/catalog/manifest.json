@@ -1,6 +1,6 @@
 {
   "schema": "ArchTwinCatalog.v1",
-  "generatedAtUtc": "2026-12-12T14:18:09Z",
+  "generatedAtUtc": "2026-12-12T17:40:04Z",
   "totalBuildings": 210,
   "watertightCount": 210,
   "buildings": [
@@ -32,8 +32,8 @@
       "knownGeometryLimits": [
         "Interior grain auger pit, lifting belt mechanism, and sloped metal feed chutes omitted from structural massing"
       ],
-      "irSha256": "3f0e1aaf1a1a7acf4fab7fa0a67e0a73a00128bc994ff964108cb61bc4a6acd6",
-      "glbSha256": "6664174617a767299eac6615f8f37b492f504c271dd8e964285f949e9e9ba6c4",
+      "irSha256": "7ed8aa470d86068fea8a04036c72ecfb46060861f09c235869c6fe5913649373",
+      "glbSha256": "ed0d7bf653ae0cb7fffc09f010151d6a688c0778db0417d78e15e8691bc3bc18",
       "stlSha256": "aa69bf895c3c3bdfbfe1a88b675033054e4a87fc82f0ecf015d2823168bdb2a2",
       "solidCount": 114,
       "triangleCount": 1376,
@@ -76,8 +76,8 @@
       "knownGeometryLimits": [
         "Classical cornice dentils, architrave profiles, and interior mantel pilasters simplified to planar solids"
       ],
-      "irSha256": "77e947f4bfd207bd55bfc1a98a54abe758a7ad06f7e76f8ce3e3d598953111b8",
-      "glbSha256": "5ec039f24adbb3b5d4e67bbccd97734575d7fe5e27fccbd90746b7f3489e4c3b",
+      "irSha256": "852464f6326e7a25795da3b817cbf995a06e22b63ca3e51901936bd704fd69b7",
+      "glbSha256": "48f07dfae64f3ae87610f81f16245d650c4c3bc6bbc5f9d0c17fa677ee236a76",
       "stlSha256": "bbd28ad34d9f5d317c477919b2becbf9ca5578678abe20b5d2244451eb973475",
       "solidCount": 93,
       "triangleCount": 1280,
@@ -120,8 +120,8 @@
       "knownGeometryLimits": [
         "Battered sandstone wall taper and stepped sloping site grade approximated as vertical walls on flat plinth"
       ],
-      "irSha256": "63be7ad433d962119db6be401a88c9d2d07ead71f15deb162e122ac0bf9ed404",
-      "glbSha256": "b07e8c42ec87a50f339d4394ad562fbd9bc5264ea64eb571dc1befbee76ce0d8",
+      "irSha256": "19677af5d19cf8b97b69250d3f0f9729d011400641ff9b1c57fe09329157b608",
+      "glbSha256": "2f222bdb25599ce400ad18ec87332034cb0bda41ef8dc780b3c60d7f6a3a5a1e",
       "stlSha256": "9eda2e2e0f7188d5b6c61c71a155b45d7d5831baa7c64df266086f1a91dc1cdc",
       "solidCount": 52,
       "triangleCount": 700,
@@ -164,8 +164,8 @@
       "knownGeometryLimits": [
         "Individual saddle-notched white spruce log courses and protruding corner log crowns simplified to continuous wall slabs"
       ],
-      "irSha256": "5ab1783619d15ac7938dac02e36fb6532ba706ea37f1460749be85e605651b6d",
-      "glbSha256": "fabbbea2371813d9bb450e691ff9e4fe122e1db7aa4b99d3e31a99b25adf2d72",
+      "irSha256": "7a832625569060a19c0f6f0844da06614ac1adff1ac6b420e5d21204100d58c9",
+      "glbSha256": "c051287cc859d64e49ecfa1003eecd19b0ad1b63e327ee8c7aaeb07f86d27750",
       "stlSha256": "59ed027af65ace39170610eda23c53e5ba5bca8acb23c1103661db8379366a78",
       "solidCount": 33,
       "triangleCount": 388,
@@ -208,8 +208,8 @@
       "knownGeometryLimits": [
         "Chamfered rough-hewn roof rafters without ridge pole and hand-forged shutter hardware omitted"
       ],
-      "irSha256": "11b4ea6967ab91e7c143fb92e44141c3b60d40a7e388a4d6b088af25aeb908af",
-      "glbSha256": "a51c4c7cc323680630eac4bc27aec0e87981c092d7d429a949d228cfb8ce3504",
+      "irSha256": "7b99f19161bbfa5e4181ea2cdda37af3da9a7855961bccabd68414af174e81d3",
+      "glbSha256": "36609d662cc7d9e6afe2dfb371dc3ee802449a278c73f8c0af18f92be0e37f08",
       "stlSha256": "751c7622d704a2b176f93a9f28208a622c7d4ff846f766d6bf0a1b592924c8d0",
       "solidCount": 68,
       "triangleCount": 808,
@@ -252,8 +252,8 @@
       "knownGeometryLimits": [
         "Individual tulip-poplar hewn logs, chinking seams, and box-cornice trim simplified to monolithic timber walls"
       ],
-      "irSha256": "8a1c16ec411d79b17669f4249490e00271547c00752a41c476a95e7827c8904a",
-      "glbSha256": "7a2e7f9e45ac98023a630e2eec06ae983092adbce0058e4301a96486e4006d72",
+      "irSha256": "05bfd74d85aab4546c7e8313ca586c38bd41f164ad3fd49fb9c0ae81d462eff9",
+      "glbSha256": "8049e1d00240c9c5e87a03f8764a2b1a14e9bc1bff97c7990379263ad4d29dd8",
       "stlSha256": "657a75b8243ba6250134592f6a36151d291ec07d4e2ca6d7a5a81f7b99a02b30",
       "solidCount": 36,
       "triangleCount": 424,
@@ -298,8 +298,8 @@
         "Dome height and radius simplified for structural massing",
         "Roof form simplified to gambrel for clarity"
       ],
-      "irSha256": "8433dc5af3684d959f9584542ab7ceb48c90cad86edf52025e910b62e47c62e1",
-      "glbSha256": "97946eab37812876b24e28f1dc1e981217b0180df34ded5fa2c08fb9f4efa986",
+      "irSha256": "5162fd96fa9a4c9e3ee408d24d189e8dfeb569e585807395d77ca278dceaa557",
+      "glbSha256": "13dd9a5f9d6a00a8f6df9a12e9605ce09a6e0328a6cb8cb2548f16ae5870170c",
       "stlSha256": "05894157a412ab9170078336468a023f80b9d7b2e2b9fedb0e880c5bcf70f977",
       "solidCount": 65,
       "triangleCount": 1108,
@@ -344,8 +344,8 @@
         "Converted to electrical generating station with metal roof material",
         "Load-bearing brick masonry construction with wood roof framing"
       ],
-      "irSha256": "80cc67a31e67a91505b6c809a51f4b6af60fc88e50cef394f484cf541d993435",
-      "glbSha256": "4336bbc094e310352082a5a0fe45df9878bddbaf7ffbb65a1790bd7a3eb01ecc",
+      "irSha256": "eb7c8c745f67d685d9e5f17517f45b111ff991471f0b2462058a1eedbba437bd",
+      "glbSha256": "31c424df8f0b3585eefa4beb75a11eeb22125b07c0e2bf32772d9b58cf9bc1d2",
       "stlSha256": "a9f5ea08ba0a498006aa83c0ae0e74af8a19b0aae3fbbbda78203fab1eb77d8e",
       "solidCount": 68,
       "triangleCount": 808,
@@ -390,8 +390,8 @@
         "The mansard roof's concave curvature is approximated with a frustum",
         "Interior spiral staircase and lantern room glazing are omitted"
       ],
-      "irSha256": "ff027944d6fb0f68783704f626a7ffec622c4ed9b692b3b0a5bd5887ef962e43",
-      "glbSha256": "4f3a41476dd77144e8034c4a645af8182f240c418b71910bf7278d07cfa160fc",
+      "irSha256": "611872c8f6b94ce0c6c880979373afdc7f25ec0264b732523188df79bd786e2c",
+      "glbSha256": "d2c725ae205e0cce4217b433067d4908a53e6224877eec21d5cc43f06cbc150a",
       "stlSha256": "e9d6c0995cc8d67c4e1548e62af4b6ca6b4e9ea55c16353aae69d33bd290540f",
       "solidCount": 61,
       "triangleCount": 1052,
@@ -436,8 +436,8 @@
         "The internal spiral staircase and keeper's quarters are omitted in the exterior massing model.",
         "The specific brick bond pattern and weathering variations are not represented in the uniform material assignment."
       ],
-      "irSha256": "9ea745d29142fe2f77b413d8cab0bfa3c43e3d19e10edbb13383d2bc833bed76",
-      "glbSha256": "973b64e8fe8fc2e091795977230618b48888f73767117c06be2fde9288dce6dc",
+      "irSha256": "99a05044a892208c7176bfca3bde08cd3fcd68e71ec1163d972033f5def2045b",
+      "glbSha256": "3b7731cc4194c261cd885ab95d8c767952aa495b0ebde1929f6b87f071c296e3",
       "stlSha256": "420595472c74e587ab1ffe1920b109a1e027824baba706d40a50743770c2c46a",
       "solidCount": 52,
       "triangleCount": 944,
@@ -482,8 +482,8 @@
         "1860 addition omitted in base model",
         "Dome and tower proportions simplified for parametric modeling"
       ],
-      "irSha256": "26d495b1d084549be9b124012fa954a65ced89fbf1146ab95499212900104d1a",
-      "glbSha256": "4767fc924f4e3fe2d62f4a776ba1adab3e62b0402ef54278444f7326f39bfa40",
+      "irSha256": "fa515f9c779ec27f509bb4ae4050656e849c45f26bf23fd5996714b93bf01dbe",
+      "glbSha256": "6dd1cc9f2065bde2e5bdc37ce8ce4fa698f4946b789bc053537559ba67307e23",
       "stlSha256": "d4e6da426953abebfde8d072f00b77bb4811436c7dfd0abf96df4cbde069a7e9",
       "solidCount": 41,
       "triangleCount": 820,
@@ -528,8 +528,8 @@
         "Omitted interior load-bearing walls",
         "Simplified timber framing details"
       ],
-      "irSha256": "4f8648f3e2c0afe6ab698986ee46e300f8512d2ae39e7c4ae709fd31c2d56786",
-      "glbSha256": "3d04f5415f2d588215df4bb9f910791125877314ca8a036914cef983bd125939",
+      "irSha256": "1fdcdf03de40568c7490580745ded19ec3c64099b8d78847db9dd342510c292b",
+      "glbSha256": "a9429ad5a0f794b928828f6a9381d52f477c41adf6867f7a7864305fb0916d02",
       "stlSha256": "9f4cf26d18d775f9c452e1e584409f9e3f859177e0ba9083926f3c6048e906a7",
       "solidCount": 125,
       "triangleCount": 1812,
@@ -574,8 +574,8 @@
         "The central cupola is modeled as a simple cylindrical tower with a conical roof, simplifying the detailed balustrade and finial details.",
         "The front porch is represented as a simple rectangular volume, ignoring the specific column arrangement and roof pitch variations."
       ],
-      "irSha256": "60ab180f1794e2ad067d79a957d32eae5e7675836927168c9553a092d981e7b8",
-      "glbSha256": "46dd2ea5654e80c33f6f174c256e9ad354eb84320ac873a668bc82780a94663e",
+      "irSha256": "e198e33929ce22df0379251a93646a6ce0da146d05dc42be8c16622723d57f4c",
+      "glbSha256": "f071f0bd6d3e2be4825312208c574a348c5809cdc57165c07a2ca4338f3e0e16",
       "stlSha256": "fad4d41aaa0288284c0805302c09862a8cd979779197f9c0f5d73584c68ce482",
       "solidCount": 107,
       "triangleCount": 1508,
@@ -620,8 +620,8 @@
         "The central cupola is simplified to a basic geometric stack, ignoring the specific balustrade and finial details.",
         "The surrounding door-yard garden and mature spruce trees are excluded from the building footprint model."
       ],
-      "irSha256": "8731d515ffdd8e1673bc66d590b0dd497b0fc09699c9d5248df60b7fcfce4433",
-      "glbSha256": "86889a9a3f04639ae58e44606fa70aec5c59a599d4d9f7361d1c4a176ba7fc39",
+      "irSha256": "4baaa921c7bbfa09eb6fd155233a054f80754b78f39e770595f22609422b4591",
+      "glbSha256": "3e6d21adfac1103f8c6a91d15109ea95f254815cf3f062f52dd66750a9379ce5",
       "stlSha256": "b4bc1cff25c55a5add451ec4fadb8e14a4ac7f2a95498e34eeb1bfc783d6d87f",
       "solidCount": 107,
       "triangleCount": 1508,
@@ -666,8 +666,8 @@
         "Omitted decorative corner details for massing accuracy",
         "Simplified gable roof form for computational efficiency"
       ],
-      "irSha256": "c12f6ffe0a5602fe288937cb068d006657604795c463cf57c40e212aeec4ffb6",
-      "glbSha256": "0018620e0c12e3a27275eb893b72f8d8e9993eb6b176d776bcfdede06ee4edfe",
+      "irSha256": "39e7053e71b8766f7690f2adda21446f703c582c8f27c381ae73212ce0ea4f3e",
+      "glbSha256": "6eb4ba0f7e39aa8af5cf4bc9a26d4dcafdb6fc7653453f188cc93caf8ae72215",
       "stlSha256": "a552752fda9133260a273eadf93444ecf4577f545194de59370df798d897e815",
       "solidCount": 99,
       "triangleCount": 1328,
@@ -712,8 +712,8 @@
         "Omitted minor decorative elements on the stone walls",
         "Simplified gambrel roof form for parametric modeling"
       ],
-      "irSha256": "cd7a930c7a302f8dc60077e165a96a2dfe0154fefa997b5dce96f7fb94898865",
-      "glbSha256": "9c8fdce2c3c983fd574a4ce71e1c32ed6fb588bac4b6c53a8eaf190d2077ccf5",
+      "irSha256": "1332639e575199bf94a72cbdba0b2786d419f1488652b8d64fda3da0fddb2796",
+      "glbSha256": "2e4b2431873c1fe47e0cc209446a7b8281109cead6cc3d1351c67dc4dc68b09c",
       "stlSha256": "ce89ed702c739f841edc699d0e0a6e455f60cb28d454cfd8c0e7ef40c5b41747",
       "solidCount": 116,
       "triangleCount": 1760,
@@ -758,8 +758,8 @@
         "The steep gable roof is simplified to a single frustum, omitting the specific timber framing details",
         "The log construction is represented as a uniform material surface, ignoring individual log courses and chinking"
       ],
-      "irSha256": "1ee4dff8cc52a3b385da96c6b859d00224b8103303905fc14c16559cb44d3529",
-      "glbSha256": "c95ca3e29e45e5b4f648e0f6a383adb1f094d383283ea595986807160a75b1cd",
+      "irSha256": "8feb2d8abb77304b2c9d0f439c6f696cf51eb9d2365fc1c6daa90cb6eb2573d9",
+      "glbSha256": "beae52dfca4f5052c822841301237456d37f8151f7ed8813b19ab28d6d2d4a1b",
       "stlSha256": "95f80d5a144debcfd3b1dba2f1ba0ba39c54b07043f7d33148c5daeb8cf2507e",
       "solidCount": 30,
       "triangleCount": 624,
@@ -804,8 +804,8 @@
         "The intricate open-air belfry structure and balustrades at the top of the tower are omitted in favor of a simple roof cap.",
         "The specific polygonal geometry of the tower base is approximated as a perfect cylinder, ignoring the slight taper of the stone courses."
       ],
-      "irSha256": "5fdfd6f6ab4ef558e13944ae672dce39bd7b8aba941142603d65025c2a971ad7",
-      "glbSha256": "9a1cc14396266f211efce34a5cf37aaa1fbcf0f1f6ee9d71d920772480c2a25a",
+      "irSha256": "2af686844692c3222b5647c97ee9d82f7a7a426b2438d5375e1920cd23b7ceee",
+      "glbSha256": "fea66f61c3a3eca7237fc174f2bebbd7bea6b27cc16cc9dea897e598c545af96",
       "stlSha256": "7a9bbc454820dc4dec9fa2a49edc2753126233336bd788c5ba3a9d2082b271f2",
       "solidCount": 115,
       "triangleCount": 1696,
@@ -850,8 +850,8 @@
         "Stone walls and roof materials specified for authenticity",
         "Cupola added for historical accuracy despite original design variations"
       ],
-      "irSha256": "8674e67484bcd06a07c4e490ab9a5c2133650ee73a9008ece521ddda04af9cf8",
-      "glbSha256": "afeffce91b2fd21aa5aa3137c23fdb4a8f5ee790246b5478704d71a088c95ed0",
+      "irSha256": "73d047f3de6e58bf581c6411e3553134950294cda2acaf0ef7d428a7b847e68a",
+      "glbSha256": "120a95448343865ebdb9b5692be34df3051fc083d917b40a5d6f0fb9b3cf4617",
       "stlSha256": "a717cd29bad2e4bef5010f642c80b9f944cc568c0c7301eb447dd17a00b64359",
       "solidCount": 116,
       "triangleCount": 1760,
@@ -896,8 +896,8 @@
         "Omitted minor alterations to bell tower windows in favor of simplified vertical massing",
         "Simplified pyramidal roof form to gambrel for parametric modeling consistency"
       ],
-      "irSha256": "00550ca4fa4d384bee8a716ece135d984c362c053a9c68e6171e41bd8c217e26",
-      "glbSha256": "f6811802dad124bf14ce33b40e480bcf86e0d72df82329ce6b269c9fc1d70275",
+      "irSha256": "695601bb3df847dec52932b68cfe9c9fa31f4093efa0d04530b4041d64a076a4",
+      "glbSha256": "0466d1f0fc959169adc76cc13cfaa98c27450637540d1d2ca5e5dd292b572454",
       "stlSha256": "3ca52f9c6c9b9f231d122eb833456b1068565fc3c52e7d358d8e8ff88a953593",
       "solidCount": 137,
       "triangleCount": 2384,
@@ -942,8 +942,8 @@
         "The interior stained glass dome is a complex structural and aesthetic element that is simplified to a solid geometric dome in the CAD model.",
         "The detailed classical portico columns and entablature are represented as a simplified rectangular massing block rather than individual column geometry."
       ],
-      "irSha256": "5449aede4468e8a5841224bb1a1a9fcb25ee789ad3e9ad01992be537d4147f95",
-      "glbSha256": "c82755fd739121733e3327fd4cb164dddbabf8345daac0e41e1c2733df24b790",
+      "irSha256": "b9daa4139b683b54801a7a860881c43503d54796c625244ea924d09a99318eb5",
+      "glbSha256": "0c107842cea9bb5b0d922272fe3f48a909ed3a362ebc8ccc84f0252d9a8391e3",
       "stlSha256": "d7305df1ab57a97f82262ab27658897f909aa86d7fe5edc9906d32ff71e6251a",
       "solidCount": 129,
       "triangleCount": 2024,
@@ -988,8 +988,8 @@
         "The prominent Greek Revival portico columns are represented as a single recessed box volume rather than individual structural members.",
         "The rusticated stone masonry texture is generalized into a uniform surface material without modeling individual block courses."
       ],
-      "irSha256": "5dd582967b9fe17f040ccb553f82f24f380a2ebce02806fc5d029afd2f073463",
-      "glbSha256": "63d2c4076f1a5790b5ca432c7feb40105662acfd0c2abd4ae7729edcf4d61a45",
+      "irSha256": "7edfa4b3347876ebb6df4e86b621de3e44f563bbc5f4c4066f54b552e5f4016f",
+      "glbSha256": "dde07f9d376f2b8d4ba0a1ace2c47c6b0d407c8066f2b35cef70c07c91401860",
       "stlSha256": "8f038e34c3caf97eb33484866eb9c354a13df46cc4c9fce1f3f1156e1aaba60f",
       "solidCount": 127,
       "triangleCount": 1768,
@@ -1034,8 +1034,8 @@
         "Portico columns simplified to 4 columns instead of original 6",
         "Tower sides simplified from 4 to 4"
       ],
-      "irSha256": "88f7f92a9078afa2c8e0fdb5e362524b542ec6cf96333b81e8b6611a05594dc4",
-      "glbSha256": "3845d2a8a8d0d6610fff632e8625c1c7ec39d309ec1a7b9831709d735e42d23b",
+      "irSha256": "14871f766f2e522e75c2f4f6a1d747f615a5ad6607bba1af6243537044bf3f21",
+      "glbSha256": "1fc629259cc8f68203ec7c10d87f39144f50cf51e59287c9abc6d74acb4be4f3",
       "stlSha256": "fcebf6739c29f2e454f64996a93ab770882f222795f83dc89ebb9535d6abb176",
       "solidCount": 134,
       "triangleCount": 2260,
@@ -1080,8 +1080,8 @@
         "Omitted detailed ornamentation on the dome and portico",
         "Simplified the roof profile to a gable for clarity"
       ],
-      "irSha256": "eaa700a5a41cc9735c3aa2b232379c8c46a8adbf2eb916a30487f3a5e2a2a872",
-      "glbSha256": "efb2b3f5f9f0d5ceb3340b78b6af25c0691e34b7a79cbfaac4f50eed4261d689",
+      "irSha256": "ae15938de7fdcebe12bc6fe6d89c6fcc2983c87305d87f39a551fd046e235d7b",
+      "glbSha256": "fa195f9e61c2dac34c41c532064a33bd8e170893034b0c838cadfaf7b94a8c29",
       "stlSha256": "9d62054202b4a18f0568b57c30bb3942c2bf1c1ef48b0ee1780d709e1b555431",
       "solidCount": 140,
       "triangleCount": 2332,
@@ -1126,8 +1126,8 @@
         "Intricate stone carvings, tracery, and ornamental ironwork are omitted in favor of smooth surface materials",
         "The steep, multi-faceted mansard roof with varied dormer placements is approximated by a uniform frustum"
       ],
-      "irSha256": "6b1089721ede2c5f492d06dba1ffe72f4fb7c3addca1708ab90bf9b64be1d4e5",
-      "glbSha256": "8637e86d81e5da5a531c6dfea6f27487ab2670a93dc61210b344e73994da10e9",
+      "irSha256": "f6fa6db48930d45dbdbfc220756106024b072a372e7e048a6d2a33193c5fb361",
+      "glbSha256": "c7640faddb73386d7784d40e761731f3309dfeb59d63208e62ad1e61cc4e8afc",
       "stlSha256": "454f03305b97b07a24d08398a6d5e3b481fb0129e61148668f9c67677443b875",
       "solidCount": 164,
       "triangleCount": 2628,
@@ -1172,8 +1172,8 @@
         "The mansard roof's curved lower slope is approximated with a straight frustum, losing the subtle concave profile.",
         "Decorative woodwork on the dormer pediments and window surrounds is not represented in the massing model."
       ],
-      "irSha256": "7ea7bdc78719982f06ec5d6e9edd573b1fabe891a9c92e7566abe409023eece1",
-      "glbSha256": "622e3555493c35c9b54dd6f2f70bfaa3bade566713d6c7d833a551cc6cbdf8cc",
+      "irSha256": "510dc17b25beb5a5c0c6d62b8dd763c9aec0e5ab45c17e4f9ed532c67449f2d8",
+      "glbSha256": "c5a2eaf560f59da058143dd73ef8b00ce32573b16ef8a400d7f7cfd4629c2773",
       "stlSha256": "ea733074c41663618a12cbe68f0cbedfa1ea19fd49508c850d5c7f99c322e759",
       "solidCount": 108,
       "triangleCount": 1368,
@@ -1218,8 +1218,8 @@
         "Dormers and bay windows omitted for clarity",
         "Second Empire roof form simplified to standard mansard profile"
       ],
-      "irSha256": "7b6059ef60e09ac38394b4cd82fd24bc4576b8509be0b18d547040f4cfe248b2",
-      "glbSha256": "f71b3e6d9fa58c9b214bb4ac323ff3bed57366900851bfb3dc5f0a043c161712",
+      "irSha256": "693de9ffe1cf6679356fc0d77c0f36d3761bbdeee9f4eb5adf7b23e94d0f611b",
+      "glbSha256": "b580b1541739154f95e6472a615803ab3a8723e2bc017188232e834026bb7fe5",
       "stlSha256": "33202c2791f21020ac96520569d306edbe62afccd06dc742e584c205010ccd7c",
       "solidCount": 118,
       "triangleCount": 1640,
@@ -1264,8 +1264,8 @@
         "Omitted specific cornice profiles and decorative moldings",
         "Simplified mansard roof dormer geometry for massing purposes"
       ],
-      "irSha256": "11e0aac7645dcbdc39e83f97cba26c7913daecdf3849884e7cb8dfba12cdb9b3",
-      "glbSha256": "d899f96bae8b6b4e0efa0044be4d88b7268c2e4460b7ff480c69d9797c845e8c",
+      "irSha256": "f3ac4923fe46dd387298c6c1056e3e5e4d0fc512c68e73b336df2cfd48d3deff",
+      "glbSha256": "6ba4745c9cf93e7c913bdec07082fb352fffc469b7c35dd7485b27828569ecb3",
       "stlSha256": "49b0d5269bfe204b92812c23795d28c4749255bb6f9f361477ac26e0e1f0a8df",
       "solidCount": 126,
       "triangleCount": 1736,
@@ -1310,8 +1310,8 @@
         "The full-width front porch is modeled as a simple rectangular volume, ignoring the intricate decorative trim and bracket details.",
         "The asymmetrical roof line and intersecting gables are approximated with a primary gable and secondary volumes, losing some of the complex Shingle Style massing."
       ],
-      "irSha256": "753044c3a5a08d6ed49030bc8a8fd66266812afc52a3b8d403545e83a66c31c3",
-      "glbSha256": "4c1f0318fbae42bc11cee4339ba57d4d9754aef3eb2a5102f25a1b6e0ee459f2",
+      "irSha256": "2a78a10397c48601f6909469273884bad59f1d4f96e2bd96ba7410243f20f604",
+      "glbSha256": "97c6638688d078bf63bda57bddf6bc60b4e221e087d2334732c826b5c3c70b41",
       "stlSha256": "db4469a3b57f851d7ab127e79d0b4352de5c6d48878c3dc4aa7975f1cb217135",
       "solidCount": 119,
       "triangleCount": 1544,
@@ -1356,8 +1356,8 @@
         "The wrap-around porch's intricate Queen Anne spindlework and varied rooflines are generalized into a uniform rectangular volume.",
         "Renaissance Revival brick detailing, including string courses and window surrounds, is not represented in the parametric massing model."
       ],
-      "irSha256": "f47f04f41078df04c687e2ee6e1e1ae80c0e270695335254bc00535b96e80845",
-      "glbSha256": "2dfbf5aebe7f47e8efcf98185d71937e581263aaf2b0a120d085f619edb6713e",
+      "irSha256": "1b812fc9bca420c11f2067bdff12a37a17fbdcbc26da628b02af56b8659c7100",
+      "glbSha256": "a8aeec5658ec08cccb46ac6fe8a84c34f548d0a0c6ef0deb31f1625c94713a39",
       "stlSha256": "caf386a44f78ac9dc8d3a98ca11e7c8f5dda4f3a2f460fdf6772cf2c20d4943c",
       "solidCount": 143,
       "triangleCount": 2216,
@@ -1402,8 +1402,8 @@
         "Truncation of original stuccoed corner turret",
         "Asymmetrical massing and irregular fenestration pattern"
       ],
-      "irSha256": "a3205250555e74341b9c5b4390e27622d8ef81a69b4f06eb9ce929d590e909c2",
-      "glbSha256": "6da6d966d813b8067beab11f8d0ec3fa860388a92c4308422cbb9b0b876d8472",
+      "irSha256": "d485524dc10c4d08347c07631f47a720e5a513ca9038c6d1f5999721f3fe8f48",
+      "glbSha256": "21697fcebaaff6563fea21a734ca62e76636f1a61d0d0019328359d7de1cec57",
       "stlSha256": "07b878fb35ac78871e96d6ba602e3b09333af9c1809c6ff50066d4f63e18d807",
       "solidCount": 161,
       "triangleCount": 2376,
@@ -1448,8 +1448,8 @@
         "Omitted decorative elements on the wrap porch",
         "Simplified mansard roof dormer geometry"
       ],
-      "irSha256": "90a6acf4ca10da6acdb661f0f23c2c103102825beb9ef54eefd83dc35e9ab451",
-      "glbSha256": "fbe812eefc68637964312a07dd5a3baa89c70e8aa6179da2eba7e364713cba49",
+      "irSha256": "c54be8825fff71395925e53655f3553ce0796e4f2e753df72cfd94e66ab20f7d",
+      "glbSha256": "9a24116d3afb3db5ffa63979e1ecc1c2fe494bdc3b7b93fe4fadc6a65cc4459e",
       "stlSha256": "5207c332a269046762d575bafdff88115658365b0a8d1cc001d337652e117e87",
       "solidCount": 135,
       "triangleCount": 1880,
@@ -1494,8 +1494,8 @@
         "The Federal-style portico with its four columns and triangular pediment is approximated as a simple rectangular projection.",
         "The sandstone foundation and interior timber framing details are omitted from the exterior massing model."
       ],
-      "irSha256": "3d649d25fb71ed6fcd6b73039128c957d4ff3a7888575c131183aa5c1eab5120",
-      "glbSha256": "1b1a88ebfab5865ee0a24790107d1cd33302fcb0058f97207d73358ad58ba8e8",
+      "irSha256": "bfe62deefb151810edd53c40893269cd3416c2021b13cacf1f324901cbba2366",
+      "glbSha256": "ece2ea8046b2eb7b427a7f6ece2b4ad9d3e3fa0d5b82b97658ee048e54b2b60a",
       "stlSha256": "4dc66910dcf5c98efbf3136a6e6addfaa88c58718f95b59e9bd3d4909d3b5065",
       "solidCount": 138,
       "triangleCount": 2108,
@@ -1540,8 +1540,8 @@
         "The stone masonry texture and specific block coursing are represented as a uniform stone material",
         "Interior gallery and specific window mullion details are omitted from the exterior massing model"
       ],
-      "irSha256": "434d124764d0771fccd2e2f83d2b457df048504b50f2759634b02e51e6f36740",
-      "glbSha256": "f455f97a70e3b5ccb323f86e2db84f41fcdb8c731a376273eb8be70e1f396ad4",
+      "irSha256": "f7a3bbe4a5034875ae2f7326546c88c961c6c127124986497c157e5e080feae0",
+      "glbSha256": "455a76f5d84971efe28acee990fa1385e2abbaa1bbcade869ec439b253eb8a32",
       "stlSha256": "e85faf37ac0eef8f70598213bd21f9d8029aeecbef2b5d22598715ae1e63ee4e",
       "solidCount": 130,
       "triangleCount": 1840,
@@ -1586,8 +1586,8 @@
         "Gambrel roof form omits detailed gable-end variations",
         "Simplified spire height for massing clarity"
       ],
-      "irSha256": "1b43ca3b1f73dcb6e358158fcac62c07682138dffbcb99dcedd83f83ca1bbf4b",
-      "glbSha256": "4664c3a092aacc77fac91f98fc08480466be65556877a8c92caa537801ee411a",
+      "irSha256": "fc73a3eda99cf8fa802db1289085222675d99ae91349741d86248223bdfc849c",
+      "glbSha256": "84986f38377f0f3826de34437012a10199d7f19cd1bf075e7edf6723aa1086de",
       "stlSha256": "d5de91a0aed8a0621bcf27057dd5438f20d0564920ba4b1c48acb68b992c43b4",
       "solidCount": 165,
       "triangleCount": 2448,
@@ -1632,8 +1632,8 @@
         "Omitted detailed tracery and quatrefoils",
         "Simplified choir stalls and reredoses"
       ],
-      "irSha256": "01dcc41424301b8b19f1e75499df5b9295a53331e01806dd710e8afe8337afeb",
-      "glbSha256": "a6ff23160c248b0c027129321127afc26701b6a27084c5a78406adbc57d7fec5",
+      "irSha256": "3682a04df20991f6e534e7581ef555aa7849cc129381b4281dc631cc1e7a1555",
+      "glbSha256": "599561418f10659321314b248e3e6c78140be4b79dd3091d4719fd6e4af0921e",
       "stlSha256": "f79cc68743270afbfc587394112d2e11a7a5b47a16b806dff8cc454a16f5dacf",
       "solidCount": 152,
       "triangleCount": 2276,
@@ -1678,8 +1678,8 @@
         "The steeple is modeled as a simple square shaft and spire, omitting the detailed belfry openings and finial details.",
         "The rough-hewn stone masonry texture and specific coursing patterns are not represented in the smooth surface material."
       ],
-      "irSha256": "00f30a1b8b714288e2596b8b3ca9dd5a15ff5cdeadd4980439251bea0678a0fc",
-      "glbSha256": "8612b49d68a20c499576a0c66d137727784218dd1b3e803c541688171b7d0d52",
+      "irSha256": "74e26f72ebe3ff615d47878e8f789c8a85de3a2ff21d900a291133030b9ec3a3",
+      "glbSha256": "86375217e7450c37a3bd7f52ae0c6e7c4c2f97429bc535654ebd1a019d2f4a92",
       "stlSha256": "48a8460626f2a3635226b98fb199622bdbd2f40779dee69966b51cb4215ba6ab",
       "solidCount": 137,
       "triangleCount": 2008,
@@ -1724,8 +1724,8 @@
         "Simplified rectangular footprint does not capture the slight taper or specific panel joint details of the timber truss system.",
         "Roof massing ignores the distinct 1856 shingle overlay which differs in profile from the original 1852 structure."
       ],
-      "irSha256": "0c7059b51369e8c7789486f16b2b6f53e4539ae80904fabd1088727406fbb4ba",
-      "glbSha256": "987f13878c0f5af8d14038a09e6487d393fdd0e85fcaf638fb3a20765e8d0d3e",
+      "irSha256": "c49a850345a53f5d37b2821e42408d0f90c22dccba20042e5feb4c3dccbaa710",
+      "glbSha256": "a3d6589d9f76ee06a34249a68e923b0d64d158cfc266acce6b78d74dea6a63fb",
       "stlSha256": "75e2f384af7c3076c8907426e6926dfa56bd54bebc4f74d4003d8f403658c784",
       "solidCount": 30,
       "triangleCount": 352,
@@ -1770,8 +1770,8 @@
         "Supplemental center pier omitted in massing",
         "Board & batten siding simplified to timber material"
       ],
-      "irSha256": "641ff49f7021c40346a426d1da8487de363d10c96763ddc347e65fe89365caef",
-      "glbSha256": "a08c5460460ead7a3e57de177255ba0686dc56ce297c9c56d270601880facec5",
+      "irSha256": "25f84b38c4d4f54e70fb207cce5194c5a6efabc36955e3753c85dc2ad75f0e98",
+      "glbSha256": "12cad086b486b8cb1d2d411fc0df15ed70e9cd5dff6dc9c8e6e92ee1171ffa6e",
       "stlSha256": "e40675dcab41eac600d214fa03ed1c0e47a1cc9f7c4759011c1c39f7b4e5ea7d",
       "solidCount": 28,
       "triangleCount": 344,
@@ -1816,8 +1816,8 @@
         "Timber superstructure omits internal bracing elements",
         "Roof form simplified from original truss configuration"
       ],
-      "irSha256": "1bf2fc663275364f5364c3e7a572635863186640609db58b243fd3367ad5237a",
-      "glbSha256": "fcf96dfef85ef1213737761d1d148e865af5420f23cd07d54f0ed20e5752df40",
+      "irSha256": "08c8c9d66ef5e65a0a022fd27c493ea4a17bd31288d4c455029d94192e3ff0a7",
+      "glbSha256": "1c4d83474f28a93d0142eea5a8857ef092aab5a1183c7e8685c67e0c0957fcbd",
       "stlSha256": "33878fa4cef171317793ea74b8eb1c92a6d82728d4b2f66278e62167be0280e0",
       "solidCount": 28,
       "triangleCount": 344,
@@ -1862,8 +1862,8 @@
         "Simplified rectangular footprint ignores the slight taper of the bridge ends and the specific geometry of the abutments.",
         "Roof modeled as a simple gable frustum, omitting the detailed shingle layering and potential weathering variations."
       ],
-      "irSha256": "66a3a8b25051c4f441c0b720c2da468ff224dae32e09ee91f9eae95867af13dd",
-      "glbSha256": "75a27a9a428986639dc8eb34fdf5e4b4f1cc58d1412f9f881c735d2332d202fc",
+      "irSha256": "6c7b0a7d10ba7f7403b4af2f5186f5390fe0fc7ddd050cfdd6731b74f02adfba",
+      "glbSha256": "6d204bd778f0b1d451b0bd760aaa81cd2d95193a5966c548ac1241113b7ef5f0",
       "stlSha256": "a66bb25470dd5a1afc1278f24f80fa9f9879b0ee95701d7cc64adc64b65cd4f4",
       "solidCount": 30,
       "triangleCount": 352,
@@ -1908,8 +1908,8 @@
         "Simplification ignores the specific timber framing details and end trusses",
         "Model does not represent the approach ramps or abutments"
       ],
-      "irSha256": "630dea2133f428c5a133d0da71338dec92d465ec2676ba3417f9118ede0e9ece",
-      "glbSha256": "a89b1dea6fdb18704828c49dbb5569c701635a98fcc582808bd4827c3e5019ed",
+      "irSha256": "4af14d5f64676835e8137f9b1311b53bb5ecbc33a8bb7d482502dc5ec4ecd348",
+      "glbSha256": "2c160684ab7db45de542f5fba2f9e71241c1295da61484455ca3c43b9c8785a9",
       "stlSha256": "13edcefdda7d7bbe7ebdde6f1a6bd898a922371339f4d220ad5e8d7421a16113",
       "solidCount": 30,
       "triangleCount": 352,
@@ -1954,8 +1954,8 @@
         "Simplified brick wall thickness for massing",
         "Omitted decorative cornice details"
       ],
-      "irSha256": "8523b843dc5786bd1378c5af83fd90eb579f43aa3ebe742a45ee43575d6e1525",
-      "glbSha256": "9258f8aac409ed1599a6b122e4fb3698c734043299507824f507aaa95a6f6f36",
+      "irSha256": "248226b0a17a8c7756f2cc6e66b33b503b8ae97579f7baecc3d0b4c388349a48",
+      "glbSha256": "f2bf7a7c786f75a4d81b691e17b71ba7f1626fe34b237ef3af718bd867c8c008",
       "stlSha256": "e89685b714226361b711b1821ad5553ec6d8996aba7af233efd804fe0be8577d",
       "solidCount": 116,
       "triangleCount": 1456,
@@ -2000,8 +2000,8 @@
         "Converted from sawmill to gristmill with structural modifications",
         "Demolished after 1981, so current form is a simplified reconstruction"
       ],
-      "irSha256": "d37b814b5ef212f4c2aa9f717a91ffad48756d77bcdbf0c228c5ea64ab74918b",
-      "glbSha256": "a817436b86c1063fc9203cf489dc487b8283dd8e57fb4d9b6c472c9466053cc7",
+      "irSha256": "af04127498a0855ab47812bbfa43b5e38bd0bc9787cbadba6a18cdaaba3db116",
+      "glbSha256": "687115d397b54551898cba5ef62baf41bdb742d15f3978e9fabc71b04f1873f5",
       "stlSha256": "bcc0866e549515ed1f91d241af80fbee0aa35312d4d4f7dcd1c6b0c6d419aff9",
       "solidCount": 116,
       "triangleCount": 1400,
@@ -2046,8 +2046,8 @@
         "The multi-tiered vertical structure (lower, middle, and upper tiers) is collapsed into a single eave/height profile, losing the distinct horizontal stratification of the casemates.",
         "Internal features such as the granite spiral stairways, powder magazines, and internal barracks are omitted as they are not visible in exterior massing."
       ],
-      "irSha256": "01045feeca19a54926000fa3fd4016f8c2af0a3ce81195e7f6631b95e31adeb1",
-      "glbSha256": "fdd2b4c9b7ea8ac7e2affdc1b351acd19c4a87b7f01d74d658bb581d3892a1b7",
+      "irSha256": "b28f7a2dfa5d329f7ed81d28cd3f4351e4800aa3ef0297b8a409bf66caa5772c",
+      "glbSha256": "40169c80ee6c84cd459938f06d7dec03624687196ecc570e3be665956fe5a4eb",
       "stlSha256": "2f1dad1ecd908d45e69c7cf92a1c2183cfed0daf756cc54088aaefd2282107a8",
       "solidCount": 147,
       "triangleCount": 1960,
@@ -2092,8 +2092,8 @@
         "The interior magazine and barracks layout is represented as a single solid mass, ignoring internal partitions and vaulted ceilings.",
         "The surrounding earthworks and defensive ditches are not modeled, focusing only on the brick superstructure."
       ],
-      "irSha256": "f1f1bb068f55e2303b9d5ec0772958bb6ebc06fbc04adc553dda8d7bb688d4d8",
-      "glbSha256": "6968a79484c6c71f5310ea672a070b4d91890d01313b6fb468642259e508d09a",
+      "irSha256": "55250058f0990841927ab7c1b79c639d1e2449e430894907ca876b326fffb05c",
+      "glbSha256": "33676c7f486bd055ce12565cb8f730cdb5212d9328dba35046c12acac62604a4",
       "stlSha256": "9bd40ed4294d4cf07f6f4aa15312cfdde29068fea36a0cfd0ff69b0c2e67a8b5",
       "solidCount": 142,
       "triangleCount": 1884,
@@ -2138,8 +2138,8 @@
         "1977-1978 restoration details not included in geometric simplification",
         "1911 accident damage areas not represented in current form"
       ],
-      "irSha256": "9f2e748b2ae977d9d4874b97c5b1b5f6b1b0fd85e28b033ca431fabe908131f0",
-      "glbSha256": "2d63b9eda31c1580cab6400a2eae3381eb971cad67f06b699c00241b3226a085",
+      "irSha256": "312883d4ce586019c2975f45b514a897c71f6a4d3cb82e137084ef348e3338a2",
+      "glbSha256": "e139f249c6e7aa21b2e6d3cc6e6d196821c75ceb9560a01adaa58a5dc41f5138",
       "stlSha256": "a057d4cba0030074ce381ea99e52f7681d37a156edbf82113630478895f659a1",
       "solidCount": 160,
       "triangleCount": 2304,
@@ -2184,8 +2184,8 @@
         "Omitted separate waiting rooms for black and white passengers",
         "Simplified interlock signaling room as a single massing element"
       ],
-      "irSha256": "2ad911660bfd007b645e90c3c78cabc4824abef7601e1704ea4fac8cef572368",
-      "glbSha256": "680c577c0ef8fa4045a5957f3f1d6102e3036d77d6c43ded94c6618db2f39275",
+      "irSha256": "9e6c481e743df0e56ae35a878fad75813e2aec294257a85d6b0a013b7cb7bf14",
+      "glbSha256": "e95f6ffebea0d2a5ce7b7adb88e9a0f3b10b18e43dc124959eb5060271986f6a",
       "stlSha256": "32b55d5fad6c90a3279be87c2ff0a9497d30d084135128d650ca975a648b4d36",
       "solidCount": 150,
       "triangleCount": 2196,
@@ -2230,8 +2230,8 @@
         "The specific profile of the Georgian portico columns and entablature is simplified to a standard rectangular volume.",
         "The symmetrical brick facade details, including sash window surrounds and paneled doors, are omitted in favor of a smooth surface."
       ],
-      "irSha256": "4492a1803ac6ff36fbb51345fa111fe0af75c6656ea699958c41faa2ff1f6335",
-      "glbSha256": "2e906be0b0e7476882259c25da7abbbc88091acfb1e59ae995e3cff080d52079",
+      "irSha256": "85e984af7b3be8f72e8496ef05d1f75167a6fe988dd9c594c0b151752b593421",
+      "glbSha256": "8bcbe3c8247c1f1dc7ed1e010255b9a3cb5d8aefae2ed8372c9a8b8cc8e749f5",
       "stlSha256": "b345c6e583353a6441f878448030a8b498810b7fe1635e055fc81a9e03e4728f",
       "solidCount": 125,
       "triangleCount": 1672,
@@ -2276,8 +2276,8 @@
         "The complex asymmetrical arrangement of the wrap-around porch and side wings is approximated by a single rectangular volume with a wing extension.",
         "The specific profile of the low-pitched hip roof and its subtle overhangs are generalized to a standard hip geometry."
       ],
-      "irSha256": "66e846444a89e4cab7d53d8d96ad23344cdb8b4442ae820bb8d5606eeb9019e6",
-      "glbSha256": "935f448c015cd2e4c180aa0f1d12ab6d37c5518a90c14e262c835032fe7de239",
+      "irSha256": "89e8fb277313948082da8213ffc2bc87b75cfb23176fad9b03348563342fe31c",
+      "glbSha256": "7348e1086a06c0314f5cf27099374fdb12faebc4486267db5424ec92b62ec3c8",
       "stlSha256": "08e956b8044679cf0824f000723a69b40e07fe90b225ea2bab89c7b2d98eccb4",
       "solidCount": 131,
       "triangleCount": 1792,
@@ -2321,8 +2321,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "02d092d588bf1eee39a49946fc2d71c6e1d5fa87c351ec3232d1b3bbd9729ab1",
-      "glbSha256": "fc28d68d0d863d5920b8028dd02b17ff3ee010341c8bcddd8293af824ee11a07",
+      "irSha256": "fb73d834bb80ebccb2370ac59e4a4d7cb26c3741f8117c24860762e7511ed910",
+      "glbSha256": "ae8eb138bd098e25eaf5a346b5be7f7e82cdb9236535dd4aedd8579841315b93",
       "stlSha256": "84e63ea735750b88d4475e0579fc35975af1d965d02747b15c7bd5f95829c916",
       "solidCount": 159,
       "triangleCount": 2928,
@@ -2366,8 +2366,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "cd738701ce2ed716da35b064b80f0bc591ec04e6f5dc65cb936361772134c2fc",
-      "glbSha256": "3f080c12e9854c2cceda52d8f45145cac7bf7e64f59d9280fb670f57a91d711b",
+      "irSha256": "b98dbf7c83924b7d3636116793030024e0d96c10297eff6b062a0f848d4ef2b9",
+      "glbSha256": "250c7345a656c6b74569af877d2260d51d7eacc73a23b2c98d9760a60b252ea1",
       "stlSha256": "2e5b8f9e0ed70a3979479d05e5b585ec947b5ce2fb8b9a4473d7fe62d50e9cb0",
       "solidCount": 159,
       "triangleCount": 2928,
@@ -2410,8 +2410,8 @@
       "knownGeometryLimits": [
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)"
       ],
-      "irSha256": "62e4bd596c14ae0d3c907e3255fa2747cf81dc5c6958836557d2c9b80a187659",
-      "glbSha256": "a7f67d8314ff7eed3a311f931fe5c70a2b31876178acd30c84b2f3d4cb27bee1",
+      "irSha256": "a51a8163efa5c719b317a095c70eab0dd7ed8971e44dfbc678921cb9b65a60da",
+      "glbSha256": "885f95d68530caba96132c485b33fcea0c92c3a2d460559afdf53cd4fb566e94",
       "stlSha256": "d8bc0d66b804219dbef9b8bd701e6100433f32bc1ae98c18add60ee3f72efb56",
       "solidCount": 161,
       "triangleCount": 2648,
@@ -2454,8 +2454,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "96ba1242edb00a740eb2ab216c7ed3faf5ea781b95566ea72428ae78d53449b5",
-      "glbSha256": "b4969e29aa690fc5edc3230d64349bf41d50baf3511116de1a095203018a21ae",
+      "irSha256": "4487c39b5232f8a6c1010cbfb64499dc4060a6ea1a3c6dd111859f8b3f9dc663",
+      "glbSha256": "bb8ac1b9f2933a89c1ee9c02c993596c7b0c3e2d7070928ed1cfa375d1ce0596",
       "stlSha256": "8f54d5d7a62391926ad71122d2113b5ae36b5908dc5bb95641666780f8dd3b6a",
       "solidCount": 154,
       "triangleCount": 2592,
@@ -2499,8 +2499,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "1b50ab650de42e867d21856f756ac86b13f8bdb0e4edd3b3698b5604e16b29ec",
-      "glbSha256": "85e382a625cdbcedb245ca0ecf0e9b3a1454e30a6353c7f24a1b0f24fefc98c5",
+      "irSha256": "90bb0ef661221dbf248cf0952598b3872f79ed15e29a0be57401304606826a53",
+      "glbSha256": "5b49f3ba9c02f46165ead7ad5c94fd84fd8d488c6ae8b80be430da3ecdbddeff",
       "stlSha256": "79aa538e65fffbf38fa4f203583e9ce29cf86a0e73b5d4fc1d067dfb270eb5eb",
       "solidCount": 155,
       "triangleCount": 2576,
@@ -2544,8 +2544,8 @@
         "Concave/convex bell-cast mansard curvature approximated as straight frustum slopes (curved_mansard)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "56bd24c8b54eb24b88556fad0a38a6c668bd84a3f8da0aeef022e33e048e82f7",
-      "glbSha256": "3585d956323cf8b0597bea865d22c4849c40c2371579e510d8acaf79cae23b39",
+      "irSha256": "cd4a21b22cf719118fd44eef0c5235f084a86d834746e03fe9365c665e6f5867",
+      "glbSha256": "25085299b95be75fe8e2f4a8f0d4c2f526e3db57ca73662eaa1b72190d574408",
       "stlSha256": "7d6fcdad576a85247032aef9ce062300e530c084c2ed32b6a5e766b5dabfa0d3",
       "solidCount": 132,
       "triangleCount": 2012,
@@ -2588,8 +2588,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "ec5b5f697ec578281900a52c585f3dae2c05cf8a81abf43ba6639a43fa1d71ac",
-      "glbSha256": "59232e18476a415a283dd64b56a20706170be5de9fc6e9eeaac277f2327e2b8e",
+      "irSha256": "7bedb8fde9f25367b4032d9f4d387c11c0bc625fdc4267dde8535c431ebb70da",
+      "glbSha256": "ede59fa5f0f21b78f3793a2cd35dceaf522e66a1376da3a1a4eb17a9bcc98692",
       "stlSha256": "a2078c31f554866108cffa1435ebe053079d9dc94a987e49ac3e77b0a79c31d9",
       "solidCount": 124,
       "triangleCount": 1528,
@@ -2632,8 +2632,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "317b0477ea67f0690a9d0e5008f16cf549fd78507d311fb9e8742c747d1e55f8",
-      "glbSha256": "725caa3aa8c449f93d09dfd76c7266ef52d63dfa425d06d75df2cb278cd7578e",
+      "irSha256": "a57bec3d974559d055fd36208be42a8e1e641b0bc91443514357e014d04743fa",
+      "glbSha256": "db449f102e8ca041651063c8030ec5cb8b0639975072a27e2d7e74b33b8078a1",
       "stlSha256": "f24df47f8b06f57c7b1dc57b7beac141065e09b9b1b3ece328f4283306a816c6",
       "solidCount": 113,
       "triangleCount": 1428,
@@ -2677,8 +2677,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "6c7517f7bc27ac6a6bef8d9961f208918bfa78d19cc00c4abc8e636db205615e",
-      "glbSha256": "1f22d52201cc8c5e679d63057d21d2da99dc32d036b9bb1b3a29fafdbb410320",
+      "irSha256": "e6f1267de493729451e92e296a51264c7759bf4c6a23a9e9bb691eda2ca4edfc",
+      "glbSha256": "cf145812591bbf9f5a4bb488ff4afd133a5160067e05472b48fe1b979480863f",
       "stlSha256": "1dc5745a87906fbe7f51804f05203da59786648d2dc761801263b569ec738bd4",
       "solidCount": 155,
       "triangleCount": 2576,
@@ -2722,8 +2722,8 @@
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "1e5b939bcc9d1ba923524371d1eb7ee7aa6a0c3bf4740cfaa89e01987976c3f6",
-      "glbSha256": "b9feba969a405182a6a7b0960694de983185f793734e40415cbb208ed6eae1f5",
+      "irSha256": "3807f9f2598988111d3b798dfcba171f4a4a49d14dd4737844ba26fa671292a9",
+      "glbSha256": "956da3647b01f8167ead811a37b95a840f7647d194e93b9cd4b920afc94d75bb",
       "stlSha256": "15d23d32f8dbcc0c7b85f74f25973ef999bceecd6a421f02a4f719c307cfef45",
       "solidCount": 92,
       "triangleCount": 1424,
@@ -2766,8 +2766,8 @@
       "knownGeometryLimits": [
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)"
       ],
-      "irSha256": "21aac6cd1e2ea7150cc5a36c8e7ae8595578bef5d0f33f871909a61448ef6ed0",
-      "glbSha256": "bb7a25eef85df3e64ef104d5cd2cb2e95bcebf97a12c8d04375fb02e8d4dcea4",
+      "irSha256": "3b03ea4887b020cb61f1999092cae5ced26a88e8e2acced2642e7777d076b77a",
+      "glbSha256": "6b4b131461469e644af1928a0d25696cb8abf3efc787b730e1f4be498524b71f",
       "stlSha256": "567c5727e4eede4676bb6063b4f75981cea6fc361ab77ee11b36fe873d0868aa",
       "solidCount": 171,
       "triangleCount": 3000,
@@ -2811,8 +2811,8 @@
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "02d3ffa71419f1fcdf23dd6d0581c71a84eb8aa9c7a994cca0e970a15f2fdaf7",
-      "glbSha256": "5ce75dd71250c159623f6180e32fec848dc9691c20ddf697139c9064ff7ea036",
+      "irSha256": "e780f18a9b5a2fa1aa8b82adc09a3ce2407750849d10d0fb4654722630baf16f",
+      "glbSha256": "440974fa749ba31baebc51fed7f8f1ea1ac50e89506af7897322e2327cf8050c",
       "stlSha256": "be224651612b8b82a383332b8a5f8b4c5d2789c5c0054d3c80c7310483c3ee54",
       "solidCount": 122,
       "triangleCount": 1676,
@@ -2853,8 +2853,8 @@
       "sourceUrl": "https://www.loc.gov/item/ca1822/",
       "classifierSeat": "i7-tool-5070",
       "knownGeometryLimits": [],
-      "irSha256": "a87a0c122adb7be3c0437491b57bc8f6bbdb90d751b2fb5c2d28c8e9a887db35",
-      "glbSha256": "047968ab6f8a04eb4df5adcac1443551d5e9be3753fbe72984b29010d8c71de8",
+      "irSha256": "ed7732bc523947384a62dbfc7048cd7f0ff6d0fd2e78ade342e6848bc0aee59c",
+      "glbSha256": "d934a4bfcd356b0b2788c83b8c6e5b314c8373c0b61415d928efb939cb20659d",
       "stlSha256": "d3a2dd7e0cf66ead07476c16763c320b6cf28a4d3267d0a2bf00d7268c62603e",
       "solidCount": 133,
       "triangleCount": 1880,
@@ -2897,8 +2897,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "5b318429fda6acdfb04656e0422290ad7309d72aeb976faa6d195d53bdf65267",
-      "glbSha256": "a17d86f4cef75ba80f76a086b03dd54ebd62aa7140182b72b873edeeb5fd2d7a",
+      "irSha256": "b13e2f0c213b7f9c769b43bc2cd88ef30163ad249ff6d3fc0a11c34af6462a6a",
+      "glbSha256": "956eb33c97e5554241ad69e87f010efcd2db4eb0089c8eb2f1465d52d79d8eda",
       "stlSha256": "2b098f2c0a911dbf2de95a2d5391928f8a21276671da097483a4a9427a4a6699",
       "solidCount": 124,
       "triangleCount": 1528,
@@ -2941,8 +2941,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "8221ed82bc9c8829c828d508cddb01d6e6d245375c051a00b0339316fc31c2ab",
-      "glbSha256": "2877122aa09159947859be39a84d2142b6bc9d5ad157acd3ec2058fe8fdcd7cb",
+      "irSha256": "bf0382d7bbc5f8704feae8cdcf571ba9ccb3fad93472047fd9951cb5c84fb06a",
+      "glbSha256": "8a1b7b9b067de24b451f94ec4999c9c5b4a22bbb15040202e520f31eb5d94e07",
       "stlSha256": "092eed6df1b39e7bc002a341c6098d014226c25ab00036e80eea89408c1a8968",
       "solidCount": 112,
       "triangleCount": 1424,
@@ -2983,8 +2983,8 @@
       "sourceUrl": "https://www.loc.gov/item/fl0095/",
       "classifierSeat": "i7-tool-5070",
       "knownGeometryLimits": [],
-      "irSha256": "cc3e6fad32d89dc65c5a1c9414bd8e04e063cd07488726198bc990088fcd595a",
-      "glbSha256": "d1a870739f42063a19054e7b19349811fdcbfd5affd889a637bbf1caa31e7634",
+      "irSha256": "903c90378e0cf92b41694a5261b72ab6341aa6b94383582b9879877af4e0e6a9",
+      "glbSha256": "fad2d58532a8beff5a8f068d35f094e0a716947f91e7926b949e91ef37eedd2b",
       "stlSha256": "57b16d4ed9c0b0c28eea220a3bec57fe32de83714639cc9cb07d46e4db762ae3",
       "solidCount": 145,
       "triangleCount": 1912,
@@ -3027,8 +3027,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "a4dc677d20603c25a1e2eef7c3ef00395311bd1777a16b16e93dd46d9d41d93f",
-      "glbSha256": "3b7f77f4a2301d035ae7f1ff2b2bd263b96e660bba1adf0ca9ff6f6970bd5b9f",
+      "irSha256": "94a6d93dae4b6bc4bd96b17ffeacf3e05a464657ba8dae11d4aabba133fad8e0",
+      "glbSha256": "bfaf85f527d13e6dfd2513301907d80fcf33e65af5c7b245badcfc692d537381",
       "stlSha256": "c932a905c9da96dd5d4f0a76c45bafc9d7aba490d50091bd4c54ba3f843782ce",
       "solidCount": 178,
       "triangleCount": 3168,
@@ -3071,8 +3071,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "4101c4ba929bdde3f16dad604b9c251847eebcb096cb2705431a950e69c04d5c",
-      "glbSha256": "b7537f370708991b35d16b1d1dee6b46dcb10bccea37bcd596e3c7656db78408",
+      "irSha256": "87e9e219d16a62d58d351756aad50f1f450cbf7d763e39d6d9ffcb5e10ffec39",
+      "glbSha256": "0373aa641a0d1b091de33ebb58124017f9d4ba3efda73bb541501893264a9a46",
       "stlSha256": "cfd83e3f612bf185792ddc5f27ef7dac47b14253b5c17bd160325ecc986170cd",
       "solidCount": 178,
       "triangleCount": 3168,
@@ -3115,8 +3115,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "35d930a60ff97d78fad09da6cfb17886f22367b27d7b15366183a884c0712e3c",
-      "glbSha256": "1ba653ceaeb8272891023f5b1080c50d3837347eb34ff176e48b393e6b98f77f",
+      "irSha256": "d1927c2b39746d57a21f0a15c20b08111ceb7195f0198b91c4d4ee8a243f0852",
+      "glbSha256": "6975d0819ac33130eec60a9ec24b9936daa7cc142007fe2f84662f74b31429af",
       "stlSha256": "87951d4f88918e41a84ceedda79a3e13f7229d4bd918826b77ed0f2e1c0dacfc",
       "solidCount": 113,
       "triangleCount": 1428,
@@ -3159,8 +3159,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "19a417aeb5a2cbceae0449da38928a2596c400022ca675add8511f77f874047d",
-      "glbSha256": "9f9cec54c528fbe97aa478a6e5af8890d892bba0dcbeadd3e2a0be0689aba029",
+      "irSha256": "56582450fba92006ab1df9a5973157b187290892f0d82e72331b5375a20fae23",
+      "glbSha256": "3910154fa97228b1cab3a2cc1016c587e1d1ff5fe241cba1f457eee4fa835aa8",
       "stlSha256": "b8c060757e01a120a1c40575f91dbd1a927153ed016ce1760fc2124fbe35bc2b",
       "solidCount": 116,
       "triangleCount": 1456,
@@ -3204,8 +3204,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "d04d9d51d0989325866b1a78063517ec95fa7832b663e034806b00acd7195206",
-      "glbSha256": "f62e17247ce18d40f44cec4aefd22528cccf4710956c613322c52741bde58d0d",
+      "irSha256": "d1a8f1523fe3124c6eeab42dc48751e544e5f445e85c2fcf6338552205c98b4e",
+      "glbSha256": "5b72a4a7af3a9c3f43a151fd86f44934c57c3dc71178be9861475308b67daad7",
       "stlSha256": "049c19dda8131a426c0e9b38cec1ef22f1ceda1d318a78be116079b5c3e32744",
       "solidCount": 50,
       "triangleCount": 600,
@@ -3248,8 +3248,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "e51786bb0e1fd2323bc31641058daad8a3e29c7ea26a99cf7bbc5b23461ca2d2",
-      "glbSha256": "50ff14ee3ff6103c959cf9ec7ae08f078dbf03c3efdd91e6b448e69238db6aa5",
+      "irSha256": "44293f6b1986efa2ca1c8a419d5dbd9345be5cf89cd6278c96b61085406af9e9",
+      "glbSha256": "3cc437b5aeb143454d2f9910acce062e882c8427c5247abecb3234e8a2ddad07",
       "stlSha256": "0d7c9edc86aedd52b9ad865a69ec2bc9f4195678cb01a3fa27796fbc0cbd6e9e",
       "solidCount": 124,
       "triangleCount": 1528,
@@ -3292,8 +3292,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "50191d728756eb716cf6714a6ec6cbe7582da235be44bec6f553cfa7c9d9f814",
-      "glbSha256": "394b4d6c8e9bdd47fe5fd5cc33df4e6a8e3b064516757f74b94d2418feda9de0",
+      "irSha256": "fa6e8086928bd2646593d4bb909a075c796f34dc0387cb055f5d02bfda5b63b1",
+      "glbSha256": "30a1561a89568192ddf2942ce08da006ab297c26de6068158768861bff84712a",
       "stlSha256": "a09a90de40b16aaa7a70e7eb60298f9e4d82d01fbbcbfe12d7a0a790246d7369",
       "solidCount": 113,
       "triangleCount": 1428,
@@ -3336,8 +3336,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "d99d5fc0c7029748dc67258e468f5e4ae6d283aa7d0ec37241e514126e664d44",
-      "glbSha256": "36023bae47673fb4d45ce48f4fed88f5dae70d3622a57c48fe358431f93d0dcd",
+      "irSha256": "f7d125ed01116072473521f41d1f35009bf044530df33c53bf25beeb8e2eae6a",
+      "glbSha256": "2f85c4c4f176c22683c6c00df1d14d9ddd01d6fec6da712ee75d8c9d9cbc99cf",
       "stlSha256": "020cf6268f58b101dea4ce26e93904dfa487f83f742afc512d06efa40ca19c81",
       "solidCount": 116,
       "triangleCount": 1456,
@@ -3380,8 +3380,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "00f32c39379877ae0981bcd64b95bdf0175a5fb8c473d8cef1de755be5ea2d50",
-      "glbSha256": "37534c238ab2851e90b4f607bfb66db8e3d5679c73af0816c9553063671b8e18",
+      "irSha256": "af87220dac2dd4b7486a0ace970d24f08bff5cf2c6a8a30da39106178f183887",
+      "glbSha256": "ad5dac4846c5d2e92a8c16fe337c8d610f54c996c616d9bdb73b3c16012bfd51",
       "stlSha256": "61b7ba75073aa3affc00e8e1a1f58e5a1a04c291320fa925d5c77ee17219fe29",
       "solidCount": 124,
       "triangleCount": 1528,
@@ -3424,8 +3424,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "fa99fb490367c26d87a895d707ee0f4ec8a389f8f606780e87b3d4d7bb2493a2",
-      "glbSha256": "65b1f679328e0c6b97be110154ea26b6e95afefd69541c9025ffba58b46461bc",
+      "irSha256": "fcd63a4ad3e4d939be144d1b4d66bc600d2c82864e10d54f726b924b5210d118",
+      "glbSha256": "ae9b67492b89fbfed3f543177582ad691be6c9732fac23b50aa32484d4447293",
       "stlSha256": "3a8b0962db5070ead269c5c4877b635cea7dd6adb8c0a3e57c6e4dbddd7ffb2f",
       "solidCount": 113,
       "triangleCount": 1428,
@@ -3470,8 +3470,8 @@
         "Concave/convex bell-cast mansard curvature approximated as straight frustum slopes (curved_mansard)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "7ebdd96ee14a2f9a85761e505f87d8b0a3f4ac902f30d9741f8d2629dc687ecb",
-      "glbSha256": "142494cf7df2a19488a29d91acb52be3175a3ae15ef9a8afd11ff20dc434ea08",
+      "irSha256": "7248dacad91458b6f3333b852354bf750aaaef1f219c1d6db5f47747dcbc5346",
+      "glbSha256": "40ef061e60b8ac12bb5540010d902ff112ebc6f4c29ed3bdcea18bbf2c1fdf79",
       "stlSha256": "9dfd64bf871edf2138311e8dfa214c0935238c6108e9111889251c11314f2a4f",
       "solidCount": 124,
       "triangleCount": 1760,
@@ -3514,8 +3514,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "272a91a3f19bdc1b459b44390a98d110eea9c7e29b567a9720e93d6fdb578dec",
-      "glbSha256": "88340f28b13e0629a772378e7c5f084c015cd304d306c7c63293625f96bbd052",
+      "irSha256": "b862be9a25191f8078698468d850e795699618cce9fcacb8fa293bc88b52b3bb",
+      "glbSha256": "291c9af866696c3ab93237683991a70470c045739d2c3ab7bba403488c706e33",
       "stlSha256": "a4078d1125577a5b2a7fddc0c584a85c98c6b74dbeb2738ad39ac107fce849dc",
       "solidCount": 113,
       "triangleCount": 1428,
@@ -3556,8 +3556,8 @@
       "sourceUrl": "https://www.loc.gov/item/me0062/",
       "classifierSeat": "i7-tool-5070",
       "knownGeometryLimits": [],
-      "irSha256": "c310c0bb19b0e5ae57c94aa7fc9b616fc79559050278d1fad3fba31eb86dd8cd",
-      "glbSha256": "3d7282298c252f2ff9068977e4814cc2e9af1d80bc5185b111e04e8efde6ade9",
+      "irSha256": "4209f6ac38e7fe2325ff10013fb15d30166271224cded1ffd308498108fc6b8e",
+      "glbSha256": "054fde3694f7db233a1458180b316468e8a685981e8877d7b2bd446d1710b13e",
       "stlSha256": "85477303c53cb74a75fbd9cb28d73419d52b3be00532242bcd290512756b4681",
       "solidCount": 145,
       "triangleCount": 1912,
@@ -3600,8 +3600,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "29915797fe027fec2cf5c121ea068953a6dda566be7df5a61dc1bde18569352f",
-      "glbSha256": "a72817d97a4be1effb7f09a55fd9720208e431cb7e47447a979461089394b6e5",
+      "irSha256": "e9db33defba21207a26512a326c79bd65a3798b741c3fc6ec951f6bb58c99605",
+      "glbSha256": "62302fb6bb19e521e26db20871d9bdda064047309c9ca3e6769a830d77871cb2",
       "stlSha256": "95500316ec8b4f2edb50cc16a5f5f89920a06f3bcf5e6f720b813f62cec20ecc",
       "solidCount": 180,
       "triangleCount": 3424,
@@ -3646,8 +3646,8 @@
         "Concave/convex bell-cast mansard curvature approximated as straight frustum slopes (curved_mansard)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "9e8ea63c755bec129973f416f77935e9fe4cb1117e50e10c0565f0a2f87b8e50",
-      "glbSha256": "de9589a66382137273257ab1ae07af20582bc51f9fdd2015ed9d15ca586e5393",
+      "irSha256": "455b227bf1a70dab66352a318e262f70141c90b316e376a700bb46b2804b22c0",
+      "glbSha256": "96aa95aa763f2a436e2c8603b9e4e85976106931e336f6911641b754625230c9",
       "stlSha256": "7eb52ffc18c7eab9f5feb30b8cd293990175fb5d60c92b6706e7a473d1bafe7c",
       "solidCount": 122,
       "triangleCount": 1728,
@@ -3690,8 +3690,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "26acd850d9f8e08f06f6ae64138a583365588f8ddc1ec2983e79a962da09b34f",
-      "glbSha256": "b40c2247958df0350daa9d028df6ac74b183f1d16955af2741621d60b47fbe34",
+      "irSha256": "7d35b32aebedad544eb11d835fa6d54148457b92467a0047222cc8e08f08c926",
+      "glbSha256": "32954bd3831dcd9cb0a9ca0fb9b4f4a859d90e37c7ac1fe918e0ab45d14ad379",
       "stlSha256": "264680abee427a7ec996ecfb48d46225a4ccd5d73beb8f9078945c7a64005f99",
       "solidCount": 113,
       "triangleCount": 1428,
@@ -3735,8 +3735,8 @@
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "81f8b37be364f2e72c93247f1a1c8aecf74b991b7333a0cce21f35f31e93a325",
-      "glbSha256": "a35fd32b04b19f4b78b1d8c6fe2dcdf71bfab89d31bc4dcb64503ec74616512b",
+      "irSha256": "dcffd2e7365e59394dbd90a29fc0f447093a9808b8d1b2c952bfc792d487eabc",
+      "glbSha256": "7b793bcc1bb74d69996e61615b7a3449da265e17c3bf7258684c9534f9203b78",
       "stlSha256": "575a16551b69ccc41ca0a738d0f7462f7174ff81b7ddb86ce44763e3fed6934c",
       "solidCount": 123,
       "triangleCount": 1524,
@@ -3779,8 +3779,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "3eb2e40fb26c191f8413810bfb8098cdb9bd43264589bc37bb4bc47fbb46e103",
-      "glbSha256": "fdd9cde98ea2f5e31a07a6709c66aba3d9af7f5b452fd9f687a50e10ee771e5f",
+      "irSha256": "c2bd07b4631d81e5381e73b087e71f85af99dd61b394b4a5d36b2a9552d7deb1",
+      "glbSha256": "6b723a60ee877a7904417cd682a59b6fc20d5d87d99e01ab76646ccc27f5bdf9",
       "stlSha256": "15f9ca6bf57adc1748196053d356fd5532917c99c9ae6698dabe7167eb026a62",
       "solidCount": 113,
       "triangleCount": 1428,
@@ -3824,8 +3824,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "9ed7e48dd8f3b4effd8b37e238ecd0c5dd95a9ad0169b409fbd95dc0b08dcb4a",
-      "glbSha256": "e2e32eacb216e89c181f8b61c557a3a4d9400d528ed91d2ca7cbd8ec49ded0b4",
+      "irSha256": "cf1ede9db763f8e61d045efbf00cd4533ea5036c7385596806a11cb4a9d27194",
+      "glbSha256": "85b1b7c0a3463dac1be1babb97e2439bb945825840bde42904b575585307fa8a",
       "stlSha256": "25a779e42a6f0050a0c788383d7c21913d030a7b065e0f1d2b5a8580461797ea",
       "solidCount": 113,
       "triangleCount": 1428,
@@ -3869,8 +3869,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "1fc045522fe0ca05ac4f2b39215a20e6668941ff73f735099f60ffe89ebd6b1f",
-      "glbSha256": "db0df7fdef9c93698ee12c28ac2c8d65568d63a9e1e2d92e0cd60fd406e60977",
+      "irSha256": "9120335bb97d1c4fb994b126fd636586088e772ac7873bc18aae83f9f6bba7e3",
+      "glbSha256": "da36e0019a6e68e63df7f7c92f9b860c60f8db33833b18a69ad813ee4b9c335d",
       "stlSha256": "e308782389ff5157d320195da8b18091c7d35051c28ea95f4ff193d200a40fa7",
       "solidCount": 50,
       "triangleCount": 600,
@@ -3913,8 +3913,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "fc95e63cd89098765310bc1fb220a0da6dc772dffb461891d734330fd8ac45c4",
-      "glbSha256": "1765dc4aede23159ce785902dbe6d60f09989175f1f1d39f0af253841290f93c",
+      "irSha256": "96716408e67b8eb3c269b2a9855ba441c3f81ecb2edbb9d71d5b7e804f5fe956",
+      "glbSha256": "89b7a766c2d765928bd32c375ccb2125706a858074686cb395f9c36ef45c7e78",
       "stlSha256": "e0f24e253dc958db208f3d1742407f78f2b07cb68047e9be146ba6fe2de7a280",
       "solidCount": 159,
       "triangleCount": 2928,
@@ -3958,8 +3958,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "f8373c524e428d10de550f071c4a2192ce0bc961590ff62c18a9cb873be94e8b",
-      "glbSha256": "6f16b99a2d9206cb0369d480e44d1e44cd725f261b11a6845d0467e84efb814b",
+      "irSha256": "5c3122c26056768dde993d13f79febe482d5ea20e33579d24722c83f77ecbdf3",
+      "glbSha256": "9ffa6e8706eda1aa44a94badf107a4ff3b13bee9210bc26000ea9bfed232a57f",
       "stlSha256": "a306594d626da3a651689eacf8489ed8f1f661811309df7733f8dc6701808b93",
       "solidCount": 92,
       "triangleCount": 1424,
@@ -4002,8 +4002,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "718ecad1e6835623abff3c3532bcb0d2916501b1ec5a332f6c5fa87bb2c68fc8",
-      "glbSha256": "6001f107af2e2497511478c78a076dfa303b2ed2dabe5149adb70215627b8371",
+      "irSha256": "ea552225d1e90f3a374bbdb12522b3e0792b158b549105778af12b06864aaae6",
+      "glbSha256": "d90aa0cb2c8aedbfd946190234b62a57cff700a2f275069a19cac62b20ebf0f7",
       "stlSha256": "2d4900d5af9f29a20b976604e6fcb7efc32e4601795eb76678635d1ffd25650e",
       "solidCount": 145,
       "triangleCount": 1912,
@@ -4046,8 +4046,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "3ccbaff9f9d3fb7c24215c39888cd956308b03ec11803fa17bb24730aa48c1b7",
-      "glbSha256": "b31b4e32b25f86980cdb93563dd765dac5ac206f2372c9b052e6f40669da0cb6",
+      "irSha256": "615cc5491e11e929d3fbb1aa98f2ded382776f1a153006ddb5e645e1a2c126ff",
+      "glbSha256": "dfd458b82ac3f5e2323f64deab6c59d77b1fdefb4cacc1fb26676bd608d715eb",
       "stlSha256": "fa6f33535aef073c83561e09f6a12a972a7f6b23b635b6fb659fecf18f891969",
       "solidCount": 118,
       "triangleCount": 1496,
@@ -4091,8 +4091,8 @@
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "c044161582701bb18e1475594bf0ce92c11c77baccfc5b74d81b1f15ec6ab0d2",
-      "glbSha256": "f85550b6f49c39597422d655fb372dc4fddee39444f73d24809948585aadb29c",
+      "irSha256": "a7e8e77b7a18869dbd0fab8eca90af22a9b40132b35efaf746f58d90c875c43a",
+      "glbSha256": "cf2b6c216e84aa7dc610e5f01af8464ecf4c8786fc64e4d72065bee81c31c70d",
       "stlSha256": "4cbbd38e8eda5d179cbff44915ee55e654afc0c4e7f2e334f983ada419382279",
       "solidCount": 120,
       "triangleCount": 1476,
@@ -4136,8 +4136,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "0bd181a7143f006d59d656f91281f76ebdb85d290535e3c3236721f88ec5c6f4",
-      "glbSha256": "836109171e1cd75775eaad866232e97be3df352b35a8dd1717647852afd322ce",
+      "irSha256": "6a23dd0bb83861cfc82edd23bb18b31ffc293c85d9c2f64b259f173faca1cc58",
+      "glbSha256": "4e2c22bea49e72d6ce332adbdb4e6a6d73110f573df0dde7447fe74fbf8df257",
       "stlSha256": "854ce218793e1d8a1ddfe9f13cca300980268ef6140bb72fd2308e6a3abafc45",
       "solidCount": 150,
       "triangleCount": 2424,
@@ -4182,8 +4182,8 @@
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
         "Concave/convex bell-cast mansard curvature approximated as straight frustum slopes (curved_mansard)"
       ],
-      "irSha256": "e7d66c2a6e27a5d18f5a5e8de62f403dbf98702dda4c503b0f6fb50dc5293175",
-      "glbSha256": "0ae259cd7a2f973ff801694de999390e9ca05c05df951e572bd7bc7fb5b6fae0",
+      "irSha256": "77d1093d4b0a7ab7e2b5d8dad7ab97cab19041f10e620aaa0e56198eaead47c1",
+      "glbSha256": "c2df6a085247b92c19b7e5f65a2652de103557d15d7a8a206a3c1b9bcaaf5726",
       "stlSha256": "ecc5a3ae18e9d996cb4ab7538da865001357b684a5c45e8481154e281fcd6d49",
       "solidCount": 132,
       "triangleCount": 1856,
@@ -4226,8 +4226,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "ecee97d9ceee242c94cd46443712a20895b5de854d2e4280ae81c06ef18ed2ed",
-      "glbSha256": "d84d598eed1ea8187d71593dad61049f30ec310dedceaa232303234c7c395322",
+      "irSha256": "f3f54edba3e6a80474226e5f50cc0a391900b904b4ef80aa55c9714504729a80",
+      "glbSha256": "868c81797bd2fa700409cf8b413c770b48d9bcedc40760bbae16168da7c82af2",
       "stlSha256": "78d65051bcf58ade2860e99f48557a7883aeef111e6c2898a4d8f6f681b6f0d6",
       "solidCount": 161,
       "triangleCount": 2908,
@@ -4272,8 +4272,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "bea2eae4fd60651405b881334cdb4676b952b04224b4386828a1a1fa8c51c0cd",
-      "glbSha256": "021ca3ce55a9164f545f58a5c02fbf744593fdb59e7af1d5c9f05d60c57db22f",
+      "irSha256": "b46ae9e316db086ec0bd7f5dfdf9d8ef45097cb09b57370f1f9c19737afdb24e",
+      "glbSha256": "959e128d25a688150a2969aa1dd86bb4a9c4232789bbf6848f828511f3ea44a3",
       "stlSha256": "8c9c6f17805e31605b6525b9a0fa7841c6b269eacec711baf19c87cab0627cb7",
       "solidCount": 167,
       "triangleCount": 2720,
@@ -4314,8 +4314,8 @@
       "sourceUrl": "https://www.loc.gov/item/vi0085/",
       "classifierSeat": "am4-vllm",
       "knownGeometryLimits": [],
-      "irSha256": "cdc449fc848ad1d58f27954911ddb810093ab3c717975823c0cb53123b472b83",
-      "glbSha256": "ce4bebca31668be8e1463b162c58bbf286099a277686a19032ff16fb5da59083",
+      "irSha256": "c7c2c0d6e38149fc522c67aa699d2c5a86dc180e2fa772e4cf2faa193d7a27c2",
+      "glbSha256": "107935a6be6d6fc23b636c5c6b459aab2e53d53fab9e42e1f6754983e201c143",
       "stlSha256": "61ae77cd522bff2dd2676cccadd99e717d1aa982f6caa5b1f30fd6645563f2b3",
       "solidCount": 142,
       "triangleCount": 1884,
@@ -4358,8 +4358,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "f68619b7ed942f8923268e0515c4cac28e891ef8e198b2774b9abb498bb4fb5f",
-      "glbSha256": "5ef0fbf791236c7d60647e154b10159821b9cd189cb3d5d97a424a0f156de14a",
+      "irSha256": "f679f84707aee661d06a913465eb0f417feccbcde3909fab889f98b7648f4dc2",
+      "glbSha256": "eefe1e153f7ef5f7892bf35578f4202d685cb97558d2134a3759187a5f7f1192",
       "stlSha256": "e40daf0e0dd4fc931cccbe09531464ce4d4419c05f61186fefe75a7b20c3823b",
       "solidCount": 145,
       "triangleCount": 1912,
@@ -4403,8 +4403,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "0a9b6be9728bd3088bb87f1428b34822ae411948351f6b6a98ff031622d5a0e0",
-      "glbSha256": "3f8689cff456a1e9c23dbb340bd36d522bc630cf53b30d857c6439d50c776e0f",
+      "irSha256": "495372127eedac94da4bc92776426031774878986a4f1deb839fd28aa6eb81b9",
+      "glbSha256": "1cca77b647715c85282a65fb6580f3a431276207e80e527c936c17469e916d38",
       "stlSha256": "85e043708fbf94fbe3e6d6e3208a1663f83b9b85a9d718830fc00303c080faff",
       "solidCount": 40,
       "triangleCount": 480,
@@ -4447,8 +4447,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "47d5863667d93d8cdfa2406efbe1ac6ffdae10407686efd843f226571777b177",
-      "glbSha256": "afb918838dadc669ea2c19725f40cde695127fcf3f6f3dc054c800c147a4cd7f",
+      "irSha256": "79a104e653485778ad317391dfefd3e35f65ee4eb124ddaf42599355d6776f45",
+      "glbSha256": "cd3a63959fe3e0a290139a57167e6982c906d64036f302766576ddd95c20d54b",
       "stlSha256": "4e315f24dc8fb4443b88f5fd69e415b1c711c64f2c87be1fad873ac7207bbe85",
       "solidCount": 121,
       "triangleCount": 1504,
@@ -4491,8 +4491,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "6d81b7f5fb29e86626d5ac1613bc3a8f7c4c83741a9bf75d54a9b70bff2f1000",
-      "glbSha256": "21f020e06c1de2823744a5dcba625ce9ea9903761b0baee658b53b26df5eeb47",
+      "irSha256": "a52f35fb343793a96cbf4c725b722dd4f5ea709365f7d59f746f269584ff1842",
+      "glbSha256": "55ef8025a37e27650aa576afa4aed9e2d682e90df437319a57f18dcf4a097092",
       "stlSha256": "ff42d3c32b46c3b6491aa73b61e7c33553a6c9d0e52769718afc151c5fe628a6",
       "solidCount": 124,
       "triangleCount": 1528,
@@ -4535,8 +4535,8 @@
       "knownGeometryLimits": [
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)"
       ],
-      "irSha256": "836d713d0a982a515c685528da65bee8ed09689f0eacabed2ceb43a86799a2b9",
-      "glbSha256": "d69ce10c5b65e993936cf3e08e1844b79d369451e66ce22556087588f0b10806",
+      "irSha256": "e4b843f78fa4e2f583a5b3565198710c0b3699839f7a87d807cc26544a38b340",
+      "glbSha256": "0d23a53eab2d1a0cbe41cb526094310e7c6e0ae4acdbf5da741c6860da1ad593",
       "stlSha256": "daa7c975e56971e951c5103074b44f7ee214b5c73c02410725aa6f8c4d6149e0",
       "solidCount": 172,
       "triangleCount": 2788,
@@ -4580,8 +4580,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "bd90722dfc7118a062b31615df26a025cf448e327a25ecbe54fd0c826388f988",
-      "glbSha256": "93134a82819c1f66126a2ab50f82094c668193588825da22e979ccea236984be",
+      "irSha256": "53cb4e1efea832eb244d50f2de32f48d04d5aa51ae00cae9238aba1d8e2b9017",
+      "glbSha256": "a61de1c7c2b17641d383b74f69d6d2ddad1af2b983e8986cbe5f36b7eba42cea",
       "stlSha256": "dc553c519adc506589934fdb94d3f28a67d48cfe5d727fc0c73c9ba2d0d472cf",
       "solidCount": 118,
       "triangleCount": 1496,
@@ -4624,8 +4624,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "d0c0c3c1c62e0780dc2054ac021e095a849c8b741799c1e312b8f713f5780c9b",
-      "glbSha256": "ea2c914b405a87aab4cc2f3fc4df7b4160074036548ec2c72fab60db1ba88ff3",
+      "irSha256": "95906750cbbaa6aa04c3f059e2caa42137c645d36492cc9773e049013ad1cf9d",
+      "glbSha256": "92bce98d3075522af0522b0e7459812f89c8779e32125ab1019e8197e9808474",
       "stlSha256": "3285ce1ceb71cf428a7d7b7fa73a76c2295d213c315073e57b0acff11c28af15",
       "solidCount": 142,
       "triangleCount": 1884,
@@ -4670,8 +4670,8 @@
         "Concave/convex bell-cast mansard curvature approximated as straight frustum slopes (curved_mansard)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "412706dacf500312f8c4fb0c8db00e12fdf2ab2eb894132f92441d75a629a4f9",
-      "glbSha256": "3c8e769b973b42f639b12797c48933f6fbf1ce37410b31743aea125419d7d99a",
+      "irSha256": "727e812b689f0a9c9cf119ff46cfc2c10926e4d140d9a544b7374706031904b0",
+      "glbSha256": "48b3d4559f1724004a1108c435d29998aa9e0dad190c8c3c998d2cf66fd6a340",
       "stlSha256": "c3773eeff43159afe730033dcfe81d226230d34015c1db4cc51f8c66a9a1b88a",
       "solidCount": 122,
       "triangleCount": 1720,
@@ -4714,8 +4714,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "53b4064a24688312d8bd94faf1fa63a90fd2383134a7400926e46784948bfee2",
-      "glbSha256": "d655baa210d8de237b348ef4fc8b38315ea943ffe8d5a7447ba6c28067b6afb1",
+      "irSha256": "170122fae10f429a8e7dc0f32b2495c2f14430e674c123bff324e2e2494443cb",
+      "glbSha256": "23925b844934253393b3322100128d269cb0515eb624c9f485dd107b8ef49317",
       "stlSha256": "bea1e5fb10ef9cddf3e4cd784fc404cf9e558e488a25ac2f095dad171afa1be1",
       "solidCount": 129,
       "triangleCount": 1896,
@@ -4758,8 +4758,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "576af6eb9d4e638c4e66244b718bac15871a640d646937a3e9114811a5d1d084",
-      "glbSha256": "feebf28aa32bc61de56df78e3e090c7c336aef7887c999cec95f8ec129e4f092",
+      "irSha256": "9585b94a3090db3682e886169b4a799170ebdb67f5180137ebba46d32c105f87",
+      "glbSha256": "5a909a6bcb692ae45a9e94f587afa83e0c3692d4b009f0d752e54b2bc612d4c7",
       "stlSha256": "23f91fb97f6b656391589d27a48dd05759e1618b65c90c75a425cdac98d4e4ad",
       "solidCount": 161,
       "triangleCount": 2648,
@@ -4803,8 +4803,8 @@
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "1a36df2972a1b646b70a2ded90179fc58728e06378bb1e8107c5b34f9b5d0f7a",
-      "glbSha256": "eafbfa43b1b0faecad65872c1bfcf7f0a608ed1450103716bbed48ccaf7d295d",
+      "irSha256": "3abdfd043d9fa97c462293c5be6760c5dcaf886e274d90699f2525f748a632eb",
+      "glbSha256": "c482fbf492d11fa112d204b99ac78a0e4ebeda29f7e4fbd6f41002dd6c64af4a",
       "stlSha256": "07de1f6a4fab762a7dfac31d23098e57146edb9f4f165ee6e0ffd5805b4a901a",
       "solidCount": 99,
       "triangleCount": 1328,
@@ -4848,8 +4848,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "0fe9e4c6fed9f12a5f08904006030161228a474882aeb44e9240d545aa3c0247",
-      "glbSha256": "022f17f2ceef4191adbf44a804ec05bcb5f18d0c7636ca320c3ae2ac7222c156",
+      "irSha256": "02968dc7e35692c3b8ecfcb86bcd8e20c47ae2ab5ed71f3acef5c1455371e6c9",
+      "glbSha256": "41529060a54eafe9f99642ccb565e34439f889396b6679e00d207034fd435c55",
       "stlSha256": "0c5e65ac4f4adf372857b081022efccf27547928ea8d02512daaefbcb1962365",
       "solidCount": 174,
       "triangleCount": 3352,
@@ -4893,8 +4893,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "f13fedf0fed0c33f23b3a85fdac19a54ed85672260ec4a405fad797a4010c558",
-      "glbSha256": "558895b4cb029d7e7b1fc40c500227e77afe38334e89a24d26196f8c0a053ac9",
+      "irSha256": "c08a7c34ea738d34e0ce404212b185aed86945dd26e3a91aa3a91483aaff53df",
+      "glbSha256": "cd90785a003cf012af15f979e34cf328659351d7e6eba5946b2b6d510ab943e8",
       "stlSha256": "e60bd7c4875312aa4dbdfee8a2900366fba9b99a15526a768cac8f526dd87e6b",
       "solidCount": 159,
       "triangleCount": 2928,
@@ -4937,8 +4937,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "e456d530c02413b8e2588428f3fc73278357b2e80a8562edc530ce6ac54dcc94",
-      "glbSha256": "1e1d2a3f4ceeddc967d136c171272ee4a39a41e92ed4b8d77831f53f682d217f",
+      "irSha256": "899ab308472485ca8aaf4f1a1a6ee9304031851739f4e3dd7ce003869a9bfbc6",
+      "glbSha256": "ef3d9187873798ff11cc424f7ff6626e8f40a5203986c629422d4c3c4d5865f4",
       "stlSha256": "b39c468e1c84a29691cbf8cdbbd50d86c4f77895e8598f10ee22908c5f163c5d",
       "solidCount": 159,
       "triangleCount": 2928,
@@ -4979,8 +4979,8 @@
       "sourceUrl": "https://www.loc.gov/item/al0370/",
       "classifierSeat": "am4-tool-4070ti",
       "knownGeometryLimits": [],
-      "irSha256": "f1ace2ab5244f4b3d4ced810b3cdd857ec595e5eecf63cb2b6a619d5beb6a2cd",
-      "glbSha256": "3492e0d6834614391ff968593c22c721d3529e3197681d42046dfb5efff4172a",
+      "irSha256": "9de19c926223320e4a8c1ee6ec158062c18508eb22a8f685b40971bc2f0c8e64",
+      "glbSha256": "39d92d512c1039b2d413209e2cccb0b22a326236f8270677bd75924355e3bed8",
       "stlSha256": "18951978af20ee8b6e50191b2f31b7e96c697dd053b46f13446682e7f5394a95",
       "solidCount": 159,
       "triangleCount": 2928,
@@ -5021,8 +5021,8 @@
       "sourceUrl": "https://www.loc.gov/item/il0091/",
       "classifierSeat": "i7-tool-5070",
       "knownGeometryLimits": [],
-      "irSha256": "663eb1b02ac0c780cbc089702de843457679095d9ea1ced22468ac7d35d05175",
-      "glbSha256": "f5b0f8635872cf375280ab442e5ac70dfc3582eae960cf12f4cb7dbd706fb10b",
+      "irSha256": "3feb93992483be6a2e21db6892c84a3aababe29c100a3a60e8d6d591a45f1f72",
+      "glbSha256": "0f42c8b395293245695d211c29e315acd38f1afc6516334bffe91edc7d2170dd",
       "stlSha256": "ff1b3eaa92727b4fdd3adb73fd8c09ee173e493b403384466c7fd54657e92bdd",
       "solidCount": 181,
       "triangleCount": 3196,
@@ -5065,8 +5065,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "99c7f06094d994903f263d454d0deb2643e4607a675ef6d51a60eb76e8f5b47f",
-      "glbSha256": "06d740bd5164fb936fed3732154d4e7075bfe7bd2824af775ef987ad3c82bf15",
+      "irSha256": "cd9eeb55ff34ac61a4dc19c8d79c7932e1a200fd6a64355f105869b1e71c6595",
+      "glbSha256": "59acee49b5fdc6df3d2e1602999d266d14e5406e467d4fb02e66822387f46c81",
       "stlSha256": "4c111dbfd923b3c35e130e8537ee688e548bbe980170ca255ff30404e1bb5b44",
       "solidCount": 163,
       "triangleCount": 2744,
@@ -5110,8 +5110,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "99c69497b7662df8c9bba97bfd6054025e6f472cda439dffd1e1b32821a3d2f8",
-      "glbSha256": "5c948c601d75d577cf74c3ff3a970c7071c7412bec21887d85d4aad30399fdf1",
+      "irSha256": "b5cce6b17421ad7c841d6281c925135018892619ef2532ea5f234caa78f6f719",
+      "glbSha256": "d55e4e51314db160c02dc992054e4082cfc187eab444be610934894c969f1108",
       "stlSha256": "86bc9090c9339148193476886a6476467fee5529fa5a19ffe2eaeebc1e3c6f14",
       "solidCount": 155,
       "triangleCount": 2576,
@@ -5155,8 +5155,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "04c2e02e367b9639d527bf9e0da8cbcc221be14fec9d8129e1a081e6a14d15dd",
-      "glbSha256": "2f324b70ca801a08b8e74060b3856b68dbd30137ea68c67812aee096a5b1f6d6",
+      "irSha256": "090dcea28460935dc96e3addd3ccc34986106d63ad6a7f46c33cb8dc65116462",
+      "glbSha256": "9892ad48c19d7b354c52c75c721c5df9657ac8e3d412cbe8d7b9f0267251d6cd",
       "stlSha256": "60a2361c2fc3ebb79a07f35fcfcdb328f4906aaca2c5812c7e91996bbbbb5f52",
       "solidCount": 124,
       "triangleCount": 1528,
@@ -5197,8 +5197,8 @@
       "sourceUrl": "https://www.loc.gov/item/hi0047/",
       "classifierSeat": "i7-tool-5070",
       "knownGeometryLimits": [],
-      "irSha256": "250a9cb1450050bc98eabf20835f4c9a9b1116f921be381856bc7aa1fb58b201",
-      "glbSha256": "804e89db0545f9f94a8044571bf9dfc8c8d66b4292163ce9b213a56436b1f0d6",
+      "irSha256": "223a11899ed59391b967b258d1648b3d7e08480b977249ec3fc57d71bc462b38",
+      "glbSha256": "793084151c7c149bf276d309cb68a589d7567d5f3aee09f510694c9e7902ea51",
       "stlSha256": "6ca1d8f7e392b8b586270abf95d02461db1cd716df874b3aa105f089e92d266e",
       "solidCount": 155,
       "triangleCount": 2576,
@@ -5241,8 +5241,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "dcf3e272db9924c8cb3598428f130098a8560e248c017ac2409cd370494f770d",
-      "glbSha256": "14bd1eba68c1ec7913ebde53ef90b35bfbd175ba789da94dd468fcab2b738da9",
+      "irSha256": "2156cb54374a4b60aa819993a8c9318e2c553c1abede947b111f32bafa3be137",
+      "glbSha256": "39235a6ee370853f648481e5e872c7b63be77913175909a7c9912447f94195e2",
       "stlSha256": "d61077cd4736f969dd624660d9d996c1477e07941d5fba6eb8f5a0690d3afeea",
       "solidCount": 174,
       "triangleCount": 3260,
@@ -5286,8 +5286,8 @@
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "1f35fdb0379634b5747ecf238bafc5fd68865e6c2d7f2a5411517df029802ede",
-      "glbSha256": "529e601abdc966faa32309afdc6fbb698eab5541ed59238f41c0156a94e4cd1e",
+      "irSha256": "198646486ad3999314c8fccf7957ec4f5cba6a6bcb7820f4ba0c4143a1bd6b47",
+      "glbSha256": "ae52d0710cac1bb41bb219d495a5d25e6ffb95ff183ca9ad62271a387f52d787",
       "stlSha256": "bc41dcdd5bf2d1cdcfd37dd00876cae653efd672a167df6de8e24be4ce4b60ed",
       "solidCount": 129,
       "triangleCount": 1596,
@@ -5330,8 +5330,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "1bdf679a7f25e5ced583e3a2ec879a9e98f79107817c56d037b1debb1afa5d0a",
-      "glbSha256": "e3636d952f8050af730e6b7d0d5d282a08417723605ae9f135433ad7ee169010",
+      "irSha256": "1749f670496a47d5aa81e6559a8803e8b05f8c798d82e3456f061e6757e4c0de",
+      "glbSha256": "54f6373f13654b64fb7dae44fffed965b02b9073a92bd2550c869e43f066889d",
       "stlSha256": "dfa5b9247b80bfc94be17012f05af00a5f0fc7761f75d5aeaf80b8ec84ec0bb9",
       "solidCount": 178,
       "triangleCount": 3168,
@@ -5374,8 +5374,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "cf0e7c2e14170c65ac7f59542e67ac9cb88093ed1e3ab72c3f458162d37befc3",
-      "glbSha256": "6a11e9508c16526da0f2d57ae48d78aa5101ea1e39c892110c25a88d20341446",
+      "irSha256": "f371fb10ca00df2ca6f92aba2166cb4601f5f8cef20e75347f54b0cff4e510e8",
+      "glbSha256": "a1ad910e68501aec3a9c454ea87f730a91a8772c0452a98be86b34d4ae714038",
       "stlSha256": "63ed54617d1fc28cb13a003071f1df1506b1bc52d0f72bae536e00c7a34f0cc9",
       "solidCount": 178,
       "triangleCount": 3168,
@@ -5418,8 +5418,8 @@
       "knownGeometryLimits": [
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)"
       ],
-      "irSha256": "e585d0b3aeb3ee7ce7bdf933a8688c22289fc4438240081752e6f92e6ecbb295",
-      "glbSha256": "2604c863b7e040b4bd6d374aa203835680591e5fc1fe877a20c97e51e24207ba",
+      "irSha256": "4ad28c08390ea1e93390a6dc3497f9874280c103e33679cd89ca0163e996c657",
+      "glbSha256": "ef028c6d902b7213fd225b05a30c3aa09328626dab04c002b1ebe2f1490b89f6",
       "stlSha256": "142493c15393c01513db87b2863ed86e00c020cc9b7ab1aec82d547e3b15e6ce",
       "solidCount": 126,
       "triangleCount": 1792,
@@ -5462,8 +5462,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "35d93a63fb228921efbc4b76097842ba5770279eca142c5ca41832c68484906b",
-      "glbSha256": "6e8063ac2b89e654a6023e2adba57f916ef22fde1447c2cbaf4b32da74bca812",
+      "irSha256": "47cbafc79c05442220cbaaa4c6ce1600f3262b07f4bdabaef202f96df9191efd",
+      "glbSha256": "19eb58147a64bf7436d6c2aa3cc98fedab9beb18f0c2e961ae09ed8ebb347b1c",
       "stlSha256": "630e571e3c1f9ab8751ccccb90cddcd7e68bcc9341a39b58482160b9116103ab",
       "solidCount": 124,
       "triangleCount": 1528,
@@ -5507,8 +5507,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "de8867e58c27c6883561990e7963b02ccc8688c542ab8caeba6cf3fff6539085",
-      "glbSha256": "e1946bdd4ca7ee16540f845ad0b49a1fa6836be58022816a6572680acd343732",
+      "irSha256": "f886fef299ad72ad560019fb9f5b1d3b423cb87f747c39dd2755f76888f03b61",
+      "glbSha256": "425db7e9f863938faeab5570ddb1c3a5bdae04b3ddbe6a3c917131ad8af78ae1",
       "stlSha256": "9498137d822f37818bb284b5854ad67a2e2db0ee2a65b8ee5d5579933b0247c4",
       "solidCount": 50,
       "triangleCount": 600,
@@ -5552,8 +5552,8 @@
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "b9a9dd6e38efb1fdace67ab7b5e16351733b99540f0af5970d5e9513acc015ee",
-      "glbSha256": "fd0cd9733666d2f9db305447d2f873cdf443d6feeed44fc1655d06188d0c451c",
+      "irSha256": "13c1c56e8f19a832c01aaf7cb38c1d8f86ef5f70581710742130ddee139f83af",
+      "glbSha256": "680ae735714ed53994f091dd0a80e99786ac032bf1d0ab3fad1e6c2faf458dae",
       "stlSha256": "067fa9e7df61b2127129d301bc5db68287f7200061428f28ab207d59bf8fb936",
       "solidCount": 123,
       "triangleCount": 1524,
@@ -5596,8 +5596,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "c8e06dbbe4d66f1b85f5dc2cb957b180b3a7deb86b8568a60a2f742e4530a7ce",
-      "glbSha256": "ebeb09904665e6f16d7edad463838d3764fdcb6ebf8642000b3d8b03249e4de4",
+      "irSha256": "854393fcb2d00d8a278b583e35511780915c354a23d77dd199c2483240f1be83",
+      "glbSha256": "55523ea419dac63048617a0e9dde2218df51a98f61c27d5d8808d841f2a08aaf",
       "stlSha256": "511e0451fa506191e0bb6673e60e9cd001376f0da58d938bf3ab964f250782e7",
       "solidCount": 155,
       "triangleCount": 2576,
@@ -5641,8 +5641,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "3bdd291d5d370dd8e3d27fb2b7b3bf8e48d66c86673d69dd282fb993166cc1be",
-      "glbSha256": "b00e362081ef9dedb64ad414d2b6252eaad496f6a51e6c27dfce822c2573a876",
+      "irSha256": "5ff90ded84723e9fb9b928729220c0222082edafcd9e5952d6b393144de4686e",
+      "glbSha256": "e4fd0cab3bf725e37881858a9d4464725054959882ed7affca891a907740ffaa",
       "stlSha256": "98fd18faea3739b7f63467984793b42fa21bd6b208b4800f54283d39d21a795f",
       "solidCount": 157,
       "triangleCount": 2672,
@@ -5685,8 +5685,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "e3d36f3d9c5cd4098b525538cc360b141efec165f65ef2329755b330f9d3166a",
-      "glbSha256": "558d515a4dd664763fae460fd3b5be4348c06960785a46137125bfffddf37382",
+      "irSha256": "c8728cd438f7001533cf2ffdf518f27b868746cfe937ddb480c700e339e0a2a0",
+      "glbSha256": "d202bba77fc902c048d5933ae69ff82d6d262d6f0171d390b0222b943f59ef4a",
       "stlSha256": "e6eba7c7e895fc41d7896437673bf9606510328f9887bd56fec114ebd4f9183b",
       "solidCount": 153,
       "triangleCount": 2764,
@@ -5731,8 +5731,8 @@
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "7347a45e932b6c55642c8282d3059bfcaad9ef4b73ca4b3f37f6e2a4ea814d2a",
-      "glbSha256": "8a17e1c1cb7ea7c0d0d7bdf6798378f095471324910c9fa6c672a4c67b17d4a5",
+      "irSha256": "e37344f09373b80233643838302ad9b69b93e600844a558d43a72555deae9087",
+      "glbSha256": "d4cf1cce492f78f65e9bb99fdc0ea2c01ad347665464f6841d9fd77ae26d83f0",
       "stlSha256": "0964df7f6ffff03f57606a3f6d8cab3be6f56c82b0aac537953adb4ae6779071",
       "solidCount": 130,
       "triangleCount": 1816,
@@ -5773,8 +5773,8 @@
       "sourceUrl": "https://www.loc.gov/item/il0935/",
       "classifierSeat": "am4-tool-4070ti",
       "knownGeometryLimits": [],
-      "irSha256": "a7f4d8951f4016e2f087d764a3fd5ccc255a165238eea09948194284fc635b40",
-      "glbSha256": "deb6de576174bdbc543b5fd309cc2b8c3463dd90b6d807ae64b313b042a3972c",
+      "irSha256": "dcbe4c9476830e2936a932caf07e4c0ceafcddc59ecc9e6f0dbf329612853beb",
+      "glbSha256": "990d4a11e1b25f9b2b0b28b2334eb74dd3db867cc80b6d2ac2fa3c5c51964d27",
       "stlSha256": "2d8738a064ee394a719803c251d0eb6610e0da1b27659d2e80572670349ca476",
       "solidCount": 178,
       "triangleCount": 3168,
@@ -5817,8 +5817,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "39a09902a80aecb1777024e0a0094be2407677fd918dcc9898d85b9ffa2dee93",
-      "glbSha256": "aa0050655ec80274a365b0644d5e70c53f578c23c90d652f829c3b652bb4d3c7",
+      "irSha256": "1276d45649006d434a9fe266d2dd967dfe4f94658d937e5447a6e9fd82e3f969",
+      "glbSha256": "feb579ffcebcdfb9f0d1cff63a796c9c8e60bf29e6b7402bee49c248814966a2",
       "stlSha256": "1eaf0a26ead12d172c354cb1568f544f02d73069d7c47416fe944e6ac079b508",
       "solidCount": 157,
       "triangleCount": 2672,
@@ -5861,8 +5861,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "633e0abe9ee968a7d878d02dd5b80f503e5c8394d6b63a640d0cdc1403367c32",
-      "glbSha256": "f5580e9ea87f22ff205ca53a54338d630bab044dd4029e7cad11f1d6eef7c345",
+      "irSha256": "64e84b35a46dffb9c074df6863059c1a38ecf390f595c6a374174d9df789fa81",
+      "glbSha256": "430c1425ae012c842b2c0eb768a9256ba69dd90567175af698be9fc326066aa8",
       "stlSha256": "422e05828415c1604fc942aa433b2b88a7b35e33f0f98aeb1027d78d727448e2",
       "solidCount": 178,
       "triangleCount": 3168,
@@ -5905,8 +5905,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "707c0a728af3555ac0b528da0daf9bfab15702d6517817b7f623bac7fc3f0c0d",
-      "glbSha256": "6433708b6d85064d72617d6fa0f52c35d1af454c244ae05f84048ece0e86ab4c",
+      "irSha256": "d1db36ef65dac28c9114c0bf2b900616442c85991262f1124ad8281cd3d2c6ac",
+      "glbSha256": "38d60dc9f752f2f446d7af23bb81fb61bc12c5aaf9ba2fee88212ad178505075",
       "stlSha256": "53ba8870d57c8dd0895052bbe354c2bbecae826ccadcad25116c90dc8e7a44dd",
       "solidCount": 145,
       "triangleCount": 1912,
@@ -5950,8 +5950,8 @@
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "a0233953e6b22ed6a18b33043dcaf6a4dc469326f23a67e9acb882a8703d3f66",
-      "glbSha256": "7f1060be100a19b745ef1ff33492ff02cf5f180d80553e53f6987521abe9895c",
+      "irSha256": "38880b71849ea69815fa2faa69e3087aadf8b5a38a273ce98b7e09c24ab4a370",
+      "glbSha256": "8f76c46a128bb76284fe0fa77097486aa96dcb723e2714b15fa7819590d86415",
       "stlSha256": "344514def96a7733d37ed54d4d00303597095aab5d490ec0b89ab5d585feb32b",
       "solidCount": 123,
       "triangleCount": 1524,
@@ -5994,8 +5994,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "ed2fc2b2bfb776ba861fdb4b1f64367417d02d06e359b330a0ca221d418f0ba8",
-      "glbSha256": "5a95e9fd6413bb1301648b096af9ba963f210bc7568a33f1e66ec9bf0e47e342",
+      "irSha256": "a8a5deb81323c75ecfe8e86eb85e872d5b3a3ebe9089b0b0c45f0ca3717b8fee",
+      "glbSha256": "f124d9e770ca108ce274882e0172a7cfb48861de71515327e816ae38c38a7a86",
       "stlSha256": "db93e326f3014065ee85b4cc562a1cf01bd3869c5af00992a5c8e08e2ec5ab6b",
       "solidCount": 145,
       "triangleCount": 1912,
@@ -6038,8 +6038,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "45d9be012737f120a08cf28e23d2aa27614a6fa6a2681d3490142dd1b8a5f4ff",
-      "glbSha256": "35c5280687058bb29df2b88abad246f78c5284b72476c75301af7f4414abeab9",
+      "irSha256": "0579a8b29892646d3c05551d8668df690b0a0a7549e95eb4b48888a46ab66dc1",
+      "glbSha256": "b3feaf32e664c24303bf304754017aa02685d365581de7fe8a3c6e5158a0e8d2",
       "stlSha256": "7c5ba40128d985c96400570a55b5a12f9a74a50c430f5cd4710510adc77ef3b9",
       "solidCount": 161,
       "triangleCount": 2648,
@@ -6082,8 +6082,8 @@
       "knownGeometryLimits": [
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)"
       ],
-      "irSha256": "ccb74b2991cf693f3f6f9c5316a1a3194fa486a21417abf632d360190dfa5ccc",
-      "glbSha256": "74f83d3e8a4acfffeedeb723a8429a07477bc0fc8955f877854f772108b1e9a9",
+      "irSha256": "49f88bbbad362bcbdaf55a58777efcb13fd1c6670bc3b3d363e95124ca86ea1b",
+      "glbSha256": "eaeaacafd8e092e45dafb1aff09cfaa7a6a006a5e8e0f50fb06eb966ef61e225",
       "stlSha256": "49fc7abda2e115c79c8d2d0482366061fd990aafa706d0527b6fe2f57fbbc98d",
       "solidCount": 155,
       "triangleCount": 2576,
@@ -6124,8 +6124,8 @@
       "sourceUrl": "https://www.loc.gov/item/hi1242/",
       "classifierSeat": "i7-tool-5070",
       "knownGeometryLimits": [],
-      "irSha256": "8bbd126b4d76f4234f1062936bfabea30277d9bdf8dd830765e3c87224174470",
-      "glbSha256": "006f7fbefb703d4931a566ebd7e22a2fe55113840fb0ff488ceb72bc10bc699a",
+      "irSha256": "9b45bb8ecb2d21c046ba23b5c412c82224cedb0eb7f0b9cac4df8068742c20f7",
+      "glbSha256": "ceb1f6dd9e21da50847edbe11086dabfed193ce59b87bcdae6fa3b218d7c9965",
       "stlSha256": "5dafd411b3dc169fffe15176a99908d46803d0663e670fd646be193ece644f77",
       "solidCount": 185,
       "triangleCount": 3484,
@@ -6170,8 +6170,8 @@
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "f0e2137b3f839699bc5050bd3cf5891eee15b86c30b112178c6f44bc8dd169bf",
-      "glbSha256": "880346d37bfb88206f1a8bda3f1ea9c0b9c9dacad64016aba87d5b6aa5902537",
+      "irSha256": "54201bbddbf3e3ca5e57e10fc6906c78bc53c7c6e93629f28e519ce27f7322c5",
+      "glbSha256": "2b61cdcb32c8c2946de0cdaa12e1d2b14dfcc0a8f8f1bf36751919a3f0a5d7de",
       "stlSha256": "4cdb82cba43150be8c3308f5e6bf3f53639f9ec102682b39ad9a927e0ecf2e4a",
       "solidCount": 155,
       "triangleCount": 2576,
@@ -6214,8 +6214,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "09f5d74b6abf1bd0b9db609af675e35bb2e2e08539b15f87ca812f2f75e3d5a0",
-      "glbSha256": "abc0cf37cea286dc0134bb1bbfef5b30dd6a1a5b42b43f7c771581933be9c0cc",
+      "irSha256": "07b1c122ac811edb7bd1af716d8c57355b0bf0552c6f9a4dd74bbd34103d87d8",
+      "glbSha256": "5880b310384a05dc8ce9ffa5cb23e1475feb6177c28a1adedb09139facf8d3b7",
       "stlSha256": "3a436c46e7d3f2467c7fab7f7a0db99de320dd7980609035d81439d287773d6d",
       "solidCount": 159,
       "triangleCount": 2928,
@@ -6258,8 +6258,8 @@
       "knownGeometryLimits": [
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)"
       ],
-      "irSha256": "801eaaa74b23bb744e69fd51e8436207de4af1fadde166989e3a3cc6ea1f0b15",
-      "glbSha256": "b68678b6b7cdea55943ffc5e1642d5fef65901ccf158b298b34a7fcc4dd62773",
+      "irSha256": "d568932e3bc7afd9fb58b2c3861fb95b94620dd35a038ab74fa3a11f64f24c31",
+      "glbSha256": "db7183a2b843038f69db9f2cd9a7bcf9f7e407d44142b6e6220ce025572e4eaf",
       "stlSha256": "348db841dd96c6795b529a4900685e1dbe5a611e6093be9eb0ac026dee292a0b",
       "solidCount": 118,
       "triangleCount": 1456,
@@ -6304,8 +6304,8 @@
         "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
         "Concave/convex bell-cast mansard curvature approximated as straight frustum slopes (curved_mansard)"
       ],
-      "irSha256": "cf9c83af137aeefb14fd465fb8209debf930dc30591af0f0b893e9c7ff9ed17f",
-      "glbSha256": "c521a24e95ad242a89ddaad767969b3c92710c1bb6cce5947311e0a677be1f04",
+      "irSha256": "b40fa6e9f08c76984160905350d7969d9acc4840461c5e3937b99859ef84b8da",
+      "glbSha256": "8e9630b78f70da67c57ffd02efdd74f73cba52aa0b70a7fe746df94006e99cfb",
       "stlSha256": "de749ea345e5cff376ac20f9aaa9721dd354ba1218ebc72bb5218d56f76435f2",
       "solidCount": 97,
       "triangleCount": 1492,
@@ -6349,8 +6349,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "3c6fbe88a3a87172afb224e6af980b604a36c92544b86178eb4a4e701b1d247a",
-      "glbSha256": "06e61c691118798225e24058d1d9b4ddf1d508b014b1965b1261e86018f24142",
+      "irSha256": "69416c35997f1fda7be171acaf170b68f4054b52d14330337ae3498028e6d910",
+      "glbSha256": "b4269da085fd3ea78eb29e90de5eb860592996d3da1d57b28ce9cce080cdd88c",
       "stlSha256": "42e0e17b66c8c772dc6793efe9e2245290c3451659ccb8b6a45f0f1b79e2c2c2",
       "solidCount": 50,
       "triangleCount": 600,
@@ -6393,8 +6393,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "b0d16fbdff51083e674ccbcb0b962550fb13ec8994a23b26fb6a04ced6db1182",
-      "glbSha256": "80b6f45733d40b03a3e9958d17f4d552aa81728b5f2e8c4c52dede07788c8547",
+      "irSha256": "537e29d9e7ad281dfd1fee012d03afeb5b1f5184101d09b05cdfd89a75f4c50c",
+      "glbSha256": "3c9a64f04900dc3022d977dc96209136a8437beac4e35b5c0bb6bdebac4d9d92",
       "stlSha256": "7306ae6ed2e879dac2dc69d022a0181ae415cfc4cf1f3c8cba3a9485c2c7f293",
       "solidCount": 161,
       "triangleCount": 2648,
@@ -6435,8 +6435,8 @@
       "sourceUrl": "https://www.loc.gov/item/pr0009/",
       "classifierSeat": "am4-tool-4070ti",
       "knownGeometryLimits": [],
-      "irSha256": "fcffaf744626b254bef165bb80fdbe9a09a4b06a413cf37f9ba6c107ec6e8943",
-      "glbSha256": "45e4ea0e85f3f6bdd5da2e827aa14626eec6c6285cb352c9d7d0b94d4b52de5e",
+      "irSha256": "41222fd027fca9bae904f91b9ecd476245db4dc9084f4a0f246e75b4eae2bfd2",
+      "glbSha256": "7471d1595e6e15bc069961ed57490ec5b0b3593b090d22be9f7aea4e5c5d9f01",
       "stlSha256": "08e437fd325491db0af0c823a4e373064c6a7581ea2da4a53b6ca157a37dcd0a",
       "solidCount": 127,
       "triangleCount": 1696,
@@ -6480,8 +6480,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "756694e32b8dfb615607abd7f5c4989347fe6a33b1e56c707c5893f79ca42e6d",
-      "glbSha256": "25ef7a8768272cd361548582f41d1b86c70389b9b7568469e6b917199f73bd96",
+      "irSha256": "5ff306948d2cbf2f7643d2d6decd452a73b02afda22803f414ce13a257f5913f",
+      "glbSha256": "7e88d86d455ade01323c72bfcd0157762e43b63324ecf4b45d2bd5122d90c3b6",
       "stlSha256": "1dee20ea6f735729ebe2d90e70dd260b998f8be967f9cea9f7d7f40d334fcf18",
       "solidCount": 50,
       "triangleCount": 600,
@@ -6524,8 +6524,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "f16cc71b9e42cacb37a846e6a143ba51e1970863b792323df1bde4df8cd02b9b",
-      "glbSha256": "1585606ed1374d726ecd2c31f883f89e1eb75e5305e583ab3679b39a432af626",
+      "irSha256": "07552ec3ddda017b0c80c935a6874e41189a9067205ccd1818bd84d9bc27e2ea",
+      "glbSha256": "f9e2052b34a5140c9ed3e8e00dc7f9f2250e0d9796c3313cfc174e740ba4baac",
       "stlSha256": "d9fb2a0d793c1c1c72df886746408ebcca8541e2902f5a33a0ab001935d734da",
       "solidCount": 159,
       "triangleCount": 2928,
@@ -6569,8 +6569,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "d3227b1df7eab51676ef7dc3a6d0433a310c1fa2f9a522f13bffc4a72d49b969",
-      "glbSha256": "e64a9b88b2313791134eb3aa0b08a6c1e937a5ab069225fa68522c988584a389",
+      "irSha256": "d82f6b77eabc3866d9e649ede93ee7e4e7f3aaf5b22a019cbb317caad498157d",
+      "glbSha256": "e70f1c0404ee7ac252b1da333a6f6a98af5914b17d0f31f61722037ec4bdb709",
       "stlSha256": "ec1b6b99c23be40da446b2e02102d21222f1ebbb6decc5090fadf82abdd25476",
       "solidCount": 50,
       "triangleCount": 600,
@@ -6614,8 +6614,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "f9e61bad584ca23027b06f9ffb8bf8d1714d21e0e77ffb437ede63b370cff912",
-      "glbSha256": "fbfd3225c0853576405922deab2c97badfde9aa0a97dae9798a00409e8462ece",
+      "irSha256": "fe5cdb2d41631eb84b159e6c95d37b78891358a16a82e1378b8bd56c41f0b7c9",
+      "glbSha256": "1d76f37089c9aedd3414550be5f2deb9a69d3df7d6df5e3a6986a8c7c86dbac3",
       "stlSha256": "41441a2c3e59b8363fff3e7051378f2b8ef4e0792493ef09b1fb4a80483f8990",
       "solidCount": 142,
       "triangleCount": 1884,
@@ -6659,8 +6659,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "e9ad8b2fa0e11a9d64557a86d2780a84bdb9254923f041b84a8fe457980b35ae",
-      "glbSha256": "1ef0b221d5ba0c4e761e3d8c8e77050aa37b887e7840ffbc248f9a15d5305e48",
+      "irSha256": "fdd1a369a2b5dfda89aa5d1003ea6d928d7e1ad6c1cc6d52585c41aff83d05a7",
+      "glbSha256": "2a1767df45a3f9b999b97e3ce81cb117e00ff4463fb099a216d38c966918cea3",
       "stlSha256": "bbbf9bdf486a43567b828e2fe86e6dcc3c5ec54fac12ecd9e5e156a5d8a36155",
       "solidCount": 50,
       "triangleCount": 600,
@@ -6703,8 +6703,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "a2d5cfcfd47b2c6403b60f80ade77c80d844ba798b5e35d2417152f81e548314",
-      "glbSha256": "29a5df1a9ffac9adbd77d3001cd4906ed25f40a9acfabca76e87160b3089716a",
+      "irSha256": "b5749ed8bdccb3f46321f79511e23144d8852bcf8d9e2779122f3ac6aa726c26",
+      "glbSha256": "41a1be8257311a551fec9b185ae83a22c75749964239b85d91b43eeb317ab9fe",
       "stlSha256": "555c6a8e5f5369ffcda418e1b18d82a531824c6501d3f3552539aa0f83037cab",
       "solidCount": 178,
       "triangleCount": 3168,
@@ -6747,8 +6747,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "b4b6f53f9c244bdad466148beeccb44d80e3954d8357b911c92c68ed7cef171b",
-      "glbSha256": "93ab034a1c032f443842a1adc3ea371881d69750594ccfb1461e8cc2370de642",
+      "irSha256": "0a40d06fee195470fb0de048262c94e923f929e9701183944720e1d2db71d8e6",
+      "glbSha256": "138a80d5b9b50b68354c818685e98943c2aafd0fee0390730ada25da083dc4d9",
       "stlSha256": "66938e63ad0e88d2521efa15ea5db1653496e3e816dcf5865f1bcde4f429e085",
       "solidCount": 153,
       "triangleCount": 2756,
@@ -6791,8 +6791,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "b4ec3508b2a2e9138f61645f9bbaeb470d98490176efb66ca496b420b10178b9",
-      "glbSha256": "deba25459eafebe91a13b1e02667d47ecbce5d66cbda364623f83363a726198f",
+      "irSha256": "cb9a82b66615aa568ddeca7ee32a4afa85b5a0ddbd00c771396f5f2930d7dcc8",
+      "glbSha256": "7786059bb37bc15c7801551f8eb1de6f987d53cb248840aa3b403e1353cf514f",
       "stlSha256": "6fa918ab5d2fea6222b827bec47278ab3504dd86f754f2578e1290ae9ee146be",
       "solidCount": 185,
       "triangleCount": 3484,
@@ -6833,8 +6833,8 @@
       "sourceUrl": "https://www.loc.gov/item/md1528/",
       "classifierSeat": "am4-tool-4070ti",
       "knownGeometryLimits": [],
-      "irSha256": "d0956290174081fae4f93da51d5815b73c1a408b7cf49026861e2f9966634707",
-      "glbSha256": "805adeda09bb80d8976e7fc277cd22cbb155055ed89a877eebc2fd4f37fd877d",
+      "irSha256": "31e32cb57405334e250c30b4eedc846e6efe48d156d0dc403990acab6a0a7294",
+      "glbSha256": "bb90f2ac018b00687b5dcce23d4c1a8b932e678b3f11f6f410acb6a416b2f1ae",
       "stlSha256": "c989fe26cf9a11962970b5afcf1031b18e0b0b11d2f2c78b664df6a2b97ea98b",
       "solidCount": 178,
       "triangleCount": 3168,
@@ -6877,8 +6877,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "8552bb2610699bdd4a6c0b4d5ead78aabfaaa1b28151e50eb5e8a6ca01c667e2",
-      "glbSha256": "0efa8d64f4874cc7ad37af0617cad2febb61775a07943703595da08e9fc933a9",
+      "irSha256": "1ab25ed4c1e67106fb12b22e2a8c18eb9cc3c939ea5d5d0b7e853ba25d643650",
+      "glbSha256": "ef039b9726252d405cd3336453c967eb1d408ded969c9b0a1f4ca0e5819dca01",
       "stlSha256": "ea82923bc6f314fbee2a90d1de382eceb6513cac1cc9246cdae6eb37a5b9597b",
       "solidCount": 178,
       "triangleCount": 3168,
@@ -6921,8 +6921,8 @@
       "knownGeometryLimits": [
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)"
       ],
-      "irSha256": "1351a651dd2ef0378dd127ce76028da6f41c2df768eda2ae1413ed7a7a27816e",
-      "glbSha256": "5124962c7a9b5e080c3675c72b702c6486118d29b4384b0b6e1412bf932a872f",
+      "irSha256": "56ecb5d6df2cd97fd8b53d52f9732e5abda760da532ccad0689071d91aa0b1be",
+      "glbSha256": "7e48fa1d1cea6f231407508efc9468d9c5616b8021ad1d082103fb46c15f14c9",
       "stlSha256": "c15d84b8976c89d4102f4dee88116015650ce5f31b8e744c6d41d8a92db4ff9d",
       "solidCount": 126,
       "triangleCount": 1792,
@@ -6963,8 +6963,8 @@
       "sourceUrl": "https://www.loc.gov/item/ut0698/",
       "classifierSeat": "am4-tool-4070ti",
       "knownGeometryLimits": [],
-      "irSha256": "68d9ec21bdfd52ad9b57bcd67703547e8dbdf6a65072c2cb1ceab52feb3ca0ac",
-      "glbSha256": "6c14a1a439f892f5dee81317d3cfabc34d2a6dc20a592944d0a4132ec26d7923",
+      "irSha256": "ea78a1af4c8069a61d29e4a44547a31e37ac0461e86a46cbdf35d304411eb72c",
+      "glbSha256": "3c818b05e31d47a517dc011fe8d3ab8c690c5ce73baec9be6ac0d3acc808513c",
       "stlSha256": "5c6519274b3a0c75940cc8c622158b77d30e6957f6fd232b571230623803304f",
       "solidCount": 118,
       "triangleCount": 1496,
@@ -7007,8 +7007,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "d7ba91e7cbf5cc4267ef25173ea92959fed6ba9125aecae6faca48c54aff979a",
-      "glbSha256": "286f534e143502a431ff79d07b583a0f566c4feec29aebd0d94fea0b05650cb4",
+      "irSha256": "26eb88c8704295ba2c99469e0dc92ba099a9f0dde664362785312209d0732d18",
+      "glbSha256": "5ae6882fc5274c8ee66bdaad4bd51a0f89f21caa30c6196ea85c056e7ddb2c72",
       "stlSha256": "e3e7a13cc782b41c320f30a9db2f9c457c480f7e6f961149aa173571a355b28c",
       "solidCount": 155,
       "triangleCount": 2580,
@@ -7051,8 +7051,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "d3adaae85b48bb37b5812941ff3c52ad3852fc5feb4a1f3a4b8385f399322bfc",
-      "glbSha256": "06acac232f3695dc6d1037964709a7c069501c91fab79ad5652ac5a8a0588f83",
+      "irSha256": "c640d5256b8bd7e248211bf2f87371706b3ed7027608910e454ec4aec19f1c26",
+      "glbSha256": "8434aca799292f9bb8ec480ca7f47e97c8d9cbc9c99e907f5bf28fc75c1729e7",
       "stlSha256": "8fa225dc4d89d28835f1bb31ce7e7b470576e935bd743918ff6ee5ca9f39b91d",
       "solidCount": 125,
       "triangleCount": 1460,
@@ -7095,8 +7095,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "da9a8c6161aa648110e704d702fa28c0272adb80a808c53d74bdc685f38ea6bd",
-      "glbSha256": "f12919062ebd188f57c80760a4c679f61844a8ea94d360340fd2413980cb2e1e",
+      "irSha256": "c4c717b1a9f7ba7814fb578b090fc4e746343f25a4fda24b28aa4247de251f4e",
+      "glbSha256": "ecea322960328183685d0d8105aa285ff2911b2690b1864ad0c7674a488268d4",
       "stlSha256": "53743ad06a4d176c8dce3e15b24db0b155a19767f6e178d69adf1eeb36e086f4",
       "solidCount": 122,
       "triangleCount": 1432,
@@ -7139,8 +7139,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "afb0b3b096fe55cda69bb52cbb355eebe4b381d04b8a4db9156fa45e012ff9ea",
-      "glbSha256": "4d737131f7056c2c415cf725034bea386ed5c147ce7b79bb4cb3bc8e1aa5de24",
+      "irSha256": "a9e17f7aa9c6f2c3320ee21a073928bc0af16765c0ccee220f098ee7c723930d",
+      "glbSha256": "986db538cf13b9a285a7ff366c4dab27ccc8cca4d3bf17ad823aee85c4197d48",
       "stlSha256": "2a6c212b6d16792f9a9a30e599663d179ac8bbaa104091692dbb1fc188cb1908",
       "solidCount": 118,
       "triangleCount": 1456,
@@ -7184,8 +7184,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "50ffa56561f061a9b0dbb7ed442bae937dc37e543ede759a93169b096dad2e07",
-      "glbSha256": "880d37365a0b10ad3de62a53c0c53b52d2acf31b243fb239f1836315098b91be",
+      "irSha256": "47993182c2dfce403de7525ecd03b4c1c81c45005c6130066a6ab2bdff520b8b",
+      "glbSha256": "d1b16238a45cc2bc5b1e5cea7923cf3047872f2bf7af0680cf46055a3bfa1be0",
       "stlSha256": "6ee7f3eb53e8abaa35f9fcb94c706488a056d2a02d64366c30f196d73957bfb6",
       "solidCount": 50,
       "triangleCount": 600,
@@ -7228,8 +7228,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "e5863096f7dbfc931c29511e9e1ff38533c8922325b89db343d77d63515e7151",
-      "glbSha256": "edf918634b49390e984d82fba75309d0d8b4d5d304485a94ac20bd20d350bfad",
+      "irSha256": "c1b503783389afb0faab4c15140312141a1354dbcd319f66f5bcc746a607b5d3",
+      "glbSha256": "d3cbe942794cbcdb1906c6b2a6ea439f3ad8717a2c36107794ff62d9ebd7cb3c",
       "stlSha256": "c1abc78ff7a944c038c4a3ac702d6729707786ea81ceccc4a75de70db1f865ff",
       "solidCount": 124,
       "triangleCount": 1528,
@@ -7272,8 +7272,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "16937c19d2848a3e07856da7289f256b39d0abb9952482ca8160839d79cc6009",
-      "glbSha256": "8a0b7e502b93d362e29033645d554dc450452fc3952024a824d6ced8ecb526f9",
+      "irSha256": "47be129e891a24243668dfc9ed9d4c58289925bf376dcf3c257b43fa02cd83c1",
+      "glbSha256": "4d4b6a8d0b1d43834f76aef189ec0408b0445398022c93b223f1027e1eb38e5b",
       "stlSha256": "e6ec9d8ff8f1fc05aa92ad44645f2f991a3497077509f612578f2623a27743ef",
       "solidCount": 145,
       "triangleCount": 1912,
@@ -7316,8 +7316,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "b0b21a7d8c4cbfe9bfd00cbc98bd732f9f81b39ed173f788828721a675af8b3c",
-      "glbSha256": "9463542599c0c16f5b40045494128412ef61631b91b9606889af98113e37e43d",
+      "irSha256": "c6ba78aedc8d93978d30e9893ca8c6ad3892b4530ec83ce946f9a3a897b9df60",
+      "glbSha256": "fa1b78367b2be42b10b9f731d26abdf8e481e6180584df8ac1433561a0e4c19b",
       "stlSha256": "a852c05690534ceb41a3bddd12b1a71b2860178357731fd6a52532417129e1f3",
       "solidCount": 144,
       "triangleCount": 2448,
@@ -7360,8 +7360,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "614e8bf8c5e22fda39facbe87358b9b3661d9f5b5f682691907b87200215a472",
-      "glbSha256": "8a6beb680d9b15835fbfd1a26a0bdffdf2028ad883d1d19ca9f12a768d85fb29",
+      "irSha256": "f611661164d2b3f722e372d4e47cac6b812a67e7b154432e1f2d2cc008985e6c",
+      "glbSha256": "8d80c38685228c0d33cb345b9ab5fba4796d7ed274a3a119e484d3cb7a146edc",
       "stlSha256": "6a0175cc30f27cf59cc50deacde15e8a8d7366baea8d051500b9e8bce0a2f19f",
       "solidCount": 161,
       "triangleCount": 2908,
@@ -7405,8 +7405,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "5f79299d51713ad428da2d3b51fce6cb03d6107b41a9156680c97b725a80b5e3",
-      "glbSha256": "5b332bc153c4ca013a69cd762eca6fa341adc563dd0f7ede701cf29921ce6e70",
+      "irSha256": "36e6518736319061fe36b07e0e60de1b487a712f2e929c70b92927b358df4cd4",
+      "glbSha256": "01865394a12583f7a8cd4d43a8100b4b00eaae33de68b566ce6994d83d6490e1",
       "stlSha256": "ebbff1c1e3c4457f86a49ec1e3cb947830c1fb3deeb533c2c71eefe0dc98a0f9",
       "solidCount": 118,
       "triangleCount": 1496,
@@ -7449,8 +7449,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "b80da49d6199382b9a4d9027b4b5bd095e987fdb3e79725ff59961abcef2a184",
-      "glbSha256": "500bee14e22f1da7e2a25bacac491d763d456ed8e6df3e17d4d9c0a4e079dda4",
+      "irSha256": "4b4cc5c70736ad7d5b94f17aa71c976c50cec958db34f0a042ddce199ab1bb76",
+      "glbSha256": "326c6684a2259b65047e55d2509d4820c8556667b0bb6675c40fb5cd74065bae",
       "stlSha256": "7b6bc96fcc990bb7bf51c07426e10cbf55f854588d08a0165890204e76f413be",
       "solidCount": 116,
       "triangleCount": 1360,
@@ -7493,8 +7493,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "79398c0bf97e52d69dcee376243c45095b4c91b25fe534a4a8f741e9422ba27d",
-      "glbSha256": "42bb48bed5decad42e1d4bb3f0db2fe6ad0133e954a45fdc596885ff87a7bab3",
+      "irSha256": "578e7fee40ab4ac53107c775080ad43e6db939d9eac9bf66aecaac17d1a06b70",
+      "glbSha256": "7186285c2d67f29af199b39888a25ecd26ff682cabdeb18d3baf68349c464e5b",
       "stlSha256": "ed638bbff1169d2484abb173290f603bc8975e53c7165aad749358c358b68f2a",
       "solidCount": 124,
       "triangleCount": 1668,
@@ -7537,8 +7537,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "95b0b6db98d3c3ec3ca19b7f292af3966fcea5dd5096abe1eae996e73e9a542f",
-      "glbSha256": "e455cd67c19b785c91c2013a261d50d9d76641586416753a254dbecf69ac7679",
+      "irSha256": "04615fa685219e9771d23782b75ba4e7b34a2d3decb07e2ea96abcb5d31cebae",
+      "glbSha256": "7668318de1632d230a140adb8a214f7a267e2e55d071c960bbe41e253be1fc6a",
       "stlSha256": "7ceee1644cf5e1e014b9bab9bdc95f6dcdd2acaa67eecaa29e679e841e4b6228",
       "solidCount": 142,
       "triangleCount": 1884,
@@ -7581,8 +7581,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "0cc5b0f07e12bd9d7360f586d45a06bf968090b620821436fcfba6f283ea5dbe",
-      "glbSha256": "efa3a5614f0e630d1661eedc6ad1bf5978b14c8d1a7f7b4c7122bae00e5c84cd",
+      "irSha256": "23eb026b0f5d3f90c95704266049f7d163f05bdbeeffae3b38c90a039f6c7dd4",
+      "glbSha256": "7932e2cbd75dab3d78012442877652b82017e2ae457042701edbef8df4976938",
       "stlSha256": "2b2cd3bcf05b877b63490a5d9247cefffe4231d5e125ce5622faa8dbe03606e9",
       "solidCount": 145,
       "triangleCount": 1912,
@@ -7625,8 +7625,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "6f7998d210c12e774b2bcadb24b53758ec9b5ff41601efa95b9828f3a9fc671d",
-      "glbSha256": "61d6af59b25f493ef2910e0c5d9fa4ed7b90f307c4797d0ff520e346b9cf61e4",
+      "irSha256": "b8461e969b5e542620c19041f35b1d07bf4dffe908ce45dca312db812b9d2edb",
+      "glbSha256": "0349ca7eb9194365fa15814117f125f06c18c21317b2681bd94a6b54521d54cc",
       "stlSha256": "d39aed82ff1de25ba12c3d0ada19e09b40ca66a95b4b73b388f449223aceb062",
       "solidCount": 124,
       "triangleCount": 1528,
@@ -7669,8 +7669,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "4617f722d3f5a11484dd3538f1e57fc6bfab49565f1a657c91dbc0f9ee27dac4",
-      "glbSha256": "fc74409c301e306c5dd99c83e50bd263fdc95da009e9403e142e52b6bf943655",
+      "irSha256": "dead9526ed5eef4a1ce58d3cbb3a9e3411ac5f1d5a2127d82d286e9933d3ccc7",
+      "glbSha256": "14b0add126e81076b277074a47782893ccf170897b43331dbb08d4b643bb4e0c",
       "stlSha256": "791e87d5140ae3064b9b749aa7d5fd88c6d885bde98e9c58965f6db548f1b0c5",
       "solidCount": 156,
       "triangleCount": 2848,
@@ -7714,8 +7714,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "6c9f96267cbb49e6f17c334aa01ca811239f3c7942a737b7fc8a7b89bf603dc5",
-      "glbSha256": "9d953470e3ed3401181bff40ef18883e242866dbf2e021e2aa483da7fa39a8d7",
+      "irSha256": "aea6f39fe32a96f621a48ab67a7f2375cb6b59dacccbba376bd1152ef1ca9188",
+      "glbSha256": "bb6a0248d0640c4ebdaa7a11316a1d671713f6dcbe3b75b4e8cc47d1db768fb4",
       "stlSha256": "2e6946b75bd331d72e0e451d5bcc5438fe8a4dc5fb2ad3a94c8e4ab8dabcd2fd",
       "solidCount": 128,
       "triangleCount": 1832,
@@ -7760,8 +7760,8 @@
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "32f60c8463a162e1d9931c1da407f29bfbf704a4d2b2848c96725dbff3a436a0",
-      "glbSha256": "692d819832e658f8e9c079d1ebfcc0592e3eebfad5bf11d17d92499f4e765b51",
+      "irSha256": "169297ec0b8c720aaf633b65f71fbab19e959e09c640e3220920cb27a5666656",
+      "glbSha256": "89304248d49bd171d39c7d0afb371429a004bfdbbfec5894f7ab979fefd66841",
       "stlSha256": "cf5f139767eff81ce9cb5782a6509d498fc57c9c1924f96c6b22b0cf90a5a5bd",
       "solidCount": 84,
       "triangleCount": 1328,
@@ -7804,8 +7804,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "4dea043a2ceb1056a37bdd235b613050282b73d99a67fe3589d98601cdb28727",
-      "glbSha256": "e7ab77bfc9a744351410adf899e77e4db0732466622876b66a81b37bccbba8bf",
+      "irSha256": "7e6a1774b0e5dd6a7c607bb6998c404b19f84f8eaa2d475764480547802944e8",
+      "glbSha256": "aaf455db3bb65cc07b93b697a24e35771c9b9f84429773b447be6e8b23a3be97",
       "stlSha256": "d3e6968b9265eaf1372609ced3aed1bfc6f5a56aababb75ec02a394ea9ee2d7f",
       "solidCount": 142,
       "triangleCount": 1884,
@@ -7850,8 +7850,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "c5b7e6061755aefb9fe010c664d7e32f9cc9896780e64e1b7dcf672ad61dd8d8",
-      "glbSha256": "b0f9c43a4acf716892d4cb15b722b896a81f2ba9dc94b6e515ae5efbd3dd45db",
+      "irSha256": "4e00e336ea2c912c49e84746f6e25f85461e102c5e69605e2114583f189e8bd1",
+      "glbSha256": "5b12504b1c6f07c6512fdd69c17cec6bb67ecf64a8260959988167318636620e",
       "stlSha256": "0e7d20a1d9b61c15f2223154b38ac0a8370e5b1c2f7ccbdaec4ef84ec934996f",
       "solidCount": 132,
       "triangleCount": 2012,
@@ -7894,8 +7894,8 @@
       "knownGeometryLimits": [
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)"
       ],
-      "irSha256": "c188a8ef313f13e34a924330b057e9651dbd3516c5d31b6f5c5b5a07900e2825",
-      "glbSha256": "c441011552c36ec45afefea2ed47b12d1a78166cfd387010e8ad0841d4c4c0ec",
+      "irSha256": "c3eb64111595ccbf8a5b68f0a470a77b859628f8257472ff55816fa4336b15b8",
+      "glbSha256": "4cf586242ced9a55640502d659c27f297bbcd14829f9c6c907455596279a5436",
       "stlSha256": "5bc552c195d896fb78cb8f11079784ae55b883d3cfc8215c309bca8bd7ccb001",
       "solidCount": 126,
       "triangleCount": 1792,
@@ -7938,8 +7938,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "9e1a2bf7a207f8a5dfddbe657bc1bb73556087fcae23d46cf6054f6e0ef24903",
-      "glbSha256": "00160dd81fc19f55e679bb1ec93d82bc3bd6524c518fcb1e192b2034ec610bce",
+      "irSha256": "c3d05d30735c007f8d95f0f363a26fb2d8f62aa360304c1529a8bf1e9a4b4f46",
+      "glbSha256": "9a2c899eb495cedd9fc28651bf80892cc5dffa386d98b6fbb63c847e2ffcc66f",
       "stlSha256": "36a5dad6d17cb4040f7909e65852b9a76e20152871d4faba8aefda5d1a5ca1ea",
       "solidCount": 142,
       "triangleCount": 1884,
@@ -7983,8 +7983,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "2c0fe55a18097d431de2bffb5023b85975cca688238c261792398a509cc40413",
-      "glbSha256": "f36d61239acb9c61f4ab4be11da96636af84d903b3db7fa9cb0b7b8399c472cc",
+      "irSha256": "060f8e62af8cc238c30441ea68e1d06834893b84d16ae808b3a235f4afef83c0",
+      "glbSha256": "e38a6b0f930284b808faedba4864985afd9da38eb4117dcfb1fd58bec5a42dce",
       "stlSha256": "5c4acb3628bb69d77e86dcf239937bf667b3ed17dbf07144c57d55f366c54fa1",
       "solidCount": 118,
       "triangleCount": 1496,
@@ -8028,8 +8028,8 @@
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)",
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)"
       ],
-      "irSha256": "8c83d807bb2dd94f112931871836c8bd0df46586fadf512c15de905031b30b49",
-      "glbSha256": "e8f6416819a71819b4e0f09b3fab4887548549ef8c3e3548d4c32512cf5cea14",
+      "irSha256": "9049e0c7ee99a42df62ba4ae83ece02c266a71a51fa1fd31fb51bb8afc33c4a5",
+      "glbSha256": "2a8376c699ca0810fbd2803238835c4ba8e69b728baba10da7980a5feb0d346e",
       "stlSha256": "86b92c220d957b7d232ab351f684881e0d745a88c843a02829f08c87bd25e384",
       "solidCount": 144,
       "triangleCount": 2448,
@@ -8072,8 +8072,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "80acaa835410646b31d7ed522e7d534f58c5de709e86030263eb545a72cda133",
-      "glbSha256": "1545ac46c843b9aeefc3adda2d94800eec133ae31356784724bb930bd7401f60",
+      "irSha256": "b241222fca30a65fb79b6697aeb361fb2194c91f1dd02286ab3a8dd5d9ba93b8",
+      "glbSha256": "8a7889f5b84000e9bc6a2eb79bb625508ab07e718d1ea902338355721e7abd3d",
       "stlSha256": "0b3628b431da2b859d96cddc8ab8551ebc040b1939047bfb52697907e9f79114",
       "solidCount": 144,
       "triangleCount": 2448,
@@ -8116,8 +8116,8 @@
       "knownGeometryLimits": [
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)"
       ],
-      "irSha256": "535e2d2325217e599e70f0b7f87b2a4e05ae5a19ad5dbfa5a455365f0c7837bf",
-      "glbSha256": "fe56026acfbcedd65c911f4b0aa6b033e394b5b78894ceb1ea2c6785b0933bbc",
+      "irSha256": "a174b3af5702fe2f8ca768af57dc72e07691a9ca4c54f75ae519fae334f2ae36",
+      "glbSha256": "85b0a7adeb31c589f578aa0dd98b7be2131f3790742d6d3831edf2bfbc28d601",
       "stlSha256": "788d29319e7592c1cc9818afd2e6a2619a8ab88ac0e2ee1282f8bf3579223ebf",
       "solidCount": 140,
       "triangleCount": 1976,
@@ -8161,8 +8161,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "86dfb758dea0b1265c26a6d4e004bf1a87bca8f0ba1d55698e1be55813dfcafb",
-      "glbSha256": "a4dc756587624277109972a3c59bed83a7eb0a6946c4c8b8af497a8bb0270ec0",
+      "irSha256": "6d991b8e15c08da14f63e54b9339e1a7837b9a4410721ace16421717bdff15ad",
+      "glbSha256": "ac12843cd0991f6c954cce91e6ae5d346eedbe7f88fed3257eb1af0ad2b0b674",
       "stlSha256": "1c740f19cffa2c57e8a8171a513f6736dfe73a4449c4ad35b3250b37c7a5c498",
       "solidCount": 50,
       "triangleCount": 600,
@@ -8206,8 +8206,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "7f67d96cdee7429fb24e72b7427c3a53eb518a3c69c0ad752898ef32c3f67159",
-      "glbSha256": "5f7f2fc1cd2b4a5125dab5caae94fa82be3e81b475d7005c4ceac65df91b3b65",
+      "irSha256": "5a87680b9ea3bebfb96a32d2bee3d8b09a4a58e004fdd50b3064026041f08ec3",
+      "glbSha256": "4c27f691a816148548d95245a26f83269e3e5b988b9c247c7ed7910cbac63010",
       "stlSha256": "20b67045a5ed8d5720ecee39634035d19a8f26ba115c2d23140573e282a8f191",
       "solidCount": 118,
       "triangleCount": 1496,
@@ -8251,8 +8251,8 @@
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "d53080bcb057bd00c83bd2e1eb138cde4bd2f16bcc516eb631d5b5ea518b6f5a",
-      "glbSha256": "1128c7a1b31ac270ccdd2da8d51036d0617f42155ccb358e36c4943dc9f3b771",
+      "irSha256": "ca251e9f374fe888e610dff9830e4682eb0cf4115d1aee77cf59719732140035",
+      "glbSha256": "0b83c6852d87775bc6f3805a64497048646049f5aebd63492271d250ee92d7f2",
       "stlSha256": "19b96dbbbf8075bc5fd03cdc074c4e2218db0b5e993ae97238e0eca54c5217af",
       "solidCount": 84,
       "triangleCount": 1328,
@@ -8295,8 +8295,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "42d0d8a1adc31295608932148b47e71affcd93723c0a6331ee2fcbfa7b1df54e",
-      "glbSha256": "4a8147ca902e0d39d9542fb649e25243a98864d838af80384d3b146772358d87",
+      "irSha256": "f31939d6de28c85c99592a815f44176491a3fe6478b3c3649b71b95b8aea0bea",
+      "glbSha256": "fa639dfd2ef9c0873fb2acfb2d6ad9aa6a56fc4b2ff663e4c3ef2ca7dec247f6",
       "stlSha256": "61bf4855c958ab9108f5dd2afbd146fea76e1d3c302261881f9de07d671c1884",
       "solidCount": 122,
       "triangleCount": 1832,
@@ -8339,8 +8339,8 @@
       "knownGeometryLimits": [
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)"
       ],
-      "irSha256": "b354524b6d5ec3e96fd7e48a313b522d0138655fc15ebbb87b620baa5fc89e2b",
-      "glbSha256": "592de9c263713198b41a6a7c0b0e39541c120cd9f2eb154793d85ee50b079e3d",
+      "irSha256": "588e30e6f6f9e9f9d9a502b7bda47db65145ada21fecc6238bd00e740732e2e7",
+      "glbSha256": "5bfb0b6d0cd40d476897aa92146ae390010ec7d9fa7e707691a3728b841c458f",
       "stlSha256": "33db73c0f84e699d318bdd9a6334fd68e490dc0a246576147c553b8e34b2c629",
       "solidCount": 150,
       "triangleCount": 2776,
@@ -8381,8 +8381,8 @@
       "sourceUrl": "https://www.loc.gov/item/md1890/",
       "classifierSeat": "am4-vllm",
       "knownGeometryLimits": [],
-      "irSha256": "06ce38c976c2c59febd6e9578f21760989d2c0a4b12d8f90903be5a8c6e5c826",
-      "glbSha256": "a54d8a3dfafa1632119edd72f0e98dbbe94985d731cbec5510094b14d67d4e10",
+      "irSha256": "24659e7333bdae882eed83e6fc92f7660695939d679a0f089ea291317640ca92",
+      "glbSha256": "4d78c32ce7a3a236f8df336e481239886de8c440cfd335ac18c94e07601740af",
       "stlSha256": "a7438708690374b3cc43fdb3013721e0de79fd7b878e875053ca9fe90e51b9e3",
       "solidCount": 50,
       "triangleCount": 600,
@@ -8425,8 +8425,8 @@
       "knownGeometryLimits": [
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)"
       ],
-      "irSha256": "23e62ecc9f6db0acc8695cb867e128d02be84e35665a3d2ba0d4f9f7d2b6d9f7",
-      "glbSha256": "355add7cb71fe5bde4462889de63b86438eb0fedc4f121ba1c84c0a8eef0a63d",
+      "irSha256": "9bcf62de7b0dcade6cce6807fefb559c9e019db976d78836f45f18b6cf1736f1",
+      "glbSha256": "6764416445072924b573ed9b805a0bc7d22d43ac3747f6d4f57fb01174359efd",
       "stlSha256": "b50c9c4dfdd3ab2cf8fa898082382aa45ab10a5ada365ec347b25e74d5a47e62",
       "solidCount": 150,
       "triangleCount": 2776,
@@ -8470,8 +8470,8 @@
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)",
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)"
       ],
-      "irSha256": "ee5ad42e0b6818790c87c4c2ae2fba8480c4312afd74b510a7aa1af0058f694c",
-      "glbSha256": "4e76f668551d9aeba5a6618aeef028e2d0be5544cc09ea9be8d10904de1c23ff",
+      "irSha256": "d0976bdf5fffe4869dffe4858122e23ecf03cc2f24374ce2443acdb49cef3e23",
+      "glbSha256": "3500ab6e40defb0538bfd203978ea498b12898b1ff83d056610b28498e483296",
       "stlSha256": "44ccf47b495a7ea2f832803d4bd59412b64308e559ab35358a7c6a2a13ca3c11",
       "solidCount": 50,
       "triangleCount": 600,
@@ -8514,8 +8514,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "dade849017db50965cb1b31c943547760500af8d45770ca6b56857f9b96cd8a8",
-      "glbSha256": "6f26364012748b2f75bf6958f3275001e48ba3ca0afd0f837b3fa95fcfd08f99",
+      "irSha256": "311730b08ed18d04eeebe32df2ef285ad2727d60fd4961655b963d01517777d0",
+      "glbSha256": "1bfb1d69cd220c6a7af427013c0637a03dae80bd555e8355f9f2c688db9236da",
       "stlSha256": "28e1944aef2f3e2bd851e5c095eeed3c3fed6418a52e122352e80850cba84382",
       "solidCount": 161,
       "triangleCount": 2908,
@@ -8559,8 +8559,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "0f98709382fa24aa6a0cd4108604cec2f00b80dc49afbad5b903c1f4f784ec76",
-      "glbSha256": "4325bcd4b8adea1693151ca017b5b6a8ad6cadd5596747d586a58753130bb279",
+      "irSha256": "ded65c6b79cfa85e82ba0ff8d65f1d325946cead20bb18a5833ad14816408339",
+      "glbSha256": "0af3b4efe77ae5113d851c7b1dff3824c3bdf35d42441449c935c4478e7fde2c",
       "stlSha256": "96d7fe4a21c0a3ee3f98e10390882f391454d286aa0afb44f11cd5d71240b49f",
       "solidCount": 50,
       "triangleCount": 600,
@@ -8604,8 +8604,8 @@
         "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "36ef947f8b800fc982687eab4ec7099a99085004ab9ac3c957512ca7751031d2",
-      "glbSha256": "a505caba7bdfefa4ae9459843f927c767362bfd96d463eba0754240cc957783d",
+      "irSha256": "43b16fd69003a08794cb54e09e0ec1950cce7c034cd2fb383f8777de7196866c",
+      "glbSha256": "5a1abc594085c8044c00e6c6f5cf03966faf0914ef898d0c3948669426395fa2",
       "stlSha256": "82d918f23d1993ae6a0705ac652bd0ebc7c7ca3833ea1727fa01b263927f4ca7",
       "solidCount": 50,
       "triangleCount": 600,
@@ -8646,8 +8646,8 @@
       "sourceUrl": "https://www.loc.gov/item/ak0101/",
       "classifierSeat": "i7-tool-5070",
       "knownGeometryLimits": [],
-      "irSha256": "974e443656d88bdaf39cafe2df9365112d424e9689f2351844be0326a8c66d83",
-      "glbSha256": "c18a60c6c31715aac46bf9dc6b221dfa21ee4d4cf9d2725313b56d96ff4d7ed8",
+      "irSha256": "5a517f36b6fa15965788030befdbbb0ffd500a7c7fa93d47d5d0dc70d125c170",
+      "glbSha256": "7ae343ad96d328edf4cdd59a0cb4d31387637d60491e387988554956cdc49712",
       "stlSha256": "de9dd3816c720a8070991977377aa0791c35dc2b0fc8c6b76c4d8434fc6ecba5",
       "solidCount": 144,
       "triangleCount": 2304,
@@ -8690,8 +8690,8 @@
       "knownGeometryLimits": [
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)"
       ],
-      "irSha256": "cee7990d1a0898821dd61e602ad985357e3005ac1d5a9ec60c82dc397deb0792",
-      "glbSha256": "4dc7c3539869d82b8393f03de45bdaa5621a23ecefff8605f4fef47be42c432e",
+      "irSha256": "6b031e3e394393d84f71c97f673f4c77d18bf40ccc3c4c7eaaf37353147d0050",
+      "glbSha256": "5f97562dcfcd5db9e55876b7c0f689df2ed82084323cba2872b8f497297e5c89",
       "stlSha256": "5030004d6e2b685bb51ffc0936a631e876a977e6f46535e41540e89921afc604",
       "solidCount": 150,
       "triangleCount": 2776,
@@ -8735,8 +8735,8 @@
         "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "cbc5e2a37e27311714e74ce8969f167ab42ca5502ca5c2bff8194d7c59321830",
-      "glbSha256": "f0b5211c49ffad577cffcd6b294f481236f2eb7c4debdb422ec48edabead78cd",
+      "irSha256": "396cd91001deb83ff3c8eb86e2569d614df22cd9e381256bcb59d21613ddb746",
+      "glbSha256": "96a83f48ebd4c68805f5c4c966132807ab677c1711e209b608ed5177dd8980db",
       "stlSha256": "be733ff0e2a983f51cf2555d3bec45a21e9342c9bbe2b0baae8a562ab7e3db2f",
       "solidCount": 138,
       "triangleCount": 2164,
@@ -8777,8 +8777,8 @@
       "sourceUrl": "https://www.loc.gov/item/al0274/",
       "classifierSeat": "i7-tool-5070",
       "knownGeometryLimits": [],
-      "irSha256": "ca96ea4e35ab80caed8cb38d258f1f71e2362edfd4fa3806b5a3eb5146882eff",
-      "glbSha256": "0bc1428942737dfe9561b2f33fba4f5e7d1435420d5100397e6de66460b57e22",
+      "irSha256": "99354d9a7baa0f7a6997cc884e5b8f5f4fd21de87d63c50200de6377c5047b80",
+      "glbSha256": "2762035f57ca0f2dd65fe1cd70089f33e1479de139d7eb12c54bcbebc347c74c",
       "stlSha256": "f250ab939a8d03c24d91ed4d793a6d5610d8d71b28c07556b543213e3de42d73",
       "solidCount": 156,
       "triangleCount": 2848,
@@ -8821,8 +8821,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "8cca5080c445c2fcf8afb9037020773aa7d938ba6a18eb3188163ad58d801116",
-      "glbSha256": "15822c67e2533c505b713a57dbd3f887aae79a179c18aabc2250a1b9d36c8b8f",
+      "irSha256": "04b1bce6b040fc314b19d040e69543da7b9eb1052b260a0ef7db54313f351128",
+      "glbSha256": "e142318ac0b43beaa8260b3dbe2c0030ad0dbe34b09aad1f5465f3abf83ad4ff",
       "stlSha256": "a2fb0f2acc22f5ce965a196ee73e690e8bb8211632277eb8a3e468c94ca17a0f",
       "solidCount": 180,
       "triangleCount": 3424,
@@ -8865,8 +8865,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "d4962ac36677f43e162be26d9301a9400e1bd85cf95d5f07dd023ba4688374ff",
-      "glbSha256": "43924f3d95d7e1f89d08b1cf899e6c5c9f4d8b6990b6cf63630757e178b4f4bf",
+      "irSha256": "c1ee5cbaf533caa3a2a101b75c4f74c9e5a2c676aa717335bc63489714d75089",
+      "glbSha256": "ea9e08ef23c8253ad2c6f84a0cc9a15ead32f510d902788a04d95efcd282a4e3",
       "stlSha256": "aa689af9b63573131b00d19ef0997f3077d7433dc75b231da4c2dacf877bec5d",
       "solidCount": 160,
       "triangleCount": 2504,
@@ -8910,8 +8910,8 @@
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)",
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)"
       ],
-      "irSha256": "467dbbf8e3a1d93365a6cf3868a3ea79e5b9b5e012a5c1c80d613de97dfb9df2",
-      "glbSha256": "d49996432720fb11778820e4e3e635b519e57d3b2ce796fe718b35c4e7667761",
+      "irSha256": "65094639da0b7418da792815554ba2508bf38e70326fa30c9fb5f6a2f46fe84d",
+      "glbSha256": "1d79a18f454a8908b43cfcc576c7af50eb039dafe1adbceae704b7091af90544",
       "stlSha256": "853efdf330b01414517b88ff85b9fa0ee617ba1b0cca35680d2bbc31fa0c11af",
       "solidCount": 147,
       "triangleCount": 2476,
@@ -8954,8 +8954,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "85fde8171b0ae29fa5985863cfdd06e6a98e551668a7a153e81181588a475742",
-      "glbSha256": "9b7e6871dab899876a524e88e242e1b21913b319d84e1bca3281850cb529abe6",
+      "irSha256": "046d035d03a59899e3a87a1cabd4c851990887ff0a6de4f63052d0f43a87dd9c",
+      "glbSha256": "bf9b7ffda4708e0be2d435167322e76ab45fc1b7695363ead97303495d256cb3",
       "stlSha256": "8b06ea721ab75a9d60e7711621ec39761378d2da9bd6fb34a8f13bc21d00b564",
       "solidCount": 161,
       "triangleCount": 2908,
@@ -8998,8 +8998,8 @@
       "knownGeometryLimits": [
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)"
       ],
-      "irSha256": "542ebec79f52f523bf52263b449c0056fdc586adcb6a02954b009895f9e15d46",
-      "glbSha256": "6db7da3c781c6b2148d4829664c5c77948f3d58730c802770bbfe7fc7b0168f6",
+      "irSha256": "3c87d1b0734135d66c8b2b46570bd3f04c29b271c7506423663faf981ab8cc0e",
+      "glbSha256": "1f486735f7d2c9e2f058dabb8adfe3d0159087bac37421efa1d5ec0db98a70cb",
       "stlSha256": "f6bad0e197795e987a5279a8c31c49531a6e2db1728be320236ea4f83f50f536",
       "solidCount": 150,
       "triangleCount": 2776,
@@ -9042,8 +9042,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "aa4ddef5e7c2356ad47eb7daea90951aadf2ee7d6f61a092c1725c83a93ca276",
-      "glbSha256": "98e31cb58c8dfc3c45128a1c437b6ced9d3ca12e5598a59722a6e129aeb9e6c9",
+      "irSha256": "0088e7817c99d3f146bce3075d74442c34afe979fd01582c555560235c438614",
+      "glbSha256": "f523b07bdb3820ee3366dae06948433b2a9c66641e83becc085f6033febc3883",
       "stlSha256": "f2dbc1e421ebdb13a0967f6f5e68ef91f73fe7e6a357fd68c4af2faab86be6b8",
       "solidCount": 144,
       "triangleCount": 2448,
@@ -9084,8 +9084,8 @@
       "sourceUrl": "https://www.loc.gov/item/ak0257/",
       "classifierSeat": "am4-tool-4070ti",
       "knownGeometryLimits": [],
-      "irSha256": "468aa66cafbbfcdd9675b0e77b8c7ac5ee6bb70abe32f1e11376b84eeba4c12c",
-      "glbSha256": "7ce7bcad8045db8a55666ad9e68390497617ac9d874c85a33f6f44753df539f6",
+      "irSha256": "af28f7c52613f47990aa582f761bc4872d9cbe9110f327168ed46b9dfba1a4bf",
+      "glbSha256": "e14c12b781cd7a3072e766b154a49302141f1d6fda494037e163e9a985b82b24",
       "stlSha256": "df92275978ef0f1d439f654f2c6a06c49491131d9c5f6011de005f3cdea6c4bd",
       "solidCount": 144,
       "triangleCount": 2304,
@@ -9128,8 +9128,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "414ac507920e43c313298e9be78ce864766d5d205ee07a8ab4e7cd02d9101e43",
-      "glbSha256": "f481514836ebce6ed3f07f1ea8dc70a5e5aa1cdeb5d02e6f5d315cc6afa5f9f0",
+      "irSha256": "789ea331a331471c50266458a03cccf0bcf3b636af1b54ade0c6383fd4917db3",
+      "glbSha256": "e42bb30bd840b901e385c370b3e172a89164d62ea1fb1d3b928e16dc085ce482",
       "stlSha256": "36779483f4c47415f25d0438f674a56d983ef5572000ce6e423fc14d41795105",
       "solidCount": 99,
       "triangleCount": 1328,
@@ -9173,8 +9173,8 @@
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "e7ad70f790e2493e523f4e4dd66ad15709f6ab948c2d2a89cb8318362c899c66",
-      "glbSha256": "e4f2c840bec3f05a92828cae16eaa187b2d1844515333e47420c9baa71dec244",
+      "irSha256": "46e0c5180970c17af4fa10fe9cf64f9b54fcd7ca15bc8d10eb678ef2c986e887",
+      "glbSha256": "51d1fbe9284fabe6f5e0c58be5dd6b53b2b1a4e624a8a57c1f9c344bb008577c",
       "stlSha256": "64e004bf3e115162b10f8ff608fc18d98220355c16d992d4a173048d8c489a57",
       "solidCount": 150,
       "triangleCount": 2424,
@@ -9215,8 +9215,8 @@
       "sourceUrl": "https://www.loc.gov/item/al0874/",
       "classifierSeat": "am4-tool-4070ti",
       "knownGeometryLimits": [],
-      "irSha256": "0ade4eb7e553a5a9d25a4e5e00f6921721b3c668cf8e09e78751588b6660408f",
-      "glbSha256": "9c6ef8fff1b898e29d3f753f62af17474fc4b9b65edd7cebdaf24c194d48b810",
+      "irSha256": "f994b4998f93dab2050430716b21b3150902144310b3fcce07e327bb2b0df2b4",
+      "glbSha256": "1ca5458fea12c39175ed2c1735d1a52baabab286dbedb2c37c108ba0048d46d8",
       "stlSha256": "c76444bac137fbb1a7bedc765f80eb2c8c5608b25485df7b9b3aa80e9d2acf9d",
       "solidCount": 150,
       "triangleCount": 2776,
@@ -9259,8 +9259,8 @@
       "knownGeometryLimits": [
         "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)"
       ],
-      "irSha256": "582574a41d874ed4a23ec1bbc98af8b7fc344df5a93705b4b9d86c3954fa672a",
-      "glbSha256": "f9bb77460aa7d6d39fba5946ad7c47a20f1ac1d262814ea08f954086fe1f403a",
+      "irSha256": "d9ec4108868944d8f063652e2abcf60345c7fc4159d07c06cab0b3462c3b67ec",
+      "glbSha256": "0417e5338bfb99638a7dfb9529e2f62437011f0c78d6ef2f57cf5dea7793039a",
       "stlSha256": "9907d7db6498771cc7f7772d31a61e3dd5c7f879de1f7d4cdcf3223ef28d24c7",
       "solidCount": 144,
       "triangleCount": 2448,
@@ -9303,8 +9303,8 @@
       "knownGeometryLimits": [
         "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)"
       ],
-      "irSha256": "3adb6e742ca6beb83224ae241489c2d33b9f17f46b67a4e33c7bd1ccdc2905c1",
-      "glbSha256": "de2aff4ee1ba12aedbb2f5bf9c12c96bd84ff95aad04e08c653509fd733581f7",
+      "irSha256": "2277043b0b4b656d19bf70f02889a378dc5f618b9a1f3616519039e5f21de7ba",
+      "glbSha256": "f2f66f85711d4c8997f9eca0de36ab8a5fd3bb849ab8f50c19e67bb145a7e60b",
       "stlSha256": "e671c34994e9dc91777e38b745f00ce17ec42137027b09d79e8bf5ccef0e144e",
       "solidCount": 140,
       "triangleCount": 1976,
@@ -9347,8 +9347,8 @@
       "knownGeometryLimits": [
         "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)"
       ],
-      "irSha256": "2dbada4b1798ff88257d1328b87453e69e2d57deda85a34819e2db16780d0937",
-      "glbSha256": "c36615c1d8c9666050cda99a27502615d3ba4c28d80dbeac6a27c85174d14857",
+      "irSha256": "170057534c3b1fee5607fa4fb609d68b9f78a7f9e4cc9b490e0766f344f0afd1",
+      "glbSha256": "da19293a81af6e4be6b831441243d60b65e52c775e716a08c1fcb4d1fcc49737",
       "stlSha256": "2414f74be181bb4ff96c69dba4ea1730a1aba775c98f448774cddb9ba039d531",
       "solidCount": 136,
       "triangleCount": 2352,

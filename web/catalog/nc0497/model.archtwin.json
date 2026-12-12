@@ -22,10 +22,11 @@
       "gpu:i7-tool-5070",
       "visual:wikipedia_commons_lead",
       "visual_mode:vlm_direct",
-      "visual_conf:0.95"
+      "visual_conf:0.95",
+      "visual_daymark:horizontal_bands"
     ],
-    "compiledAtUtc": "2026-12-12T14:18:09Z",
-    "irSha256": "f8373c524e428d10de550f071c4a2192ce0bc961590ff62c18a9cb873be94e8b"
+    "compiledAtUtc": "2026-12-12T17:40:04Z",
+    "irSha256": "5c3122c26056768dde993d13f79febe482d5ea20e33579d24722c83f77ecbdf3"
   },
   "envelope": {
     "widthM": 24,

@@ -22,10 +22,11 @@
       "gpu:am4-tool-4070ti",
       "visual:wikipedia_commons_lead",
       "visual_mode:vlm_direct",
-      "visual_conf:0.95"
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#F4EFE6"
     ],
-    "compiledAtUtc": "2026-12-12T14:18:09Z",
-    "irSha256": "85fde8171b0ae29fa5985863cfdd06e6a98e551668a7a153e81181588a475742"
+    "compiledAtUtc": "2026-12-12T17:40:04Z",
+    "irSha256": "046d035d03a59899e3a87a1cabd4c851990887ff0a6de4f63052d0f43a87dd9c"
   },
   "envelope": {
     "widthM": 36,

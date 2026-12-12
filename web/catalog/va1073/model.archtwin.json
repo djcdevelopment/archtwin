@@ -21,8 +21,8 @@
       "Virginia",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T14:18:09Z",
-    "irSha256": "4492a1803ac6ff36fbb51345fa111fe0af75c6656ea699958c41faa2ff1f6335"
+    "compiledAtUtc": "2026-12-12T17:40:04Z",
+    "irSha256": "85e984af7b3be8f72e8496ef05d1f75167a6fe988dd9c594c0b151752b593421"
   },
   "envelope": {
     "widthM": 24.4,

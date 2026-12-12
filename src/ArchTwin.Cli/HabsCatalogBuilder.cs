@@ -74,7 +74,9 @@ internal sealed record VisualGroundingOverride(
     string UpperMat,
     string RoofMat,
     string DomeMat,
-    double Confidence);
+    double Confidence,
+    string DaymarkPattern = "none",
+    string AlbedoTintsJson = "{}");
 
 public static class HabsCatalogBuilder
 {
@@ -1137,11 +1139,23 @@ public static class HabsCatalogBuilder
             if (Convert.ToInt32(check.ExecuteScalar(), CultureInfo.InvariantCulture) == 0)
                 return map;
 
+            var cols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            using (var info = conn.CreateCommand())
+            {
+                info.CommandText = "PRAGMA table_info(visual_grounding);";
+                using var ir = info.ExecuteReader();
+                while (ir.Read()) cols.Add(ir.GetString(1));
+            }
+            bool hasDaymark = cols.Contains("daymark_pattern");
+            bool hasTints = cols.Contains("albedo_tints_json");
+
             using var cmd = conn.CreateCommand();
-            cmd.CommandText = """
+            cmd.CommandText = $"""
                 SELECT item_id, photo_source, audit_mode, vlm_seat,
                        resolved_lower_mat, resolved_upper_mat, resolved_roof_mat, resolved_dome_mat,
-                       confidence
+                       confidence,
+                       {(hasDaymark ? "COALESCE(daymark_pattern, 'none')" : "'none'")},
+                       {(hasTints ? "COALESCE(albedo_tints_json, '{}')" : "'{}'")}
                 FROM visual_grounding
                 WHERE confidence >= $minConf;
                 """;
@@ -1160,7 +1174,9 @@ public static class HabsCatalogBuilder
                     UpperMat: r.IsDBNull(5) ? "" : r.GetString(5).Trim(),
                     RoofMat: r.IsDBNull(6) ? "" : r.GetString(6).Trim(),
                     DomeMat: r.IsDBNull(7) ? "" : r.GetString(7).Trim(),
-                    Confidence: r.IsDBNull(8) ? 0.0 : r.GetDouble(8));
+                    Confidence: r.IsDBNull(8) ? 0.0 : r.GetDouble(8),
+                    DaymarkPattern: r.IsDBNull(9) ? "none" : r.GetString(9).Trim().ToLowerInvariant(),
+                    AlbedoTintsJson: r.IsDBNull(10) ? "{}" : r.GetString(10).Trim());
             }
         }
         catch (SqliteException ex)
@@ -1197,12 +1213,34 @@ public static class HabsCatalogBuilder
             ext = ext with { DomeMaterial = domeMat, SecondWing = secondWing };
         }
 
+        var extraTags = new List<string>
+        {
+            $"visual:{ov.PhotoSource}",
+            $"visual_mode:{ov.AuditMode}",
+            $"visual_conf:{ov.Confidence.ToString("F2", CultureInfo.InvariantCulture)}",
+        };
+        if (ov.DaymarkPattern is "horizontal_bands" or "spiral_bands")
+            extraTags.Add($"visual_daymark:{ov.DaymarkPattern}");
+        if (!string.IsNullOrWhiteSpace(ov.AlbedoTintsJson) && ov.AlbedoTintsJson.StartsWith('{'))
+        {
+            try
+            {
+                using var td = JsonDocument.Parse(ov.AlbedoTintsJson);
+                if (td.RootElement.ValueKind == JsonValueKind.Object)
+                {
+                    foreach (var prop in td.RootElement.EnumerateObject())
+                    {
+                        string hex = prop.Value.ValueKind == JsonValueKind.String ? (prop.Value.GetString() ?? "").Trim() : "";
+                        if (hex.Length == 7 && hex[0] == '#')
+                            extraTags.Add($"visual_tint:{prop.Name.Trim().ToLowerInvariant()}={hex.ToUpperInvariant()}");
+                    }
+                }
+            }
+            catch (JsonException) { }
+        }
+
         var tags = footprint.Provenance.EvidenceTags
-            .Concat([
-                $"visual:{ov.PhotoSource}",
-                $"visual_mode:{ov.AuditMode}",
-                $"visual_conf:{ov.Confidence.ToString("F2", CultureInfo.InvariantCulture)}",
-            ])
+            .Concat(extraTags)
             .Distinct(StringComparer.Ordinal)
             .ToList();
 

@@ -56,12 +56,35 @@ public static class VisualGroundingStore
                 clip_sim_before REAL NOT NULL DEFAULT 0.0,
                 clip_sim_after REAL NOT NULL DEFAULT 0.0,
                 evidence_notes TEXT NOT NULL DEFAULT '',
-                verified_utc TEXT NOT NULL
+                verified_utc TEXT NOT NULL,
+                daymark_pattern TEXT NOT NULL DEFAULT 'none',
+                albedo_tints_json TEXT NOT NULL DEFAULT '{}'
             );
             CREATE INDEX IF NOT EXISTS idx_visual_grounding_conf ON visual_grounding(confidence DESC);
             CREATE INDEX IF NOT EXISTS idx_visual_grounding_drift ON visual_grounding(drift_score DESC);
             """;
         cmd.ExecuteNonQuery();
+
+        // Safe idempotent migration for pre-existing visual_grounding tables
+        var existingCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        using (var info = conn.CreateCommand())
+        {
+            info.CommandText = "PRAGMA table_info(visual_grounding);";
+            using var r = info.ExecuteReader();
+            while (r.Read()) existingCols.Add(r.GetString(1));
+        }
+        if (!existingCols.Contains("daymark_pattern"))
+        {
+            using var alter = conn.CreateCommand();
+            alter.CommandText = "ALTER TABLE visual_grounding ADD COLUMN daymark_pattern TEXT NOT NULL DEFAULT 'none';";
+            alter.ExecuteNonQuery();
+        }
+        if (!existingCols.Contains("albedo_tints_json"))
+        {
+            using var alter = conn.CreateCommand();
+            alter.CommandText = "ALTER TABLE visual_grounding ADD COLUMN albedo_tints_json TEXT NOT NULL DEFAULT '{}';";
+            alter.ExecuteNonQuery();
+        }
     }
 
     public static void Upsert(SqliteConnection conn, VisualGroundingRow row)

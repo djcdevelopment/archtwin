@@ -1,0 +1,106 @@
+{
+  "runId": "archtwin-vl1-viewpoint-v1",
+  "goal": "Evolve src/ArchTwin.Vision/ViewpointAlignmentEngine.cs (<=175 LoC, pure .NET 10) passing all 6 viewpoint-alignment oracle seeds.",
+  "topology": "recursive_evolve",
+  "repo": "/home/derek/work/archtwin-vision/.worktrees/vl1-viewpoint",
+  "targetFiles": [
+    "src/ArchTwin.Vision/ViewpointAlignmentEngine.cs"
+  ],
+  "projectId": "archtwin",
+  "commsConversation": "archtwin-live",
+  "builderModelFamily": "local",
+  "requiredConfiguration": "qwen4-hybrid",
+  "requirePeerReview": false,
+  "autoPeerReview": false,
+  "quorumTarget": 1,
+  "maxGenerations": 3,
+  "maxStagnantGenerations": 2,
+  "wallTimeoutSeconds": 420,
+  "acceptance": {
+    "consumer": "scoring_oracle",
+    "schemaCheckCommand": "/home/derek/.local/share/discengine-dotnet/dotnet /home/derek/work/archtwin-vision/src/ArchTwin.Vision.Oracle/bin/Release/net10.0/ArchTwin.Vision.Oracle.dll --suite viewpoint-alignment --repo /home/derek/work/archtwin-vision --candidate {candidate}",
+    "evalOracleMetric": "oracle_score",
+    "minHoldoutSeeds": 6,
+    "minDeltaOverBaseline": 0.5
+  },
+  "defaultDriver": {
+    "driverVersion": "fabshop-baseline.v3",
+    "seat": "auto",
+    "overrideMaxOutputTokens": 8192,
+    "pinSeat": false
+  },
+  "matrixCells": [
+    {
+      "cellId": "cell-finish-a",
+      "variantName": "fabshop-finish-a",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 8192,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "finish",
+        "min_context_tok": 16384
+      },
+      "prompt": "Write ONLY the complete C# file `src/ArchTwin.Vision/ViewpointAlignmentEngine.cs` (<= 175 non-blank lines, `namespace ArchTwin.Vision;`, pure .NET 10 BCL, 0 warnings with Nullable=enable) inside one ```csharp fenced block.\n\nEXACT PUBLIC API REQUIRED:\n```csharp\nnamespace ArchTwin.Vision;\n\npublic sealed record CameraSpec(string Label, string ViewMode, bool IsOrtho, double YawRad, double PitchRad, double Zoom);\n\npublic static class ViewpointAlignmentEngine\n{\n    public static CameraSpec ResolveCamera(string viewpoint, string pitchHint, double widthM, double depthM, double heightM);\n    public static IReadOnlyList<CameraSpec> BuildAblationSchedule(string viewpoint, string pitchHint, double widthM, double depthM, double heightM);\n}\n```\n\nBEHAVIORAL CONTRACT:\n1. ArchTwin WebGL2 coordinate system: right-handed Y-up (+X East, +Y Up, +Z South = Front facade). Default iso camera is yaw=0.62 rad, pitch=0.44 rad.\n2. Normalize `viewpoint` (trim, lower, null-safe) and `pitchHint` (`eye_level` vs `elevated` vs `low_angle`):\n   - `\"front_elevation\"` / `\"front\"`: `ViewMode = \"front\"`, `IsOrtho = true`, `YawRad = 0.0`, `PitchRad = 0.0`, `Zoom` in `[0.85..1.35]` adapted cleanly to envelope aspect ratio.\n   - `\"oblique_3q_left\"`: `ViewMode = \"iso\"`, `IsOrtho = false`, negative yaw in `[-0.85..-0.48]` (e.g. `-0.62`), `PitchRad` around `0.24` for `eye_level` or `>= 0.44` for `elevated`.\n   - `\"oblique_3q_right\"`: `ViewMode = \"iso\"`, `IsOrtho = false`, positive yaw in `[+0.48..+0.85]` (opposite sign to `oblique_3q_left`, e.g. `+0.62`), `PitchRad` around `0.24` for `eye_level` or `>= 0.46` for `elevated` (strictly `> eye_level + 0.12`).\n   - `\"side_elevation\"` / `\"side\"`: `ViewMode = \"iso\"` or `\"side\"`, `IsOrtho = true`, `YawRad = Math.PI / 2.0` (within 0.05), `PitchRad = 0.0`.\n   - `\"aerial_plan\"` / `\"plan\"` / `\"top\"`: `ViewMode = \"plan\"`, `IsOrtho = true`, `YawRad = 0.0`, `PitchRad = 1.50` (`>= 1.25`).\n   - `\"4_quad\"` / `\"4-quad\"` / `\"habs_sheet\"`: `ViewMode = \"4-quad\"`, `IsOrtho = true`, `YawRad = 0.62`, `PitchRad = 0.44`.\n   - Any unknown/empty viewpoint: safe finite fallback (`ViewMode = \"iso\"`, `IsOrtho = false`, `YawRad = 0.62`, `PitchRad = 0.36`, finite `Zoom > 0.5`).\n3. Envelope zoom adaptation: guard non-positive/NaN `widthM/depthM/heightM` (clamp to `>= 2.0`). Tall slender structures (`heightM > max(widthM, depthM) * 1.4`, like lighthouses) slightly pull back zoom (e.g., `0.78..0.95`) so the lantern/spire never clips; wide low structures zoom slightly tighter (`1.0..1.18`), always clamped within `[0.60..1.40]`.\n4. `BuildAblationSchedule`: returns 4 distinct labeled `CameraSpec` entries for perspective-ablation benchmarking:\n   - `\"matched\"` (the resolved matched viewpoint),\n   - `\"default_iso\"` (`ViewMode=\"iso\"`, `IsOrtho=false`, `YawRad=0.62`, `PitchRad=0.44`),\n   - `\"front_ortho\"` (`ViewMode=\"front\"`, `IsOrtho=true`, `YawRad=0.0`, `PitchRad=0.0`),\n   - `\"four_quad\"` (`ViewMode=\"4-quad\"`, `IsOrtho=true`, `YawRad=0.62`, `PitchRad=0.44`).\nOutput ONLY ONE complete C# file in a single ```csharp fence.",
+      "promptTokens": 1800,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 1.0
+    },
+    {
+      "cellId": "cell-finish-b",
+      "variantName": "fabshop-finish-b",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 8192,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "finish",
+        "min_context_tok": 16384
+      },
+      "prompt": "Write ONLY the complete C# file `src/ArchTwin.Vision/ViewpointAlignmentEngine.cs` (<= 175 non-blank lines, `namespace ArchTwin.Vision;`, pure .NET 10 BCL, 0 warnings with Nullable=enable) inside one ```csharp fenced block.\n\nEXACT PUBLIC API REQUIRED:\n```csharp\nnamespace ArchTwin.Vision;\n\npublic sealed record CameraSpec(string Label, string ViewMode, bool IsOrtho, double YawRad, double PitchRad, double Zoom);\n\npublic static class ViewpointAlignmentEngine\n{\n    public static CameraSpec ResolveCamera(string viewpoint, string pitchHint, double widthM, double depthM, double heightM);\n    public static IReadOnlyList<CameraSpec> BuildAblationSchedule(string viewpoint, string pitchHint, double widthM, double depthM, double heightM);\n}\n```\n\nBEHAVIORAL CONTRACT:\n1. ArchTwin WebGL2 coordinate system: right-handed Y-up (+X East, +Y Up, +Z South = Front facade). Default iso camera is yaw=0.62 rad, pitch=0.44 rad.\n2. Normalize `viewpoint` (trim, lower, null-safe) and `pitchHint` (`eye_level` vs `elevated` vs `low_angle`):\n   - `\"front_elevation\"` / `\"front\"`: `ViewMode = \"front\"`, `IsOrtho = true`, `YawRad = 0.0`, `PitchRad = 0.0`, `Zoom` in `[0.85..1.35]` adapted cleanly to envelope aspect ratio.\n   - `\"oblique_3q_left\"`: `ViewMode = \"iso\"`, `IsOrtho = false`, negative yaw in `[-0.85..-0.48]` (e.g. `-0.62`), `PitchRad` around `0.24` for `eye_level` or `>= 0.44` for `elevated`.\n   - `\"oblique_3q_right\"`: `ViewMode = \"iso\"`, `IsOrtho = false`, positive yaw in `[+0.48..+0.85]` (opposite sign to `oblique_3q_left`, e.g. `+0.62`), `PitchRad` around `0.24` for `eye_level` or `>= 0.46` for `elevated` (strictly `> eye_level + 0.12`).\n   - `\"side_elevation\"` / `\"side\"`: `ViewMode = \"iso\"` or `\"side\"`, `IsOrtho = true`, `YawRad = Math.PI / 2.0` (within 0.05), `PitchRad = 0.0`.\n   - `\"aerial_plan\"` / `\"plan\"` / `\"top\"`: `ViewMode = \"plan\"`, `IsOrtho = true`, `YawRad = 0.0`, `PitchRad = 1.50` (`>= 1.25`).\n   - `\"4_quad\"` / `\"4-quad\"` / `\"habs_sheet\"`: `ViewMode = \"4-quad\"`, `IsOrtho = true`, `YawRad = 0.62`, `PitchRad = 0.44`.\n   - Any unknown/empty viewpoint: safe finite fallback (`ViewMode = \"iso\"`, `IsOrtho = false`, `YawRad = 0.62`, `PitchRad = 0.36`, finite `Zoom > 0.5`).\n3. Envelope zoom adaptation: guard non-positive/NaN `widthM/depthM/heightM` (clamp to `>= 2.0`). Tall slender structures (`heightM > max(widthM, depthM) * 1.4`, like lighthouses) slightly pull back zoom (e.g., `0.78..0.95`) so the lantern/spire never clips; wide low structures zoom slightly tighter (`1.0..1.18`), always clamped within `[0.60..1.40]`.\n4. `BuildAblationSchedule`: returns 4 distinct labeled `CameraSpec` entries for perspective-ablation benchmarking:\n   - `\"matched\"` (the resolved matched viewpoint),\n   - `\"default_iso\"` (`ViewMode=\"iso\"`, `IsOrtho=false`, `YawRad=0.62`, `PitchRad=0.44`),\n   - `\"front_ortho\"` (`ViewMode=\"front\"`, `IsOrtho=true`, `YawRad=0.0`, `PitchRad=0.0`),\n   - `\"four_quad\"` (`ViewMode=\"4-quad\"`, `IsOrtho=true`, `YawRad=0.62`, `PitchRad=0.44`).\nOutput ONLY ONE complete C# file in a single ```csharp fence.",
+      "promptTokens": 1800,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 1.0
+    },
+    {
+      "cellId": "cell-rough-a",
+      "variantName": "fabshop-rough-a",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 8192,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "rough",
+        "min_context_tok": 16384
+      },
+      "prompt": "Write ONLY the complete C# file `src/ArchTwin.Vision/ViewpointAlignmentEngine.cs` (<= 175 non-blank lines, `namespace ArchTwin.Vision;`, pure .NET 10 BCL, 0 warnings with Nullable=enable) inside one ```csharp fenced block.\n\nEXACT PUBLIC API REQUIRED:\n```csharp\nnamespace ArchTwin.Vision;\n\npublic sealed record CameraSpec(string Label, string ViewMode, bool IsOrtho, double YawRad, double PitchRad, double Zoom);\n\npublic static class ViewpointAlignmentEngine\n{\n    public static CameraSpec ResolveCamera(string viewpoint, string pitchHint, double widthM, double depthM, double heightM);\n    public static IReadOnlyList<CameraSpec> BuildAblationSchedule(string viewpoint, string pitchHint, double widthM, double depthM, double heightM);\n}\n```\n\nBEHAVIORAL CONTRACT:\n1. ArchTwin WebGL2 coordinate system: right-handed Y-up (+X East, +Y Up, +Z South = Front facade). Default iso camera is yaw=0.62 rad, pitch=0.44 rad.\n2. Normalize `viewpoint` (trim, lower, null-safe) and `pitchHint` (`eye_level` vs `elevated` vs `low_angle`):\n   - `\"front_elevation\"` / `\"front\"`: `ViewMode = \"front\"`, `IsOrtho = true`, `YawRad = 0.0`, `PitchRad = 0.0`, `Zoom` in `[0.85..1.35]` adapted cleanly to envelope aspect ratio.\n   - `\"oblique_3q_left\"`: `ViewMode = \"iso\"`, `IsOrtho = false`, negative yaw in `[-0.85..-0.48]` (e.g. `-0.62`), `PitchRad` around `0.24` for `eye_level` or `>= 0.44` for `elevated`.\n   - `\"oblique_3q_right\"`: `ViewMode = \"iso\"`, `IsOrtho = false`, positive yaw in `[+0.48..+0.85]` (opposite sign to `oblique_3q_left`, e.g. `+0.62`), `PitchRad` around `0.24` for `eye_level` or `>= 0.46` for `elevated` (strictly `> eye_level + 0.12`).\n   - `\"side_elevation\"` / `\"side\"`: `ViewMode = \"iso\"` or `\"side\"`, `IsOrtho = true`, `YawRad = Math.PI / 2.0` (within 0.05), `PitchRad = 0.0`.\n   - `\"aerial_plan\"` / `\"plan\"` / `\"top\"`: `ViewMode = \"plan\"`, `IsOrtho = true`, `YawRad = 0.0`, `PitchRad = 1.50` (`>= 1.25`).\n   - `\"4_quad\"` / `\"4-quad\"` / `\"habs_sheet\"`: `ViewMode = \"4-quad\"`, `IsOrtho = true`, `YawRad = 0.62`, `PitchRad = 0.44`.\n   - Any unknown/empty viewpoint: safe finite fallback (`ViewMode = \"iso\"`, `IsOrtho = false`, `YawRad = 0.62`, `PitchRad = 0.36`, finite `Zoom > 0.5`).\n3. Envelope zoom adaptation: guard non-positive/NaN `widthM/depthM/heightM` (clamp to `>= 2.0`). Tall slender structures (`heightM > max(widthM, depthM) * 1.4`, like lighthouses) slightly pull back zoom (e.g., `0.78..0.95`) so the lantern/spire never clips; wide low structures zoom slightly tighter (`1.0..1.18`), always clamped within `[0.60..1.40]`.\n4. `BuildAblationSchedule`: returns 4 distinct labeled `CameraSpec` entries for perspective-ablation benchmarking:\n   - `\"matched\"` (the resolved matched viewpoint),\n   - `\"default_iso\"` (`ViewMode=\"iso\"`, `IsOrtho=false`, `YawRad=0.62`, `PitchRad=0.44`),\n   - `\"front_ortho\"` (`ViewMode=\"front\"`, `IsOrtho=true`, `YawRad=0.0`, `PitchRad=0.0`),\n   - `\"four_quad\"` (`ViewMode=\"4-quad\"`, `IsOrtho=true`, `YawRad=0.62`, `PitchRad=0.44`).\nOutput ONLY ONE complete C# file in a single ```csharp fence.",
+      "promptTokens": 1800,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 0.95
+    },
+    {
+      "cellId": "cell-rough-b",
+      "variantName": "fabshop-rough-b",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 8192,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "rough",
+        "min_context_tok": 16384
+      },
+      "prompt": "Write ONLY the complete C# file `src/ArchTwin.Vision/ViewpointAlignmentEngine.cs` (<= 175 non-blank lines, `namespace ArchTwin.Vision;`, pure .NET 10 BCL, 0 warnings with Nullable=enable) inside one ```csharp fenced block.\n\nEXACT PUBLIC API REQUIRED:\n```csharp\nnamespace ArchTwin.Vision;\n\npublic sealed record CameraSpec(string Label, string ViewMode, bool IsOrtho, double YawRad, double PitchRad, double Zoom);\n\npublic static class ViewpointAlignmentEngine\n{\n    public static CameraSpec ResolveCamera(string viewpoint, string pitchHint, double widthM, double depthM, double heightM);\n    public static IReadOnlyList<CameraSpec> BuildAblationSchedule(string viewpoint, string pitchHint, double widthM, double depthM, double heightM);\n}\n```\n\nBEHAVIORAL CONTRACT:\n1. ArchTwin WebGL2 coordinate system: right-handed Y-up (+X East, +Y Up, +Z South = Front facade). Default iso camera is yaw=0.62 rad, pitch=0.44 rad.\n2. Normalize `viewpoint` (trim, lower, null-safe) and `pitchHint` (`eye_level` vs `elevated` vs `low_angle`):\n   - `\"front_elevation\"` / `\"front\"`: `ViewMode = \"front\"`, `IsOrtho = true`, `YawRad = 0.0`, `PitchRad = 0.0`, `Zoom` in `[0.85..1.35]` adapted cleanly to envelope aspect ratio.\n   - `\"oblique_3q_left\"`: `ViewMode = \"iso\"`, `IsOrtho = false`, negative yaw in `[-0.85..-0.48]` (e.g. `-0.62`), `PitchRad` around `0.24` for `eye_level` or `>= 0.44` for `elevated`.\n   - `\"oblique_3q_right\"`: `ViewMode = \"iso\"`, `IsOrtho = false`, positive yaw in `[+0.48..+0.85]` (opposite sign to `oblique_3q_left`, e.g. `+0.62`), `PitchRad` around `0.24` for `eye_level` or `>= 0.46` for `elevated` (strictly `> eye_level + 0.12`).\n   - `\"side_elevation\"` / `\"side\"`: `ViewMode = \"iso\"` or `\"side\"`, `IsOrtho = true`, `YawRad = Math.PI / 2.0` (within 0.05), `PitchRad = 0.0`.\n   - `\"aerial_plan\"` / `\"plan\"` / `\"top\"`: `ViewMode = \"plan\"`, `IsOrtho = true`, `YawRad = 0.0`, `PitchRad = 1.50` (`>= 1.25`).\n   - `\"4_quad\"` / `\"4-quad\"` / `\"habs_sheet\"`: `ViewMode = \"4-quad\"`, `IsOrtho = true`, `YawRad = 0.62`, `PitchRad = 0.44`.\n   - Any unknown/empty viewpoint: safe finite fallback (`ViewMode = \"iso\"`, `IsOrtho = false`, `YawRad = 0.62`, `PitchRad = 0.36`, finite `Zoom > 0.5`).\n3. Envelope zoom adaptation: guard non-positive/NaN `widthM/depthM/heightM` (clamp to `>= 2.0`). Tall slender structures (`heightM > max(widthM, depthM) * 1.4`, like lighthouses) slightly pull back zoom (e.g., `0.78..0.95`) so the lantern/spire never clips; wide low structures zoom slightly tighter (`1.0..1.18`), always clamped within `[0.60..1.40]`.\n4. `BuildAblationSchedule`: returns 4 distinct labeled `CameraSpec` entries for perspective-ablation benchmarking:\n   - `\"matched\"` (the resolved matched viewpoint),\n   - `\"default_iso\"` (`ViewMode=\"iso\"`, `IsOrtho=false`, `YawRad=0.62`, `PitchRad=0.44`),\n   - `\"front_ortho\"` (`ViewMode=\"front\"`, `IsOrtho=true`, `YawRad=0.0`, `PitchRad=0.0`),\n   - `\"four_quad\"` (`ViewMode=\"4-quad\"`, `IsOrtho=true`, `YawRad=0.62`, `PitchRad=0.44`).\nOutput ONLY ONE complete C# file in a single ```csharp fence.",
+      "promptTokens": 1800,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 0.95
+    }
+  ]
+}

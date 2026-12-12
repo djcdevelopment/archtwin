@@ -1,0 +1,106 @@
+{
+  "runId": "archtwin-vl4-triage-v1",
+  "goal": "Evolve src/ArchTwin.Vision/CatalogDriftRanker.cs (<=165 LoC, pure .NET 10) passing all 5 drift-ranker oracle seeds.",
+  "topology": "recursive_evolve",
+  "repo": "/home/derek/work/archtwin-vision/.worktrees/vl4-triage",
+  "targetFiles": [
+    "src/ArchTwin.Vision/CatalogDriftRanker.cs"
+  ],
+  "projectId": "archtwin",
+  "commsConversation": "archtwin-live",
+  "builderModelFamily": "local",
+  "requiredConfiguration": "qwen4-hybrid",
+  "requirePeerReview": false,
+  "autoPeerReview": false,
+  "quorumTarget": 1,
+  "maxGenerations": 3,
+  "maxStagnantGenerations": 2,
+  "wallTimeoutSeconds": 420,
+  "acceptance": {
+    "consumer": "scoring_oracle",
+    "schemaCheckCommand": "/home/derek/.local/share/discengine-dotnet/dotnet /home/derek/work/archtwin-vision/src/ArchTwin.Vision.Oracle/bin/Release/net10.0/ArchTwin.Vision.Oracle.dll --suite drift-ranker --repo /home/derek/work/archtwin-vision --candidate {candidate}",
+    "evalOracleMetric": "oracle_score",
+    "minHoldoutSeeds": 5,
+    "minDeltaOverBaseline": 0.5
+  },
+  "defaultDriver": {
+    "driverVersion": "fabshop-baseline.v3",
+    "seat": "auto",
+    "overrideMaxOutputTokens": 8192,
+    "pinSeat": false
+  },
+  "matrixCells": [
+    {
+      "cellId": "cell-finish-a",
+      "variantName": "fabshop-finish-a",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 8192,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "finish",
+        "min_context_tok": 16384
+      },
+      "prompt": "Write ONLY the complete C# file `src/ArchTwin.Vision/CatalogDriftRanker.cs` (<= 165 non-blank lines, `namespace ArchTwin.Vision;`, pure .NET 10 BCL, 0 warnings with Nullable=enable) inside one ```csharp fenced block.\n\nEXACT PUBLIC API REQUIRED:\n```csharp\nnamespace ArchTwin.Vision;\n\npublic sealed record DriftSample(string ItemId, string Title, double DriftScore, bool AlreadyVlmVerified);\n\npublic sealed record SmedBatchPlan(bool ShouldShiftNow, int CandidateCount, double EstimatedTotalSeconds, double AmortizedSecPerImage, string Reason);\n\npublic static class CatalogDriftRanker\n{\n    public static double ComputeDrift(float[] embA, float[] embB);\n    public static IReadOnlyList<DriftSample> RankWorstUnverified(IEnumerable<DriftSample> samples, int topK);\n    public static Task<IReadOnlyList<TOut>> RunBoundedAsync<TIn, TOut>(\n        IReadOnlyList<TIn> items,\n        int maxConcurrency,\n        Func<TIn, CancellationToken, Task<TOut>> work,\n        CancellationToken ct = default);\n    public static SmedBatchPlan EvaluateSmedBatch(int candidateCount, double secPerImageAtC2 = 2.4, double smedRoundTripSec = 200.0);\n}\n```\n\nBEHAVIORAL CONTRACT:\n1. `ComputeDrift(float[] embA, float[] embB)`:\n   - Validate non-null (`ArgumentNullException.ThrowIfNull`) and equal non-zero lengths (throw `ArgumentException` if lengths differ or length == 0).\n   - Compute cosine similarity `dot / (normA * normB)`. If either norm <= 1e-12, return `1.0` (safe finite neutral drift).\n   - Return `Math.Round(Math.Clamp(1.0 - cosSim, 0.0, 2.0), 6)`.\n2. `RankWorstUnverified(IEnumerable<DriftSample> samples, int topK)`:\n   - Validate non-null; if `topK <= 0`, return empty list.\n   - Filter out items where `AlreadyVlmVerified == true`.\n   - Order deterministically by `DriftScore` DESCENDING, then `ItemId` ASCENDING (`StringComparer.OrdinalIgnoreCase`).\n   - Return `.Take(topK).ToList()`.\n3. `RunBoundedAsync<TIn, TOut>(items, maxConcurrency, work, ct)`:\n   - Validate non-null; clamp `maxConcurrency = Math.Max(1, maxConcurrency)`.\n   - Preserve exact input index order in the returned `IReadOnlyList<TOut>`!\n   - Enforce `SemaphoreSlim(maxConcurrency, maxConcurrency)` strictly so no more than `maxConcurrency` invocations of `work` execute concurrently (must actually run in parallel up to `maxConcurrency` when `items.Count >= maxConcurrency`).\n4. `EvaluateSmedBatch(int candidateCount, double secPerImageAtC2 = 2.4, double smedRoundTripSec = 200.0)`:\n   - Clamp `n = Math.Max(0, candidateCount)`.\n   - `estTotal = n == 0 ? 0.0 : smedRoundTripSec + n * secPerImageAtC2`.\n   - `amortized = n == 0 ? smedRoundTripSec : estTotal / n`.\n   - Recommend `ShouldShiftNow = n >= 10 || (n > 0 && amortized <= secPerImageAtC2 * 4.5)` (false for tiny 1..2 item batches where SMED overhead dominates; true for batches >= 10 where SMED amortizes cleanly).\n   - Provide a crisp human-readable `Reason` citing `n`, `estTotal`, and `amortized`.\nOutput ONLY ONE complete C# file in a single ```csharp fence.",
+      "promptTokens": 1800,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 1.0
+    },
+    {
+      "cellId": "cell-finish-b",
+      "variantName": "fabshop-finish-b",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 8192,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "finish",
+        "min_context_tok": 16384
+      },
+      "prompt": "Write ONLY the complete C# file `src/ArchTwin.Vision/CatalogDriftRanker.cs` (<= 165 non-blank lines, `namespace ArchTwin.Vision;`, pure .NET 10 BCL, 0 warnings with Nullable=enable) inside one ```csharp fenced block.\n\nEXACT PUBLIC API REQUIRED:\n```csharp\nnamespace ArchTwin.Vision;\n\npublic sealed record DriftSample(string ItemId, string Title, double DriftScore, bool AlreadyVlmVerified);\n\npublic sealed record SmedBatchPlan(bool ShouldShiftNow, int CandidateCount, double EstimatedTotalSeconds, double AmortizedSecPerImage, string Reason);\n\npublic static class CatalogDriftRanker\n{\n    public static double ComputeDrift(float[] embA, float[] embB);\n    public static IReadOnlyList<DriftSample> RankWorstUnverified(IEnumerable<DriftSample> samples, int topK);\n    public static Task<IReadOnlyList<TOut>> RunBoundedAsync<TIn, TOut>(\n        IReadOnlyList<TIn> items,\n        int maxConcurrency,\n        Func<TIn, CancellationToken, Task<TOut>> work,\n        CancellationToken ct = default);\n    public static SmedBatchPlan EvaluateSmedBatch(int candidateCount, double secPerImageAtC2 = 2.4, double smedRoundTripSec = 200.0);\n}\n```\n\nBEHAVIORAL CONTRACT:\n1. `ComputeDrift(float[] embA, float[] embB)`:\n   - Validate non-null (`ArgumentNullException.ThrowIfNull`) and equal non-zero lengths (throw `ArgumentException` if lengths differ or length == 0).\n   - Compute cosine similarity `dot / (normA * normB)`. If either norm <= 1e-12, return `1.0` (safe finite neutral drift).\n   - Return `Math.Round(Math.Clamp(1.0 - cosSim, 0.0, 2.0), 6)`.\n2. `RankWorstUnverified(IEnumerable<DriftSample> samples, int topK)`:\n   - Validate non-null; if `topK <= 0`, return empty list.\n   - Filter out items where `AlreadyVlmVerified == true`.\n   - Order deterministically by `DriftScore` DESCENDING, then `ItemId` ASCENDING (`StringComparer.OrdinalIgnoreCase`).\n   - Return `.Take(topK).ToList()`.\n3. `RunBoundedAsync<TIn, TOut>(items, maxConcurrency, work, ct)`:\n   - Validate non-null; clamp `maxConcurrency = Math.Max(1, maxConcurrency)`.\n   - Preserve exact input index order in the returned `IReadOnlyList<TOut>`!\n   - Enforce `SemaphoreSlim(maxConcurrency, maxConcurrency)` strictly so no more than `maxConcurrency` invocations of `work` execute concurrently (must actually run in parallel up to `maxConcurrency` when `items.Count >= maxConcurrency`).\n4. `EvaluateSmedBatch(int candidateCount, double secPerImageAtC2 = 2.4, double smedRoundTripSec = 200.0)`:\n   - Clamp `n = Math.Max(0, candidateCount)`.\n   - `estTotal = n == 0 ? 0.0 : smedRoundTripSec + n * secPerImageAtC2`.\n   - `amortized = n == 0 ? smedRoundTripSec : estTotal / n`.\n   - Recommend `ShouldShiftNow = n >= 10 || (n > 0 && amortized <= secPerImageAtC2 * 4.5)` (false for tiny 1..2 item batches where SMED overhead dominates; true for batches >= 10 where SMED amortizes cleanly).\n   - Provide a crisp human-readable `Reason` citing `n`, `estTotal`, and `amortized`.\nOutput ONLY ONE complete C# file in a single ```csharp fence.",
+      "promptTokens": 1800,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 1.0
+    },
+    {
+      "cellId": "cell-rough-a",
+      "variantName": "fabshop-rough-a",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 8192,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "rough",
+        "min_context_tok": 16384
+      },
+      "prompt": "Write ONLY the complete C# file `src/ArchTwin.Vision/CatalogDriftRanker.cs` (<= 165 non-blank lines, `namespace ArchTwin.Vision;`, pure .NET 10 BCL, 0 warnings with Nullable=enable) inside one ```csharp fenced block.\n\nEXACT PUBLIC API REQUIRED:\n```csharp\nnamespace ArchTwin.Vision;\n\npublic sealed record DriftSample(string ItemId, string Title, double DriftScore, bool AlreadyVlmVerified);\n\npublic sealed record SmedBatchPlan(bool ShouldShiftNow, int CandidateCount, double EstimatedTotalSeconds, double AmortizedSecPerImage, string Reason);\n\npublic static class CatalogDriftRanker\n{\n    public static double ComputeDrift(float[] embA, float[] embB);\n    public static IReadOnlyList<DriftSample> RankWorstUnverified(IEnumerable<DriftSample> samples, int topK);\n    public static Task<IReadOnlyList<TOut>> RunBoundedAsync<TIn, TOut>(\n        IReadOnlyList<TIn> items,\n        int maxConcurrency,\n        Func<TIn, CancellationToken, Task<TOut>> work,\n        CancellationToken ct = default);\n    public static SmedBatchPlan EvaluateSmedBatch(int candidateCount, double secPerImageAtC2 = 2.4, double smedRoundTripSec = 200.0);\n}\n```\n\nBEHAVIORAL CONTRACT:\n1. `ComputeDrift(float[] embA, float[] embB)`:\n   - Validate non-null (`ArgumentNullException.ThrowIfNull`) and equal non-zero lengths (throw `ArgumentException` if lengths differ or length == 0).\n   - Compute cosine similarity `dot / (normA * normB)`. If either norm <= 1e-12, return `1.0` (safe finite neutral drift).\n   - Return `Math.Round(Math.Clamp(1.0 - cosSim, 0.0, 2.0), 6)`.\n2. `RankWorstUnverified(IEnumerable<DriftSample> samples, int topK)`:\n   - Validate non-null; if `topK <= 0`, return empty list.\n   - Filter out items where `AlreadyVlmVerified == true`.\n   - Order deterministically by `DriftScore` DESCENDING, then `ItemId` ASCENDING (`StringComparer.OrdinalIgnoreCase`).\n   - Return `.Take(topK).ToList()`.\n3. `RunBoundedAsync<TIn, TOut>(items, maxConcurrency, work, ct)`:\n   - Validate non-null; clamp `maxConcurrency = Math.Max(1, maxConcurrency)`.\n   - Preserve exact input index order in the returned `IReadOnlyList<TOut>`!\n   - Enforce `SemaphoreSlim(maxConcurrency, maxConcurrency)` strictly so no more than `maxConcurrency` invocations of `work` execute concurrently (must actually run in parallel up to `maxConcurrency` when `items.Count >= maxConcurrency`).\n4. `EvaluateSmedBatch(int candidateCount, double secPerImageAtC2 = 2.4, double smedRoundTripSec = 200.0)`:\n   - Clamp `n = Math.Max(0, candidateCount)`.\n   - `estTotal = n == 0 ? 0.0 : smedRoundTripSec + n * secPerImageAtC2`.\n   - `amortized = n == 0 ? smedRoundTripSec : estTotal / n`.\n   - Recommend `ShouldShiftNow = n >= 10 || (n > 0 && amortized <= secPerImageAtC2 * 4.5)` (false for tiny 1..2 item batches where SMED overhead dominates; true for batches >= 10 where SMED amortizes cleanly).\n   - Provide a crisp human-readable `Reason` citing `n`, `estTotal`, and `amortized`.\nOutput ONLY ONE complete C# file in a single ```csharp fence.",
+      "promptTokens": 1800,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 0.95
+    },
+    {
+      "cellId": "cell-rough-b",
+      "variantName": "fabshop-rough-b",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 8192,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "rough",
+        "min_context_tok": 16384
+      },
+      "prompt": "Write ONLY the complete C# file `src/ArchTwin.Vision/CatalogDriftRanker.cs` (<= 165 non-blank lines, `namespace ArchTwin.Vision;`, pure .NET 10 BCL, 0 warnings with Nullable=enable) inside one ```csharp fenced block.\n\nEXACT PUBLIC API REQUIRED:\n```csharp\nnamespace ArchTwin.Vision;\n\npublic sealed record DriftSample(string ItemId, string Title, double DriftScore, bool AlreadyVlmVerified);\n\npublic sealed record SmedBatchPlan(bool ShouldShiftNow, int CandidateCount, double EstimatedTotalSeconds, double AmortizedSecPerImage, string Reason);\n\npublic static class CatalogDriftRanker\n{\n    public static double ComputeDrift(float[] embA, float[] embB);\n    public static IReadOnlyList<DriftSample> RankWorstUnverified(IEnumerable<DriftSample> samples, int topK);\n    public static Task<IReadOnlyList<TOut>> RunBoundedAsync<TIn, TOut>(\n        IReadOnlyList<TIn> items,\n        int maxConcurrency,\n        Func<TIn, CancellationToken, Task<TOut>> work,\n        CancellationToken ct = default);\n    public static SmedBatchPlan EvaluateSmedBatch(int candidateCount, double secPerImageAtC2 = 2.4, double smedRoundTripSec = 200.0);\n}\n```\n\nBEHAVIORAL CONTRACT:\n1. `ComputeDrift(float[] embA, float[] embB)`:\n   - Validate non-null (`ArgumentNullException.ThrowIfNull`) and equal non-zero lengths (throw `ArgumentException` if lengths differ or length == 0).\n   - Compute cosine similarity `dot / (normA * normB)`. If either norm <= 1e-12, return `1.0` (safe finite neutral drift).\n   - Return `Math.Round(Math.Clamp(1.0 - cosSim, 0.0, 2.0), 6)`.\n2. `RankWorstUnverified(IEnumerable<DriftSample> samples, int topK)`:\n   - Validate non-null; if `topK <= 0`, return empty list.\n   - Filter out items where `AlreadyVlmVerified == true`.\n   - Order deterministically by `DriftScore` DESCENDING, then `ItemId` ASCENDING (`StringComparer.OrdinalIgnoreCase`).\n   - Return `.Take(topK).ToList()`.\n3. `RunBoundedAsync<TIn, TOut>(items, maxConcurrency, work, ct)`:\n   - Validate non-null; clamp `maxConcurrency = Math.Max(1, maxConcurrency)`.\n   - Preserve exact input index order in the returned `IReadOnlyList<TOut>`!\n   - Enforce `SemaphoreSlim(maxConcurrency, maxConcurrency)` strictly so no more than `maxConcurrency` invocations of `work` execute concurrently (must actually run in parallel up to `maxConcurrency` when `items.Count >= maxConcurrency`).\n4. `EvaluateSmedBatch(int candidateCount, double secPerImageAtC2 = 2.4, double smedRoundTripSec = 200.0)`:\n   - Clamp `n = Math.Max(0, candidateCount)`.\n   - `estTotal = n == 0 ? 0.0 : smedRoundTripSec + n * secPerImageAtC2`.\n   - `amortized = n == 0 ? smedRoundTripSec : estTotal / n`.\n   - Recommend `ShouldShiftNow = n >= 10 || (n > 0 && amortized <= secPerImageAtC2 * 4.5)` (false for tiny 1..2 item batches where SMED overhead dominates; true for batches >= 10 where SMED amortizes cleanly).\n   - Provide a crisp human-readable `Reason` citing `n`, `estTotal`, and `amortized`.\nOutput ONLY ONE complete C# file in a single ```csharp fence.",
+      "promptTokens": 1800,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 0.95
+    }
+  ]
+}

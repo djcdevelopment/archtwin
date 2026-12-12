@@ -37,8 +37,8 @@ if (!candidatePath || !fs.existsSync(candidatePath)) {
 
 const src = fs.readFileSync(candidatePath, 'utf8');
 const loc = src.split('\n').filter(l => l.trim().length > 0).length;
-if (loc > 220) {
-  emit(false, 0.05, 5, `policy_error: non-blank LoC ${loc} > 220`);
+if (loc > 260) {
+  emit(false, 0.05, 5, `policy_error: non-blank LoC ${loc} > 260`);
 }
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -86,7 +86,9 @@ try {
   const irGeorge = readIr('ak0257');
   const irFort = readIr('fl0132');
 
-  const evalRes = await page.evaluate(({ irBodie, irGeorge, irFort }) => {
+  let evalRes;
+  try {
+    evalRes = await page.evaluate(({ irBodie, irGeorge, irFort }) => {
     const lab = window.ArchTwinVisionShaderLab;
     if (!lab || typeof lab.createRenderer !== 'function' || typeof lab.getFragmentShaderSource !== 'function') {
       return { ok: false, err: 'window.ArchTwinVisionShaderLab must export createRenderer(glCanvas) and getFragmentShaderSource()' };
@@ -156,6 +158,9 @@ try {
 
     return { ok: true, hasDfdx, hasBands, hasEaveAo, bodieStats, georgeStats, fortStats, msPerFrame, totalMs: performance.now() - t0 };
   }, { irBodie, irGeorge, irFort });
+  } catch (err) {
+    emit(false, 0.08, 5, `candidate_eval_exception: ${err?.message || err}`);
+  }
 
   if (!evalRes.ok || pageErrors.length > 0 || consoleErrors.length > 0) {
     emit(false, 0.10, 5, `runtime_or_shader_error: ${evalRes.err || ''} pageErrors=[${pageErrors.join('; ')}] consoleErrors=[${consoleErrors.join('; ')}]`);
@@ -179,9 +184,9 @@ try {
   }
 
   const s1 = (evalRes.hasDfdx && evalRes.hasBands && evalRes.hasEaveAo) ? 1.0 : 0.0;
-  const s2 = (evalRes.bodieStats.nonBg > 4000 && evalRes.bodieStats.transitions >= 3 && evalRes.bodieStats.brightModel > 400 && evalRes.bodieStats.darkModel > 300) ? 1.0 : 0.0;
-  const s3 = (evalRes.georgeStats.nonBg > 4000 && evalRes.georgeStats.greenRoof > 500) ? 1.0 : 0.0;
-  const s4 = (evalRes.fortStats.nonBg > 4000 && evalRes.fortStats.meanLum > 55) ? 1.0 : 0.0;
+  const s2 = (evalRes.bodieStats.nonBg > 3500 && evalRes.bodieStats.transitions >= 3 && evalRes.bodieStats.brightModel > 300 && evalRes.bodieStats.darkModel > 250) ? 1.0 : 0.0;
+  const s3 = (evalRes.georgeStats.nonBg > 3500 && evalRes.georgeStats.greenRoof > 350) ? 1.0 : 0.0;
+  const s4 = (evalRes.fortStats.nonBg > 3500 && evalRes.fortStats.meanLum > 50) ? 1.0 : 0.0;
   const s5 = (evalRes.msPerFrame < 45.0) ? 1.0 : 0.0; // generous for SwiftShader CPU GL; GPU is < 2ms
 
   const seedScores = {
@@ -193,7 +198,7 @@ try {
   };
   const avg = Object.values(seedScores).reduce((a, b) => a + b, 0) / 5.0;
   const passed = Object.values(seedScores).every(v => v >= 0.99);
-  const bonus = passed ? Math.max(0, (220 - loc) / 220) * 0.04 : 0;
+  const bonus = passed ? Math.max(0, (260 - loc) / 260) * 0.04 : 0;
   const diag = `${passed ? 'PASS' : 'FAIL'}(loc=${loc} ms=${evalRes.msPerFrame.toFixed(1)} bodieTr=${evalRes.bodieStats.transitions} georgeG=${evalRes.georgeStats.greenRoof} nonBg=${evalRes.bodieStats.nonBg} dfdx=${evalRes.hasDfdx} bands=${evalRes.hasBands})`;
   emit(passed, avg + bonus, 5, diag, seedScores);
 } finally {

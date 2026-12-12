@@ -1,0 +1,30 @@
+{
+  "schema": "ProjectOntology.v1",
+  "projectId": "archtwin",
+  "invariants": [
+    {
+      "id": "AT-I1",
+      "rule": "ArchTwin.Core must remain 100% game-agnostic: zero Valheim prefabs, zero Unity left-handed quaternions, zero cross-repo ProjectReferences."
+    },
+    {
+      "id": "AT-I2",
+      "rule": "Right-handed metric coordinates (+X East, +Y Up, +Z South) across ArchitecturalMassingIR, SolidMeshBuilder, glTF 2.0 (.glb), and WebGL2."
+    },
+    {
+      "id": "AT-I3",
+      "rule": "Every MassElement must be a closed, watertight, outward-wound (CCW) positive-volume solid (0 boundary edges, 0 non-manifold edges, 0 degenerate triangles)."
+    },
+    {
+      "id": "AT-I4",
+      "rule": "Pure .NET 10 BCL with TreatWarningsAsErrors=true and zero external NuGet packages in ArchTwin.Core (no Newtonsoft, no SharpGLTF, no Python)."
+    },
+    {
+      "id": "AT-I5",
+      "rule": "StlExporter defaults to 1:100 tabletop millimeter scale, Z-up (+X East, +Y North, +Z Up), stamping provenance & scale in the 80-byte binary STL header."
+    },
+    {
+      "id": "AT-I6",
+      "rule": "Zero hardcoded building IDs in compilers or exporters; every emitted element carries honest LoC provenance tags and passes ArchTwin.Oracle Roslyn 4.8.0."
+    }
+  ]
+}

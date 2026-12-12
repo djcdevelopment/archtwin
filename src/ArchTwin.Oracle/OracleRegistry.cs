@@ -1,0 +1,164 @@
+using System.Text.RegularExpressions;
+using ArchTwin.Oracle.Suites;
+
+namespace ArchTwin.Oracle;
+
+public delegate (double Score, bool Passed, Dictionary<string, double> SeedScores, string Details) DirectSuiteRunner(
+    Dictionary<string, string> paths,
+    string? candidateTargetName,
+    int candidateLoc);
+
+public sealed record SuiteDescriptor(
+    string Name,
+    string DefaultTargetFile,
+    string TargetProjectDir,
+    string RequiredNamespace,
+    bool ForbidValheimTokens,
+    string[] CoreFiles,
+    string[] AdapterFiles,
+    string SuiteFileName,
+    string SuiteTypeFullName,
+    DirectSuiteRunner DirectRunner,
+    int MaxLoc);
+
+public static class OracleRegistry
+{
+    public static readonly Regex ForbiddenBuildingIdsRegex = new(
+        @"\b(co0395|va0044|tx1037|ak0535|pa0119|tn0304|mt0702|tx1238|md2171|tn0305)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    public static readonly Regex ForbiddenThirdPartyRegex = new(
+        @"\b(Newtonsoft|SharpGLTF)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    public static readonly Regex ForbiddenValheimRegex = new(
+        @"(Valheim|PrefabLexicon|RewindPiece|wood_roof|stone_wall_2x1)",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    public static readonly IReadOnlyList<SuiteDescriptor> AllSuites =
+    [
+        new(
+            Name: "roof-builder",
+            DefaultTargetFile: "RoofMassingBuilder.cs",
+            TargetProjectDir: "ArchTwin.Core",
+            RequiredNamespace: "ArchTwin.Core",
+            ForbidValheimTokens: true,
+            CoreFiles: ["ArchitecturalMassingIR.cs", "SolidMeshBuilder.cs", "RoofMassingBuilder.cs"],
+            AdapterFiles: [],
+            SuiteFileName: "RoofMassingSuite.cs",
+            SuiteTypeFullName: "ArchTwin.Oracle.Suites.RoofMassingSuite",
+            DirectRunner: RoofMassingSuite.Run,
+            MaxLoc: 180),
+        new(
+            Name: "appendage-builder",
+            DefaultTargetFile: "AppendageMassingBuilder.cs",
+            TargetProjectDir: "ArchTwin.Core",
+            RequiredNamespace: "ArchTwin.Core",
+            ForbidValheimTokens: true,
+            CoreFiles: ["ArchitecturalMassingIR.cs", "SolidMeshBuilder.cs", "AppendageMassingBuilder.cs"],
+            AdapterFiles: [],
+            SuiteFileName: "AppendageMassingSuite.cs",
+            SuiteTypeFullName: "ArchTwin.Oracle.Suites.AppendageMassingSuite",
+            DirectRunner: AppendageMassingSuite.Run,
+            MaxLoc: 180),
+        new(
+            Name: "massing-compiler",
+            DefaultTargetFile: "MassingCompiler.cs",
+            TargetProjectDir: "ArchTwin.Core",
+            RequiredNamespace: "ArchTwin.Core",
+            ForbidValheimTokens: true,
+            CoreFiles:
+            [
+                "ArchitecturalMassingIR.cs",
+                "SolidMeshBuilder.cs",
+                "RoofMassingBuilder.cs",
+                "AppendageMassingBuilder.cs",
+                "MassingCompiler.cs",
+            ],
+            AdapterFiles: [],
+            SuiteFileName: "MassingCompilerSuite.cs",
+            SuiteTypeFullName: "ArchTwin.Oracle.Suites.MassingCompilerSuite",
+            DirectRunner: MassingCompilerSuite.Run,
+            MaxLoc: 220),
+        new(
+            Name: "gltf-exporter",
+            DefaultTargetFile: "GltfExporter.cs",
+            TargetProjectDir: "ArchTwin.Core",
+            RequiredNamespace: "ArchTwin.Core",
+            ForbidValheimTokens: true,
+            CoreFiles: ["ArchitecturalMassingIR.cs", "SolidMeshBuilder.cs", "GltfExporter.cs"],
+            AdapterFiles: [],
+            SuiteFileName: "GltfExporterSuite.cs",
+            SuiteTypeFullName: "ArchTwin.Oracle.Suites.GltfExporterSuite",
+            DirectRunner: GltfExporterSuite.Run,
+            MaxLoc: 210),
+        new(
+            Name: "stl-exporter",
+            DefaultTargetFile: "StlExporter.cs",
+            TargetProjectDir: "ArchTwin.Core",
+            RequiredNamespace: "ArchTwin.Core",
+            ForbidValheimTokens: true,
+            CoreFiles: ["ArchitecturalMassingIR.cs", "SolidMeshBuilder.cs", "StlExporter.cs"],
+            AdapterFiles: [],
+            SuiteFileName: "StlExporterSuite.cs",
+            SuiteTypeFullName: "ArchTwin.Oracle.Suites.StlExporterSuite",
+            DirectRunner: StlExporterSuite.Run,
+            MaxLoc: 160),
+        new(
+            Name: "obj-exporter",
+            DefaultTargetFile: "ObjExporter.cs",
+            TargetProjectDir: "ArchTwin.Core",
+            RequiredNamespace: "ArchTwin.Core",
+            ForbidValheimTokens: true,
+            CoreFiles: ["ArchitecturalMassingIR.cs", "SolidMeshBuilder.cs", "ObjExporter.cs"],
+            AdapterFiles: [],
+            SuiteFileName: "ObjExporterSuite.cs",
+            SuiteTypeFullName: "ArchTwin.Oracle.Suites.ObjExporterSuite",
+            DirectRunner: ObjExporterSuite.Run,
+            MaxLoc: 150),
+        new(
+            Name: "valheim-adapter",
+            DefaultTargetFile: "ValheimBlueprintAdapter.cs",
+            TargetProjectDir: "ArchTwin.Adapters.Valheim",
+            RequiredNamespace: "ArchTwin.Adapters.Valheim",
+            ForbidValheimTokens: false,
+            CoreFiles: ["ArchitecturalMassingIR.cs", "SolidMeshBuilder.cs"],
+            AdapterFiles: ["ValheimBlueprintAdapter.cs"],
+            SuiteFileName: "ValheimAdapterSuite.cs",
+            SuiteTypeFullName: "ArchTwin.Oracle.Suites.ValheimAdapterSuite",
+            DirectRunner: ValheimAdapterSuite.Run,
+            MaxLoc: 160),
+    ];
+
+    public static SuiteDescriptor? FindByName(string name)
+    {
+        string normalized = name.Trim().ToLowerInvariant();
+        return AllSuites.FirstOrDefault(s => s.Name == normalized);
+    }
+
+    public static SuiteDescriptor? InferSuiteForCandidate(string candidatePath, string candidateSource)
+    {
+        string fileName = Path.GetFileName(candidatePath);
+        foreach (var s in AllSuites)
+        {
+            if (string.Equals(s.DefaultTargetFile, fileName, StringComparison.OrdinalIgnoreCase))
+                return s;
+        }
+        foreach (var s in AllSuites)
+        {
+            string stem = Path.GetFileNameWithoutExtension(s.DefaultTargetFile);
+            if (Regex.IsMatch(candidateSource, $@"\bclass\s+{Regex.Escape(stem)}\b"))
+                return s;
+        }
+        return null;
+    }
+
+    public static int CountLines(string text)
+    {
+        if (text.Length == 0) return 0;
+        int count = 0;
+        using var reader = new StringReader(text);
+        while (reader.ReadLine() is not null) count++;
+        return count;
+    }
+}

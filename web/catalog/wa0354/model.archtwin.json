@@ -1,0 +1,2290 @@
+{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "wa0354",
+  "title": "Nisqually Suspension Bridge",
+  "subtitle": "HABS WA0354 \u00B7 Washington (3 sheets)",
+  "provenance": {
+    "archive": "LoC HABS",
+    "surveyId": "HABS WA0354",
+    "buildingId": "wa0354",
+    "sourceUrl": "https://www.loc.gov/item/wa0354/",
+    "license": "Public Domain (Library of Congress HABS/HAER/HALS)",
+    "sheetCitation": "LoC HABS WA0354 \u00B7 3 Measured Drawing Sheets",
+    "reconciliationMaxDeltaMm": 0,
+    "reconciliationGateMm": 25,
+    "solverStatus": "PARAMETRIC_ESTIMATE",
+    "compilationMethod": "parametric-world-kit",
+    "evidenceTags": [
+      "suspension_bridge",
+      "World Props",
+      "Washington",
+      "sheets:3"
+    ],
+    "compiledAtUtc": "2026-12-12T11:16:25Z",
+    "irSha256": "c69422cfc6dd6f093ee31c761bde920455d420806261e7043625592a7fde6b36"
+  },
+  "envelope": {
+    "widthM": 34.64,
+    "depthM": 8.42,
+    "eaveHeightM": 7.17,
+    "ridgeHeightM": 14.84,
+    "roofPitchDeg": 61.24,
+    "roofForm": "hip",
+    "stories": 2
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 2,
+      "label": "Level 2",
+      "elevationM": 3.685
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 7.17
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 14.84
+    }
+  ],
+  "elements": [
+    {
+      "id": "wa0354_sb_anch_w",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        -0.4,
+        1.5,
+        4.21
+      ],
+      "size": [
+        3.2,
+        3,
+        8.42
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_anch_e",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        35.04,
+        1.5,
+        4.21
+      ],
+      "size": [
+        3.200000000000003,
+        3,
+        8.42
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_deck",
+      "role": "floor_slab",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        17.32,
+        2.1,
+        4.21
+      ],
+      "size": [
+        36.239999999999995,
+        0.5,
+        8.42
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_gr_n",
+      "role": "balustrade",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        17.32,
+        2.825,
+        0.06
+      ],
+      "size": [
+        36.239999999999995,
+        0.9500000000000002,
+        0.12
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_gr_s",
+      "role": "balustrade",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        17.32,
+        2.825,
+        8.36
+      ],
+      "size": [
+        36.239999999999995,
+        0.9500000000000002,
+        0.11999999999999922
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_t0_ln",
+      "role": "tower",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        7.6208,
+        7.42,
+        0.275
+      ],
+      "size": [
+        0.9000000000000004,
+        14.84,
+        0.95
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_t0_ls",
+      "role": "tower",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        7.6208,
+        7.42,
+        8.145
+      ],
+      "size": [
+        0.9000000000000004,
+        14.84,
+        0.9499999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_t0_cbt",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        7.6208,
+        14.04,
+        4.21
+      ],
+      "size": [
+        0.9000000000000004,
+        0.7999999999999989,
+        8.819999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_t0_cbm",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        7.6208,
+        8.9978,
+        4.21
+      ],
+      "size": [
+        0.9000000000000004,
+        0.4499999999999993,
+        8.819999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_t1_ln",
+      "role": "tower",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        27.0192,
+        7.42,
+        0.275
+      ],
+      "size": [
+        0.8999999999999986,
+        14.84,
+        0.95
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_t1_ls",
+      "role": "tower",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        27.0192,
+        7.42,
+        8.145
+      ],
+      "size": [
+        0.8999999999999986,
+        14.84,
+        0.9499999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_t1_cbt",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        27.0192,
+        14.04,
+        4.21
+      ],
+      "size": [
+        0.8999999999999986,
+        0.7999999999999989,
+        8.819999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_t1_cbm",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        27.0192,
+        8.9978,
+        4.21
+      ],
+      "size": [
+        0.8999999999999986,
+        0.4499999999999993,
+        8.819999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          0,
+          2.88
+        ],
+        [
+          2.8866666666666667,
+          5.921628751414425
+        ],
+        [
+          2.8866666666666667,
+          6.161628751414425
+        ],
+        [
+          0,
+          3.12
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          2.8866666666666667,
+          5.921628751414425
+        ],
+        [
+          5.773333333333333,
+          10.90690639825123
+        ],
+        [
+          5.773333333333333,
+          11.146906398251229
+        ],
+        [
+          2.8866666666666667,
+          6.161628751414425
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          5.773333333333333,
+          10.90690639825123
+        ],
+        [
+          8.66,
+          12.379617346938776
+        ],
+        [
+          8.66,
+          12.619617346938774
+        ],
+        [
+          5.773333333333333,
+          11.146906398251229
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          8.66,
+          12.379617346938776
+        ],
+        [
+          11.546666666666667,
+          7.268718820861678
+        ],
+        [
+          11.546666666666667,
+          7.508718820861678
+        ],
+        [
+          8.66,
+          12.619617346938774
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_4",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          11.546666666666667,
+          7.268718820861678
+        ],
+        [
+          14.433333333333332,
+          4.20217970521542
+        ],
+        [
+          14.433333333333332,
+          4.442179705215421
+        ],
+        [
+          11.546666666666667,
+          7.508718820861678
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_5",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          14.433333333333332,
+          4.20217970521542
+        ],
+        [
+          17.32,
+          3.18
+        ],
+        [
+          17.32,
+          3.4200000000000004
+        ],
+        [
+          14.433333333333332,
+          4.442179705215421
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_6",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          17.32,
+          3.18
+        ],
+        [
+          20.206666666666667,
+          4.2021797052154195
+        ],
+        [
+          20.206666666666667,
+          4.44217970521542
+        ],
+        [
+          17.32,
+          3.4200000000000004
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_7",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          20.206666666666667,
+          4.2021797052154195
+        ],
+        [
+          23.093333333333334,
+          7.268718820861678
+        ],
+        [
+          23.093333333333334,
+          7.508718820861678
+        ],
+        [
+          20.206666666666667,
+          4.44217970521542
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_8",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          23.093333333333334,
+          7.268718820861678
+        ],
+        [
+          25.98,
+          12.379617346938776
+        ],
+        [
+          25.98,
+          12.619617346938774
+        ],
+        [
+          23.093333333333334,
+          7.508718820861678
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_9",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          25.98,
+          12.379617346938776
+        ],
+        [
+          28.866666666666664,
+          10.906906398251238
+        ],
+        [
+          28.866666666666664,
+          11.146906398251236
+        ],
+        [
+          25.98,
+          12.619617346938774
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_10",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          28.866666666666664,
+          10.906906398251238
+        ],
+        [
+          31.753333333333334,
+          5.921628751414425
+        ],
+        [
+          31.753333333333334,
+          6.161628751414425
+        ],
+        [
+          28.866666666666664,
+          11.146906398251236
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_0_11",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.16000000000000003,
+      "extrudeMax": 0.4,
+      "profile2D": [
+        [
+          31.753333333333334,
+          5.921628751414425
+        ],
+        [
+          34.64,
+          2.88
+        ],
+        [
+          34.64,
+          3.12
+        ],
+        [
+          31.753333333333334,
+          6.161628751414425
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_0",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        1.5745454545454545,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 2.0018717289166346,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_1",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        4.723636363636364,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 6.76091164097445,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_2",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        7.872727272727272,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 11.948304941811438,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_3",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        11.021818181818183,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 5.865913307471746,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_4",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        14.17090909090909,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 2.216478326867938,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_5",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        17.32,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 1,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_6",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        20.46909090909091,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 2.216478326867936,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_7",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        23.61818181818182,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 5.865913307471753,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_8",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        26.767272727272726,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 11.94830494181143,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_9",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        29.916363636363634,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 6.760911640974453,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_0_10",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        33.06545454545455,
+        2.3000000000000003,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 2.00187172891663,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          0,
+          2.88
+        ],
+        [
+          2.8866666666666667,
+          5.921628751414425
+        ],
+        [
+          2.8866666666666667,
+          6.161628751414425
+        ],
+        [
+          0,
+          3.12
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          2.8866666666666667,
+          5.921628751414425
+        ],
+        [
+          5.773333333333333,
+          10.90690639825123
+        ],
+        [
+          5.773333333333333,
+          11.146906398251229
+        ],
+        [
+          2.8866666666666667,
+          6.161628751414425
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          5.773333333333333,
+          10.90690639825123
+        ],
+        [
+          8.66,
+          12.379617346938776
+        ],
+        [
+          8.66,
+          12.619617346938774
+        ],
+        [
+          5.773333333333333,
+          11.146906398251229
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          8.66,
+          12.379617346938776
+        ],
+        [
+          11.546666666666667,
+          7.268718820861678
+        ],
+        [
+          11.546666666666667,
+          7.508718820861678
+        ],
+        [
+          8.66,
+          12.619617346938774
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_4",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          11.546666666666667,
+          7.268718820861678
+        ],
+        [
+          14.433333333333332,
+          4.20217970521542
+        ],
+        [
+          14.433333333333332,
+          4.442179705215421
+        ],
+        [
+          11.546666666666667,
+          7.508718820861678
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_5",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          14.433333333333332,
+          4.20217970521542
+        ],
+        [
+          17.32,
+          3.18
+        ],
+        [
+          17.32,
+          3.4200000000000004
+        ],
+        [
+          14.433333333333332,
+          4.442179705215421
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_6",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          17.32,
+          3.18
+        ],
+        [
+          20.206666666666667,
+          4.2021797052154195
+        ],
+        [
+          20.206666666666667,
+          4.44217970521542
+        ],
+        [
+          17.32,
+          3.4200000000000004
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_7",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          20.206666666666667,
+          4.2021797052154195
+        ],
+        [
+          23.093333333333334,
+          7.268718820861678
+        ],
+        [
+          23.093333333333334,
+          7.508718820861678
+        ],
+        [
+          20.206666666666667,
+          4.44217970521542
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_8",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          23.093333333333334,
+          7.268718820861678
+        ],
+        [
+          25.98,
+          12.379617346938776
+        ],
+        [
+          25.98,
+          12.619617346938774
+        ],
+        [
+          23.093333333333334,
+          7.508718820861678
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_9",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          25.98,
+          12.379617346938776
+        ],
+        [
+          28.866666666666664,
+          10.906906398251238
+        ],
+        [
+          28.866666666666664,
+          11.146906398251236
+        ],
+        [
+          25.98,
+          12.619617346938774
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_10",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          28.866666666666664,
+          10.906906398251238
+        ],
+        [
+          31.753333333333334,
+          5.921628751414425
+        ],
+        [
+          31.753333333333334,
+          6.161628751414425
+        ],
+        [
+          28.866666666666664,
+          11.146906398251236
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_cab_1_11",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.020000000000001,
+      "extrudeMax": 8.26,
+      "profile2D": [
+        [
+          31.753333333333334,
+          5.921628751414425
+        ],
+        [
+          34.64,
+          2.88
+        ],
+        [
+          34.64,
+          3.12
+        ],
+        [
+          31.753333333333334,
+          6.161628751414425
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_0",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        1.5745454545454545,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 2.0018717289166346,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_1",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        4.723636363636364,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 6.76091164097445,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_2",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        7.872727272727272,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 11.948304941811438,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_3",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        11.021818181818183,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 5.865913307471746,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_4",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        14.17090909090909,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 2.216478326867938,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_5",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        17.32,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 1,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_6",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        20.46909090909091,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 2.216478326867936,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_7",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        23.61818181818182,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 5.865913307471753,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_8",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        26.767272727272726,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 11.94830494181143,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_9",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        29.916363636363634,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 6.760911640974453,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "wa0354_sb_sus_1_10",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        33.06545454545455,
+        2.3000000000000003,
+        8.14
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.06,
+      "radiusTop": 0.06,
+      "height": 2.00187172891663,
+      "sides": 8,
+      "rings": 0
+    }
+  ]
+}

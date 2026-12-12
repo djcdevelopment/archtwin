@@ -1,0 +1,1886 @@
+{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "or0334",
+  "title": "Hat Point Fire Lookout Tower",
+  "subtitle": "HABS OR0334 \u00B7 Oregon (2 sheets)",
+  "provenance": {
+    "archive": "LoC HABS",
+    "surveyId": "HABS OR0334",
+    "buildingId": "or0334",
+    "sourceUrl": "https://www.loc.gov/item/or0334/",
+    "license": "Public Domain (Library of Congress HABS/HAER/HALS)",
+    "sheetCitation": "LoC HABS OR0334 \u00B7 2 Measured Drawing Sheets",
+    "reconciliationMaxDeltaMm": 0,
+    "reconciliationGateMm": 25,
+    "solverStatus": "PARAMETRIC_ESTIMATE",
+    "compilationMethod": "parametric-world-kit",
+    "evidenceTags": [
+      "fire_lookout",
+      "World Props",
+      "Oregon",
+      "sheets:2"
+    ],
+    "compiledAtUtc": "2026-12-12T11:16:25Z",
+    "irSha256": "c553489bed201ccd55fea463f7239251a11363f54a8129e8c228c36b00a08e44"
+  },
+  "envelope": {
+    "widthM": 7.1,
+    "depthM": 7.1,
+    "eaveHeightM": 17.45,
+    "ridgeHeightM": 20.45,
+    "roofPitchDeg": 40.2,
+    "roofForm": "hip",
+    "stories": 2
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 2,
+      "label": "Level 2",
+      "elevationM": 8.825
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 17.45
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 20.45
+    }
+  ],
+  "elements": [
+    {
+      "id": "or0334_fl_f0",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        0.5680000000000001,
+        0.24,
+        0.5680000000000001
+      ],
+      "size": [
+        0.8399999999999999,
+        0.48,
+        0.8399999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_f1",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.532,
+        0.24,
+        0.5680000000000001
+      ],
+      "size": [
+        0.8399999999999999,
+        0.48,
+        0.8399999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_f2",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        0.5680000000000001,
+        0.24,
+        6.532
+      ],
+      "size": [
+        0.8399999999999999,
+        0.48,
+        0.8399999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_f3",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.532,
+        0.24,
+        6.532
+      ],
+      "size": [
+        0.8399999999999999,
+        0.48,
+        0.8399999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_0_0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        0.7344999999999997,
+        2.575,
+        0.7344999999999997
+      ],
+      "size": [
+        0.21999999999999997,
+        4.25,
+        0.21999999999999997
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_0_1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.3655,
+        2.575,
+        0.7344999999999997
+      ],
+      "size": [
+        0.22000000000000064,
+        4.25,
+        0.21999999999999997
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_0_2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        0.7344999999999997,
+        2.575,
+        6.3655
+      ],
+      "size": [
+        0.21999999999999997,
+        4.25,
+        0.22000000000000064
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_0_3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.3655,
+        2.575,
+        6.3655
+      ],
+      "size": [
+        0.22000000000000064,
+        4.25,
+        0.22000000000000064
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_hn0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        4.62,
+        0.9009999999999998
+      ],
+      "size": [
+        5.298,
+        0.16000000000000014,
+        0.15999999999999992
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_hs0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        4.62,
+        6.199
+      ],
+      "size": [
+        5.298,
+        0.16000000000000014,
+        0.16000000000000014
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_dn0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0.6744999999999997,
+      "extrudeMax": 0.7944999999999998,
+      "profile2D": [
+        [
+          0.5680000000000001,
+          0.45
+        ],
+        [
+          0.7080000000000001,
+          0.45
+        ],
+        [
+          6.199,
+          4.7
+        ],
+        [
+          6.059,
+          4.7
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_ds0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 6.3055,
+      "extrudeMax": 6.4254999999999995,
+      "profile2D": [
+        [
+          6.392,
+          0.45
+        ],
+        [
+          6.532,
+          0.45
+        ],
+        [
+          1.041,
+          4.7
+        ],
+        [
+          0.9009999999999998,
+          4.7
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_st0",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 3.13,
+      "extrudeMax": 3.9699999999999998,
+      "profile2D": [
+        [
+          2.6999999999999997,
+          0.45
+        ],
+        [
+          3,
+          0.45
+        ],
+        [
+          4.3999999999999995,
+          4.7
+        ],
+        [
+          4.1,
+          4.7
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_1_0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        1.0675,
+        6.824999999999999,
+        1.0675
+      ],
+      "size": [
+        0.22000000000000008,
+        4.249999999999999,
+        0.22000000000000008
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_1_1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.0325,
+        6.824999999999999,
+        1.0675
+      ],
+      "size": [
+        0.22000000000000064,
+        4.249999999999999,
+        0.22000000000000008
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_1_2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        1.0675,
+        6.824999999999999,
+        6.0325
+      ],
+      "size": [
+        0.22000000000000008,
+        4.249999999999999,
+        0.22000000000000064
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_1_3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.0325,
+        6.824999999999999,
+        6.0325
+      ],
+      "size": [
+        0.22000000000000064,
+        4.249999999999999,
+        0.22000000000000064
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_hn1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        8.87,
+        1.234
+      ],
+      "size": [
+        4.632,
+        0.16000000000000014,
+        0.16000000000000014
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_hs1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        8.87,
+        5.866
+      ],
+      "size": [
+        4.632,
+        0.16000000000000014,
+        0.16000000000000014
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_dn1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 1.0074999999999998,
+      "extrudeMax": 1.1275,
+      "profile2D": [
+        [
+          0.9009999999999998,
+          4.7
+        ],
+        [
+          1.041,
+          4.7
+        ],
+        [
+          5.866,
+          8.95
+        ],
+        [
+          5.726,
+          8.95
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_ds1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 5.9725,
+      "extrudeMax": 6.092499999999999,
+      "profile2D": [
+        [
+          6.059,
+          4.7
+        ],
+        [
+          6.199,
+          4.7
+        ],
+        [
+          1.374,
+          8.95
+        ],
+        [
+          1.234,
+          8.95
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_st1",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 3.13,
+      "extrudeMax": 3.9699999999999998,
+      "profile2D": [
+        [
+          4.1,
+          4.7
+        ],
+        [
+          4.3999999999999995,
+          4.7
+        ],
+        [
+          3,
+          8.95
+        ],
+        [
+          2.6999999999999997,
+          8.95
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_2_0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        1.4005,
+        11.075,
+        1.4005
+      ],
+      "size": [
+        0.2200000000000002,
+        4.25,
+        0.2200000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_2_1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.6995,
+        11.075,
+        1.4005
+      ],
+      "size": [
+        0.22000000000000064,
+        4.25,
+        0.2200000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_2_2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        1.4005,
+        11.075,
+        5.6995
+      ],
+      "size": [
+        0.2200000000000002,
+        4.25,
+        0.22000000000000064
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_2_3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.6995,
+        11.075,
+        5.6995
+      ],
+      "size": [
+        0.22000000000000064,
+        4.25,
+        0.22000000000000064
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_hn2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        13.12,
+        1.567
+      ],
+      "size": [
+        3.9659999999999993,
+        0.16000000000000014,
+        0.16000000000000014
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_hs2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        13.12,
+        5.5329999999999995
+      ],
+      "size": [
+        3.9659999999999993,
+        0.16000000000000014,
+        0.16000000000000014
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_dn2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 1.3405,
+      "extrudeMax": 1.4605000000000001,
+      "profile2D": [
+        [
+          1.234,
+          8.95
+        ],
+        [
+          1.374,
+          8.95
+        ],
+        [
+          5.5329999999999995,
+          13.2
+        ],
+        [
+          5.393,
+          13.2
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_ds2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 5.6395,
+      "extrudeMax": 5.759499999999999,
+      "profile2D": [
+        [
+          5.726,
+          8.95
+        ],
+        [
+          5.866,
+          8.95
+        ],
+        [
+          1.7069999999999999,
+          13.2
+        ],
+        [
+          1.567,
+          13.2
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_st2",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 3.13,
+      "extrudeMax": 3.9699999999999998,
+      "profile2D": [
+        [
+          2.6999999999999997,
+          8.95
+        ],
+        [
+          3,
+          8.95
+        ],
+        [
+          4.3999999999999995,
+          13.2
+        ],
+        [
+          4.1,
+          13.2
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_3_0",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        1.7334999999999998,
+        15.325,
+        1.7334999999999998
+      ],
+      "size": [
+        0.2200000000000002,
+        4.25,
+        0.2200000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_3_1",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.3665,
+        15.325,
+        1.7334999999999998
+      ],
+      "size": [
+        0.22000000000000064,
+        4.25,
+        0.2200000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_3_2",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        1.7334999999999998,
+        15.325,
+        5.3665
+      ],
+      "size": [
+        0.2200000000000002,
+        4.25,
+        0.22000000000000064
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_leg_3_3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.3665,
+        15.325,
+        5.3665
+      ],
+      "size": [
+        0.22000000000000064,
+        4.25,
+        0.22000000000000064
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_hn3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        17.369999999999997,
+        1.9
+      ],
+      "size": [
+        3.2999999999999994,
+        0.16000000000000014,
+        0.16000000000000014
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_hs3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        17.369999999999997,
+        5.199999999999999
+      ],
+      "size": [
+        3.2999999999999994,
+        0.16000000000000014,
+        0.16000000000000014
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_dn3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 1.6734999999999998,
+      "extrudeMax": 1.7934999999999999,
+      "profile2D": [
+        [
+          1.567,
+          13.2
+        ],
+        [
+          1.7069999999999999,
+          13.2
+        ],
+        [
+          5.199999999999999,
+          17.45
+        ],
+        [
+          5.06,
+          17.45
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_ds3",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 5.306500000000001,
+      "extrudeMax": 5.4265,
+      "profile2D": [
+        [
+          5.393,
+          13.2
+        ],
+        [
+          5.5329999999999995,
+          13.2
+        ],
+        [
+          2.04,
+          17.45
+        ],
+        [
+          1.9,
+          17.45
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_st3",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 3.13,
+      "extrudeMax": 3.9699999999999998,
+      "profile2D": [
+        [
+          4.1,
+          13.2
+        ],
+        [
+          4.3999999999999995,
+          13.2
+        ],
+        [
+          3,
+          17.45
+        ],
+        [
+          2.6999999999999997,
+          17.45
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_cat",
+      "role": "porch_deck",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        17.57,
+        3.55
+      ],
+      "size": [
+        5.139999999999999,
+        0.23999999999999844,
+        5.139999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_rn",
+      "role": "balustrade",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        18.439999999999998,
+        1.04
+      ],
+      "size": [
+        5.139999999999999,
+        0.13999999999999702,
+        0.1200000000000001
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_rs",
+      "role": "balustrade",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        18.439999999999998,
+        6.059999999999999
+      ],
+      "size": [
+        5.139999999999999,
+        0.13999999999999702,
+        0.1200000000000001
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_rw",
+      "role": "balustrade",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        1.04,
+        18.439999999999998,
+        3.55
+      ],
+      "size": [
+        0.1200000000000001,
+        0.13999999999999702,
+        5.139999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_re",
+      "role": "balustrade",
+      "material": "wrought_iron",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.059999999999999,
+        18.439999999999998,
+        3.55
+      ],
+      "size": [
+        0.1200000000000001,
+        0.13999999999999702,
+        5.139999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_cw",
+      "role": "wall_exterior",
+      "material": "painted_clapboard",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        18.095,
+        3.55
+      ],
+      "size": [
+        3.1999999999999993,
+        0.8100000000000023,
+        3.1999999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_gl",
+      "role": "lantern",
+      "material": "glass",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.55,
+        19.275,
+        3.55
+      ],
+      "size": [
+        3.08,
+        1.5500000000000007,
+        3.08
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "or0334_fl_rf",
+      "role": "roof_slope",
+      "material": "metal",
+      "storyIndex": 99,
+      "primitiveKind": "frustum",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 1.4,
+      "baseMaxX": 5.699999999999999,
+      "baseMinZ": 1.4,
+      "baseMaxZ": 5.699999999999999,
+      "baseY": 20.05,
+      "topMinX": 3.3699999999999997,
+      "topMaxX": 3.73,
+      "topMinZ": 3.3699999999999997,
+      "topMaxZ": 3.73,
+      "topY": 21.4,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    }
+  ]
+}

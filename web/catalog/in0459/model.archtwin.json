@@ -1,0 +1,918 @@
+{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "in0459",
+  "title": "Duck Creek Aqueduct",
+  "subtitle": "HABS IN0459 \u00B7 Indiana (10 sheets)",
+  "provenance": {
+    "archive": "LoC HABS",
+    "surveyId": "HABS IN0459",
+    "buildingId": "in0459",
+    "sourceUrl": "https://www.loc.gov/item/in0459/",
+    "license": "Public Domain (Library of Congress HABS/HAER/HALS)",
+    "sheetCitation": "LoC HABS IN0459 \u00B7 10 Measured Drawing Sheets",
+    "reconciliationMaxDeltaMm": 0,
+    "reconciliationGateMm": 25,
+    "solverStatus": "PARAMETRIC_ESTIMATE",
+    "compilationMethod": "parametric-world-kit",
+    "evidenceTags": [
+      "stone_arch_viaduct",
+      "World Props",
+      "Indiana",
+      "sheets:10"
+    ],
+    "compiledAtUtc": "2026-12-12T11:16:25Z",
+    "irSha256": "88db6739255937d48a3f4b4c195bc59a1094e4cc9960cf7fd12811c80989d153"
+  },
+  "envelope": {
+    "widthM": 27.23,
+    "depthM": 9.42,
+    "eaveHeightM": 6.84,
+    "ridgeHeightM": 7.84,
+    "roofPitchDeg": 11.99,
+    "roofForm": "hip",
+    "stories": 2
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 2,
+      "label": "Level 2",
+      "elevationM": 3.52
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 6.84
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 7.84
+    }
+  ],
+  "elements": [
+    {
+      "id": "in0459_va_p0",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        0.5672916666666666,
+        3.3449999999999998,
+        4.71
+      ],
+      "size": [
+        1.1345833333333333,
+        6.6899999999999995,
+        9.92
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p0_n",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        0.5672916666666666,
+        0,
+        -0.25
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p0_s",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        0.5672916666666666,
+        0,
+        9.67
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p1",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        7.091145833333334,
+        3.3449999999999998,
+        4.71
+      ],
+      "size": [
+        1.1345833333333335,
+        6.6899999999999995,
+        9.92
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p1_n",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        7.091145833333334,
+        0,
+        -0.25
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p1_s",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        7.091145833333334,
+        0,
+        9.67
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p2",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        13.615000000000002,
+        3.3449999999999998,
+        4.71
+      ],
+      "size": [
+        1.1345833333333335,
+        6.6899999999999995,
+        9.92
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p2_n",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        13.615,
+        0,
+        -0.25
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p2_s",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        13.615,
+        0,
+        9.67
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p3",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        20.13885416666667,
+        3.3449999999999998,
+        4.71
+      ],
+      "size": [
+        1.1345833333333317,
+        6.6899999999999995,
+        9.92
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p3_n",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        20.13885416666667,
+        0,
+        -0.25
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p3_s",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        20.13885416666667,
+        0,
+        9.67
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p4",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        26.662708333333335,
+        3.3449999999999998,
+        4.71
+      ],
+      "size": [
+        1.1345833333333317,
+        6.6899999999999995,
+        9.92
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p4_n",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        26.662708333333335,
+        0,
+        -0.25
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_p4_s",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        26.662708333333335,
+        0,
+        9.67
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0.5899833333333333,
+      "radiusTop": 0.476525,
+      "height": 3.762,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_a0",
+      "role": "arch",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0,
+      "extrudeMax": 9.42,
+      "profile2D": [
+        [
+          6.573854166666667,
+          6.84
+        ],
+        [
+          1.0845833333333332,
+          6.84
+        ],
+        [
+          1.0845833333333332,
+          2.8728
+        ],
+        [
+          1.3041541666666658,
+          2.8728
+        ],
+        [
+          2.0437284601910157,
+          4.580660277208594
+        ],
+        [
+          3.82921875,
+          5.288079166666667
+        ],
+        [
+          5.614709039808985,
+          4.580660277208594
+        ],
+        [
+          6.354283333333334,
+          2.8728000000000002
+        ],
+        [
+          6.573854166666667,
+          2.8728
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_a1",
+      "role": "arch",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0,
+      "extrudeMax": 9.42,
+      "profile2D": [
+        [
+          13.097708333333335,
+          6.84
+        ],
+        [
+          7.608437500000001,
+          6.84
+        ],
+        [
+          7.608437500000001,
+          2.8728
+        ],
+        [
+          7.828008333333335,
+          2.8728
+        ],
+        [
+          8.567582626857684,
+          4.580660277208594
+        ],
+        [
+          10.353072916666669,
+          5.288079166666667
+        ],
+        [
+          12.138563206475654,
+          4.580660277208594
+        ],
+        [
+          12.878137500000003,
+          2.8728000000000002
+        ],
+        [
+          13.097708333333335,
+          2.8728
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_a2",
+      "role": "arch",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0,
+      "extrudeMax": 9.42,
+      "profile2D": [
+        [
+          19.621562500000003,
+          6.84
+        ],
+        [
+          14.132291666666667,
+          6.84
+        ],
+        [
+          14.132291666666667,
+          2.8728
+        ],
+        [
+          14.351862500000001,
+          2.8728
+        ],
+        [
+          15.09143679352435,
+          4.580660277208594
+        ],
+        [
+          16.876927083333335,
+          5.288079166666668
+        ],
+        [
+          18.66241737314232,
+          4.580660277208594
+        ],
+        [
+          19.40199166666667,
+          2.8728000000000002
+        ],
+        [
+          19.621562500000003,
+          2.8728
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_a3",
+      "role": "arch",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0,
+      "extrudeMax": 9.42,
+      "profile2D": [
+        [
+          26.14541666666667,
+          6.84
+        ],
+        [
+          20.656145833333333,
+          6.84
+        ],
+        [
+          20.656145833333333,
+          2.8728
+        ],
+        [
+          20.875716666666666,
+          2.8728
+        ],
+        [
+          21.615290960191018,
+          4.580660277208594
+        ],
+        [
+          23.40078125,
+          5.288079166666668
+        ],
+        [
+          25.186271539808985,
+          4.580660277208594
+        ],
+        [
+          25.925845833333337,
+          2.8728000000000002
+        ],
+        [
+          26.14541666666667,
+          2.8728
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_dk",
+      "role": "floor_slab",
+      "material": "concrete",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        13.615,
+        7,
+        4.71
+      ],
+      "size": [
+        28.029999999999998,
+        0.3200000000000003,
+        9.819999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_par_n",
+      "role": "balustrade",
+      "material": "limestone",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        13.615,
+        7.625,
+        0.009999999999999995
+      ],
+      "size": [
+        28.029999999999998,
+        0.9299999999999997,
+        0.42000000000000004
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0459_va_par_s",
+      "role": "balustrade",
+      "material": "limestone",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        13.615,
+        7.625,
+        9.41
+      ],
+      "size": [
+        28.029999999999998,
+        0.9299999999999997,
+        0.41999999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    }
+  ]
+}

@@ -141,7 +141,8 @@ public sealed record ExtravagantFeatureSpec(
     bool HasFortBastion = false,
     bool HasOpenTrussBridge = false,
     bool HasCantileverCanopy = false,
-    bool HasOnionDome = false);
+    bool HasOnionDome = false,
+    string WorldKitKind = "");
 
 public sealed record MassingFootprintInput(
     string BuildingId,

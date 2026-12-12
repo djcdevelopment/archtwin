@@ -1,0 +1,31 @@
+# ArchTwin Material Library | HABS GA1214 | Public Domain (Library of Congress HABS/HAER/HALS)
+newmtl barn_red
+Ka 0.1000 0.1000 0.1000
+Kd 0.6000 0.2200 0.1700
+Ks 0.1200 0.1200 0.1200
+Ns 0.1600
+d 1.0000
+newmtl log
+Ka 0.1000 0.1000 0.1000
+Kd 0.5500 0.3700 0.2300
+Ks 0.1200 0.1200 0.1200
+Ns 0.1500
+d 1.0000
+newmtl metal
+Ka 0.1000 0.1000 0.1000
+Kd 0.4800 0.5600 0.6400
+Ks 0.1200 0.1200 0.1200
+Ns 0.5500
+d 1.0000
+newmtl timber
+Ka 0.1000 0.1000 0.1000
+Kd 0.7600 0.5900 0.4000
+Ks 0.1200 0.1200 0.1200
+Ns 0.2200
+d 1.0000
+newmtl wrought_iron
+Ka 0.1000 0.1000 0.1000
+Kd 0.2200 0.2500 0.2900
+Ks 0.1200 0.1200 0.1200
+Ns 0.5800
+d 1.0000

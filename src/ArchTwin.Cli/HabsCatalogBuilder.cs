@@ -65,6 +65,29 @@ internal sealed record DiscoveryCandidateRow(
     string Complexity,
     string MissingPrimitivesJson);
 
+internal sealed record WorldKitCandidateRow(
+    string WorldKitKind,
+    string ItemId,
+    string SurveyId,
+    string Collection,
+    string Title,
+    string DisplayTitle,
+    string StateRegion,
+    string YearBuilt,
+    string SourceUrl,
+    string Description,
+    bool HasMeasuredDrawings,
+    int SheetCount,
+    int PhotoCount,
+    string RuleMaterial,
+    int PriorityRank);
+
+internal sealed record WorldKitRule(
+    string Kind,
+    Regex IncludeRegex,
+    Regex ExcludeRegex,
+    Regex? BoostRegex);
+
 public static class HabsCatalogBuilder
 {
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
@@ -82,8 +105,76 @@ public static class HabsCatalogBuilder
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private static readonly Regex AddressSegmentRegex = new(
-        @"^\s*\d|\b(street|avenue|road|highway|route|boulevard|lane|drive|place|county|square|vicinity|river|island|borough|census\s+area|park|way|mile|block|intersection|bounded\s+by|corner)\b",
+        @"^\s*\d|\b(streets?|avenues?|roads?|highways?|routes?|boulevards?|lanes?|drives?|places?|count(?:y|ies)|squares?|vicinity|river|island|borough|census\s+area|park|way|mile|block|intersection|bounded\s+by|corner)\b",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly HashSet<string> GenericWorldKitTitles = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "suspension bridge", "fire tower", "grist mill", "pavilion", "charcoal kilns", "stone bridge",
+    };
+
+    private static readonly WorldKitRule[] WorldKitRules =
+    [
+        new("stone_arch_viaduct",
+            CompileRx(@"\b(viaduct|aqueduct|arch\s+bridges?|stone\s+bridge|memorial\s+bridge)\b"),
+            CompileRx(@"\b(house|residence|church|cottage|mansion|hotel|school|furnaces?|smelter|covered\s+bridge|suspension|bascule|swing\s+bridge|lift\s+bridge|roads?\s*&\s*bridges?|bridges?\s*&\s*aqueducts?)\b"),
+            null),
+        new("suspension_bridge",
+            CompileRx(@"\b(suspension\s+bridge|swing\s+bridge|bascule(\s+bridge)?|lift\s+bridge|brooklyn\s+bridge|tacoma\s+narrows\s+bridge)\b"),
+            CompileRx(@"\b(house|residence|church|cottage|mansion|hotel|bridges\s*,\s*austin)\b"),
+            CompileRx(@"\b(suspension\s+bridge|brooklyn\s+bridge)\b")),
+        new("dam_and_lock",
+            CompileRx(@"(\bdam\b|spillway|canal\s+lock|\block\s*(?:no\.?\s*\d+|\d+)|\blocks?\s*&\s*dam|waterworks|pumping\s+station|hydroelectric\s+(?:dam|plant))"),
+            CompileRx(@"\b(house|residence|church|cottage|mansion|parkway|reservation|bridge|grist\s?mill|saw\s?mill|dry\s?dock|switchyard|transmission|circuit\s+breaker|circuits)\b"),
+            CompileRx(@"(\bdam\b|waterworks|canal\s+lock|lock\s*&\s*dam)")),
+        new("water_tower",
+            CompileRx(@"\b(water\s+tower|water\s+tank|standpipe)\b"),
+            CompileRx(@"\b(house|residence|church|cottage|mansion|ruins|pavilion)\b"),
+            null),
+        new("fire_lookout",
+            CompileRx(@"\b(fire\s+tower|lookout\s+tower|fire\s+lookout|observation\s+tower|watchtower)\b"),
+            CompileRx(@"\b(guard\s+house|house|residence|cottage|garage|shed|barn)\b"),
+            CompileRx(@"\b(fire\s+tower|fire\s+lookout|lookout\s+tower)\b")),
+        new("windmill",
+            CompileRx(@"\bwindmill\b"),
+            CompileRx(@"\b(house|residence|cottage|mansion|ruins|hotel|inn|tavern|restaurant)\b"),
+            null),
+        new("watermill_wheel",
+            CompileRx(@"\b(grist\s?mill|water\s?mill|saw\s?mill)\b"),
+            CompileRx(@"\b(town\s+of|hospital|house|residence|cottage|church|school|hotel|store|office|ruins|site)\b"),
+            null),
+        new("blast_furnace",
+            CompileRx(@"\b(blast\s+furnaces?|iron\s+furnaces?|steel\s*&\s*iron\s+company\s+furnaces?|smelter|lime\s+kilns?|charcoal\s+kilns?|coal\s+breaker|central\s+breaker|foundry)\b"),
+            CompileRx(@"\b(icebreaker|circuit\s+breaker|bridge|blowing\s+engine\s+house|foundry\s+building|house|residence|ruins|hotel|school|church|pattern\s+shop|machine\s+shop|plant)\b"),
+            CompileRx(@"\b(blast\s+furnaces?|iron\s+furnaces?|company\s+furnaces?|coal\s+breaker|central\s+breaker|charcoal\s+kilns?)\b")),
+        new("obelisk",
+            CompileRx(@"\b(washington\s+monument|bunker\s+hill\s+monument|obelisk|[\w\.']+\s+monument)\b"),
+            CompileRx(@"\b(national\s+monument|monument\s+(?:street|avenue|road|park|place|square)|monumental|church|house|residence|cottage|fort|chateau|chalet|lighthouse|tower|barn|cabin|tavern|mansion|estate|grave|housing|block|cemetery)\b"),
+            CompileRx(@"\b(washington\s+monument|obelisk|dorchester\s+heights|ames\s+monument|bunker\s+hill)\b")),
+        new("triumphal_arch",
+            CompileRx(@"\b(memorial\s+arch|triumphal\s+arch|archway|gatehouse|gateway)\b"),
+            CompileRx(@"\b(house|residence|chapel|church|hospital|borough|homestead|barn|counting\s+rooms|steps|shackle|uss\s|street|avenue|road)\b"),
+            CompileRx(@"\b(memorial\s+arch|triumphal\s+arch|gateway|gatehouse)\b")),
+        new("gazebo_pavilion",
+            CompileRx(@"\b(gazebo|bandstand|band\s+shell|picnic\s+pavilion|park\s+pavilion|memorial\s+pavilion|chess\s+pavilion|pavilion)\b"),
+            CompileRx(@"\b(university\s+of\s+virginia|hotel|livestock|judging|stoneman\s+house|watertower|water\s+tower|day\s+camp|house|residence|hospital|church|school|barns?)\b"),
+            CompileRx(@"\b(gazebo|bandstand|band\s+shell|park\s+pavilion)\b")),
+        new("pueblo_terraces",
+            CompileRx(@"\b(pueblo\s+of\s+\w+|pueblo\s+bonito|\w+\s+pueblo|cliff\s+dwelling|montezuma\s+castle|\bkiva\b)\b"),
+            CompileRx(@"\b(mission|church|chapel|convento|house|residence|school|hotel|agency|trading\s+post|parallel\s+wall\s+house)\b"),
+            CompileRx(@"\b(pueblo\s+of\s+acoma|montezuma\s+castle|pueblo\s+bonito|pueblo\s+of\s+taos|cannonball\s+pueblo)\b")),
+        new("historic_ship",
+            CompileRx(@"\b(ship|schooner|steamboat|tugboat|steam\s+tug|ferryboat|vessel)\b"),
+            CompileRx(@"\b(nuclear|church|bridge|canal|shop|chandler|house|residence|desert|bow,|museum|hotel|office|shipyard)\b"),
+            CompileRx(@"\b(ship\s+balclutha|schooner|clipper\s+ship|falls\s+of\s+clyde)\b")),
+        new("timber_pier",
+            CompileRx(@"\b(municipal\s+pier|north\s+pier|south\s+pier|pier\s+no\.?\s*\d+|ferry\s+slips?|boathouse|wharf|dry\s?dock)\b"),
+            CompileRx(@"\b(ship\s+|schooner|steamboat|tugboat|steam\s+tug|ferry\s+|lightship|vessel|cutter|skiff|uss\s|house|residence|courthouse|shop|warehouse|stores?|building|chandlery|club|works|engine\s+works|streets?|avenue|road|structural\s+shop|pump\s+house|naval\s+base|shipyard|barn)\b"),
+            CompileRx(@"\b(municipal\s+pier|north\s+pier|pier\s+no\.|boathouse|ferry\s+slip)\b")),
+    ];
+
+    private static Regex CompileRx(string pattern) =>
+        new(pattern, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private static readonly Regex ArcadeTitleRegex = new(
         @"\b(market|hotel|inn|hall|bathhouse|depot|institute|lodge|bank|theater|theatre|opera|mission)\b",
@@ -145,7 +236,8 @@ public static class HabsCatalogBuilder
         string outputCatalogDir,
         string? classifiedPackPath = null,
         string? discoveryDbPath = null,
-        int discoveryMax = 60)
+        int discoveryMax = 60,
+        int worldKitMax = 45)
     {
         var packEntries = LoadBenchPack(benchPackPath);
         Directory.CreateDirectory(outputCatalogDir);
@@ -199,11 +291,12 @@ public static class HabsCatalogBuilder
                 EvidenceTags: evidenceTags,
                 CompiledAtUtc: compiledUtc);
 
+            string seedState = NormalizeStateRegion(seed.StateRegion);
             var extSpec = new ExtravagantFeatureSpec(
                 Archetype: seed.Archetype,
                 HasWarmInteriorLighting: true,
                 BuildingCategory: seed.BuildingCategory,
-                StateRegion: seed.StateRegion,
+                StateRegion: seedState,
                 YearBuilt: seed.YearBuilt,
                 ComplexityTier: seed.ComplexityTier,
                 KnownGeometryLimits: seed.KnownGeometryLimits);
@@ -237,7 +330,7 @@ public static class HabsCatalogBuilder
                 outputCatalogDir,
                 displayRoofForm: roofForm,
                 category: seed.BuildingCategory,
-                stateRegion: seed.StateRegion,
+                stateRegion: seedState,
                 yearBuilt: seed.YearBuilt,
                 complexityTier: seed.ComplexityTier,
                 archetype: seed.Archetype,
@@ -330,6 +423,7 @@ public static class HabsCatalogBuilder
                     ? $"LoC {c.SurveyId} · Archival Record"
                     : $"LoC {c.SurveyId} · {c.Description}";
 
+                string clsState = NormalizeStateRegion(c.StateRegion);
                 var provenance = new ProvenanceReceipt(
                     Archive: archive,
                     SurveyId: c.SurveyId,
@@ -341,7 +435,7 @@ public static class HabsCatalogBuilder
                     ReconciliationGateMm: 25.0,
                     SolverStatus: "PARAMETRIC_ESTIMATE",
                     CompilationMethod: "parametric-habs",
-                    EvidenceTags: [clsArch, c.BuildingCategory, c.StateRegion, $"gpu:{c.ClassifierSeat}"],
+                    EvidenceTags: [clsArch, c.BuildingCategory, clsState, $"gpu:{c.ClassifierSeat}"],
                     CompiledAtUtc: compiledUtc);
 
                 var extSpec = new ExtravagantFeatureSpec(
@@ -364,7 +458,7 @@ public static class HabsCatalogBuilder
                     SecondWing: secondWing,
                     HasWarmInteriorLighting: !isCoveredBridge,
                     BuildingCategory: c.BuildingCategory,
-                    StateRegion: c.StateRegion,
+                    StateRegion: clsState,
                     YearBuilt: c.YearBuilt,
                     ComplexityTier: c.ComplexityTier,
                     KnownGeometryLimits: c.KnownGeometryLimits,
@@ -405,7 +499,7 @@ public static class HabsCatalogBuilder
                     outputCatalogDir,
                     displayRoofForm: displayRoofForm,
                     category: c.BuildingCategory,
-                    stateRegion: c.StateRegion,
+                    stateRegion: clsState,
                     yearBuilt: c.YearBuilt,
                     complexityTier: c.ComplexityTier,
                     archetype: clsArch,
@@ -414,6 +508,32 @@ public static class HabsCatalogBuilder
                 manifestEntries.Add(entry);
                 compiledIds.Add(c.Id);
                 seenShortTitles.Add(NormalizeTitleKey(c.ShortTitle));
+                totalCompiled++;
+                totalWatertight++;
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(discoveryDbPath) && worldKitMax > 0 && File.Exists(discoveryDbPath))
+        {
+            var selectedWorldKits = SelectWorldKitCandidates(discoveryDbPath, worldKitMax, compiledIds, seenShortTitles);
+            Console.WriteLine($"[Catalog] Compiling {selectedWorldKits.Count} World-Builder Kit structures mined from {discoveryDbPath}...");
+            foreach (var row in selectedWorldKits)
+            {
+                var (footprint, displayRoofForm, knownLimits) = BuildWorldKitFootprint(row, compiledUtc);
+                var entry = CompileAndExportOne(
+                    footprint,
+                    outputCatalogDir,
+                    displayRoofForm: displayRoofForm,
+                    category: "World Props",
+                    stateRegion: NormalizeStateRegion(row.StateRegion),
+                    yearBuilt: row.YearBuilt.Trim(),
+                    complexityTier: "World Kit",
+                    archetype: row.WorldKitKind,
+                    knownGeometryLimits: knownLimits,
+                    classifierSeat: "loc-world-kit-miner");
+                manifestEntries.Add(entry);
+                compiledIds.Add(row.ItemId);
+                seenShortTitles.Add(NormalizeTitleKey(row.DisplayTitle));
                 totalCompiled++;
                 totalWatertight++;
             }
@@ -431,7 +551,7 @@ public static class HabsCatalogBuilder
                     outputCatalogDir,
                     displayRoofForm: displayRoofForm,
                     category: row.Category,
-                    stateRegion: string.IsNullOrWhiteSpace(row.StateRegion) ? "USA" : row.StateRegion.Trim(),
+                    stateRegion: NormalizeStateRegion(row.StateRegion),
                     yearBuilt: row.YearBuilt.Trim(),
                     complexityTier: string.IsNullOrWhiteSpace(row.Complexity) ? "Standard" : row.Complexity.Trim(),
                     archetype: row.Archetype,
@@ -542,7 +662,7 @@ public static class HabsCatalogBuilder
                     Title: fullTitle,
                     ShortTitle: shortTitle,
                     MatchTitle: matchTitle,
-                    StateRegion: reader.IsDBNull(4) ? "USA" : reader.GetString(4).Trim(),
+                    StateRegion: NormalizeStateRegion(reader.IsDBNull(4) ? "USA" : reader.GetString(4)),
                     YearBuilt: reader.IsDBNull(5) ? "" : reader.GetString(5).Trim(),
                     SourceUrl: reader.IsDBNull(6) ? "" : reader.GetString(6).Trim(),
                     Description: reader.IsDBNull(7) ? "" : reader.GetString(7).Trim(),
@@ -898,7 +1018,7 @@ public static class HabsCatalogBuilder
             : "west";
 
         string surveyId = string.IsNullOrWhiteSpace(row.SurveyId) ? row.ItemId.ToUpperInvariant() : row.SurveyId.Trim();
-        string stateRegion = string.IsNullOrWhiteSpace(row.StateRegion) ? "USA" : row.StateRegion.Trim();
+        string stateRegion = NormalizeStateRegion(row.StateRegion);
         string sheetsSuffix = row.SheetCount switch
         {
             <= 0 => "",
@@ -990,6 +1110,483 @@ public static class HabsCatalogBuilder
             Extravagant: extSpec);
 
         return (footprint, displayRoofForm, knownLimits);
+    }
+
+    private static List<WorldKitCandidateRow> SelectWorldKitCandidates(
+        string discoveryDbPath,
+        int worldKitMax,
+        HashSet<string> existingIds,
+        HashSet<string> existingTitleKeys)
+    {
+        var csb = new SqliteConnectionStringBuilder
+        {
+            DataSource = discoveryDbPath,
+            Mode = SqliteOpenMode.ReadOnly,
+        };
+        using var conn = new SqliteConnection(csb.ToString());
+        conn.Open();
+
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = """
+            SELECT
+                item_id,
+                survey_id,
+                collection,
+                title,
+                state_region,
+                year_built,
+                source_url,
+                description,
+                has_measured_drawings,
+                sheet_count,
+                photo_count,
+                rule_material,
+                priority_rank
+            FROM loc_items
+            WHERE has_measured_drawings = 1 OR photo_count >= 3
+            ORDER BY has_measured_drawings DESC, sheet_count DESC, photo_count DESC, priority_rank ASC
+            """;
+
+        var rawItems = new List<(string ItemId, string SurveyId, string Collection, string Title, string ShortTitle, string MatchTitle, string StateRegion, string YearBuilt, string SourceUrl, string Description, bool HasMeasured, int SheetCount, int PhotoCount, string RuleMaterial, int PriorityRank)>();
+        using (var reader = cmd.ExecuteReader())
+        {
+            while (reader.Read())
+            {
+                string itemId = reader.IsDBNull(0) ? "" : reader.GetString(0).Trim();
+                string fullTitle = reader.IsDBNull(3) ? "" : reader.GetString(3).Trim();
+                if (string.IsNullOrWhiteSpace(itemId) || string.IsNullOrWhiteSpace(fullTitle))
+                    continue;
+                string shortTitle = ExtractCleanShortTitle(fullTitle);
+                if (string.IsNullOrWhiteSpace(shortTitle))
+                    continue;
+                string matchTitle = BuildMatchTitle(fullTitle, shortTitle);
+                rawItems.Add((
+                    ItemId: itemId,
+                    SurveyId: reader.IsDBNull(1) ? "" : reader.GetString(1).Trim(),
+                    Collection: reader.IsDBNull(2) ? "HABS" : reader.GetString(2).Trim(),
+                    Title: fullTitle,
+                    ShortTitle: shortTitle,
+                    MatchTitle: matchTitle,
+                    StateRegion: NormalizeStateRegion(reader.IsDBNull(4) ? "USA" : reader.GetString(4)),
+                    YearBuilt: reader.IsDBNull(5) ? "" : reader.GetString(5).Trim(),
+                    SourceUrl: reader.IsDBNull(6) ? "" : reader.GetString(6).Trim(),
+                    Description: reader.IsDBNull(7) ? "" : reader.GetString(7).Trim(),
+                    HasMeasured: !reader.IsDBNull(8) && reader.GetInt32(8) == 1,
+                    SheetCount: reader.IsDBNull(9) ? 0 : reader.GetInt32(9),
+                    PhotoCount: reader.IsDBNull(10) ? 0 : reader.GetInt32(10),
+                    RuleMaterial: reader.IsDBNull(11) ? "" : reader.GetString(11).Trim(),
+                    PriorityRank: reader.IsDBNull(12) ? int.MaxValue : reader.GetInt32(12)));
+            }
+        }
+
+        var localSeenIds = new HashSet<string>(existingIds, StringComparer.OrdinalIgnoreCase);
+        var localSeenTitles = new HashSet<string>(existingTitleKeys, StringComparer.OrdinalIgnoreCase);
+        var selected = new List<WorldKitCandidateRow>(worldKitMax);
+
+        int kitCount = WorldKitRules.Length;
+        int baseQuota = worldKitMax / kitCount;
+        int remainder = worldKitMax % kitCount;
+
+        for (int k = 0; k < kitCount; k++)
+        {
+            if (selected.Count >= worldKitMax) break;
+            int quota = baseQuota + (k < remainder ? 1 : 0);
+            if (quota <= 0) continue;
+
+            var rule = WorldKitRules[k];
+            var measuredPool = new List<(int GenericPen, int BoostPen, int LongPen, int Index, string DisplayTitle, string TitleKey)>();
+            var photoPool = new List<(int GenericPen, int BoostPen, int LongPen, int Index, string DisplayTitle, string TitleKey)>();
+
+            for (int idx = 0; idx < rawItems.Count; idx++)
+            {
+                var item = rawItems[idx];
+                if (localSeenIds.Contains(item.ItemId)) continue;
+                if (!rule.IncludeRegex.IsMatch(item.MatchTitle)) continue;
+                if (rule.ExcludeRegex.IsMatch(item.MatchTitle)) continue;
+
+                string displayTitle = rule.IncludeRegex.IsMatch(item.ShortTitle) ? item.ShortTitle : item.MatchTitle;
+                string titleKey = NormalizeTitleKey(displayTitle);
+                if (string.IsNullOrWhiteSpace(titleKey) || localSeenTitles.Contains(titleKey)) continue;
+
+                int genericPen = GenericWorldKitTitles.Contains(displayTitle) ? 1 : 0;
+                int boostPen = (rule.BoostRegex is not null && rule.BoostRegex.IsMatch(item.MatchTitle)) ? 0 : 1;
+                int longPen = displayTitle.Length > 68 ? 1 : 0;
+                var cand = (genericPen, boostPen, longPen, idx, displayTitle, titleKey);
+
+                if (item.HasMeasured)
+                    measuredPool.Add(cand);
+                else
+                    photoPool.Add(cand);
+            }
+
+            measuredPool.Sort((a, b) =>
+            {
+                int c = a.GenericPen.CompareTo(b.GenericPen);
+                if (c != 0) return c;
+                c = a.BoostPen.CompareTo(b.BoostPen);
+                if (c != 0) return c;
+                c = a.LongPen.CompareTo(b.LongPen);
+                if (c != 0) return c;
+                var ra = rawItems[a.Index];
+                var rb = rawItems[b.Index];
+                c = rb.SheetCount.CompareTo(ra.SheetCount);
+                if (c != 0) return c;
+                c = rb.PhotoCount.CompareTo(ra.PhotoCount);
+                if (c != 0) return c;
+                return ra.PriorityRank.CompareTo(rb.PriorityRank);
+            });
+
+            photoPool.Sort((a, b) =>
+            {
+                int c = a.GenericPen.CompareTo(b.GenericPen);
+                if (c != 0) return c;
+                c = a.BoostPen.CompareTo(b.BoostPen);
+                if (c != 0) return c;
+                c = a.LongPen.CompareTo(b.LongPen);
+                if (c != 0) return c;
+                var ra = rawItems[a.Index];
+                var rb = rawItems[b.Index];
+                c = rb.PhotoCount.CompareTo(ra.PhotoCount);
+                if (c != 0) return c;
+                return ra.PriorityRank.CompareTo(rb.PriorityRank);
+            });
+
+            var chosenStates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            int pickedForKit = 0;
+
+            void PickFrom(List<(int GenericPen, int BoostPen, int LongPen, int Index, string DisplayTitle, string TitleKey)> pool, int limit, bool allowRepeatState)
+            {
+                foreach (var cand in pool)
+                {
+                    if (pickedForKit >= limit || selected.Count >= worldKitMax) break;
+                    var item = rawItems[cand.Index];
+                    if (localSeenIds.Contains(item.ItemId) || localSeenTitles.Contains(cand.TitleKey)) continue;
+                    if (!allowRepeatState && chosenStates.Contains(item.StateRegion)) continue;
+
+                    chosenStates.Add(item.StateRegion);
+                    localSeenIds.Add(item.ItemId);
+                    localSeenTitles.Add(cand.TitleKey);
+                    selected.Add(new WorldKitCandidateRow(
+                        WorldKitKind: rule.Kind,
+                        ItemId: item.ItemId,
+                        SurveyId: item.SurveyId,
+                        Collection: item.Collection,
+                        Title: item.Title,
+                        DisplayTitle: cand.DisplayTitle,
+                        StateRegion: item.StateRegion,
+                        YearBuilt: item.YearBuilt,
+                        SourceUrl: item.SourceUrl,
+                        Description: item.Description,
+                        HasMeasuredDrawings: item.HasMeasured,
+                        SheetCount: item.SheetCount,
+                        PhotoCount: item.PhotoCount,
+                        RuleMaterial: item.RuleMaterial,
+                        PriorityRank: item.PriorityRank));
+                    pickedForKit++;
+                }
+            }
+
+            // Measured drawings first (state-diversified, then same-state backfill up to quota)
+            PickFrom(measuredPool, quota, allowRepeatState: false);
+            if (pickedForKit < quota)
+                PickFrom(measuredPool, quota, allowRepeatState: true);
+
+            // Photo-documented fallback ONLY for rare buckets where measured count < 3
+            int fallbackTarget = Math.Min(3, quota);
+            if (pickedForKit < fallbackTarget)
+                PickFrom(photoPool, fallbackTarget, allowRepeatState: false);
+            if (pickedForKit < fallbackTarget)
+                PickFrom(photoPool, fallbackTarget, allowRepeatState: true);
+        }
+
+        return selected;
+    }
+
+    private static (MassingFootprintInput Footprint, string DisplayRoofForm, IReadOnlyList<string> KnownLimits) BuildWorldKitFootprint(
+        WorldKitCandidateRow row,
+        string compiledUtc)
+    {
+        double uW = HashUnit(row.ItemId, 0);
+        double uD = HashUnit(row.ItemId, 1);
+        double uE = HashUnit(row.ItemId, 2);
+        double uR = HashUnit(row.ItemId, 3);
+
+        static double Lerp(double lo, double hi, double u) => Math.Round(lo + (hi - lo) * u, 2);
+
+        string kit = row.WorldKitKind;
+        bool isWatermill = kit == "watermill_wheel";
+        string ruleMat = SanitizeWallMaterial(row.RuleMaterial, "");
+
+        double w, d, eave, ridge;
+        string lowerMat, upperMat, roofMat, compilerRoofForm, displayRoofForm;
+
+        switch (kit)
+        {
+            case "stone_arch_viaduct":
+                w = Lerp(24.0, 36.0, uW);
+                d = Lerp(6.5, 9.5, uD);
+                eave = Lerp(6.5, 10.0, uE);
+                ridge = Math.Round(eave + 1.0, 2);
+                lowerMat = ruleMat is MaterialClass.Brick or MaterialClass.Limestone or MaterialClass.Concrete ? ruleMat : MaterialClass.Stone;
+                upperMat = MaterialClass.Limestone;
+                roofMat = MaterialClass.Slate;
+                compilerRoofForm = "hip";
+                displayRoofForm = "arch";
+                break;
+
+            case "suspension_bridge":
+                w = Lerp(30.0, 38.0, uW);
+                d = Lerp(7.0, 9.5, uD);
+                eave = Lerp(5.5, 7.5, uE);
+                ridge = Lerp(14.0, 18.0, uR);
+                lowerMat = ruleMat is MaterialClass.Concrete or MaterialClass.Limestone ? ruleMat : MaterialClass.Stone;
+                upperMat = MaterialClass.WroughtIron;
+                roofMat = MaterialClass.Metal;
+                compilerRoofForm = "hip";
+                displayRoofForm = "suspension";
+                break;
+
+            case "dam_and_lock":
+                w = Lerp(22.0, 32.0, uW);
+                d = Lerp(10.0, 14.0, uD);
+                eave = Lerp(6.5, 9.5, uE);
+                ridge = Math.Round(eave + 1.5, 2);
+                lowerMat = ruleMat is MaterialClass.Concrete or MaterialClass.Limestone ? ruleMat : MaterialClass.Stone;
+                upperMat = MaterialClass.Concrete;
+                roofMat = MaterialClass.Slate;
+                compilerRoofForm = "hip";
+                displayRoofForm = "spillway";
+                break;
+
+            case "water_tower":
+                w = Lerp(7.5, 10.0, uW);
+                d = w;
+                eave = Lerp(11.0, 15.0, uE);
+                ridge = Math.Round(eave + 3.5, 2);
+                lowerMat = ruleMat is MaterialClass.Stone or MaterialClass.Brick or MaterialClass.Limestone ? ruleMat : MaterialClass.Timber;
+                upperMat = MaterialClass.Timber;
+                roofMat = MaterialClass.Shingle;
+                compilerRoofForm = "hip";
+                displayRoofForm = "conical";
+                break;
+
+            case "fire_lookout":
+                w = Lerp(7.0, 8.5, uW);
+                d = w;
+                eave = Lerp(14.0, 18.0, uE);
+                ridge = Math.Round(eave + 3.0, 2);
+                lowerMat = MaterialClass.Timber;
+                upperMat = MaterialClass.PaintedClapboard;
+                roofMat = MaterialClass.Metal;
+                compilerRoofForm = "hip";
+                displayRoofForm = "hip";
+                break;
+
+            case "windmill":
+                w = Lerp(8.5, 11.0, uW);
+                d = w;
+                eave = Lerp(9.5, 12.5, uE);
+                ridge = Math.Round(eave + 3.5, 2);
+                lowerMat = ruleMat is MaterialClass.Stone or MaterialClass.Brick or MaterialClass.Limestone ? ruleMat : MaterialClass.Stone;
+                upperMat = MaterialClass.Timber;
+                roofMat = MaterialClass.Shingle;
+                compilerRoofForm = "hip";
+                displayRoofForm = "conical";
+                break;
+
+            case "watermill_wheel":
+                w = Lerp(13.0, 18.0, uW);
+                d = Lerp(9.0, 13.0, uD);
+                eave = Lerp(5.0, 7.2, uE);
+                ridge = Math.Round(eave + 2.8, 2);
+                lowerMat = ruleMat is MaterialClass.Stone or MaterialClass.Brick ? ruleMat : MaterialClass.Stone;
+                upperMat = MaterialClass.Timber;
+                roofMat = uR >= 0.5 ? MaterialClass.Metal : MaterialClass.Shingle;
+                compilerRoofForm = "gable";
+                displayRoofForm = "gable";
+                break;
+
+            case "blast_furnace":
+                w = Lerp(12.0, 16.0, uW);
+                d = Lerp(11.0, 15.0, uD);
+                eave = Lerp(9.5, 12.5, uE);
+                ridge = Math.Round(eave + 5.0, 2);
+                lowerMat = ruleMat is MaterialClass.Stone or MaterialClass.Concrete ? ruleMat : MaterialClass.Brick;
+                upperMat = MaterialClass.WroughtIron;
+                roofMat = MaterialClass.Metal;
+                compilerRoofForm = "hip";
+                displayRoofForm = "industrial";
+                break;
+
+            case "obelisk":
+                w = Lerp(8.0, 10.0, uW);
+                d = w;
+                eave = Lerp(20.0, 28.0, uE);
+                ridge = Math.Round(eave + 4.0, 2);
+                lowerMat = ruleMat is MaterialClass.Stone or MaterialClass.Brick ? ruleMat : MaterialClass.Limestone;
+                upperMat = MaterialClass.Limestone;
+                roofMat = MaterialClass.Limestone;
+                compilerRoofForm = "hip";
+                displayRoofForm = "pyramid";
+                break;
+
+            case "triumphal_arch":
+                w = Lerp(12.0, 16.0, uW);
+                d = Lerp(4.2, 6.0, uD);
+                eave = Lerp(8.5, 11.5, uE);
+                ridge = Math.Round(eave + 2.2, 2);
+                lowerMat = ruleMat is MaterialClass.Stone or MaterialClass.Brick ? ruleMat : MaterialClass.Limestone;
+                upperMat = MaterialClass.Limestone;
+                roofMat = MaterialClass.Slate;
+                compilerRoofForm = "hip";
+                displayRoofForm = "arch";
+                break;
+
+            case "gazebo_pavilion":
+                w = Lerp(7.5, 10.0, uW);
+                d = w;
+                eave = Lerp(4.0, 4.8, uE);
+                ridge = Math.Round(eave + 3.0, 2);
+                lowerMat = ruleMat is MaterialClass.Stone or MaterialClass.Limestone ? ruleMat : MaterialClass.PaintedClapboard;
+                upperMat = MaterialClass.Timber;
+                roofMat = MaterialClass.CopperPatina;
+                compilerRoofForm = "hip";
+                displayRoofForm = "pavilion";
+                break;
+
+            case "pueblo_terraces":
+                w = Lerp(18.0, 26.0, uW);
+                d = Lerp(14.0, 18.0, uD);
+                eave = Lerp(8.2, 9.5, uE);
+                ridge = Math.Round(eave + 1.0, 2);
+                lowerMat = MaterialClass.HearthMasonry;
+                upperMat = MaterialClass.Limestone;
+                roofMat = MaterialClass.Timber;
+                compilerRoofForm = "hip";
+                displayRoofForm = "terraced";
+                break;
+
+            case "historic_ship":
+                w = Lerp(26.0, 36.0, uW);
+                d = Lerp(6.5, 9.0, uD);
+                eave = Lerp(4.2, 5.5, uE);
+                ridge = Lerp(18.0, 22.0, uR);
+                lowerMat = MaterialClass.Log;
+                upperMat = MaterialClass.Timber;
+                roofMat = MaterialClass.PaintedClapboard;
+                compilerRoofForm = "hip";
+                displayRoofForm = "rigged";
+                break;
+
+            case "timber_pier":
+            default:
+                w = Lerp(22.0, 32.0, uW);
+                d = Lerp(8.0, 11.0, uD);
+                eave = Lerp(3.2, 4.2, uE);
+                ridge = Math.Round(eave + 1.8, 2);
+                lowerMat = MaterialClass.Log;
+                upperMat = MaterialClass.Timber;
+                roofMat = MaterialClass.Shingle;
+                compilerRoofForm = "hip";
+                displayRoofForm = "pier";
+                break;
+        }
+
+        string surveyId = string.IsNullOrWhiteSpace(row.SurveyId) ? row.ItemId.ToUpperInvariant() : row.SurveyId.Trim();
+        string stateRegion = NormalizeStateRegion(row.StateRegion);
+        string recordSuffix = row.HasMeasuredDrawings && row.SheetCount > 0
+            ? $" ({row.SheetCount} sheet{(row.SheetCount == 1 ? "" : "s")})"
+            : row.PhotoCount > 0
+                ? $" ({row.PhotoCount} photos)"
+                : "";
+        string subtitle = $"{surveyId} · {stateRegion}{recordSuffix}";
+        string archive = row.Collection.Equals("HAER", StringComparison.OrdinalIgnoreCase) || surveyId.StartsWith("HAER", StringComparison.OrdinalIgnoreCase)
+            ? "LoC HAER"
+            : row.Collection.Equals("HALS", StringComparison.OrdinalIgnoreCase) || surveyId.StartsWith("HALS", StringComparison.OrdinalIgnoreCase)
+                ? "LoC HALS"
+                : "LoC HABS";
+        string sheetCitation = row.HasMeasuredDrawings && row.SheetCount > 0
+            ? $"LoC {surveyId} · {row.SheetCount} Measured Drawing Sheet{(row.SheetCount == 1 ? "" : "s")}"
+            : $"LoC {surveyId} · Archival Photo-Documented Engineering Record ({row.PhotoCount} photos)";
+
+        var knownLimits = new List<string>
+        {
+            $"World-Builder Kit parametric massing ({kit}) synthesized from archival {archive} record; fine rigging, mechanical linkages, and terrain contours simplified to watertight CAD solids",
+        };
+
+        var openings = isWatermill
+            ? ArchitecturalDetailExtractor.BuildRhythmicOpenings(w, d, Math.Clamp((int)Math.Round(w / 3.4), 3, 5))
+            : [];
+
+        var provenance = new ProvenanceReceipt(
+            Archive: archive,
+            SurveyId: surveyId,
+            BuildingId: row.ItemId,
+            SourceUrl: string.IsNullOrWhiteSpace(row.SourceUrl) ? $"https://www.loc.gov/item/{row.ItemId}/" : row.SourceUrl.Trim(),
+            License: "Public Domain (Library of Congress HABS/HAER/HALS)",
+            SheetCitation: sheetCitation,
+            ReconciliationMaxDeltaMm: 0.0,
+            ReconciliationGateMm: 25.0,
+            SolverStatus: "PARAMETRIC_ESTIMATE",
+            CompilationMethod: "parametric-world-kit",
+            EvidenceTags: [kit, "World Props", stateRegion, row.HasMeasuredDrawings ? $"sheets:{row.SheetCount}" : $"photos:{row.PhotoCount}"],
+            CompiledAtUtc: compiledUtc);
+
+        var extSpec = new ExtravagantFeatureSpec(
+            Archetype: kit,
+            HasWarmInteriorLighting: isWatermill,
+            BuildingCategory: "World Props",
+            StateRegion: stateRegion,
+            YearBuilt: row.YearBuilt.Trim(),
+            ComplexityTier: "World Kit",
+            KnownGeometryLimits: knownLimits,
+            WorldKitKind: kit);
+
+        var footprint = new MassingFootprintInput(
+            BuildingId: row.ItemId,
+            Title: row.DisplayTitle,
+            Subtitle: subtitle,
+            WidthM: w,
+            DepthM: d,
+            EaveHeightM: eave,
+            RidgeHeightM: ridge,
+            RidgeAxis: w >= d ? "x" : "z",
+            RoofForm: compilerRoofForm,
+            LowerWallMaterial: lowerMat,
+            UpperWallMaterial: upperMat,
+            RoofMaterial: roofMat,
+            HasFoundationPlinth: isWatermill,
+            HasPorch: false,
+            HasPortico: false,
+            ChimneySide: isWatermill ? "west" : null,
+            DormerCount: 0,
+            IncludeInterior: isWatermill,
+            Openings: openings,
+            SecondaryWing: null,
+            Provenance: provenance,
+            Extravagant: extSpec);
+
+        return (footprint, displayRoofForm, knownLimits);
+    }
+
+    private static double HashUnit(string seed, int channel)
+    {
+        byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes($"{seed}:{channel}"));
+        uint val = BitConverter.ToUInt32(bytes, 0);
+        return val / (double)uint.MaxValue;
+    }
+
+    private static string NormalizeStateRegion(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return "USA";
+        string s = raw.Trim();
+        if (s.Equals("Virgin Islands", StringComparison.OrdinalIgnoreCase)
+            || s.Equals("US Virgin Islands", StringComparison.OrdinalIgnoreCase)
+            || s.Equals("Virgin Islands (U.S.)", StringComparison.OrdinalIgnoreCase))
+        {
+            return "U.S. Virgin Islands";
+        }
+        return s;
     }
 
     private static string ExtractCleanShortTitle(string fullTitle)
@@ -1144,6 +1741,8 @@ public static class HabsCatalogBuilder
         string matSummary = footprint.LowerWallMaterial == footprint.UpperWallMaterial
             ? footprint.LowerWallMaterial
             : $"{footprint.LowerWallMaterial} / {footprint.UpperWallMaterial}";
+        string worldKit = (footprint.Extravagant?.WorldKitKind ?? "").Trim().ToLowerInvariant();
+        string normState = NormalizeStateRegion(stateRegion);
 
         Console.WriteLine($"  [OK] {footprint.BuildingId,-10} {footprint.Provenance.SurveyId,-18} {archetype,-17} {audit.Summary} | glb={glb.Length / 1024.0:F1}KB");
 
@@ -1154,10 +1753,11 @@ public static class HabsCatalogBuilder
             title = footprint.Title,
             subtitle = footprint.Subtitle,
             category,
-            stateRegion,
+            stateRegion = normState,
             yearBuilt,
             complexityTier,
             archetype,
+            worldKit,
             roofForm = displayRoofForm,
             primaryMaterial = matSummary,
             widthM = Math.Round(ir.Envelope.WidthM, 2),

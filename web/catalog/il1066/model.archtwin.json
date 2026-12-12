@@ -1,0 +1,341 @@
+{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "il1066",
+  "title": "Lincoln Hall Gateway",
+  "subtitle": "HABS IL1066 \u00B7 Illinois (4 sheets)",
+  "provenance": {
+    "archive": "LoC HABS",
+    "surveyId": "HABS IL1066",
+    "buildingId": "il1066",
+    "sourceUrl": "https://www.loc.gov/item/il1066/",
+    "license": "Public Domain (Library of Congress HABS/HAER/HALS)",
+    "sheetCitation": "LoC HABS IL1066 \u00B7 4 Measured Drawing Sheets",
+    "reconciliationMaxDeltaMm": 0,
+    "reconciliationGateMm": 25,
+    "solverStatus": "PARAMETRIC_ESTIMATE",
+    "compilationMethod": "parametric-world-kit",
+    "evidenceTags": [
+      "triumphal_arch",
+      "World Props",
+      "Illinois",
+      "sheets:4"
+    ],
+    "compiledAtUtc": "2026-12-12T11:16:25Z",
+    "irSha256": "c02e61856858f3863fbe52c74819057807b8f833d73a681a4ed370ef6b701b0a"
+  },
+  "envelope": {
+    "widthM": 12.05,
+    "depthM": 4.63,
+    "eaveHeightM": 8.77,
+    "ridgeHeightM": 10.97,
+    "roofPitchDeg": 43.54,
+    "roofForm": "hip",
+    "stories": 2
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 2,
+      "label": "Level 2",
+      "elevationM": 4.485
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 8.77
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 10.97
+    }
+  ],
+  "elements": [
+    {
+      "id": "il1066_ta_pl",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        1.762,
+        0.25,
+        2.315
+      ],
+      "size": [
+        3.524,
+        0.5,
+        5.03
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "il1066_ta_pr",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        10.288,
+        0.25,
+        2.315
+      ],
+      "size": [
+        3.524000000000001,
+        0.5,
+        5.03
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "il1066_ta_wl",
+      "role": "wall_exterior",
+      "material": "limestone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        1.7870000000000001,
+        4.635,
+        2.315
+      ],
+      "size": [
+        3.174,
+        8.27,
+        4.63
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "il1066_ta_wr",
+      "role": "wall_exterior",
+      "material": "limestone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        10.263000000000002,
+        4.635,
+        2.315
+      ],
+      "size": [
+        3.1740000000000013,
+        8.27,
+        4.63
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "il1066_ta_arch",
+      "role": "arch",
+      "material": "limestone",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0,
+      "extrudeMax": 4.63,
+      "profile2D": [
+        [
+          8.726,
+          8.77
+        ],
+        [
+          3.3240000000000003,
+          8.77
+        ],
+        [
+          3.3240000000000003,
+          4.5604
+        ],
+        [
+          3.5330600000000003,
+          4.5604
+        ],
+        [
+          4.262932327689995,
+          6.284976870771494
+        ],
+        [
+          6.025,
+          6.99932
+        ],
+        [
+          7.787067672310005,
+          6.284976870771494
+        ],
+        [
+          8.51694,
+          4.5604
+        ],
+        [
+          8.726,
+          4.5604
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "il1066_ta_cor",
+      "role": "beam",
+      "material": "limestone",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.025,
+        9.045,
+        2.315
+      ],
+      "size": [
+        12.75,
+        0.5500000000000007,
+        5.329999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "il1066_ta_att",
+      "role": "wall_exterior",
+      "material": "limestone",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.025,
+        10.145,
+        2.315
+      ],
+      "size": [
+        11.150000000000002,
+        1.6499999999999986,
+        4.2299999999999995
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    }
+  ]
+}

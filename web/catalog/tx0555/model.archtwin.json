@@ -1,0 +1,441 @@
+{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "tx0555",
+  "title": "Canon Ranch Eclipse Windmill",
+  "subtitle": "HABS TX0555 \u00B7 Texas (9 sheets)",
+  "provenance": {
+    "archive": "LoC HABS",
+    "surveyId": "HABS TX0555",
+    "buildingId": "tx0555",
+    "sourceUrl": "https://www.loc.gov/item/tx0555/",
+    "license": "Public Domain (Library of Congress HABS/HAER/HALS)",
+    "sheetCitation": "LoC HABS TX0555 \u00B7 9 Measured Drawing Sheets",
+    "reconciliationMaxDeltaMm": 0,
+    "reconciliationGateMm": 25,
+    "solverStatus": "PARAMETRIC_ESTIMATE",
+    "compilationMethod": "parametric-world-kit",
+    "evidenceTags": [
+      "windmill",
+      "World Props",
+      "Texas",
+      "sheets:9"
+    ],
+    "compiledAtUtc": "2026-12-12T11:16:25Z",
+    "irSha256": "dd557e2506d671e3212047ffaa6e803c899bca8b43095dddaecfe83fc1314567"
+  },
+  "envelope": {
+    "widthM": 10.88,
+    "depthM": 10.88,
+    "eaveHeightM": 9.61,
+    "ridgeHeightM": 13.11,
+    "roofPitchDeg": 32.76,
+    "roofForm": "hip",
+    "stories": 2
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 2,
+      "label": "Level 2",
+      "elevationM": 4.905
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 9.61
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 13.11
+    }
+  ],
+  "elements": [
+    {
+      "id": "tx0555_wm_pl",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        5.44,
+        0,
+        5.44
+      ],
+      "yawDeg": 22.5,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 3.88,
+      "radiusTop": 3.84,
+      "height": 0.8,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "tx0555_wm_tw",
+      "role": "tower",
+      "material": "shingle",
+      "storyIndex": 1,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        5.44,
+        0.8,
+        5.44
+      ],
+      "yawDeg": 22.5,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 3.6,
+      "radiusTop": 1.9440000000000002,
+      "height": 9.61,
+      "sides": 8,
+      "rings": 0
+    },
+    {
+      "id": "tx0555_wm_dr",
+      "role": "opening_frame",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.44,
+        1.875,
+        8.965
+      ],
+      "size": [
+        1.0999999999999996,
+        2.1500000000000004,
+        0.5499999999999989
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "tx0555_wm_tail",
+      "role": "beam",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.44,
+        5.6049999999999995,
+        2.3680000000000003
+      ],
+      "size": [
+        0.27999999999999936,
+        8.81,
+        2.6560000000000006
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "tx0555_wm_cap",
+      "role": "dome",
+      "material": "shingle",
+      "storyIndex": 99,
+      "primitiveKind": "dome",
+      "provenanceRef": "",
+      "center": [
+        5.44,
+        10.41,
+        5.44
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 2.184,
+      "radiusTop": 0,
+      "height": 2.2356,
+      "sides": 12,
+      "rings": 5
+    },
+    {
+      "id": "tx0555_wm_sh",
+      "role": "beam",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.44,
+        10.63,
+        7.586600000000001
+      ],
+      "size": [
+        0.5199999999999996,
+        0.5199999999999996,
+        2.154799999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "tx0555_wm_sail0",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.344000000000001,
+      "extrudeMax": 8.564,
+      "profile2D": [
+        [
+          5.602634559672906,
+          10.962340187157677
+        ],
+        [
+          9.568230809923302,
+          14.927936437408073
+        ],
+        [
+          10.204626912991193,
+          14.291540334340182
+        ],
+        [
+          6.2390306627408,
+          10.325944084089786
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "tx0555_wm_sail1",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.344000000000001,
+      "extrudeMax": 8.564,
+      "profile2D": [
+        [
+          5.107659812842322,
+          10.792634559672907
+        ],
+        [
+          1.1420635625919275,
+          14.758230809923303
+        ],
+        [
+          1.7784596656598204,
+          15.394626912991194
+        ],
+        [
+          5.744055915910216,
+          11.429030662740798
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "tx0555_wm_sail2",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.344000000000001,
+      "extrudeMax": 8.564,
+      "profile2D": [
+        [
+          5.277365440327094,
+          10.297659812842324
+        ],
+        [
+          1.311769190076698,
+          6.3320635625919275
+        ],
+        [
+          0.6753730870088053,
+          6.968459665659821
+        ],
+        [
+          4.640969337259201,
+          10.934055915910218
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "tx0555_wm_sail3",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 8.344000000000001,
+      "extrudeMax": 8.564,
+      "profile2D": [
+        [
+          5.772340187157678,
+          10.467365440327095
+        ],
+        [
+          9.737936437408072,
+          6.501769190076699
+        ],
+        [
+          9.101540334340179,
+          5.865373087008805
+        ],
+        [
+          5.135944084089784,
+          9.830969337259203
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    }
+  ]
+}

@@ -9,7 +9,7 @@ if (args.Length == 0 || args[0] is "-h" or "--help")
     Console.WriteLine("  archtwin discover-fleet [--db data/loc-master.db] [--limit 500] [--report docs/PRIMITIVE-ROI-SCORECARD.md]");
     Console.WriteLine("  archtwin harvest-loc    [--out bench-pack/loc-extravagant-50.json] [--max 44]");
     Console.WriteLine("  archtwin classify-fleet [--in bench-pack/loc-extravagant-50.json] [--out bench-pack/loc-extravagant-classified.json] [--concurrency 16]");
-    Console.WriteLine("  archtwin build-catalog  [--bench bench-pack/habs-10.json] [--classified bench-pack/loc-extravagant-classified.json] [--discovery-db data/loc-master.db] [--discovery-max 60] [--out web/catalog]");
+    Console.WriteLine("  archtwin build-catalog  [--bench bench-pack/habs-10.json] [--classified bench-pack/loc-extravagant-classified.json] [--discovery-db data/loc-master.db] [--discovery-max 60] [--world-kit-max 45] [--out web/catalog]");
     return 0;
 }
 
@@ -90,6 +90,7 @@ if (string.Equals(args[0], "build-catalog", StringComparison.OrdinalIgnoreCase))
     string outDir = "web/catalog";
     string discoveryDb = "";
     int discoveryMax = 60;
+    int worldKitMax = 45;
     for (int i = 1; i < args.Length; i++)
     {
         if (args[i] == "--bench" && i + 1 < args.Length) bench = args[++i];
@@ -97,8 +98,9 @@ if (string.Equals(args[0], "build-catalog", StringComparison.OrdinalIgnoreCase))
         else if (args[i] == "--out" && i + 1 < args.Length) outDir = args[++i];
         else if (args[i] == "--discovery-db" && i + 1 < args.Length) discoveryDb = args[++i];
         else if (args[i] == "--discovery-max" && i + 1 < args.Length && int.TryParse(args[++i], out int dm)) discoveryMax = Math.Max(0, dm);
+        else if (args[i] == "--world-kit-max" && i + 1 < args.Length && int.TryParse(args[++i], out int wm)) worldKitMax = Math.Max(0, wm);
     }
-    return HabsCatalogBuilder.BuildCatalog(bench, outDir, classified, discoveryDb, discoveryMax);
+    return HabsCatalogBuilder.BuildCatalog(bench, outDir, classified, discoveryDb, discoveryMax, worldKitMax);
 }
 
 Console.Error.WriteLine($"Unknown command: {args[0]}");

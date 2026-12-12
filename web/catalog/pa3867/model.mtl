@@ -1,0 +1,25 @@
+# ArchTwin Material Library | HABS PA3867 | Public Domain (Library of Congress HABS/HAER/HALS)
+newmtl brick
+Ka 0.1000 0.1000 0.1000
+Kd 0.6600 0.3300 0.2500
+Ks 0.1200 0.1200 0.1200
+Ns 0.1400
+d 1.0000
+newmtl hearth_masonry
+Ka 0.1000 0.1000 0.1000
+Kd 0.7400 0.4300 0.3100
+Ks 0.1200 0.1200 0.1200
+Ns 0.1200
+d 1.0000
+newmtl stone
+Ka 0.1000 0.1000 0.1000
+Kd 0.5800 0.6100 0.6500
+Ks 0.1200 0.1200 0.1200
+Ns 0.1200
+d 1.0000
+newmtl timber
+Ka 0.1000 0.1000 0.1000
+Kd 0.7600 0.5900 0.4000
+Ks 0.1200 0.1200 0.1200
+Ns 0.2200
+d 1.0000

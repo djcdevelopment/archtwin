@@ -1,0 +1,184 @@
+{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "wy0049",
+  "title": "Ames Monument",
+  "subtitle": "HABS WY0049 \u00B7 Wyoming (5 sheets)",
+  "provenance": {
+    "archive": "LoC HABS",
+    "surveyId": "HABS WY0049",
+    "buildingId": "wy0049",
+    "sourceUrl": "https://www.loc.gov/item/wy0049/",
+    "license": "Public Domain (Library of Congress HABS/HAER/HALS)",
+    "sheetCitation": "LoC HABS WY0049 \u00B7 5 Measured Drawing Sheets",
+    "reconciliationMaxDeltaMm": 0,
+    "reconciliationGateMm": 25,
+    "solverStatus": "PARAMETRIC_ESTIMATE",
+    "compilationMethod": "parametric-world-kit",
+    "evidenceTags": [
+      "obelisk",
+      "World Props",
+      "Wyoming",
+      "sheets:5"
+    ],
+    "compiledAtUtc": "2026-12-12T11:16:25Z",
+    "irSha256": "8e80da703f6f7ea0df9b4a4a982cd359b2c53e87fc2d8dccf32255b26abc46bb"
+  },
+  "envelope": {
+    "widthM": 8.66,
+    "depthM": 8.66,
+    "eaveHeightM": 21.63,
+    "ridgeHeightM": 25.63,
+    "roofPitchDeg": 42.73,
+    "roofForm": "hip",
+    "stories": 2
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 2,
+      "label": "Level 2",
+      "elevationM": 10.915
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 21.63
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 25.63
+    }
+  ],
+  "elements": [
+    {
+      "id": "wy0049_ob_b1",
+      "role": "foundation",
+      "material": "limestone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        4.33,
+        0.225,
+        4.33
+      ],
+      "size": [
+        8.313599999999997,
+        0.45,
+        8.313599999999997
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0049_ob_b2",
+      "role": "foundation",
+      "material": "limestone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        4.33,
+        0.775,
+        4.33
+      ],
+      "size": [
+        6.027359999999998,
+        0.6500000000000001,
+        6.027359999999998
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0049_ob_sh",
+      "role": "tower",
+      "material": "limestone",
+      "storyIndex": 1,
+      "primitiveKind": "frustum",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 2.2516000000000003,
+      "baseMaxX": 6.4084,
+      "baseMinZ": 2.2516000000000003,
+      "baseMaxZ": 6.4084,
+      "baseY": 1.1,
+      "topMinX": 3.041392,
+      "topMaxX": 5.618608,
+      "topMinZ": 3.041392,
+      "topMaxZ": 5.618608,
+      "topY": 22.73,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0049_ob_cap",
+      "role": "roof_slope",
+      "material": "limestone",
+      "storyIndex": 99,
+      "primitiveKind": "frustum",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 3.041392,
+      "baseMaxX": 5.618608,
+      "baseMinZ": 3.041392,
+      "baseMaxZ": 5.618608,
+      "baseY": 22.73,
+      "topMinX": 4.29,
+      "topMaxX": 4.37,
+      "topMinZ": 4.29,
+      "topMaxZ": 4.37,
+      "topY": 25.8226592,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    }
+  ]
+}

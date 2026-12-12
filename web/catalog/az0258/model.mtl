@@ -1,0 +1,19 @@
+# ArchTwin Material Library | HABS AZ0258 | Public Domain (Library of Congress HABS/HAER/HALS)
+newmtl log
+Ka 0.1000 0.1000 0.1000
+Kd 0.5500 0.3700 0.2300
+Ks 0.1200 0.1200 0.1200
+Ns 0.1500
+d 1.0000
+newmtl stone
+Ka 0.1000 0.1000 0.1000
+Kd 0.5800 0.6100 0.6500
+Ks 0.1200 0.1200 0.1200
+Ns 0.1200
+d 1.0000
+newmtl warm_plaster
+Ka 0.1000 0.1000 0.1000
+Kd 0.9100 0.8500 0.7300
+Ks 0.1200 0.1200 0.1200
+Ns 0.1000
+d 1.0000

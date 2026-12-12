@@ -23,13 +23,19 @@ public static class MassingCompiler
         string prov = string.IsNullOrWhiteSpace(input.Provenance.SurveyId) ? input.BuildingId : input.Provenance.SurveyId;
         string archType = (input.Extravagant?.Archetype ?? "standard").Trim().ToLowerInvariant();
         bool isPolygonalBody = archType is "octagon_house" or "round_barn";
+        string worldKit = (input.Extravagant?.WorldKitKind ?? "").Trim().ToLowerInvariant();
+        bool isStandaloneWorldKit = worldKit is
+            "stone_arch_viaduct" or "suspension_bridge" or "dam_and_lock" or
+            "water_tower" or "fire_lookout" or "windmill" or "blast_furnace" or
+            "obelisk" or "triumphal_arch" or "gazebo_pavilion" or "pueblo_terraces" or
+            "historic_ship" or "timber_pier";
         bool isOpenTruss = input.Extravagant?.HasOpenTrussBridge == true;
         bool isMansard = input.Extravagant?.IsMansardRoof == true
             || string.Equals(input.RoofForm, "mansard", StringComparison.OrdinalIgnoreCase);
 
-        if (isOpenTruss)
+        if (isOpenTruss || isStandaloneWorldKit)
         {
-            // Open HAER truss bridge: TrussAndCanopyBuilder emits abutments, deck, chords, diagonals & portal braces cleanly without house walls.
+            // Standalone civil engineering / world-builder structure: emitted cleanly by dedicated kit builders without enclosed house walls.
         }
         else if (isPolygonalBody)
         {
@@ -63,12 +69,18 @@ public static class MassingCompiler
         }
 
         // 5b. Appendages, Extravagant Features & Discovery-Driven Architectural Primitives
-        AppendageMassingBuilder.AppendWingsAndPortico(elements, input, baseY, wallTopY);
-        ExtravagantFormBuilder.AppendExtravagantFeatures(elements, input, baseY, wallTopY);
-        OrnateArcadeBuilder.AppendOrnateArcade(elements, input, baseY, wallTopY);
-        BatteredGradeBuilder.AppendBatteredGrade(elements, input, baseY, wallTopY);
-        CruciformAndBastionBuilder.AppendCruciformAndBastions(elements, input, baseY, wallTopY);
+        if (!isStandaloneWorldKit)
+        {
+            AppendageMassingBuilder.AppendWingsAndPortico(elements, input, baseY, wallTopY);
+            ExtravagantFormBuilder.AppendExtravagantFeatures(elements, input, baseY, wallTopY);
+            OrnateArcadeBuilder.AppendOrnateArcade(elements, input, baseY, wallTopY);
+            BatteredGradeBuilder.AppendBatteredGrade(elements, input, baseY, wallTopY);
+            CruciformAndBastionBuilder.AppendCruciformAndBastions(elements, input, baseY, wallTopY);
+        }
         TrussAndCanopyBuilder.AppendTrussAndCanopy(elements, input, baseY, wallTopY);
+        SpansAndWaterBuilder.AppendSpansAndWater(elements, input, baseY, wallTopY);
+        TowersAndIndustryBuilder.AppendTowersAndIndustry(elements, input, baseY, wallTopY);
+        LandmarksAndPropsBuilder.AppendLandmarksAndProps(elements, input, baseY, wallTopY);
 
         // 6. Envelope, FloorLevels, SHA256
         var levels = new List<FloorLevelMarker>

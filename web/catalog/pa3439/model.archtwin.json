@@ -1,0 +1,341 @@
+{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "pa3439",
+  "title": "National Memorial Arch",
+  "subtitle": "HABS PA3439 \u00B7 Pennsylvania (9 sheets)",
+  "provenance": {
+    "archive": "LoC HABS",
+    "surveyId": "HABS PA3439",
+    "buildingId": "pa3439",
+    "sourceUrl": "https://www.loc.gov/item/pa3439/",
+    "license": "Public Domain (Library of Congress HABS/HAER/HALS)",
+    "sheetCitation": "LoC HABS PA3439 \u00B7 9 Measured Drawing Sheets",
+    "reconciliationMaxDeltaMm": 0,
+    "reconciliationGateMm": 25,
+    "solverStatus": "PARAMETRIC_ESTIMATE",
+    "compilationMethod": "parametric-world-kit",
+    "evidenceTags": [
+      "triumphal_arch",
+      "World Props",
+      "Pennsylvania",
+      "sheets:9"
+    ],
+    "compiledAtUtc": "2026-12-12T11:16:25Z",
+    "irSha256": "0dd2cca5b4b34ccdaaec854071f4044e129a524f92f5c1b42d996f0229849050"
+  },
+  "envelope": {
+    "widthM": 14.25,
+    "depthM": 5.96,
+    "eaveHeightM": 11.46,
+    "ridgeHeightM": 13.66,
+    "roofPitchDeg": 36.44,
+    "roofForm": "hip",
+    "stories": 2
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 2,
+      "label": "Level 2",
+      "elevationM": 5.83
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 11.46
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 13.66
+    }
+  ],
+  "elements": [
+    {
+      "id": "pa3439_ta_pl",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        2.07,
+        0.25,
+        2.98
+      ],
+      "size": [
+        4.14,
+        0.5,
+        6.36
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3439_ta_pr",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        12.18,
+        0.25,
+        2.98
+      ],
+      "size": [
+        4.140000000000001,
+        0.5,
+        6.36
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3439_ta_wl",
+      "role": "wall_exterior",
+      "material": "limestone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        2.0949999999999998,
+        5.98,
+        2.98
+      ],
+      "size": [
+        3.7899999999999996,
+        10.96,
+        5.96
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3439_ta_wr",
+      "role": "wall_exterior",
+      "material": "limestone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        12.155000000000001,
+        5.98,
+        2.98
+      ],
+      "size": [
+        3.790000000000001,
+        10.96,
+        5.96
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3439_ta_arch",
+      "role": "arch",
+      "material": "limestone",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 0,
+      "extrudeMax": 5.96,
+      "profile2D": [
+        [
+          10.31,
+          11.46
+        ],
+        [
+          3.94,
+          11.46
+        ],
+        [
+          3.94,
+          5.959200000000001
+        ],
+        [
+          4.178100000000001,
+          5.959200000000001
+        ],
+        [
+          5.041227026521364,
+          7.998637378298241
+        ],
+        [
+          7.125,
+          8.8434
+        ],
+        [
+          9.208772973478638,
+          7.998637378298241
+        ],
+        [
+          10.0719,
+          5.959200000000001
+        ],
+        [
+          10.31,
+          5.959200000000001
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3439_ta_cor",
+      "role": "beam",
+      "material": "limestone",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        7.125,
+        11.735000000000001,
+        2.98
+      ],
+      "size": [
+        14.95,
+        0.5500000000000007,
+        6.659999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3439_ta_att",
+      "role": "wall_exterior",
+      "material": "limestone",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        7.125,
+        12.835,
+        2.98
+      ],
+      "size": [
+        13.350000000000001,
+        1.6499999999999986,
+        5.56
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    }
+  ]
+}

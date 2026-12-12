@@ -24,8 +24,43 @@
     'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH',
     'Oklahoma': 'OK', 'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI',
     'South Carolina': 'SC', 'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX',
-    'Utah': 'UT', 'Vermont': 'VT', 'Virginia': 'VA', 'Virgin Islands': 'VI',
+    'Utah': 'UT', 'Vermont': 'VT', 'Virginia': 'VA',
+    'U.S. Virgin Islands': 'VI', 'Virgin Islands': 'VI',
     'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY',
+  };
+
+  const WORLD_KIT_CATEGORIES = {
+    stone_arch_viaduct: 'Bridges & Forts',
+    suspension_bridge: 'Bridges & Forts',
+    dam_and_lock: 'Bridges & Forts',
+    timber_pier: 'Bridges & Forts',
+    historic_ship: 'Bridges & Forts',
+    triumphal_arch: 'Bridges & Forts',
+    obelisk: 'Bridges & Forts',
+    pueblo_terraces: 'Bridges & Forts',
+    water_tower: 'Lighthouses',
+    fire_lookout: 'Lighthouses',
+    windmill: 'Barns & Mills',
+    watermill_wheel: 'Barns & Mills',
+    blast_furnace: 'Barns & Mills',
+    gazebo_pavilion: 'Octagon & Round',
+  };
+
+  const WORLD_KIT_KEYWORDS = {
+    stone_arch_viaduct: 'world kit world props bridge stone arch viaduct aqueduct span masonry',
+    suspension_bridge: 'world kit world props bridge suspension cable bascule swing lift span',
+    dam_and_lock: 'world kit world props dam lock spillway waterworks pumping station hydroelectric canal',
+    water_tower: 'world kit world props water tower water tank standpipe trestle railroad',
+    fire_lookout: 'world kit world props fire lookout fire tower lookout tower observation watchtower',
+    windmill: 'world kit world props windmill wind mill sails tower mill',
+    watermill_wheel: 'world kit world props watermill waterwheel water wheel grist mill saw mill',
+    blast_furnace: 'world kit world props blast furnace iron furnace smelter kiln foundry coal breaker industrial',
+    obelisk: 'world kit world props obelisk monument memorial spire pillar',
+    triumphal_arch: 'world kit world props triumphal arch memorial arch archway gatehouse gateway portal',
+    gazebo_pavilion: 'world kit world props gazebo pavilion bandstand band shell rotunda kiosk',
+    pueblo_terraces: 'world kit world props pueblo terraces adobe cliff dwelling kiva southwest mesa',
+    historic_ship: 'world kit world props historic ship schooner sailing ship vessel steamboat boat tall ship maritime',
+    timber_pier: 'world kit world props timber pier dock wharf dry dock boathouse harbor maritime',
   };
 
   // Canonical 17-material labels synchronized with ArchTwin.Core.MaterialPalette
@@ -197,27 +232,41 @@
     return m ? { display: m[1], num: Number(m[1]) } : { display: '', num: 9999 };
   }
 
+  function normalizeStateName(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    if (/^(?:u\.?s\.?\s*)?virgin\s+islands(?:\s*\(u\.?s\.?\))?$/i.test(s)) {
+      return 'U.S. Virgin Islands';
+    }
+    return s;
+  }
+
   function parseStateFromEntry(b) {
-    if (b.stateRegion && String(b.stateRegion).trim()) return String(b.stateRegion).trim();
+    if (b.stateRegion && String(b.stateRegion).trim()) return normalizeStateName(b.stateRegion);
     const sub = String(b.subtitle || '');
     const parts = sub.split('·').map(s => s.trim());
     if (parts.length >= 2) {
       const loc = parts[parts.length - 1].replace(/\(\d{4}[^)]*\)/g, '').trim();
-      if (loc && !/slope|portico|wing/i.test(loc)) return loc;
+      if (loc && !/slope|portico|wing/i.test(loc)) return normalizeStateName(loc);
     }
     return b.compilationMethod === 'benchmark-fixture' ? 'Benchmark' : 'USA';
   }
 
   function abbreviateState(stateName) {
     if (!stateName) return 'USA';
-    return STATE_ABBR[stateName] || (stateName.length <= 4 ? stateName : stateName.slice(0, 2).toUpperCase());
+    const norm = normalizeStateName(stateName);
+    return STATE_ABBR[norm] || (norm.length <= 4 ? norm : norm.slice(0, 2).toUpperCase());
   }
 
   // Map manifest sub-categories into 8 concise editorial tabs
   function consolidateCategory(b) {
+    const wk = String(b.worldKit || '').trim().toLowerCase();
+    if (wk && WORLD_KIT_CATEGORIES[wk]) return WORLD_KIT_CATEGORIES[wk];
+
     const rawCat = String(b.category || b.buildingCategory || '').trim();
     const titleText = `${b.title || ''} ${b.archetype || ''} ${b.subtitle || ''}`.toLowerCase();
 
+    if (rawCat === 'World Props') return 'Bridges & Forts';
     if (rawCat === 'Lighthouses & Towers') return 'Lighthouses';
     if (rawCat === 'Octagon & Round Houses' || rawCat === 'Round & Polygonal Barns' || rawCat === 'Octagon & Round') {
       return 'Octagon & Round';
@@ -496,7 +545,9 @@
         .split(/[\/,]/)
         .map(s => MATERIAL_LABELS[s.trim().toLowerCase()] || s.trim())
         .join(' ');
-      const hay = `${b.id} ${b.surveyId} ${b.title} ${b.subtitle} ${b._category} ${b._rawCategory} ${b._stateRegion} ${b._stateAbbr} ${b._yearDisplay} ${b.roofForm} ${b.archetype || ''} ${b.primaryMaterial} ${matPretty}`.toLowerCase();
+      const wk = String(b.worldKit || '').trim().toLowerCase();
+      const wkKw = wk ? `${wk} ${wk.replace(/_/g, ' ')} ${WORLD_KIT_KEYWORDS[wk] || 'world kit world props'}` : '';
+      const hay = `${b.id} ${b.surveyId} ${b.title} ${b.subtitle} ${b._category} ${b._rawCategory} ${b._stateRegion} ${b._stateAbbr} ${b._yearDisplay} ${b.roofForm} ${b.archetype || ''} ${wkKw} ${b.primaryMaterial} ${matPretty}`.toLowerCase();
       return hay.includes(q) || hay.replace(/[-_\s]+/g, '').includes(qs);
     });
 
@@ -1010,6 +1061,7 @@
         stateRegion: existing?.stateRegion || '',
         yearBuilt: existing?.yearBuilt || '',
         category: existing?.category || '',
+        worldKit: existing?.worldKit || '',
         roofForm: ir.envelope?.roofForm || 'parametric',
         primaryMaterial: existing?.primaryMaterial || 'custom IR',
         widthM: ir.envelope?.widthM || 0,

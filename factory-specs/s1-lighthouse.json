@@ -1,0 +1,69 @@
+{
+  "runId": "archtwin-s1-lighthouse-v1",
+  "goal": "Evolve src/ArchTwin.Core/LighthouseSilhouetteBuilder.cs (<=240 LoC, pure .NET 10, 0 warnings) passing 5/5 ArchTwin.Oracle --suite lighthouse-station.",
+  "topology": "recursive_evolve",
+  "repo": "/home/derek/work/archtwin/.worktrees/s1-lighthouse",
+  "targetFiles": [
+    "src/ArchTwin.Core/LighthouseSilhouetteBuilder.cs"
+  ],
+  "projectId": "archtwin",
+  "commsConversation": "archtwin-live",
+  "builderModelFamily": "local",
+  "requirePeerReview": false,
+  "autoPeerReview": false,
+  "quorumTarget": 1,
+  "maxGenerations": 3,
+  "maxStagnantGenerations": 2,
+  "wallTimeoutSeconds": 300,
+  "acceptance": {
+    "consumer": "scoring_oracle",
+    "schemaCheckCommand": "/home/derek/.local/share/discengine-dotnet/dotnet /home/derek/work/archtwin/src/ArchTwin.Oracle/bin/Release/net10.0/ArchTwin.Oracle.dll --suite lighthouse-station --repo /home/derek/work/archtwin --candidate {candidate}",
+    "evalOracleMetric": "oracle_score",
+    "minHoldoutSeeds": 5,
+    "minDeltaOverBaseline": 0.5
+  },
+  "defaultDriver": {
+    "driverVersion": "fabshop-baseline.v3",
+    "seat": "auto",
+    "overrideMaxOutputTokens": 4096,
+    "pinSeat": false
+  },
+  "matrixCells": [
+    {
+      "cellId": "cell-finish-a",
+      "variantName": "fabshop-finish-a",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 4096,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "finish",
+        "min_context_tok": 16384
+      },
+      "prompt": "Output ONLY one compact C# file (120-230 LoC) in a single ```csharp fence for `src/ArchTwin.Core/LighthouseSilhouetteBuilder.cs`.\nSignature: `namespace ArchTwin.Core; public static class LighthouseSilhouetteBuilder { public static void AppendLighthouseStation(List<MassElement> elements, MassingFootprintInput input, double baseFloorY, double wallTopY); }`\n\nARCHITECTURAL GOAL: Emit a realistic, slender, tapered coastal lighthouse station (NOT a squat smokestack stuck through a huge barn!). Every single MassElement MUST be strictly watertight.\n\n1. FAIL-CLOSED GUARD:\n   - `ArgumentNullException.ThrowIfNull(elements); ArgumentNullException.ThrowIfNull(input);`\n   - `var s = input.Extravagant; if (s is null) return;`\n   - `if (!string.IsNullOrWhiteSpace(s.WorldKitKind)) return;`\n   - `string arch = (s.Archetype ?? \"\").Trim().ToLowerInvariant(); if (arch != \"lighthouse\") return;`\n\n2. PROPORTIONS & STATION LAYOUT:\n   - `double w = Math.Max(6.5, input.WidthM), d = Math.Max(6.5, input.DepthM), cz = d * 0.5;`\n   - `bool hasCottage = w >= 11.0;`\n   - `double minDim = Math.Min(w, d);`\n   - `double baseR = Math.Clamp(minDim * 0.21, 1.85, 2.95);`\n   - `double topR = Math.Max(0.85, baseR * 0.58);` (strictly tapered <= 0.68!)\n   - `double shaftH = Math.Clamp(Math.Max(s.TowerHeightM, w * 1.40), 18.5, 31.0);`\n   - `double tx = hasCottage ? Math.Max(baseR + 1.0, w * 0.24) : w * 0.5;`\n   - `double plinthH = Math.Max(0.65, baseFloorY + 0.35);`\n   - `string domeMat = string.IsNullOrWhiteSpace(s.DomeMaterial) ? MaterialClass.WroughtIron : s.DomeMaterial;`\n   - `string p = input.BuildingId;`\n\n3. TAPERED LIGHTHOUSE TOWER (centered at `(tx, cz)`):\n   - 2-tier stepped granite foundation plinth (`ElementRole.Foundation`, `MaterialClass.Stone`, story 0): lower `Cylinder` (`rb=baseR*1.38, rt=baseR*1.32, h=plinthH*0.55, sides=16`, `y=0`), upper `Cylinder` (`rb=baseR*1.16, rt=baseR*1.10, h=plinthH*0.45, sides=16`, `y=plinthH*0.55`).\n   - Tall slender tapered conical shaft (`ElementRole.Tower`, `input.LowerWallMaterial`, story 1, `Cylinder` at `(tx, plinthH, cz)`, `rb=baseR, rt=topR, h=shaftH, sides=16`) — preserves `ElementRole.Tower` so horizontal/spiral lighthouse daymark shaders wrap the shaft!\n   - 3 small recessed tower staircase window slits on the shaft (`ElementRole.OpeningFrame`, `MaterialClass.Glass`, story 1, `Box` at heights `plinthH + shaftH*0.25`, `0.50`, `0.75` on `+Z` face!).\n   - Corbelled masonry cornice collar (`ElementRole.Beam`, `MaterialClass.Limestone`, story 2, `Cylinder` at `y = plinthH + shaftH - 0.55`, `rb = topR * 1.02, rt = topR * 1.38, h = 0.55, sides = 16`).\n   - Cantilevered wrought-iron circular gallery deck (`ElementRole.Balustrade`, `MaterialClass.WroughtIron`, story 2, `Cylinder` at `y = plinthH + shaftH`, `rb = topR + 0.78, rt = topR + 0.78, h = 0.20, sides = 16`).\n   - 8 perimeter gallery iron railing posts (`ElementRole.Balustrade`, `MaterialClass.WroughtIron`, story 2, `Cylinder` `r=0.055, h=1.05` around `railR = topR + 0.68`) + iron top handrail segments (`Box` between adjacent posts or `8` thin chords!).\n   - Watchroom drum (`ElementRole.Tower`, `MaterialClass.WroughtIron`, story 2, `Cylinder` at `y = plinthH + shaftH + 0.20`, `rb = topR * 0.88, rt = topR * 0.88, h = 1.25, sides = 16`).\n   - Tall glazed Fresnel lantern room (`ElementRole.Lantern`, `MaterialClass.Glass`, story 2, `Cylinder` at `y = plinthH + shaftH + 1.45`, `rb = topR * 0.80, rt = topR * 0.80, h = 2.15, sides = 12`) + warm glowing interior Fresnel lens core (`ElementRole.InteriorLight`, `MaterialClass.WarmPlaster`, story 2, `Cylinder` `r = topR * 0.42, h = 1.25`, `y = plinthH + shaftH + 1.85`) + 6 thin iron lantern astragal mullions (`ElementRole.WindowMullion`, `MaterialClass.WroughtIron`, story 2).\n   - Lantern roof dome cap (`ElementRole.Dome`, `domeMat`, story 2, `Dome` at `y = plinthH + shaftH + 3.60`, `r = topR * 0.92, h = Math.Clamp(topR * 1.15, 1.35, 2.3), sides = 16, rings = 6`) + ventilator ball & lightning rod finial (`ElementRole.Cupola`, `MaterialClass.WroughtIron`, story 2, `Cylinder` `rb=0.14, rt=0.04, h=1.35`).\n   - Small gabled tower entry porch on south/east base (`ElementRole.PorchDeck` + `ElementRole.WingWall` + `ElementRole.PorticoRoof`).\n\n4. OFFSET 1.5-STORY KEEPER'S COTTAGE & OIL-HOUSE BREEZEWAY (ONLY when `hasCottage == true`):\n   - Positioned cleanly to the `+X` side of the tower: `double kx0 = tx + baseR + 1.85; double kx1 = Math.Max(kx0 + 5.2, w - 0.3); double kw = kx1 - kx0; double kd = Math.Clamp(d * 0.56, 4.8, 7.6); double kz0 = cz - kd * 0.5, kz1 = cz + kd * 0.5;`\n   - `double keave = Math.Clamp(wallTopY * 0.82, 3.2, 4.6); double kridge = keave + Math.Clamp(kd * 0.36, 1.8, 3.0);`\n   - Connecting low brick/masonry oil-house breezeway linking tower base (`tx + baseR * 0.8`) to cottage west wall (`kx0 + 0.1`): `ElementRole.WingWall` (`input.LowerWallMaterial`, story 1, `y = plinthH*0.5 .. keave*0.72`) + pitched `ElementRole.WingRoof` (`input.RoofMaterial`, story 99, `BoxBounds`).\n   - Cottage stone foundation plinth (`ElementRole.Foundation`, `MaterialClass.Stone`, story 0, `[kx0, kx1, 0, baseFloorY, kz0, kz1]`).\n   - Cottage 4 exterior walls (`ElementRole.WingWall`, `input.UpperWallMaterial`, story 1, `[kx0..kx1] x [baseFloorY..keave] x [kz0..kz1]`, wall thickness `0.26`).\n   - Pitched gable roof via `ExtrudedPoly` along `\"x\"` (`ElementRole.WingRoof`, `input.RoofMaterial`, story 99, `extrudeMin = kx0 - 0.35`, `extrudeMax = kx1 + 0.35`, 4-pt or 5-pt CCW triangle `[z, y]`: `[kz0 - 0.35, keave]`, `[kz1 + 0.35, keave]`, `[cz, kridge]` — ensure strictly positive CCW area!).\n   - 4 glazed sash windows (`ElementRole.OpeningFrame`, `MaterialClass.Glass`, story 1, 2 on south wall `kz1`, 2 on north wall `kz0`) + front entry porch (`ElementRole.PorchDeck` + `ElementRole.Column` + `ElementRole.PorticoRoof`) + brick chimney (`ElementRole.Chimney`, `MaterialClass.Brick`, story 99, rising `0.9m` above `kridge`) + warm interior light (`ElementRole.InteriorLight`).\n\nCRITICAL C# RULES:\n- `ElementRole` and `MaterialClass` are static classes of `const string` — ALWAYS declare variables holding them as `string`.\n- Zero comments, zero warnings (`TreatWarningsAsErrors=true`), strictly watertight solids (`min < max` by `>= 0.04`, `r >= 0.04`, `h >= 0.04`, `sides >= 4`).\n- ExtrudedPoly along `\"x\"` takes Profile2D `[z, y]` (CCW).\nAVAILABLE FACTORIES (`namespace ArchTwin.Core`, DO NOT redefine):\n`MassElement.Box(id,role,mat,story,cx,cy,cz,sx,sy,sz,yawDeg=0,prov=\"\")`\n`MassElement.BoxBounds(id,role,mat,story,minX,maxX,minY,maxY,minZ,maxZ,prov=\"\")`\n`MassElement.ExtrudedPoly(id,role,mat,story,extrudeAxis,extrudeMin,extrudeMax,profile2D,prov=\"\")`\n`MassElement.Cylinder(id,role,mat,story,cx,baseY,cz,rb,rt,h,sides=12,yawDeg=0,prov=\"\")`\n`MassElement.Dome(id,role,mat,story,cx,baseY,cz,r,h,sides=16,rings=6,prov=\"\")`\nRespond ONLY with one ```csharp code fence.\n",
+      "promptTokens": 1950,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 1.0
+    },
+    {
+      "cellId": "cell-finish-b",
+      "variantName": "fabshop-finish-b",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 4096,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "finish",
+        "min_context_tok": 16384
+      },
+      "prompt": "Output ONLY one compact C# file (120-230 LoC) in a single ```csharp fence for `src/ArchTwin.Core/LighthouseSilhouetteBuilder.cs`.\nSignature: `namespace ArchTwin.Core; public static class LighthouseSilhouetteBuilder { public static void AppendLighthouseStation(List<MassElement> elements, MassingFootprintInput input, double baseFloorY, double wallTopY); }`\n\nBuild a 100% watertight coastal lighthouse station emitter with:\n1. Guard: `ArgumentNullException.ThrowIfNull(elements); ArgumentNullException.ThrowIfNull(input);` Return immediately (0 elements) unless `input.Extravagant is { } s && string.IsNullOrWhiteSpace(s.WorldKitKind) && string.Equals(s.Archetype, \"lighthouse\", StringComparison.OrdinalIgnoreCase)`.\n2. Dimensions: `w = Math.Max(6.5, input.WidthM)`, `d = Math.Max(6.5, input.DepthM)`, `cz = d * 0.5`, `hasCottage = w >= 11.0`, `baseR = Math.Clamp(Math.Min(w, d) * 0.21, 1.85, 2.95)`, `topR = Math.Max(0.85, baseR * 0.58)`, `shaftH = Math.Clamp(Math.Max(s.TowerHeightM, w * 1.40), 18.5, 31.0)`, `tx = hasCottage ? Math.Max(baseR + 1.0, w * 0.24) : w * 0.5`, `plinthH = Math.Max(0.65, baseFloorY + 0.35)`, `domeMat = string.IsNullOrWhiteSpace(s.DomeMaterial) ? MaterialClass.WroughtIron : s.DomeMaterial`.\n3. Tower at `(tx, cz)`: stepped 2-tier 16-sided `Foundation` (`Stone`), tall tapered 16-sided `Tower` shaft (`input.LowerWallMaterial`, `rb=baseR, rt=topR, h=shaftH`), 3 vertical glass stair slits (`OpeningFrame`/`Glass`), flared cornice `Beam` (`Limestone`), cantilevered `Balustrade` gallery deck (`WroughtIron`) + 8 perimeter `Balustrade` posts + 8 top handrail bars, iron watchroom `Tower`, glazed 12-sided `Lantern` (`Glass`) + `InteriorLight` lens core + 6 `WindowMullion` posts, `Dome` cap (`domeMat`) + `Cupola` lightning finial, and base entry porch (`PorchDeck` + `WingWall` + `PorticoRoof`).\n4. When `hasCottage`: offset 1.5-story keeper's cottage to `+X` (`kx0 = tx + baseR + 1.85`, `kx1 = Math.Max(kx0 + 5.2, w - 0.3)`, `kd = Math.Clamp(d * 0.56, 4.8, 7.6)`), low connecting oil-house breezeway (`WingWall` + `WingRoof`), stone `Foundation`, 4 `WingWall` walls (`input.UpperWallMaterial`), pitched gable `WingRoof` via `ExtrudedPoly` along `\"x\"` (`input.RoofMaterial`, CCW triangle `[z, y]`), 4 glass `OpeningFrame` windows, front `PorchDeck`/`Column`/`PorticoRoof`, brick `Chimney` rising past ridge, and `InteriorLight`.\n\nCRITICAL: `ElementRole` and `MaterialClass` are static classes of `const string` — declare local material/role variables as `string`. Zero warnings (`TreatWarningsAsErrors=true`), all dimensions `>= 0.04`, all `BoxBounds` satisfy `min < max`. Respond ONLY with one ```csharp fence.\n",
+      "promptTokens": 1100,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 1.0
+    }
+  ]
+}

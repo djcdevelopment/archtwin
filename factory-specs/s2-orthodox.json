@@ -1,0 +1,69 @@
+{
+  "runId": "archtwin-s2-orthodox-v1",
+  "goal": "Evolve src/ArchTwin.Core/OrthodoxChurchSilhouetteBuilder.cs (<=240 LoC, pure .NET 10, 0 warnings) passing 5/5 ArchTwin.Oracle --suite orthodox-church.",
+  "topology": "recursive_evolve",
+  "repo": "/home/derek/work/archtwin/.worktrees/s2-orthodox",
+  "targetFiles": [
+    "src/ArchTwin.Core/OrthodoxChurchSilhouetteBuilder.cs"
+  ],
+  "projectId": "archtwin",
+  "commsConversation": "archtwin-live",
+  "builderModelFamily": "local",
+  "requirePeerReview": false,
+  "autoPeerReview": false,
+  "quorumTarget": 1,
+  "maxGenerations": 3,
+  "maxStagnantGenerations": 2,
+  "wallTimeoutSeconds": 300,
+  "acceptance": {
+    "consumer": "scoring_oracle",
+    "schemaCheckCommand": "/home/derek/.local/share/discengine-dotnet/dotnet /home/derek/work/archtwin/src/ArchTwin.Oracle/bin/Release/net10.0/ArchTwin.Oracle.dll --suite orthodox-church --repo /home/derek/work/archtwin --candidate {candidate}",
+    "evalOracleMetric": "oracle_score",
+    "minHoldoutSeeds": 5,
+    "minDeltaOverBaseline": 0.5
+  },
+  "defaultDriver": {
+    "driverVersion": "fabshop-baseline.v3",
+    "seat": "auto",
+    "overrideMaxOutputTokens": 4096,
+    "pinSeat": false
+  },
+  "matrixCells": [
+    {
+      "cellId": "cell-finish-a",
+      "variantName": "fabshop-finish-a",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 4096,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "finish",
+        "min_context_tok": 16384
+      },
+      "prompt": "Output ONLY one compact C# file (130-235 LoC) in a single ```csharp fence for `src/ArchTwin.Core/OrthodoxChurchSilhouetteBuilder.cs`.\nSignature: `namespace ArchTwin.Core; public static class OrthodoxChurchSilhouetteBuilder { public static void AppendOrthodoxChurch(List<MassElement> elements, MassingFootprintInput input, double baseFloorY, double wallTopY); }`\n\nARCHITECTURAL GOAL: Emit an authentic Alaskan/Russian Orthodox church (modeled on St. George Pribilof HABS AK-257 & St. Michael's Sitka) — elongated rectangular gable nave + front-offset square bell tower (kolokolnya) + central octagonal tambour/onion dome + east polygonal apse + covered front porch. Every MassElement MUST be strictly watertight.\n\n1. FAIL-CLOSED GUARD:\n   - `ArgumentNullException.ThrowIfNull(elements); ArgumentNullException.ThrowIfNull(input);`\n   - `var s = input.Extravagant; if (s is null || !s.HasOnionDome) return;`\n   - `if (!string.IsNullOrWhiteSpace(s.WorldKitKind)) return;`\n   - `if (!string.Equals(s.Archetype, \"church\", StringComparison.OrdinalIgnoreCase)) return;`\n\n2. PROPORTIONS (Elongated Nave along X even when input d > w!):\n   - `double spanX = Math.Max(13.5, input.WidthM);`\n   - `double naveLen = Math.Clamp(spanX * 0.58, 9.2, 16.0);`\n   - `double naveW = Math.Clamp(Math.Min(input.DepthM * 0.62, naveLen * 0.62), 5.2, 8.4);`\n   - `double cz = input.DepthM * 0.5;`\n   - `double z0 = cz - naveW * 0.5, z1 = cz + naveW * 0.5;`\n   - `double bellW = Math.Clamp(naveW * 0.48, 2.8, 4.0);`\n   - `double xBell0 = 1.6, xBell1 = xBell0 + bellW, bellCx = (xBell0 + xBell1) * 0.5;`\n   - `double xNave0 = xBell1 - 0.15, xNave1 = xNave0 + naveLen, naveCx = (xNave0 + xNave1) * 0.5;`\n   - `double apseD = Math.Clamp(naveW * 0.42, 2.4, 3.8);`\n   - `double eaveY = Math.Clamp(wallTopY, 3.6, 5.4);`\n   - `double ridgeY = Math.Max(eaveY + 2.2, Math.Min(input.RidgeHeightM, eaveY + naveW * 0.44));`\n   - `string wallMat = input.LowerWallMaterial, upperMat = input.UpperWallMaterial, roofMat = input.RoofMaterial;`\n   - `string domeMat = string.IsNullOrWhiteSpace(s.DomeMaterial) ? MaterialClass.CopperPatina : s.DomeMaterial;`\n   - `string p = input.BuildingId;`\n\n3. FOUNDATION & ELONGATED GABLE NAVE (`[xNave0..xNave1] x [z0..z1]`):\n   - Stone foundation plinth (`ElementRole.Foundation`, `MaterialClass.Stone`, story 0) + timber floor slab (`ElementRole.FloorSlab`, `MaterialClass.Timber`, story 1) spanning bell tower, nave, and apse.\n   - 4 nave exterior walls (`ElementRole.ExteriorWall`, `wallMat`, story 1, wall thickness `0.28`, `y = baseFloorY..eaveY`) + gable-end triangular tympanums (`ExtrudedPoly` along `\"x\"` at `xNave0` and `xNave1`).\n   - True pitched gable roof via `ExtrudedPoly` along `\"x\"` (`ElementRole.RoofSlope`, `roofMat`, story 99, `extrudeMin = xNave0 - 0.35`, `extrudeMax = xNave1 + 0.35`, CCW triangle `[z, y]`: `[z0 - 0.40, eaveY]`, `[z1 + 0.40, eaveY]`, `[cz, ridgeY]`).\n   - 4 pairs (8 total) rhythmic glazed sash windows along north (`z0`) and south (`z1`) nave walls (`ElementRole.OpeningFrame`, `MaterialClass.Glass`, story 1) with thin white trim sills (`ElementRole.Beam`, `MaterialClass.PaintedClapboard`).\n   - 2 warm interior lights inside nave (`ElementRole.InteriorLight`, `MaterialClass.WarmPlaster`, story 1).\n\n4. CENTRAL OCTAGONAL TAMBOUR & MULTI-TIER BULBOUS ONION DOME (at `(naveCx, cz)`):\n   - Square roof saddle curb (`ElementRole.Tower`, `upperMat`, story 2, centered at `(naveCx, cz)` spanning `y = eaveY + 0.5 .. ridgeY + 0.45`).\n   - Tall octagonal drum / tambour (`ElementRole.Tower`, `upperMat`, story 2, `Cylinder` at `(naveCx, ridgeY + 0.40, cz)`, `rb = Math.Clamp(naveW*0.24, 1.5, 2.3)`, `rt = rb * 0.96`, `h = 2.6`, `sides = 8`).\n   - Glazed tambour clerestory ring (`ElementRole.Lantern`, `MaterialClass.Glass`, story 2, `Cylinder` `r = drumR * 0.98, h = 0.85, sides = 8` at mid-drum).\n   - Multi-tier bulbous Russian onion dome (`ElementRole.Dome`, `domeMat`, story 2): lower flared swell `Cylinder` (`rb = drumR*0.86, rt = drumR*1.18, h = drumR*0.58, sides = 16`) + upper ogee `Dome` (`r = drumR*1.18, h = drumR*1.35, sides = 16, rings = 6`) + tapered spire neck `Cylinder` (`rb = drumR*0.26, rt = 0.06, h = 1.15, sides = 12`).\n   - Orthodox cross finial atop main dome (`ElementRole.Cupola`, `MaterialClass.WroughtIron`, story 2): vertical post `Box` (`0.08 x 1.35 x 0.08`) + main crossbar `Box` (`0.68 x 0.08 x 0.08`) + canted lower footrest bar `Box` (`0.42 x 0.07 x 0.07`).\n\n5. FRONT-OFFSET SQUARE BELL TOWER (KOLOKOLNYA at `(bellCx, cz)`, clearly offset `|bellCx - naveCx| >= 4.0`!):\n   - Lower painted clapboard square shaft (`ElementRole.Tower`, `wallMat`, story 1, `BoxBounds` `[xBell0, xBell1, baseFloorY, eaveY + 2.4, cz - bellW*0.5, cz + bellW*0.5]`).\n   - Open louvered belfry stage (`y = eaveY + 2.4 .. eaveY + 4.4`): 4 corner posts (`ElementRole.Column`, `upperMat`, story 2) + recessed dark bell chamber core (`ElementRole.Cupola`, `MaterialClass.WroughtIron`, story 2) + cornice (`ElementRole.Beam`, `upperMat`).\n   - Steep 8-sided tent spire roof (`ElementRole.RoofSlope`, `roofMat`, story 99, `Cylinder` `rb = bellW*0.66, rt = 0.32, h = 3.2, sides = 8` at `y = eaveY + 4.4`).\n   - Small front onion cupola (`ElementRole.Dome`, `domeMat`, story 2, `Dome` `r = 0.55, h = 0.95, sides = 12, rings = 5`) + mini cross (`ElementRole.Cupola`, `MaterialClass.WroughtIron`, `Box`).\n\n6. COVERED FRONT ENTRY PORCH (`x = 0.0 .. xBell0`) & EAST POLYGONAL APSE (`x = xNave1 .. xNave1 + apseD`):\n   - Front porch: deck (`ElementRole.PorchDeck`, `MaterialClass.Timber`, story 1, `[0.1, xBell0, 0, baseFloorY, cz - 1.5, cz + 1.5]`), 2 porch columns (`ElementRole.Column`, `MaterialClass.PaintedClapboard`), pitched `PorticoRoof` (`roofMat`, story 99), and front entry door recess (`ElementRole.OpeningFrame`, `MaterialClass.Timber`).\n   - East polygonal sanctuary apse (`x = xNave1 - 0.15 .. xNave1 + apseD`): 5-sided extruded polygon wall (`ElementRole.WingWall`, `wallMat`, story 1, `ExtrudedPoly` along `\"y\"`, `extrudeMin = baseFloorY, extrudeMax = eaveY * 0.88`, CCW 5-pt `[x, z]` plan!) + lower faceted apse roof (`ElementRole.RoofSlope`, `roofMat`, story 99, `Cylinder` at `(xNave1 + apseD*0.35, eaveY*0.88, cz)`, `rb = naveW*0.38, rt = 0.35, h = 1.8, sides = 6`) + small sanctuary dome (`ElementRole.Dome`, `domeMat`, `r = 0.55, h = 0.85`).\n\nCRITICAL C# RULES:\n- `ElementRole` and `MaterialClass` are static classes of `const string` — ALWAYS declare variables holding them as `string`.\n- Zero comments, zero warnings (`TreatWarningsAsErrors=true`), strictly watertight solids (`min < max` by `>= 0.04`, `r >= 0.04`, `h >= 0.04`).\n- ExtrudedPoly axes: `\"x\"` -> `[z, y]`; `\"y\"` -> `[x, z]`.\nAVAILABLE FACTORIES (`namespace ArchTwin.Core`, DO NOT redefine):\n`MassElement.Box(id,role,mat,story,cx,cy,cz,sx,sy,sz,yawDeg=0,prov=\"\")`\n`MassElement.BoxBounds(id,role,mat,story,minX,maxX,minY,maxY,minZ,maxZ,prov=\"\")`\n`MassElement.ExtrudedPoly(id,role,mat,story,extrudeAxis,extrudeMin,extrudeMax,profile2D,prov=\"\")`\n`MassElement.Cylinder(id,role,mat,story,cx,baseY,cz,rb,rt,h,sides=12,yawDeg=0,prov=\"\")`\n`MassElement.Dome(id,role,mat,story,cx,baseY,cz,r,h,sides=16,rings=6,prov=\"\")`\nRespond ONLY with one ```csharp code fence.\n",
+      "promptTokens": 2100,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 1.0
+    },
+    {
+      "cellId": "cell-finish-b",
+      "variantName": "fabshop-finish-b",
+      "driver": {
+        "driverVersion": "fabshop-baseline.v3",
+        "seat": "auto",
+        "overrideMaxOutputTokens": 4096,
+        "pinSeat": false
+      },
+      "demand": {
+        "tier": "finish",
+        "min_context_tok": 16384
+      },
+      "prompt": "Output ONLY one compact C# file (130-235 LoC) in a single ```csharp fence for `src/ArchTwin.Core/OrthodoxChurchSilhouetteBuilder.cs`.\nSignature: `namespace ArchTwin.Core; public static class OrthodoxChurchSilhouetteBuilder { public static void AppendOrthodoxChurch(List<MassElement> elements, MassingFootprintInput input, double baseFloorY, double wallTopY); }`\n\nBuild a 100% watertight Alaskan/Russian Orthodox church emitter:\n1. Guard: return immediately (0 elements) unless `input.Extravagant is { HasOnionDome: true } s && string.IsNullOrWhiteSpace(s.WorldKitKind) && string.Equals(s.Archetype, \"church\", StringComparison.OrdinalIgnoreCase)`.\n2. Elongated X-axis plan (clamped even if d > w): `spanX = Math.Max(13.5, input.WidthM)`, `naveLen = Math.Clamp(spanX * 0.58, 9.2, 16.0)`, `naveW = Math.Clamp(Math.Min(input.DepthM * 0.62, naveLen * 0.62), 5.2, 8.4)`, `cz = input.DepthM * 0.5`, `bellW = Math.Clamp(naveW * 0.48, 2.8, 4.0)`, `xBell0 = 1.6`, `xBell1 = xBell0 + bellW`, `xNave0 = xBell1 - 0.15`, `xNave1 = xNave0 + naveLen`, `apseD = Math.Clamp(naveW * 0.42, 2.4, 3.8)`, `eaveY = Math.Clamp(wallTopY, 3.6, 5.4)`, `ridgeY = Math.Max(eaveY + 2.2, Math.Min(input.RidgeHeightM, eaveY + naveW * 0.44))`.\n3. Nave: `Foundation` (`Stone`), `FloorSlab` (`Timber`), 4 `ExteriorWall` slabs (`input.LowerWallMaterial`), pitched gable `RoofSlope` via `ExtrudedPoly` along `\"x\"` (`input.RoofMaterial`, CCW triangle `[z, y]`), 8 glass `OpeningFrame` side windows (4 north, 4 south), 2 `InteriorLight` fixtures.\n4. Central Tambour & Onion Dome at `(naveCx, cz)`: square base curb (`Tower`), 8-sided octagonal tambour `Cylinder` (`Tower`, `sides=8`, `h=2.6`), 8-sided glass `Lantern` band, bulbous multi-tier onion dome (`Cylinder` flared swell + `Dome` `domeMat` + spire neck), and 3-box `WroughtIron` Orthodox cross finial (`ElementRole.Cupola`, `PrimitiveKind=\"box\"`, `>= 2` boxes, peak `Y >= 13.0`).\n5. Front-offset square bell tower at `(bellCx, cz)`: `Tower` lower box shaft, 4 `Column` belfry posts + `Cupola` (`WroughtIron`) bell chamber, 8-sided tent spire `RoofSlope` (`roofMat`), mini onion `Dome` (`domeMat`), plus front entry porch (`PorchDeck`, 2 `Column`, `PorticoRoof`).\n6. East polygonal apse (`xNave1 .. xNave1 + apseD`): 5-pt CCW `ExtrudedPoly` along `\"y\"` (`WingWall`) + 6-sided faceted apse `RoofSlope` + small sanctuary `Dome`.\n\nCRITICAL: `ElementRole` and `MaterialClass` are static classes of `const string` — declare variables as `string`. Zero warnings (`TreatWarningsAsErrors=true`), strictly watertight. Respond ONLY with one ```csharp fence.\n",
+      "promptTokens": 1150,
+      "expectedOutputTokens": 2400,
+      "priorityWeight": 1.0
+    }
+  ]
+}

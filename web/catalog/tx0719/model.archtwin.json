@@ -21,8 +21,8 @@
       "Texas",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T19:55:50Z",
-    "irSha256": "dcc57aa095dc92a874a1417d1aebbf827f7e7bf5b3b5de733843585e8a5a7861"
+    "compiledAtUtc": "2026-12-12T21:42:46Z",
+    "irSha256": "45d4f3d3c96d553598e2b41590ddef06b6f68e545449b51c51e9f9e276ef76cf"
   },
   "envelope": {
     "widthM": 32,

@@ -846,7 +846,9 @@ public static class HabsCatalogBuilder
         bool isLighthouse = !isAnyBridge && (arch == "lighthouse" || (!archetypeLockedByVision && LighthouseOrTowerTitleRegex.IsMatch(matchTitle)));
         bool isObservatory = !archetypeLockedByVision && ObservatoryTitleRegex.IsMatch(matchTitle);
         bool isChurchTitle = !archetypeLockedByVision && CruciformTitleRegex.IsMatch(matchTitle);
-        bool isOrthodox = (matchTitle.Contains("orthodox", StringComparison.OrdinalIgnoreCase) || matchTitle.Contains("russian", StringComparison.OrdinalIgnoreCase)) && arch == "church";
+        bool isOrthodox = (matchTitle.Contains("orthodox", StringComparison.OrdinalIgnoreCase)
+            || matchTitle.Contains("russian", StringComparison.OrdinalIgnoreCase)
+            || (NormalizeStateRegion(row.StateRegion) == "Alaska" && matchTitle.Contains("cathedral", StringComparison.OrdinalIgnoreCase))) && arch == "church";
         bool isOrthodoxOrMission = !roofLockedByVision && OrthodoxOrMissionRegex.IsMatch(matchTitle);
         bool isCourthouse = arch == "courthouse" || (!archetypeLockedByVision && CourthouseOrCapitolRegex.IsMatch(matchTitle));
         bool isVictorian = arch == "victorian_turret";

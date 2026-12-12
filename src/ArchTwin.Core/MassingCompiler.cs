@@ -32,46 +32,27 @@ public static class MassingCompiler
             "timber_trestle" or "railroad_roundhouse" or "drawbridge" or
             "star_fort" or "mine_headframe" or "radar_observatory";
         bool isOpenTruss = input.Extravagant?.HasOpenTrussBridge == true;
+        bool isDedicatedLighthouse = !isStandaloneWorldKit && !isOpenTruss && archType == "lighthouse";
+        bool isDedicatedOrthodox = !isStandaloneWorldKit && !isOpenTruss && archType == "church" && input.Extravagant?.HasOnionDome == true;
         bool isMansard = input.Extravagant?.IsMansardRoof == true
             || string.Equals(input.RoofForm, "mansard", StringComparison.OrdinalIgnoreCase);
 
-        if (isOpenTruss || isStandaloneWorldKit)
-        {
-            // Standalone civil engineering / world-builder structure: emitted cleanly by dedicated kit builders without enclosed house walls.
-        }
+        if (isOpenTruss || isStandaloneWorldKit || isDedicatedLighthouse || isDedicatedOrthodox) { }
         else if (isPolygonalBody)
-        {
             BuildPolygonalEnvelope(elements, input, prov, archType == "octagon_house" ? 8 : 16, w, d, wallT, baseY, wallTopY, level2Y, stories);
-        }
         else
         {
-            // 2. Foundation & Ground Slab
             if (input.HasFoundationPlinth)
-            {
-                elements.Add(MassElement.BoxBounds(
-                    "foundation-plinth", ElementRole.Foundation, MaterialClass.Stone, 0,
-                    0.0, w, 0.0, baseY - 0.16, 0.0, d, $"{prov}:foundation"));
-            }
-            elements.Add(MassElement.BoxBounds(
-                "ground-slab", ElementRole.FloorSlab, MaterialClass.Timber, 1,
-                0.0, w, Math.Max(0.0, baseY - 0.16), baseY, 0.0, d, $"{prov}:floor-l1"));
-
-            // 3. Exterior Walls with pierced openings
+                elements.Add(MassElement.BoxBounds("foundation-plinth", ElementRole.Foundation, MaterialClass.Stone, 0, 0.0, w, 0.0, baseY - 0.16, 0.0, d, $"{prov}:foundation"));
+            elements.Add(MassElement.BoxBounds("ground-slab", ElementRole.FloorSlab, MaterialClass.Timber, 1, 0.0, w, Math.Max(0.0, baseY - 0.16), baseY, 0.0, d, $"{prov}:floor-l1"));
             BuildExteriorWalls(elements, input, w, d, wallT, baseY, wallTopY, level2Y, stories);
-
-            // 4. Interior architecture
-            if (input.IncludeInterior)
-            {
-                BuildInterior(elements, input, w, d, wallT, baseY, wallTopY, level2Y, stories);
-            }
-
-            // 5. Roof (skip duplicate gable when ExtravagantFormBuilder emits a clean Mansard roof!)
-            if (!isMansard)
-                RoofMassingBuilder.AppendRoofAndDormers(elements, input, wallTopY);
+            if (input.IncludeInterior) BuildInterior(elements, input, w, d, wallT, baseY, wallTopY, level2Y, stories);
+            if (!isMansard) RoofMassingBuilder.AppendRoofAndDormers(elements, input, wallTopY);
         }
 
-        // 5b. Appendages, Extravagant Features & Discovery-Driven Architectural Primitives
-        if (!isStandaloneWorldKit)
+        if (isDedicatedLighthouse) LighthouseSilhouetteBuilder.AppendLighthouseStation(elements, input, baseY, wallTopY);
+        else if (isDedicatedOrthodox) OrthodoxChurchSilhouetteBuilder.AppendOrthodoxChurch(elements, input, baseY, wallTopY);
+        else if (!isStandaloneWorldKit)
         {
             AppendageMassingBuilder.AppendWingsAndPortico(elements, input, baseY, wallTopY);
             ExtravagantFormBuilder.AppendExtravagantFeatures(elements, input, baseY, wallTopY);

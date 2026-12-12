@@ -26,8 +26,8 @@
       "visual_tint:wall_exterior=#B9B7B1",
       "visual_tint:roof_slope=#9A9A95"
     ],
-    "compiledAtUtc": "2026-12-12T19:55:50Z",
-    "irSha256": "0599a9796beaddc0ebf90b18a6db563f990cb0f444b4108657e87405d0778300"
+    "compiledAtUtc": "2026-12-12T21:42:46Z",
+    "irSha256": "89c4effab2eae3fa35c26b766014468254b1834e91ff32d40aaca9424d382062"
   },
   "envelope": {
     "widthM": 14.5,

@@ -21,8 +21,8 @@
       "Iowa",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T19:55:50Z",
-    "irSha256": "e2f44b559a02445144cd6c9f8bb67eefd2e1c472d83ea4ba92c395fe5c45b072"
+    "compiledAtUtc": "2026-12-12T21:42:46Z",
+    "irSha256": "c1c1f233f90aac2ec4a7f242ba608a67a197e954a7a95da442edea080ea0e1bb"
   },
   "envelope": {
     "widthM": 32,

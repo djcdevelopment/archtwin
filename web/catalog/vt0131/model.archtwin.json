@@ -21,8 +21,8 @@
       "Vermont",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T19:55:50Z",
-    "irSha256": "b234a213f765dc31fde74288db78576a79eb06df660633418e363af1446e46e5"
+    "compiledAtUtc": "2026-12-12T21:42:46Z",
+    "irSha256": "417fc03ebce7d93bcc63d467c4c233757abd3b3731721d10e928d20214e8a6e7"
   },
   "envelope": {
     "widthM": 30,

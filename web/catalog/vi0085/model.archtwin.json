@@ -21,8 +21,8 @@
       "U.S. Virgin Islands",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T19:55:50Z",
-    "irSha256": "199fa73c3cc068ae480e581f2a30e1b488e8cbf5bce148d6ed134acddbb58b6f"
+    "compiledAtUtc": "2026-12-12T21:42:46Z",
+    "irSha256": "01b0263e8ece5d046b4b5806ad3211f61db03f2e0e1972dc87c1458506c91762"
   },
   "envelope": {
     "widthM": 36,

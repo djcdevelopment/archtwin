@@ -21,8 +21,8 @@
       "Pennsylvania",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T19:55:50Z",
-    "irSha256": "c753b8056094d498ffc9709016c9a8a2db25c5eb823be3752164514ec60ba98d"
+    "compiledAtUtc": "2026-12-12T21:42:46Z",
+    "irSha256": "7b10d8015c14e67fc97feaf090ec0c103418bb6160fca39b1482cbb254267b49"
   },
   "envelope": {
     "widthM": 27.4,

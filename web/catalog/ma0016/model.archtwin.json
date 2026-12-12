@@ -21,8 +21,8 @@
       "Massachusetts",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T19:55:50Z",
-    "irSha256": "16ecc69b75d179b768e1ddb195d2511ae92dbc64d3ffdf9ed7025c76c5c0088c"
+    "compiledAtUtc": "2026-12-12T21:42:46Z",
+    "irSha256": "b224a3f5e8d7d674ebcca1f5dce71065978852a045d65e3da1dc0002874711cb"
   },
   "envelope": {
     "widthM": 18.3,

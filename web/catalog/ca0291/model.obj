@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS CA0291 | SHA256:f611661164d2b3f722e372d4e47cac6b812a67e7b154432e1f2d2cc008985e6c
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS CA0291 | SHA256:84cc0db9f4644dc06fc00365cc3ab8ea0dbe045a70dce15cf4326236ee84bb68
 mtllib model.mtl
 o ca0291
 g arch_limestone
@@ -3971,8 +3971,8 @@ v 17.4500 18.5000 12.0000
 v 17.0253 18.5000 10.9747
 vn -0.00000 1.00000 0.00000
 f 2374//792 2375//792 2376//792
-g cupola_terracotta
-usemtl terracotta
+g cupola_shingle
+usemtl shingle
 v 16.0000 25.4700 12.0000
 v 17.3200 25.4700 12.0000
 v 16.9334 25.4700 12.9334
@@ -4695,8 +4695,8 @@ v 16.0000 19.6825 12.0000
 v 16.5993 19.5887 12.0000
 vn 0.15447 0.98672 -0.05019
 f 2806//936 2807//936 2808//936
-g dome_terracotta
-usemtl terracotta
+g dome_shingle
+usemtl shingle
 v 16.0000 19.1200 12.0000
 v 20.4000 19.1200 12.0000
 v 20.0651 19.1200 13.6838
@@ -8451,8 +8451,8 @@ v -0.1000 0.4500 27.3500
 v -0.1000 0.4500 24.0000
 vn -1.00000 0.00000 0.00000
 f 5050//1684 5051//1684 5052//1684
-g portico_roof_terracotta
-usemtl terracotta
+g portico_roof_shingle
+usemtl shingle
 v -0.2500 4.4700 24.0000
 v 32.2500 4.4700 24.0000
 v 32.2500 4.4700 27.4500
@@ -8513,8 +8513,8 @@ v -0.2500 4.7300 27.4500
 v -0.2500 4.7300 24.0000
 vn -1.00000 0.00000 0.00000
 f 5086//1696 5087//1696 5088//1696
-g roof_slope_terracotta
-usemtl terracotta
+g roof_slope_shingle
+usemtl shingle
 v -0.3500 11.5000 -0.3500
 v 32.3500 11.5000 -0.3500
 v 32.3500 11.5000 24.3500
@@ -9621,8 +9621,8 @@ v 20.4880 19.1200 12.0000
 v 20.1464 19.1200 10.2825
 vn -0.00000 1.00000 0.00000
 f 5746//1916 5747//1916 5748//1916
-g wall_exterior_stone
-usemtl stone
+g wall_exterior_warm_plaster
+usemtl warm_plaster
 v 0.0000 0.4500 23.7200
 v 0.8250 0.4500 23.7200
 v 0.8250 0.4500 24.0000
@@ -13945,8 +13945,8 @@ v 15.9250 11.5000 12.5500
 v 15.9250 11.5000 11.4500
 vn -1.00000 0.00000 0.00000
 f 8338//2780 8339//2780 8340//2780
-g wing_roof_terracotta
-usemtl terracotta
+g wing_roof_shingle
+usemtl shingle
 v -7.0500 10.5800 7.4500
 v -7.0500 10.5800 16.5500
 v -7.0500 15.5100 12.0000
@@ -14027,8 +14027,8 @@ v 39.0500 15.5100 12.0000
 v 39.0500 10.5800 7.4500
 vn 0.00000 0.67822 -0.73486
 f 8386//2796 8387//2796 8388//2796
-g wing_wall_stone
-usemtl stone
+g wing_wall_warm_plaster
+usemtl warm_plaster
 v -6.8000 0.4500 7.7500
 v 0.2000 0.4500 7.7500
 v 0.2000 0.4500 8.0300

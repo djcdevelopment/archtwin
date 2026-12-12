@@ -281,8 +281,8 @@ const html = `<!doctype html>
 <body>
   <div class="header">
     <div>
-      <h1>ArchTwin · Slice V1 Visual Grounding &amp; Material Fidelity Pilot</h1>
-      <div class="subtitle">10 Live HABS Landmarks · ${esc(modeLabel)} · $0.00 Cloud Cost</div>
+      <h1>${esc(report.sheetTitle || 'ArchTwin · Visual Grounding & Material Fidelity Pilot')}</h1>
+      <div class="subtitle">${report.items.length} Showcased (${report.appliedOverrides} Verified Live HABS Landmarks) · ${esc(modeLabel)} · $0.00 Cloud Cost</div>
     </div>
     <div class="stats">
       <div class="stat">Fast Tier: <b>omen-perception :18099</b> (CLIP ViT-L-14)</div>

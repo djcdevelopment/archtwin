@@ -65,3 +65,14 @@ Every single view of Bodie Island (`nc0497`) scored `0.2–0.5 / 5.0` on silhoue
 ## 3. Recommended Next Wave (Ready to Run)
 1. **Wave A — Full 210-Landmark Visual Grounding Sweep (`~13 min` total, `$0.00`):** Run Stage-0 polite Wikimedia Commons harvest + Stage-1 `CatalogDriftRanker` (`C=2` CPU `omen-perception`) → single batched `C=2` `qwen4-vision-hybrid` pass emitting verified materials, daymarks, albedo tints, and `4-quad` silhouette scores into `data/loc-master.db`.
 2. **Wave B — Vision-Guided `ArchTwin.Core` Silhouette Upgrades (Factory `recursive_evolve`):** Target the exact top-2 structural gaps exposed by our `4-quad` critic (slender tapered lighthouse + offset keeper's cottage; elongated gable-nave Orthodox church + front-offset bell tower), graded by Roslyn watertightness + `4-quad` visual critic score.
+
+---
+
+## 7. Wave 2 Production Scale-Up Results (`2026-12-12 10:55 PST`)
+- **Stage-0/1 Harvest (`ArchTwin.Vision harvest-wave`):** Harvested `46` state-verified Wikimedia color landmarks into `data/vision-cache/wave-queue.json` using fast 2-call `omen-perception :18099` CLIP drift ranking (`0 MiB` VRAM, SMED break-even `ShouldShiftNow=True`).
+- **Stage-2 Paced `C=1` Vision Sweep (`qwen4-vision-hybrid` → auto-restored `qwen4-hybrid`):**
+  - Added bounded `HTTP 503`/`429` `card0_thermal_contention_drain` backoff (`6s → 30s`, 6 retries) + `card0.drain_admit_new_work` pre-check in `FleetVlmAuditor.cs`, plus fail-closed self-contradiction guard capping `confidence <= 0.35` whenever `evidence_notes` flags a wrong/panoramic photo.
+  - **Clean Catalog Grounding:** **`23` newly verified genuine-photo Wave 2 twins → `33` total verified catalog landmarks** (`10` Slice V1 + `23` Wave 2), with **`10` non-building/mismatched photos honestly held `< 0.75`** (`6` auto-held by `omen-qwen4-35b`: `id0505` F-15E jet, `md0488` APG seal, `co0168` deer, `ak0069` icon, `az0054` library, `nh0134` wrong schoolhouse; `4` caught on visual audit & fail-closed guard: `nc0605`, `wi0665`, `ny1323`, `ak0596`).
+  - **CLIP Alignment Across All `33` Verified Twins:** **`0.4877 → 0.5009` (`+0.0132` mean delta)**; `210/210` watertight catalog; `verify-explorer.mjs` green (`aesthetic 5.09–5.33`); zero edits to `src/ArchTwin.Core/`.
+  - **Showcase Sheet (`16/16` genuine-photo Wave 2 winners):** `docs/screenshots/visual-grounding-wave2.png` (highlights: `sc1192` Taveau Church `+0.0587`, `va0686` Christ Church `+0.0480`, `ri0392` Block Island Southeast Light `+0.0246`, `ca0291` Mission San Gabriel Arcangel `+0.0244`, `ak0004` St. Michael's Cathedral Sitka powder-blue + emerald copper patina `+0.0144`, `ak0270` Russian Bishop's House Sitka ochre yellow + red metal roof `+0.0083`, `me0062` Fort Halifax hewn log blockhouse `+0.0074`).
+

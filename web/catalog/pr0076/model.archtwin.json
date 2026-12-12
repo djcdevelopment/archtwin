@@ -19,10 +19,15 @@
       "lighthouse",
       "Lighthouses \u0026 Towers",
       "Puerto Rico",
-      "gpu:am4-tool-4070ti"
+      "gpu:am4-tool-4070ti",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#7C6F59",
+      "visual_tint:roof_slope=#6C6253"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "3807f9f2598988111d3b798dfcba171f4a4a49d14dd4737844ba26fa671292a9"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "2e9dbbe4d645d233dcc4e640474c3a5f60225c20c0401337ec4c0d037e7d8d9c"
   },
   "envelope": {
     "widthM": 36,
@@ -3083,7 +3088,7 @@
     {
       "id": "roof-hip",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "frustum",
       "provenanceRef": "roof:hip",
@@ -3202,7 +3207,7 @@
     {
       "id": "pr0076_t4",
       "role": "dome",
-      "material": "copper_patina",
+      "material": "metal",
       "storyIndex": 1,
       "primitiveKind": "dome",
       "provenanceRef": "",

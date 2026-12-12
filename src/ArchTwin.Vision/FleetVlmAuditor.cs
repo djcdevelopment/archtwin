@@ -104,6 +104,45 @@ public sealed class FleetVlmAuditor : IDisposable
         return new FleetVisionPosture(activeConfig, liveVisionSeat, onlineGpus, percOk, percDetail);
     }
 
+    public async Task WaitForCard0NominalAsync(int maxWaitSec = 60, CancellationToken ct = default)
+    {
+        var sw = Stopwatch.StartNew();
+        while (sw.Elapsed.TotalSeconds < maxWaitSec)
+        {
+            try
+            {
+                using var fsResp = await _http.GetAsync($"{_doorBaseUrl}/v1/platform/fleet-state", ct);
+                if (fsResp.IsSuccessStatusCode)
+                {
+                    using var fsDoc = JsonDocument.Parse(await fsResp.Content.ReadAsStringAsync(ct));
+                    if (fsDoc.RootElement.TryGetProperty("card0", out var card0) && card0.ValueKind == JsonValueKind.Object)
+                    {
+                        string drain = card0.TryGetProperty("drain_state", out var ds) ? (ds.GetString() ?? "NOMINAL") : "NOMINAL";
+                        bool admit = !card0.TryGetProperty("drain_admit_new_work", out var da) || da.ValueKind != JsonValueKind.False;
+                        double powerW = card0.TryGetProperty("power_w", out var pw) && pw.ValueKind == JsonValueKind.Number ? pw.GetDouble() : 0;
+                        if (admit
+                            && !drain.Contains("HARD_DRAIN", StringComparison.OrdinalIgnoreCase)
+                            && !drain.Contains("DRAIN", StringComparison.OrdinalIgnoreCase))
+                        {
+                            Console.WriteLine($"[Card0] drain_state={drain} admit={admit} power_w={powerW:F1}W — ready.");
+                            return;
+                        }
+                        Console.WriteLine($"[Card0] Waiting for drain recovery: drain_state={drain} admit={admit} power_w={powerW:F1}W ({sw.Elapsed.TotalSeconds:F0}s/{maxWaitSec}s)...");
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+            }
+            catch
+            {
+                // Transient telemetry read; retry briefly
+            }
+            await Task.Delay(TimeSpan.FromSeconds(3), ct);
+        }
+    }
+
     public async Task<FleetAuditOutcome> AuditLandmarkAsync(
         FleetVisionPosture posture,
         CatalogBuildingInfo catalog,
@@ -157,11 +196,16 @@ public sealed class FleetVlmAuditor : IDisposable
               "roof_mat": "<allowed_roof_material>",
               "dome_mat": "<allowed_roof_material_or_null>",
               "trim_mat": "<allowed_wall_material_or_wrought_iron>",
+              "daymark_pattern": "none|horizontal_bands|spiral_bands",
+              "albedo_tints": { "wall_exterior": "#RRGGBB", "roof_slope": "#RRGGBB" },
               "story_count": <int 1..5>,
               "window_bays": <int 0..9>,
               "confidence": <float 0.0..1.0>,
               "evidence_notes": "<concise 1-2 sentence justification citing what changed vs the old catalog guess>"
             }
+            For `daymark_pattern`: ONLY set `horizontal_bands` or `spiral_bands` for painted striped lighthouses (e.g. Bodie Island horizontal, Cape Hatteras spiral); otherwise `"none"`.
+            For `albedo_tints`: include optional `#RRGGBB` hex colors ONLY when the photo clearly shows a distinctive paint color (e.g. bright yellow stucco `#DFB654`, deep emerald roof `#0D704D`, pure white plaster `#F4EFE6`, warm ochre adobe `#C9A581`, barn red `#8F2E24`), otherwise `{}`.
+            If the attached photo clearly depicts the WRONG landmark (or is an interior/map/unrelated photo), set `confidence` <= 0.40 and explain the mismatch in `evidence_notes`.
             """;
 
         string userPrompt = BuildEvidencePrompt(catalog, locDescription, photo, colorStats, clip);
@@ -193,18 +237,47 @@ public sealed class FleetVlmAuditor : IDisposable
                 },
             };
 
-            using var req = new HttpRequestMessage(HttpMethod.Post, $"{_doorBaseUrl}/v1/chat/completions")
+            string bodyJson = JsonSerializer.Serialize(body);
+            int[] drainBackoffSec = [6, 10, 14, 20, 25, 30];
+            string respText = "";
+            string seatHeader = "";
+            bool gotSuccess = false;
+
+            for (int drainTry = 0; drainTry <= drainBackoffSec.Length; drainTry++)
             {
-                Content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json"),
-            };
-            req.Headers.Add("X-Hearth-Workload-Class", "bulk_evolution");
+                using var req = new HttpRequestMessage(HttpMethod.Post, $"{_doorBaseUrl}/v1/chat/completions")
+                {
+                    Content = new StringContent(bodyJson, Encoding.UTF8, "application/json"),
+                };
+                req.Headers.Add("X-Hearth-Workload-Class", "bulk_evolution");
 
-            using var resp = await _http.SendAsync(req, ct);
-            string respText = await resp.Content.ReadAsStringAsync(ct);
-            if (!resp.IsSuccessStatusCode)
-                throw new InvalidOperationException($"Door /v1/chat/completions failed ({(int)resp.StatusCode}): {respText}");
+                using var resp = await _http.SendAsync(req, ct);
+                respText = await resp.Content.ReadAsStringAsync(ct);
+                if (resp.IsSuccessStatusCode)
+                {
+                    seatHeader = resp.Headers.TryGetValues("X-Hearth-Seat", out var sv) ? sv.FirstOrDefault() ?? "" : "";
+                    gotSuccess = true;
+                    break;
+                }
 
-            string seatHeader = resp.Headers.TryGetValues("X-Hearth-Seat", out var sv) ? sv.FirstOrDefault() ?? "" : "";
+                int code = (int)resp.StatusCode;
+                bool isTransientDrain = code is 503 or 429;
+                if (!isTransientDrain || drainTry == drainBackoffSec.Length)
+                    throw new InvalidOperationException($"Door /v1/chat/completions failed ({code}): {respText}");
+
+                int waitSec = drainBackoffSec[drainTry];
+                string shortReason = respText.Contains("card0_thermal_contention_drain", StringComparison.OrdinalIgnoreCase)
+                    ? "card0_thermal_contention_drain"
+                    : respText.Contains("capacity_unavailable", StringComparison.OrdinalIgnoreCase)
+                        ? "capacity_unavailable"
+                        : $"HTTP {code}";
+                Console.WriteLine($"  [DrainWait] {catalog.Id,-8} {shortReason} -> sleeping {waitSec}s (retry {drainTry + 1}/{drainBackoffSec.Length})...");
+                await Task.Delay(TimeSpan.FromSeconds(waitSec), ct);
+            }
+
+            if (!gotSuccess)
+                throw new InvalidOperationException($"Door /v1/chat/completions failed after drain retries: {respText}");
+
             using var doc = JsonDocument.Parse(respText);
             var root = doc.RootElement;
             string modelReturned = root.TryGetProperty("model", out var mp) ? (mp.GetString() ?? "") : "";
@@ -355,6 +428,34 @@ public sealed class FleetVlmAuditor : IDisposable
                 return false;
             }
 
+            string daymark = (parsed.DaymarkPattern ?? "none").Trim().ToLowerInvariant();
+            if (daymark is not ("none" or "horizontal_bands" or "spiral_bands"))
+                daymark = "none";
+
+            var cleanTints = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (parsed.AlbedoTints is not null)
+            {
+                foreach (var (k, v) in parsed.AlbedoTints)
+                {
+                    string hex = (v ?? "").Trim();
+                    if (Regex.IsMatch(hex, @"^#[0-9A-Fa-f]{6}$"))
+                        cleanTints[k.Trim().ToLowerInvariant()] = hex.ToUpperInvariant();
+                }
+            }
+
+            string notes = parsed.EvidenceNotes.Trim();
+            double conf = Math.Round(parsed.Confidence, 3);
+            // Fail-closed self-contradiction guard: if the VLM itself notes a mismatched/non-exterior photo,
+            // never allow conf >= 0.75 or daymark/tint overrides to leak into the catalog.
+            if (Regex.IsMatch(notes,
+                @"\b(not the target|rather than a close-up|does not depict|not a photograph of|wrong landmark|is a mismatch)\b|\(not\s+[A-Z]",
+                RegexOptions.IgnoreCase))
+            {
+                conf = Math.Min(conf, 0.35);
+                daymark = "none";
+                cleanTints.Clear();
+            }
+
             judgment = parsed with
             {
                 LowerMat = lower,
@@ -362,10 +463,12 @@ public sealed class FleetVlmAuditor : IDisposable
                 RoofMat = roof,
                 DomeMat = dome,
                 TrimMat = trim,
+                DaymarkPattern = daymark,
+                AlbedoTints = cleanTints,
                 StoryCount = Math.Clamp(parsed.StoryCount, 1, 5),
                 WindowBays = Math.Clamp(parsed.WindowBays, 0, 9),
-                Confidence = Math.Round(parsed.Confidence, 3),
-                EvidenceNotes = parsed.EvidenceNotes.Trim(),
+                Confidence = conf,
+                EvidenceNotes = notes,
             };
             error = "";
             return true;

@@ -19,10 +19,15 @@
       "fort",
       "Forts \u0026 Military",
       "Maine",
-      "gpu:i7-tool-5070"
+      "gpu:i7-tool-5070",
+      "visual:wikimedia_commons",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#5C5F5E",
+      "visual_tint:roof_slope=#393B3B"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "4209f6ac38e7fe2325ff10013fb15d30166271224cded1ffd308498108fc6b8e"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "df0dd4a81ed61b035af142982474321d30396a9b139a7f4b6d970a71891a08b2"
   },
   "envelope": {
     "widthM": 36,

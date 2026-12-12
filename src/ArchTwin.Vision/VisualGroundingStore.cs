@@ -97,14 +97,14 @@ public static class VisualGroundingStore
                 vlm_seat, audit_mode, vlm_json,
                 resolved_lower_mat, resolved_upper_mat, resolved_roof_mat, resolved_dome_mat,
                 confidence, drift_score, drift_after, clip_sim_before, clip_sim_after,
-                evidence_notes, verified_utc
+                evidence_notes, verified_utc, daymark_pattern, albedo_tints_json
             ) VALUES (
                 $id, $psrc, $purl, $plic, $ptitle, $cache,
                 $clow, $croof, $cjson, $coljson,
                 $vseat, $amode, $vjson,
                 $rlow, $rup, $rroof, $rdome,
                 $conf, $dbef, $daft, $sbef, $saft,
-                $notes, $utc
+                $notes, $utc, $daymark, $tints
             )
             ON CONFLICT(item_id) DO UPDATE SET
                 photo_source = excluded.photo_source,
@@ -129,7 +129,9 @@ public static class VisualGroundingStore
                 clip_sim_before = excluded.clip_sim_before,
                 clip_sim_after = excluded.clip_sim_after,
                 evidence_notes = excluded.evidence_notes,
-                verified_utc = excluded.verified_utc;
+                verified_utc = excluded.verified_utc,
+                daymark_pattern = excluded.daymark_pattern,
+                albedo_tints_json = excluded.albedo_tints_json;
             """;
 
         cmd.Parameters.AddWithValue("$id", row.ItemId);
@@ -156,6 +158,8 @@ public static class VisualGroundingStore
         cmd.Parameters.AddWithValue("$saft", row.ClipSimAfter);
         cmd.Parameters.AddWithValue("$notes", row.EvidenceNotes);
         cmd.Parameters.AddWithValue("$utc", row.VerifiedUtc);
+        cmd.Parameters.AddWithValue("$daymark", string.IsNullOrWhiteSpace(row.DaymarkPattern) ? "none" : row.DaymarkPattern);
+        cmd.Parameters.AddWithValue("$tints", string.IsNullOrWhiteSpace(row.AlbedoTintsJson) ? "{}" : row.AlbedoTintsJson);
         cmd.ExecuteNonQuery();
     }
 
@@ -183,7 +187,8 @@ public static class VisualGroundingStore
                    vlm_seat, audit_mode, vlm_json,
                    resolved_lower_mat, resolved_upper_mat, resolved_roof_mat, resolved_dome_mat,
                    confidence, drift_score, drift_after, clip_sim_before, clip_sim_after,
-                   evidence_notes, verified_utc
+                   evidence_notes, verified_utc,
+                   COALESCE(daymark_pattern, 'none'), COALESCE(albedo_tints_json, '{}')
             FROM visual_grounding;
             """;
         using var r = cmd.ExecuteReader();
@@ -213,7 +218,9 @@ public static class VisualGroundingStore
                 ClipSimBefore: r.GetDouble(20),
                 ClipSimAfter: r.GetDouble(21),
                 EvidenceNotes: r.GetString(22),
-                VerifiedUtc: r.GetString(23));
+                VerifiedUtc: r.GetString(23),
+                DaymarkPattern: r.GetString(24),
+                AlbedoTintsJson: r.GetString(25));
             map[row.ItemId] = row;
         }
         return map;

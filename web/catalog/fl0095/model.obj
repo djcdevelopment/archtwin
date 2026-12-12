@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS FL0095 | SHA256:903c90378e0cf92b41694a5261b72ab6341aa6b94383582b9879877af4e0e6a9
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS FL0095 | SHA256:c8047eef9fd320462c43afd254534d04b8f616be9d521e3b8b3db1516966b7e7
 mtllib model.mtl
 o fl0095
 g arch_limestone
@@ -3961,8 +3961,8 @@ v 34.0250 8.2250 0.1650
 v 34.0250 8.2250 0.1150
 vn -1.00000 0.00000 0.00000
 f 2362//788 2363//788 2364//788
-g roof_slope_slate
-usemtl slate
+g roof_slope_metal
+usemtl metal
 v -0.3500 11.5000 -0.3500
 v -0.3500 11.2800 -0.3500
 v -0.3500 12.6800 13.0000

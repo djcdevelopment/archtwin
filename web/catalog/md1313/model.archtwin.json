@@ -21,8 +21,8 @@
       "Maryland",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "55250058f0990841927ab7c1b79c639d1e2449e430894907ca876b326fffb05c"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "a5d31c2dcb7139e81ba4a022279fb67e15069b33ef3505924e5e9f0808d314be"
   },
   "envelope": {
     "widthM": 32,

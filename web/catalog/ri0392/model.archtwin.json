@@ -19,10 +19,15 @@
       "lighthouse",
       "Lighthouses \u0026 Towers",
       "Rhode Island",
-      "gpu:i7-tool-5070"
+      "gpu:i7-tool-5070",
+      "visual:wikimedia_commons",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.98",
+      "visual_tint:wall_exterior=#997661",
+      "visual_tint:roof_slope=#4A5055"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "ca251e9f374fe888e610dff9830e4682eb0cf4115d1aee77cf59719732140035"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "75211c6a515ace12042ddd8286dff15d75b0e286547199bb7a58def9ec21982c"
   },
   "envelope": {
     "widthM": 12,
@@ -2795,7 +2800,7 @@
     {
       "id": "roof-hip",
       "role": "roof_slope",
-      "material": "metal",
+      "material": "slate",
       "storyIndex": 99,
       "primitiveKind": "frustum",
       "provenanceRef": "roof:hip",
@@ -2914,7 +2919,7 @@
     {
       "id": "ri0392_t4",
       "role": "dome",
-      "material": "copper_patina",
+      "material": "wrought_iron",
       "storyIndex": 1,
       "primitiveKind": "dome",
       "provenanceRef": "",

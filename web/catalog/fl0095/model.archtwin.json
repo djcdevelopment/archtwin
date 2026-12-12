@@ -19,10 +19,15 @@
       "fort",
       "Forts \u0026 Military",
       "Florida",
-      "gpu:i7-tool-5070"
+      "gpu:i7-tool-5070",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#A5A09D",
+      "visual_tint:roof_slope=#7C8370"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "903c90378e0cf92b41694a5261b72ab6341aa6b94383582b9879877af4e0e6a9"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "c8047eef9fd320462c43afd254534d04b8f616be9d521e3b8b3db1516966b7e7"
   },
   "envelope": {
     "widthM": 36,
@@ -3695,7 +3700,7 @@
     {
       "id": "roof-gable-near",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gable:near",
@@ -3740,7 +3745,7 @@
     {
       "id": "roof-gable-far",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gable:far",

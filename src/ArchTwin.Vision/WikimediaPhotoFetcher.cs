@@ -57,9 +57,25 @@ public sealed class WikimediaPhotoFetcher : IDisposable
         if (!string.IsNullOrWhiteSpace(extract))
             wikiExtract = extract;
         if (wikiCand is not null)
+        {
             rawCandidates.Add(wikiCand);
+            // Fast path: evaluate Wikipedia's editor-curated color lead photo first; if crisp color exterior, skip extra Commons calls!
+            var fastWiki = await TryEvaluateCandidateAsync(wikiCand, wikiExtract, cacheDir, 1, perception, ct);
+            if (fastWiki is not null && !fastWiki.IsGrayscale && fastWiki.ExteriorScore >= 0.08)
+            {
+                string fastExt = Path.GetExtension(fastWiki.LocalPath);
+                string fastPhotoPath = Path.Combine(cacheDir, $"real_photo{fastExt}");
+                File.Copy(fastWiki.LocalPath, fastPhotoPath, overwrite: true);
+                var selectedFast = fastWiki with { LocalPath = fastPhotoPath };
+                await File.WriteAllTextAsync(
+                    metaCachePath,
+                    JsonSerializer.Serialize(selectedFast, new JsonSerializerOptions { WriteIndented = true }),
+                    ct);
+                return selectedFast;
+            }
+        }
 
-        // 2. Wikimedia Commons bitmap exterior search (supplementary color candidates)
+        // 2. Wikimedia Commons bitmap exterior search (only when Wikipedia lead was missing, B&W, or low exterior score)
         var commonsCands = await SearchCommonsBitmapsAsync(target.SearchQuery, ct);
         foreach (var c in commonsCands)
         {
@@ -72,46 +88,11 @@ public sealed class WikimediaPhotoFetcher : IDisposable
 
         var evaluated = new List<PhotoCandidate>();
         int idx = 0;
-        foreach (var rc in rawCandidates.Take(5))
+        foreach (var rc in rawCandidates.Take(4))
         {
             idx++;
-            string ext = rc.Mime.Contains("png", StringComparison.OrdinalIgnoreCase) ? ".png" : ".jpg";
-            string localPath = Path.Combine(cacheDir, $"cand_{idx}{ext}");
-            try
-            {
-                byte[] bytes = await GetBytesPoliteAsync(rc.ImageUrl, ct);
-                if (bytes.Length < 4096) continue;
-                await File.WriteAllBytesAsync(localPath, bytes, ct);
-
-                var (meanSat, isGray, w, h) = ImageRegionAnalyzer.InspectColorfulness(localPath);
-                var (extScore, aesthetic) = await perception.ScoreExteriorCandidateAsync(localPath, ct);
-
-                // Penalize grayscale B&W scans heavily when choosing color reference photos,
-                // and reward Wikipedia's human-curated lead image slightly when it is a sharp color exterior
-                double bonus = rc.Source == "wikipedia_commons_lead" ? 0.035 : 0.0;
-                double colorPenalty = isGray ? -0.25 : 0.0;
-                double effectiveScore = Math.Round(extScore + bonus + colorPenalty, 4);
-
-                evaluated.Add(new PhotoCandidate(
-                    Source: rc.Source,
-                    PageTitle: rc.PageTitle,
-                    ImageUrl: rc.ImageUrl,
-                    License: rc.License,
-                    Attribution: rc.Attribution,
-                    Description: rc.Description,
-                    WikiExtract: string.IsNullOrWhiteSpace(rc.WikiExtract) ? wikiExtract : rc.WikiExtract,
-                    Width: w,
-                    Height: h,
-                    LocalPath: localPath,
-                    MeanSaturation: meanSat,
-                    IsGrayscale: isGray,
-                    ExteriorScore: effectiveScore,
-                    AestheticScore: aesthetic));
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"  [Warn] Skipping candidate {rc.PageTitle}: {ex.Message}");
-            }
+            var ev = await TryEvaluateCandidateAsync(rc, wikiExtract, cacheDir, idx, perception, ct);
+            if (ev is not null) evaluated.Add(ev);
         }
 
         if (evaluated.Count == 0)
@@ -132,6 +113,51 @@ public sealed class WikimediaPhotoFetcher : IDisposable
             JsonSerializer.Serialize(selected, new JsonSerializerOptions { WriteIndented = true }),
             ct);
         return selected;
+    }
+
+    private async Task<PhotoCandidate?> TryEvaluateCandidateAsync(
+        RawCandidate rc,
+        string wikiExtract,
+        string cacheDir,
+        int idx,
+        OmenPerceptionClient perception,
+        CancellationToken ct)
+    {
+        string ext = rc.Mime.Contains("png", StringComparison.OrdinalIgnoreCase) ? ".png" : ".jpg";
+        string localPath = Path.Combine(cacheDir, $"cand_{idx}{ext}");
+        try
+        {
+            byte[] bytes = await GetBytesPoliteAsync(rc.ImageUrl, ct);
+            if (bytes.Length < 4096) return null;
+            await File.WriteAllBytesAsync(localPath, bytes, ct);
+
+            var (meanSat, isGray, w, h) = ImageRegionAnalyzer.InspectColorfulness(localPath);
+            var (extScore, aesthetic) = await perception.ScoreExteriorCandidateAsync(localPath, ct);
+            double bonus = rc.Source == "wikipedia_commons_lead" ? 0.035 : 0.0;
+            double colorPenalty = isGray ? -0.25 : 0.0;
+            double effectiveScore = Math.Round(extScore + bonus + colorPenalty, 4);
+
+            return new PhotoCandidate(
+                Source: rc.Source,
+                PageTitle: rc.PageTitle,
+                ImageUrl: rc.ImageUrl,
+                License: rc.License,
+                Attribution: rc.Attribution,
+                Description: rc.Description,
+                WikiExtract: string.IsNullOrWhiteSpace(rc.WikiExtract) ? wikiExtract : rc.WikiExtract,
+                Width: w,
+                Height: h,
+                LocalPath: localPath,
+                MeanSaturation: meanSat,
+                IsGrayscale: isGray,
+                ExteriorScore: effectiveScore,
+                AestheticScore: aesthetic);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"  [Warn] Skipping candidate {rc.PageTitle}: {ex.Message}");
+            return null;
+        }
     }
 
     private sealed record RawCandidate(

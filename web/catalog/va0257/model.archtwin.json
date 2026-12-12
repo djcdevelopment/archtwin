@@ -19,10 +19,15 @@
       "church",
       "Churches \u0026 Steeples",
       "Virginia",
-      "gpu:am4-vllm"
+      "gpu:am4-vllm",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#B9B7B1",
+      "visual_tint:roof_slope=#9A9A95"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "74e26f72ebe3ff615d47878e8f789c8a85de3a2ff21d900a291133030b9ec3a3"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "4d6abd502c8ee7185e2212c4b3ac3b4f2c094ebf622ef5744ec95b74fce48145"
   },
   "envelope": {
     "widthM": 14.5,
@@ -3407,7 +3412,7 @@
     {
       "id": "roof-gable-near",
       "role": "roof_slope",
-      "material": "shingle",
+      "material": "slate",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gable:near",
@@ -3452,7 +3457,7 @@
     {
       "id": "roof-gable-far",
       "role": "roof_slope",
-      "material": "shingle",
+      "material": "slate",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gable:far",
@@ -3744,7 +3749,7 @@
     {
       "id": "va0257-porch-roof",
       "role": "portico_roof",
-      "material": "shingle",
+      "material": "slate",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "va0257",
@@ -3923,7 +3928,7 @@
     {
       "id": "va0257_t3",
       "role": "tower",
-      "material": "shingle",
+      "material": "slate",
       "storyIndex": 1,
       "primitiveKind": "cylinder",
       "provenanceRef": "",
@@ -4532,7 +4537,7 @@
     {
       "id": "va0257_cb_wr_w",
       "role": "wing_roof",
-      "material": "shingle",
+      "material": "slate",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "",
@@ -4717,7 +4722,7 @@
     {
       "id": "va0257_cb_wr_e",
       "role": "wing_roof",
-      "material": "shingle",
+      "material": "slate",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "",
@@ -4820,7 +4825,7 @@
     {
       "id": "va0257_cb_apse_d",
       "role": "dome",
-      "material": "shingle",
+      "material": "slate",
       "storyIndex": 99,
       "primitiveKind": "dome",
       "provenanceRef": "",

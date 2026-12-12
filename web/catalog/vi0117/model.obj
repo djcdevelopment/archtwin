@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS VI-1 | SHA256:f7a3bbe4a5034875ae2f7326546c88c961c6c127124986497c157e5e080feae0
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS VI-1 | SHA256:62f646b6c05c3308d49b2f339d6ca29f753e17052f72f3f049780991b5f0bd85
 mtllib model.mtl
 o vi0117
 g chimney_brick
@@ -2197,8 +2197,8 @@ v 11.4300 0.4500 0.0000
 v 10.6317 0.4500 -2.4569
 vn -0.00000 1.00000 0.00000
 f 1306//436 1307//436 1308//436
-g gable_end_stone
-usemtl stone
+g gable_end_warm_plaster
+usemtl warm_plaster
 v 0.0000 7.5000 0.0000
 v 7.2500 12.3900 0.0000
 v 14.5000 7.5000 0.0000
@@ -4493,8 +4493,8 @@ v 7.3100 26.8500 20.5000
 v 7.2924 26.8500 20.4576
 vn -0.00000 1.00000 0.00000
 f 2674//892 2675//892 2676//892
-g tower_stone
-usemtl stone
+g tower_warm_plaster
+usemtl warm_plaster
 v 9.0178 0.4500 22.2678
 v 8.9294 14.4500 22.1794
 v 5.5706 14.4500 22.1794
@@ -4575,8 +4575,8 @@ v 8.9294 14.4500 22.1794
 v 8.9294 14.4500 18.8206
 vn -0.00000 1.00000 0.00000
 f 2722//908 2723//908 2724//908
-g wall_exterior_stone
-usemtl stone
+g wall_exterior_warm_plaster
+usemtl warm_plaster
 v 0.0000 0.4500 21.7200
 v 0.8250 0.4500 21.7200
 v 0.8250 0.4500 22.0000
@@ -8681,8 +8681,8 @@ v 19.6800 11.1500 11.0000
 v 19.6800 6.9000 6.7400
 vn 0.00000 0.70794 -0.70628
 f 5182//1728 5183//1728 5184//1728
-g wing_wall_stone
-usemtl stone
+g wing_wall_warm_plaster
+usemtl warm_plaster
 v -4.9300 0.4500 7.0400
 v 0.2000 0.4500 7.0400
 v 0.2000 0.4500 7.3200

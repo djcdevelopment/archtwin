@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS MD0905 | SHA256:23eb026b0f5d3f90c95704266049f7d163f05bdbeeffae3b38c90a039f6c7dd4
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS MD0905 | SHA256:8138c5f3c4b198dc1b664a5203c15b65c34dbc6d719ec7bd577ff757f0841804
 mtllib model.mtl
 o md0905
 g arch_limestone
@@ -3963,8 +3963,8 @@ v 34.0250 8.2250 0.1650
 v 34.0250 8.2250 0.1150
 vn -1.00000 0.00000 0.00000
 f 2362//788 2363//788 2364//788
-g roof_slope_terracotta
-usemtl terracotta
+g roof_slope_metal
+usemtl metal
 v -0.3500 11.5000 -0.3500
 v -0.3500 11.2800 -0.3500
 v -0.3500 12.6800 13.0000

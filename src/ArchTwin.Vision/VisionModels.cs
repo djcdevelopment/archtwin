@@ -82,7 +82,9 @@ public sealed record VlmMaterialJudgment(
     [property: JsonPropertyName("story_count")] int StoryCount,
     [property: JsonPropertyName("window_bays")] int WindowBays,
     [property: JsonPropertyName("confidence")] double Confidence,
-    [property: JsonPropertyName("evidence_notes")] string EvidenceNotes);
+    [property: JsonPropertyName("evidence_notes")] string EvidenceNotes,
+    [property: JsonPropertyName("daymark_pattern")] string? DaymarkPattern = null,
+    [property: JsonPropertyName("albedo_tints")] Dictionary<string, string>? AlbedoTints = null);
 
 public sealed record FleetAuditOutcome(
     string SeatUsed,
@@ -117,7 +119,9 @@ public sealed record VisualGroundingRow(
     double ClipSimBefore,
     double ClipSimAfter,
     string EvidenceNotes,
-    string VerifiedUtc);
+    string VerifiedUtc,
+    string DaymarkPattern = "none",
+    string AlbedoTintsJson = "{}");
 
 public sealed record FleetVisionPosture(
     string ActiveConfiguration,

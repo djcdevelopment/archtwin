@@ -9,6 +9,8 @@ if (args.Length == 0 || args[0] is "-h" or "--help")
     Console.WriteLine("Usage:");
     Console.WriteLine("  archtwin-vision inspect-fleet");
     Console.WriteLine("  archtwin-vision audit-pilot [--db data/loc-master.db] [--catalog web/catalog] [--cache data/vision-cache] [--only id1,id2]");
+    Console.WriteLine("  archtwin-vision harvest-wave [--db data/loc-master.db] [--catalog web/catalog] [--cache data/vision-cache] [--limit 55]");
+    Console.WriteLine("  archtwin-vision audit-wave [--db data/loc-master.db] [--catalog web/catalog] [--cache data/vision-cache] [--concurrency 1] [--pace-ms 500] [--force]");
     Console.WriteLine("  archtwin-vision score-after [--db data/loc-master.db] [--catalog web/catalog] [--only id1,id2]");
     return 0;
 }
@@ -17,6 +19,10 @@ string cmd = args[0].Trim().ToLowerInvariant();
 string dbPath = "data/loc-master.db";
 string catalogDir = "web/catalog";
 string cacheRoot = "data/vision-cache";
+int limit = 55;
+int concurrency = 1;
+int paceMs = 500;
+bool forceReaudit = false;
 HashSet<string>? onlyIds = null;
 
 for (int i = 1; i < args.Length; i++)
@@ -24,6 +30,10 @@ for (int i = 1; i < args.Length; i++)
     if (args[i] == "--db" && i + 1 < args.Length) dbPath = args[++i];
     else if (args[i] == "--catalog" && i + 1 < args.Length) catalogDir = args[++i];
     else if (args[i] == "--cache" && i + 1 < args.Length) cacheRoot = args[++i];
+    else if (args[i] == "--limit" && i + 1 < args.Length && int.TryParse(args[++i], out int lv)) limit = Math.Max(1, lv);
+    else if (args[i] == "--concurrency" && i + 1 < args.Length && int.TryParse(args[++i], out int cv)) concurrency = Math.Clamp(cv, 1, 2);
+    else if (args[i] == "--pace-ms" && i + 1 < args.Length && int.TryParse(args[++i], out int pv)) paceMs = Math.Clamp(pv, 0, 10000);
+    else if (args[i] == "--force") forceReaudit = true;
     else if (args[i] == "--only" && i + 1 < args.Length)
     {
         onlyIds = new HashSet<string>(
@@ -56,6 +66,227 @@ if (cmd == "inspect-fleet")
     var posture = await auditor.ProbeFleetPostureAsync(perception);
     Console.WriteLine(JsonSerializer.Serialize(posture, new JsonSerializerOptions { WriteIndented = true }));
     return posture.PerceptionOnline ? 0 : 1;
+}
+
+if (cmd == "harvest-wave")
+{
+    var catalog = LoadCatalogManifest(catalogDir);
+    using var conn = VisualGroundingStore.Open(dbPath);
+    var existing = VisualGroundingStore.LoadAll(conn);
+    using var fetcher = new WikimediaPhotoFetcher();
+
+    var priorityOrder = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["lighthouse"] = 0, ["church"] = 1, ["fort"] = 2, ["fort_mill"] = 2,
+        ["courthouse"] = 3, ["octagon_house"] = 4, ["railroad_depot"] = 5,
+        ["mansard_mansion"] = 6, ["victorian_turret"] = 7, ["grand_estate"] = 8,
+        ["covered_bridge"] = 9, ["round_barn"] = 10,
+    };
+
+    var candidates = catalog.Values
+        .Where(b => !(existing.TryGetValue(b.Id, out var r) && r.Confidence >= 0.75))
+        .OrderBy(b => priorityOrder.TryGetValue(b.Archetype, out int p) ? p : 20)
+        .ThenBy(b => b.Id, StringComparer.OrdinalIgnoreCase)
+        .Take(limit)
+        .ToList();
+
+    Console.WriteLine($"[Harvest-Wave] Harvesting state-verified Wikimedia color photos for up to {candidates.Count} unverified catalog landmarks...");
+    var harvested = new List<object>();
+    var driftSamples = new List<DriftSample>();
+    int skipped = 0;
+
+    foreach (var info in candidates)
+    {
+        string itemCache = Path.Combine(cacheRoot, info.Id);
+        Directory.CreateDirectory(itemCache);
+        string beforeThumbCopy = Path.Combine(itemCache, "before_thumb.png");
+        string beforeMetaPath = Path.Combine(itemCache, "before_meta.json");
+        if (!File.Exists(beforeThumbCopy) && File.Exists(info.ThumbPath))
+            File.Copy(info.ThumbPath, beforeThumbCopy, overwrite: false);
+        if (!File.Exists(beforeMetaPath))
+        {
+            var (bLower, bUpper, bRoof) = ReadIrMaterials(info.IrPath, info.PrimaryMaterial);
+            File.WriteAllText(beforeMetaPath, JsonSerializer.Serialize(new
+            {
+                id = info.Id, title = info.Title, surveyId = info.SurveyId, stateRegion = info.StateRegion,
+                archetype = info.Archetype, roofForm = info.RoofForm, primaryMaterial = info.PrimaryMaterial,
+                lowerMat = bLower, upperMat = bUpper, roofMat = bRoof,
+            }, new JsonSerializerOptions { WriteIndented = true }));
+        }
+
+        var target = new PilotTarget(info.Id, $"{info.Title} {info.StateRegion}", $"{info.Title} {info.StateRegion}");
+        try
+        {
+            var photo = await fetcher.FetchBestExteriorColorPhotoAsync(target, info.StateRegion, itemCache, perception);
+            if (photo.IsGrayscale)
+            {
+                Console.WriteLine($"  [Skip-BW] {info.Id,-8} {info.Title} (only B&W photo available)");
+                skipped++;
+                continue;
+            }
+
+            // Fast 2-call CLIP embedding drift (0.5 s vs 8.3 s 36-prompt sweep!)
+            var pRes = await perception.ScoreImageAsync(photo.LocalPath, prompt: null, returnEmbedding: true);
+            string beforeThumb = File.Exists(beforeThumbCopy) ? beforeThumbCopy : info.ThumbPath;
+            var tRes = await perception.ScoreImageAsync(beforeThumb, prompt: null, returnEmbedding: true);
+            double drift = CatalogDriftRanker.ComputeDrift(pRes.Embedding!, tRes.Embedding!);
+            double sim = Math.Round(1.0 - drift, 4);
+
+            driftSamples.Add(new DriftSample(info.Id, info.Title, drift, false));
+            harvested.Add(new { itemId = info.Id, title = info.Title, stateRegion = info.StateRegion, driftBefore = drift, clipSimBefore = sim, photoPath = Path.GetFullPath(photo.LocalPath) });
+            Console.WriteLine($"  [OK] {info.Id,-8} {info.Title,-42} | {photo.Source,-22} | drift={drift:F4} (sim={sim:F4})");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"  [Skip]   {info.Id,-8} {info.Title,-42} | {ex.Message.Split('\n')[0]}");
+            skipped++;
+        }
+    }
+
+    var ranked = CatalogDriftRanker.RankWorstUnverified(driftSamples, topK: driftSamples.Count);
+    var smed = CatalogDriftRanker.EvaluateSmedBatch(ranked.Count, secPerImageAtC2: 2.4, smedRoundTripSec: 200.0);
+    string queuePath = Path.Combine(cacheRoot, "wave-queue.json");
+    File.WriteAllText(queuePath, JsonSerializer.Serialize(new
+    {
+        generatedAtUtc = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture),
+        harvestedCount = ranked.Count,
+        skippedCount = skipped,
+        smedPlan = smed,
+        rankedItems = ranked,
+    }, new JsonSerializerOptions { WriteIndented = true }));
+
+    Console.WriteLine($"\n[Harvest-Done] Harvested {ranked.Count} color landmarks (skipped {skipped}) -> {queuePath}");
+    Console.WriteLine($"[SMED-Plan]    ShouldShiftNow={smed.ShouldShiftNow} | est={smed.EstimatedTotalSeconds:F0}s ({smed.AmortizedSecPerImage:F1}s/img) | {smed.Reason}");
+    return ranked.Count > 0 ? 0 : 1;
+}
+
+if (cmd == "audit-wave")
+{
+    var posture = await auditor.ProbeFleetPostureAsync(perception);
+    Console.WriteLine($"[Audit-Wave] Active config: {posture.ActiveConfiguration} | Vision seat: {posture.LiveVisionSeat ?? "(NONE)"} | Concurrency: C={concurrency}");
+    if (string.IsNullOrWhiteSpace(posture.LiveVisionSeat))
+    {
+        Console.Error.WriteLine("[Fatal] audit-wave requires a live vision-attested seat (qwen4-vision-hybrid). Failing closed.");
+        return 2;
+    }
+
+    string queuePath = Path.Combine(cacheRoot, "wave-queue.json");
+    if (!File.Exists(queuePath))
+    {
+        Console.Error.WriteLine($"[Fatal] Missing {queuePath}. Run harvest-wave first.");
+        return 2;
+    }
+    using var qDoc = JsonDocument.Parse(File.ReadAllText(queuePath));
+    var queuedIds = qDoc.RootElement.GetProperty("rankedItems").EnumerateArray()
+        .Select(e => (
+            ItemId: e.GetProperty("ItemId").GetString() ?? "",
+            Drift: e.GetProperty("DriftScore").GetDouble()))
+        .Where(x => !string.IsNullOrEmpty(x.ItemId))
+        .ToList();
+
+    var catalog = LoadCatalogManifest(catalogDir);
+    using var conn = VisualGroundingStore.Open(dbPath);
+    var existing = VisualGroundingStore.LoadAll(conn);
+    var dbLock = new object();
+
+    if (!forceReaudit)
+    {
+        int beforeFilter = queuedIds.Count;
+        queuedIds = queuedIds
+            .Where(q => !(existing.TryGetValue(q.ItemId, out var r)
+                && string.Equals(r.AuditMode, "vlm_direct", StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+        int skippedDone = beforeFilter - queuedIds.Count;
+        if (skippedDone > 0)
+            Console.WriteLine($"[Audit-Wave] Skipping {skippedDone} landmarks already audited via vlm_direct ({queuedIds.Count} remaining).");
+    }
+
+    if (queuedIds.Count == 0)
+    {
+        Console.WriteLine("[Audit-Wave] All queued landmarks already audited via vlm_direct.");
+        return 0;
+    }
+
+    // Load LoC descriptions upfront on main thread
+    var locDescs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    foreach (var q in queuedIds)
+        locDescs[q.ItemId] = VisualGroundingStore.LoadLocContext(conn, q.ItemId)?.Description ?? "";
+
+    await auditor.WaitForCard0NominalAsync(maxWaitSec: 60);
+
+    Console.WriteLine($"[Audit-Wave] Auditing {queuedIds.Count} landmarks via Factory-won CatalogDriftRanker.RunBoundedAsync (C={concurrency}, pace={paceMs}ms)...");
+    var results = await CatalogDriftRanker.RunBoundedAsync(queuedIds, concurrency, async (q, ct) =>
+    {
+        if (!catalog.TryGetValue(q.ItemId, out var info)) return (q.ItemId, false, "not_in_manifest");
+        string itemCache = Path.Combine(cacheRoot, q.ItemId);
+        string metaCachePath = Path.Combine(itemCache, "selected_photo.json");
+        if (!File.Exists(metaCachePath)) return (q.ItemId, false, "missing_photo_meta");
+
+        var photo = JsonSerializer.Deserialize<PhotoCandidate>(await File.ReadAllTextAsync(metaCachePath, ct));
+        if (photo is null || !File.Exists(photo.LocalPath)) return (q.ItemId, false, "missing_photo_file");
+
+        var colorStats = ImageRegionAnalyzer.AnalyzeAndCrop(photo.LocalPath, itemCache);
+        // Fast mode when vlm_direct is live: skip slow 36-call CPU CLIP prompt loop (VLM inspects pixels directly!)
+        var emptyClip = new ClipMaterialAudit("vlm_direct", 0.0, [], "vlm_direct", 0.0, [], photo.AestheticScore, [], 0.0);
+
+        try
+        {
+            var audit = await auditor.AuditLandmarkAsync(
+                posture, info, locDescs.GetValueOrDefault(q.ItemId, info.Subtitle), photo, colorStats, emptyClip, ct);
+            var j = audit.Judgment;
+            string tintsJson = j.AlbedoTints is { Count: > 0 } ? JsonSerializer.Serialize(j.AlbedoTints) : "{}";
+            string daymark = string.IsNullOrWhiteSpace(j.DaymarkPattern) ? "none" : j.DaymarkPattern;
+            double simBefore = Math.Round(1.0 - q.Drift, 4);
+
+            var row = new VisualGroundingRow(
+                ItemId: q.ItemId,
+                PhotoSource: photo.Source,
+                PhotoUrl: photo.ImageUrl,
+                PhotoLicense: photo.License,
+                PhotoTitle: photo.PageTitle,
+                LocalCachePath: Path.GetFullPath(photo.LocalPath),
+                ClipLowerMat: j.LowerMat,
+                ClipRoofMat: j.RoofMat,
+                ClipScoresJson: "{}",
+                ColorStatsJson: JsonSerializer.Serialize(colorStats),
+                VlmSeat: audit.SeatUsed,
+                AuditMode: audit.AuditMode,
+                VlmJson: audit.RawJson,
+                ResolvedLowerMat: j.LowerMat,
+                ResolvedUpperMat: j.UpperMat,
+                ResolvedRoofMat: j.RoofMat,
+                ResolvedDomeMat: j.DomeMat ?? "",
+                Confidence: j.Confidence,
+                DriftBefore: q.Drift,
+                DriftAfter: q.Drift,
+                ClipSimBefore: simBefore,
+                ClipSimAfter: simBefore,
+                EvidenceNotes: j.EvidenceNotes,
+                VerifiedUtc: DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture),
+                DaymarkPattern: daymark,
+                AlbedoTintsJson: tintsJson);
+
+            lock (dbLock)
+                VisualGroundingStore.Upsert(conn, row);
+
+            string extra = daymark != "none" ? $" daymark={daymark}" : "";
+            if (tintsJson != "{}") extra += $" tints={tintsJson}";
+            Console.WriteLine($"  [VLM] {q.ItemId,-8} {info.Title,-36} | conf={j.Confidence:F2} ({audit.ElapsedMs}ms) -> {j.LowerMat}/{j.UpperMat} roof={j.RoofMat}{extra}");
+            if (paceMs > 0) await Task.Delay(paceMs, ct);
+            return (q.ItemId, true, j.Confidence >= 0.75 ? "applied" : "held");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"  [Err] {q.ItemId,-8} {info.Title,-36} | {ex.Message.Split('\n')[0]}");
+            return (q.ItemId, false, ex.Message);
+        }
+    });
+
+    int ok = results.Count(x => x.Item2);
+    int applied = results.Count(x => x.Item3 == "applied");
+    int held = results.Count(x => x.Item3 == "held");
+    Console.WriteLine($"\n[Audit-Wave Done] {ok}/{queuedIds.Count} audited cleanly ({applied} >=0.75 applied, {held} held <0.75)");
+    return ok > 0 ? 0 : 1;
 }
 
 if (cmd == "audit-pilot")

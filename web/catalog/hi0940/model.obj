@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS HI0940 | SHA256:95906750cbbaa6aa04c3f059e2caa42137c645d36492cc9773e049013ad1cf9d
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS HI0940 | SHA256:5376acb6267e9d3184ed0922da7534af46ea040c2b2034818be2b86c9934f9e6
 mtllib model.mtl
 o hi0940
 g arch_limestone
@@ -3879,8 +3879,8 @@ v 34.0250 5.4750 0.1650
 v 34.0250 5.4750 0.1150
 vn -1.00000 0.00000 0.00000
 f 2314//772 2315//772 2316//772
-g roof_slope_slate
-usemtl slate
+g roof_slope_timber
+usemtl timber
 v -0.3500 6.0000 -0.3500
 v 36.3500 6.0000 -0.3500
 v 36.3500 6.0000 26.3500

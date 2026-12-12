@@ -21,8 +21,8 @@
       "Tennessee",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "89e8fb277313948082da8213ffc2bc87b75cfb23176fad9b03348563342fe31c"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "4c374a954d88c22263bf299fc7e5a021b31b69d7d1106541d7190582571f928f"
   },
   "envelope": {
     "widthM": 24,

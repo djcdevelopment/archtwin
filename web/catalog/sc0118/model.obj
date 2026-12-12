@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS SC0118 | SHA256:f679f84707aee661d06a913465eb0f417feccbcde3909fab889f98b7648f4dc2
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS SC0118 | SHA256:aaa938ae5737836e22cdb3df8dba7ebe46a1b1ffb86250a7045e593a6d384191
 mtllib model.mtl
 o sc0118
 g arch_limestone
@@ -2553,8 +2553,8 @@ v -0.0500 1.6000 26.0500
 v -0.0500 1.6000 -0.0500
 vn -0.93633 0.35112 0.00000
 f 1522//508 1523//508 1524//508
-g gable_end_stone
-usemtl stone
+g gable_end_painted_clapboard
+usemtl painted_clapboard
 v 0.0000 10.0000 0.0000
 v 0.0000 10.0000 26.0000
 v 0.0000 14.8900 13.0000
@@ -3961,8 +3961,8 @@ v 34.0250 7.4750 0.1650
 v 34.0250 7.4750 0.1150
 vn -1.00000 0.00000 0.00000
 f 2362//788 2363//788 2364//788
-g roof_slope_slate
-usemtl slate
+g roof_slope_terracotta
+usemtl terracotta
 v -0.3500 10.0000 -0.3500
 v -0.3500 9.7800 -0.3500
 v -0.3500 14.7800 13.0000
@@ -5449,8 +5449,8 @@ v 38.6000 11.1500 26.0000
 v 37.8385 11.1500 24.1615
 vn -0.00000 1.00000 0.00000
 f 3250//1084 3251//1084 3252//1084
-g wall_exterior_stone
-usemtl stone
+g wall_exterior_painted_clapboard
+usemtl painted_clapboard
 v 0.0000 0.4500 25.7200
 v 0.8250 0.4500 25.7200
 v 0.8250 0.4500 26.0000
@@ -9291,6 +9291,8 @@ v 35.7200 10.0000 26.0000
 v 35.7200 10.0000 0.0000
 vn -1.00000 0.00000 0.00000
 f 5554//1852 5555//1852 5556//1852
+g wall_exterior_stone
+usemtl stone
 v 15.4300 0.0000 25.9000
 v 16.1500 0.0000 25.9000
 v 16.1500 0.0000 26.8500

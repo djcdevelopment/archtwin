@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS VA-11-10 | SHA256:74e26f72ebe3ff615d47878e8f789c8a85de3a2ff21d900a291133030b9ec3a3
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS VA-11-10 | SHA256:4d6abd502c8ee7185e2212c4b3ac3b4f2c094ebf622ef5744ec95b74fce48145
 mtllib model.mtl
 o va0257
 g beam_timber
@@ -1453,8 +1453,8 @@ v 7.2500 13.5744 11.0000
 v 7.6995 13.5040 11.0000
 vn 0.15447 0.98672 -0.05019
 f 862//288 863//288 864//288
-g dome_shingle
-usemtl shingle
+g dome_slate
+usemtl slate
 v 7.2500 6.9000 0.0000
 v 11.4600 6.9000 0.0000
 v 10.8960 6.9000 2.1050
@@ -4211,8 +4211,8 @@ v 4.2500 0.4500 24.0000
 v 4.2500 0.4500 22.0000
 vn -1.00000 0.00000 0.00000
 f 2506//836 2507//836 2508//836
-g portico_roof_shingle
-usemtl shingle
+g portico_roof_slate
+usemtl slate
 v 4.1000 4.3200 22.0000
 v 4.1000 4.1700 22.0000
 v 4.1000 4.0500 24.2000
@@ -4273,8 +4273,8 @@ v 10.4000 4.3200 22.0000
 v 10.4000 4.1700 22.0000
 vn 0.00000 0.00000 -1.00000
 f 2542//848 2543//848 2544//848
-g roof_slope_shingle
-usemtl shingle
+g roof_slope_slate
+usemtl slate
 v -0.3500 7.5000 -0.3500
 v 7.2500 11.2800 -0.3500
 v -0.3500 7.2800 -0.3500
@@ -5239,8 +5239,8 @@ v 0.6300 3.7950 3.4800
 v 0.6300 3.7950 3.1300
 vn -1.00000 0.00000 0.00000
 f 3118//1040 3119//1040 3120//1040
-g tower_shingle
-usemtl shingle
+g tower_slate
+usemtl slate
 v 9.0500 15.7000 20.5000
 v 7.3100 25.7000 20.5000
 v 7.2924 25.7000 20.5424
@@ -9447,8 +9447,8 @@ v 7.1750 7.5000 11.5500
 v 7.1750 7.5000 10.4500
 vn -1.00000 0.00000 0.00000
 f 5638//1880 5639//1880 5640//1880
-g wing_roof_shingle
-usemtl shingle
+g wing_roof_slate
+usemtl slate
 v -5.1800 6.9000 6.7400
 v -5.1800 6.9000 15.2600
 v -5.1800 10.3000 11.0000

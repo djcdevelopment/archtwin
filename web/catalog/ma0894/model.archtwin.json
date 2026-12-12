@@ -19,10 +19,15 @@
       "lighthouse",
       "Lighthouses \u0026 Towers",
       "Massachusetts",
-      "gpu:i7-tool-5070"
+      "gpu:i7-tool-5070",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#F4EFE6",
+      "visual_tint:roof_slope=#529985"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "fa515f9c779ec27f509bb4ae4050656e849c45f26bf23fd5996714b93bf01dbe"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "2c856555dab829c5f3ccf55aab61fc5407f48529261f54afb0e1adca51fab8e6"
   },
   "envelope": {
     "widthM": 10.5,
@@ -1062,7 +1067,7 @@
     {
       "id": "roof-gambrel-lower-near",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "copper_patina",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gambrel:lower-near",
@@ -1107,7 +1112,7 @@
     {
       "id": "roof-gambrel-upper-near",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "copper_patina",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gambrel:upper-near",
@@ -1152,7 +1157,7 @@
     {
       "id": "roof-gambrel-upper-far",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "copper_patina",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gambrel:upper-far",
@@ -1197,7 +1202,7 @@
     {
       "id": "roof-gambrel-lower-far",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "copper_patina",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gambrel:lower-far",

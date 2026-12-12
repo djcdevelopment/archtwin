@@ -19,10 +19,15 @@
       "fort",
       "Forts \u0026 Military",
       "Maryland",
-      "gpu:am4-tool-4070ti"
+      "gpu:am4-tool-4070ti",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#B0A15F",
+      "visual_tint:roof_slope=#A59D5A"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "23eb026b0f5d3f90c95704266049f7d163f05bdbeeffae3b38c90a039f6c7dd4"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "8138c5f3c4b198dc1b664a5203c15b65c34dbc6d719ec7bd577ff757f0841804"
   },
   "envelope": {
     "widthM": 36,
@@ -3695,7 +3700,7 @@
     {
       "id": "roof-gable-near",
       "role": "roof_slope",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gable:near",
@@ -3740,7 +3745,7 @@
     {
       "id": "roof-gable-far",
       "role": "roof_slope",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gable:far",

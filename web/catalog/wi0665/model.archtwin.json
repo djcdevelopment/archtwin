@@ -21,8 +21,8 @@
       "Wisconsin",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "99a05044a892208c7176bfca3bde08cd3fcd68e71ec1163d972033f5def2045b"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "600f6834943bf65e0d8497e05eddef582756e38f4872429bc2ff04e09a33dab3"
   },
   "envelope": {
     "widthM": 8.5,

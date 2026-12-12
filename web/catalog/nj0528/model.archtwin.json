@@ -19,10 +19,15 @@
       "church",
       "Churches \u0026 Steeples",
       "New Jersey",
-      "gpu:i7-tool-5070"
+      "gpu:i7-tool-5070",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#8F7A70",
+      "visual_tint:roof_slope=#4A4A4A"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "c6ba78aedc8d93978d30e9893ca8c6ad3892b4530ec83ce946f9a3a897b9df60"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "a22df6278bbdf61271643de915593e5ed492bed580c5a819e91994da6e0169d5"
   },
   "envelope": {
     "widthM": 20,
@@ -3695,7 +3700,7 @@
     {
       "id": "roof-hip",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "shingle",
       "storyIndex": 99,
       "primitiveKind": "frustum",
       "provenanceRef": "roof:hip",
@@ -4277,7 +4282,7 @@
     {
       "id": "nj0528-portico-pediment",
       "role": "portico_roof",
-      "material": "slate",
+      "material": "shingle",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "nj0528",
@@ -4457,7 +4462,7 @@
     {
       "id": "nj0528_d2",
       "role": "dome",
-      "material": "copper_patina",
+      "material": "shingle",
       "storyIndex": 1,
       "primitiveKind": "dome",
       "provenanceRef": "",
@@ -4519,7 +4524,7 @@
     {
       "id": "nj0528_d4",
       "role": "cupola",
-      "material": "copper_patina",
+      "material": "shingle",
       "storyIndex": 1,
       "primitiveKind": "dome",
       "provenanceRef": "",
@@ -4802,7 +4807,7 @@
     {
       "id": "nj0528_cb_wr_w",
       "role": "wing_roof",
-      "material": "slate",
+      "material": "shingle",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "",
@@ -4987,7 +4992,7 @@
     {
       "id": "nj0528_cb_wr_e",
       "role": "wing_roof",
-      "material": "slate",
+      "material": "shingle",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "",
@@ -5090,7 +5095,7 @@
     {
       "id": "nj0528_cb_apse_d",
       "role": "dome",
-      "material": "slate",
+      "material": "shingle",
       "storyIndex": 99,
       "primitiveKind": "dome",
       "provenanceRef": "",

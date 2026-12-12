@@ -19,10 +19,15 @@
       "fort",
       "Barns \u0026 Mills",
       "Hawaii",
-      "gpu:i7-tool-5070"
+      "gpu:i7-tool-5070",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#88898D",
+      "visual_tint:roof_slope=#8B7355"
     ],
-    "compiledAtUtc": "2026-12-12T17:40:04Z",
-    "irSha256": "95906750cbbaa6aa04c3f059e2caa42137c645d36492cc9773e049013ad1cf9d"
+    "compiledAtUtc": "2026-12-12T18:52:46Z",
+    "irSha256": "5376acb6267e9d3184ed0922da7534af46ea040c2b2034818be2b86c9934f9e6"
   },
   "envelope": {
     "widthM": 36,
@@ -3695,7 +3700,7 @@
     {
       "id": "roof-hip",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "timber",
       "storyIndex": 99,
       "primitiveKind": "frustum",
       "provenanceRef": "roof:hip",

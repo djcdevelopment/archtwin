@@ -26,7 +26,7 @@ Game-agnostic **`.NET 10` + Zero-Backend WebGL2** platform converting measured a
 
 ## 2. Local Sovereign Fleet & Factory Workflow
 - **Query live fleet state first (zero guessing):** `GET http://127.0.0.1:8710/v1/platform/fleet-state` (bearer token in `~/.config/hearth/handoff.key`).
-- **MechNet.Factory (`:8790`):** Follow `/home/derek/.gemini/config/skills/mechnet-factory/SKILL.md` — slice tickets to focused `<= 120` LoC modules, run Pure-Unpinned FabShop (`seat: "auto"`, `pinSeat: false`, Batched CoW `n=2` on `am4.b50[0,1]` + unpinned fast lanes across `i7-tool-5070` / `am4-tool-4070ti` / `omen-swarm-4fam`), and score directly with compiled `.NET 10` Roslyn or Node 24 Playwright oracles.
+- **MechNet.Factory (`:8790`) & Pure-`vLLM` Door (`:8710`):** Follow `/home/derek/.gemini/config/skills/mechnet-factory/SKILL.md` — slice tickets to focused `<= 120` LoC modules, run Pure-Unpinned FabShop (`seat: "auto"`, `pinSeat: false`, pure-`vLLM` fleet under OMEN `qwen4-hybrid` (`omen-qwen4-35b`) + `am4-vllm` + `i7-tool-5070` / `am4-tool-4070ti`, Batched CoW `n=2` on `am4.b50[0,1]`), dispatch batch Door classification unpinned (`model: "auto"`, `X-Hearth-Workload-Class: bulk_evolution`) with live slot discovery from `/v1/platform/fleet-state`, and score directly with compiled `.NET 10` Roslyn or Node 24 Playwright oracles.
 - **Live `omen-perception` (`:18099`):** CLIP `ViT-L-14` + LAION aesthetic + OCR (`4096M` cgroup cap, `0.00%` PSI pressure).
 - **Reusable PNG Wireframe Oracle:** `/home/derek/.local/bin/node tools/verify-wireframe-png.mjs --mode <atlas|studio|dyno|gtm-map> --candidate <file.html>`
 

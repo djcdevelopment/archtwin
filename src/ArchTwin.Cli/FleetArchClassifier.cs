@@ -65,17 +65,26 @@ public sealed record ClassifiedLocPack(
     Dictionary<string, int> SeatCounts,
     IReadOnlyList<ClassifiedBuildingRecord> Buildings);
 
+public sealed record DiscoveredFleetSeat(
+    string Name,
+    string Host,
+    int EffectiveSlots);
+
+public sealed record FleetCapacitySnapshot(
+    IReadOnlyList<DiscoveredFleetSeat> OnlineSeats,
+    int TotalEffectiveSlots,
+    bool DiscoveredFromDoor,
+    string? DiscoveryWarning);
+
 public static class FleetArchClassifier
 {
-    private const string DoorChatUrl = "http://127.0.0.1:8710/v1/chat/completions";
+    private const string DefaultDoorBaseUrl = "http://127.0.0.1:8710";
+    private const string UnpinnedModel = "auto";
+    private const string BulkWorkloadClass = "bulk_evolution";
+    private const int ConservativeFallbackConcurrency = 4;
+    private const int MaxClassificationAttempts = 3;
 
-    private static readonly string[] LiveSeats =
-    [
-        "i7-tool-5070",
-        "am4-tool-4070ti",
-        "am4-vllm",
-        "omen-qwen4-35b",
-    ];
+    private readonly record struct DoorChatReply(string Content, string ExecutedSeat);
 
     private const string SystemPrompt = """
         You are a historic architectural preservation engineer classifying real Library of Congress HABS/HAER/HALS records for a parametric 3D CAD massing compiler.
@@ -148,38 +157,46 @@ public static class FleetArchClassifier
         var pack = JsonSerializer.Deserialize<HarvestedLocPack>(File.ReadAllText(harvestedPackPath), jsonOpts)
             ?? throw new InvalidDataException($"Failed to parse {harvestedPackPath}");
 
+        string doorBaseUrl = ResolveDoorBaseUrl();
+        string chatUrl = $"{doorBaseUrl}/v1/chat/completions";
         string token = LoadDoorBearerToken();
+
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(75) };
         http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        http.DefaultRequestHeaders.Add("X-Hearth-Workload-Class", "bulk_evolution");
+        http.DefaultRequestHeaders.Add("X-Hearth-Workload-Class", BulkWorkloadClass);
+
+        FleetCapacitySnapshot fleet = await DiscoverLiveFleetAsync(http, doorBaseUrl, ct);
+        int effectiveConcurrency = ComputeEffectiveConcurrency(maxConcurrency, fleet);
 
         var totalSw = Stopwatch.StartNew();
-        var sem = new SemaphoreSlim(Math.Clamp(maxConcurrency, 1, 24));
-        var seatGates = new Dictionary<string, SemaphoreSlim>(StringComparer.Ordinal)
-        {
-            ["i7-tool-5070"] = new(6),
-            ["am4-tool-4070ti"] = new(6),
-            ["am4-vllm"] = new(4),
-            ["omen-qwen4-35b"] = new(3),
-        };
+        using var sem = new SemaphoreSlim(effectiveConcurrency);
         var results = new ClassifiedBuildingRecord[pack.Records.Count];
         var seatCounts = new ConcurrentDictionary<string, int>(StringComparer.Ordinal);
         int completed = 0;
 
-        Console.WriteLine($"[Fleet] Dispatching {pack.Records.Count} LoC buildings concurrently (concurrency={maxConcurrency}) across 4 live GPU seats (32 slots)...");
+        if (fleet.DiscoveredFromDoor)
+        {
+            string seatSummary = string.Join(", ", fleet.OnlineSeats.Select(s => $"{s.Name}:{s.EffectiveSlots}"));
+            Console.WriteLine(
+                $"[Fleet] Dispatching {pack.Records.Count} LoC buildings concurrently (concurrency={effectiveConcurrency}, unpinned model={UnpinnedModel}, workload={BulkWorkloadClass}) across {fleet.OnlineSeats.Count} live Door seats ({fleet.TotalEffectiveSlots} slots): {seatSummary}");
+        }
+        else
+        {
+            Console.WriteLine(
+                $"[Fleet] Door fleet-state unavailable ({fleet.DiscoveryWarning ?? "unknown"}); failing open to unpinned model={UnpinnedModel} (concurrency={effectiveConcurrency}, workload={BulkWorkloadClass})...");
+        }
 
         var tasks = new Task[pack.Records.Count];
         for (int i = 0; i < pack.Records.Count; i++)
         {
             int idx = i;
             var rec = pack.Records[idx];
-            string primarySeat = LiveSeats[idx % LiveSeats.Length];
             tasks[idx] = Task.Run(async () =>
             {
                 await sem.WaitAsync(ct);
                 try
                 {
-                    var classified = await ClassifyOneWithRetryAsync(http, rec, primarySeat, seatGates, ct);
+                    var classified = await ClassifyOneWithRetryAsync(http, chatUrl, rec, ct);
                     results[idx] = classified;
                     seatCounts.AddOrUpdate(classified.ClassifierSeat, 1, (_, c) => c + 1);
                     int done = Interlocked.Increment(ref completed);
@@ -219,39 +236,123 @@ public static class FleetArchClassifier
         return outPack;
     }
 
+    public static async Task<FleetCapacitySnapshot> DiscoverLiveFleetAsync(
+        HttpClient http,
+        string doorBaseUrl,
+        CancellationToken ct = default)
+    {
+        string url = $"{doorBaseUrl.TrimEnd('/')}/v1/platform/fleet-state";
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeoutCts.CancelAfter(TimeSpan.FromSeconds(5));
+        try
+        {
+            using var req = new HttpRequestMessage(HttpMethod.Get, url);
+            using var resp = await http.SendAsync(req, timeoutCts.Token);
+            if (!resp.IsSuccessStatusCode)
+                return new FleetCapacitySnapshot([], 0, false, $"HTTP {(int)resp.StatusCode} from {url}");
+
+            string body = await resp.Content.ReadAsStringAsync(timeoutCts.Token);
+            return ParseFleetStateJson(body);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            return new FleetCapacitySnapshot([], 0, false, ex.Message);
+        }
+    }
+
+    public static FleetCapacitySnapshot ParseFleetStateJson(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
+        if (!doc.RootElement.TryGetProperty("seats", out var seatsEl) || seatsEl.ValueKind != JsonValueKind.Array)
+            return new FleetCapacitySnapshot([], 0, false, "Missing seats array in FleetStateTensor.v1");
+
+        var seats = new List<DiscoveredFleetSeat>();
+        foreach (var seatEl in seatsEl.EnumerateArray())
+        {
+            if (seatEl.ValueKind != JsonValueKind.Object) continue;
+            if (!ReadBool(seatEl, "online", false)) continue;
+
+            string name = ReadString(seatEl, "name", "");
+            string host = ReadString(seatEl, "host", "");
+            if (string.IsNullOrWhiteSpace(name)) continue;
+            if (host.Equals("fx99", StringComparison.OrdinalIgnoreCase)
+                || name.StartsWith("fx99-", StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (name.Contains("perception", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("ocr", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            bool hasKv = seatEl.TryGetProperty("kvPoolTokens", out _);
+            bool hasDec = seatEl.TryGetProperty("rDecTokS", out _);
+            if ((hasKv || hasDec) && ReadDouble(seatEl, "kvPoolTokens", 0) <= 0 && ReadDouble(seatEl, "rDecTokS", 0) <= 0)
+                continue;
+
+            int slots = ReadInt(seatEl, "effective_parallel_slots", 0);
+            if (slots <= 0) slots = ReadInt(seatEl, "parallelSlots", 0);
+            if (slots <= 0) continue;
+
+            seats.Add(new DiscoveredFleetSeat(name, host, slots));
+        }
+
+        seats.Sort((a, b) => StringComparer.Ordinal.Compare(a.Name, b.Name));
+        int totalSlots = seats.Sum(s => s.EffectiveSlots);
+        return seats.Count > 0
+            ? new FleetCapacitySnapshot(seats, totalSlots, true, null)
+            : new FleetCapacitySnapshot([], 0, false, "Door fleet-state reported 0 online LLM seats");
+    }
+
+    public static int ComputeEffectiveConcurrency(int requestedMaxConcurrency, FleetCapacitySnapshot fleet)
+    {
+        if (fleet.DiscoveredFromDoor && fleet.TotalEffectiveSlots > 0)
+            return requestedMaxConcurrency > 0
+                ? Math.Clamp(requestedMaxConcurrency, 1, fleet.TotalEffectiveSlots)
+                : fleet.TotalEffectiveSlots;
+
+        return requestedMaxConcurrency > 0
+            ? Math.Clamp(requestedMaxConcurrency, 1, ConservativeFallbackConcurrency)
+            : ConservativeFallbackConcurrency;
+    }
+
+    private static string ResolveDoorBaseUrl()
+    {
+        string? env = Environment.GetEnvironmentVariable("HEARTH_DOOR_URL");
+        return string.IsNullOrWhiteSpace(env) ? DefaultDoorBaseUrl : env.Trim().TrimEnd('/');
+    }
+
     private static async Task<ClassifiedBuildingRecord> ClassifyOneWithRetryAsync(
         HttpClient http,
+        string chatUrl,
         HarvestedLocRecord rec,
-        string primarySeat,
-        Dictionary<string, SemaphoreSlim> seatGates,
         CancellationToken ct)
     {
-        string[] plan = primarySeat == "am4-vllm"
-            ? [primarySeat, "i7-tool-5070"]
-            : [primarySeat, "am4-vllm", "am4-tool-4070ti"];
-
         var errors = new List<string>();
-        for (int attempt = 0; attempt < plan.Length; attempt++)
+        string userPrompt = BuildUserPrompt(rec);
+
+        for (int attempt = 0; attempt < MaxClassificationAttempts; attempt++)
         {
-            string seat = plan[attempt];
-            var gate = seatGates[seat];
-            await gate.WaitAsync(ct);
             try
             {
                 var sw = Stopwatch.StartNew();
-                string raw = await CallDoorAsync(http, seat, BuildUserPrompt(rec), ct);
+                DoorChatReply reply = await CallDoorAsync(http, chatUrl, userPrompt, ct);
                 sw.Stop();
-                return ParseAndValidate(rec, raw, seat, sw.ElapsedMilliseconds, retryUsed: attempt > 0);
+                return ParseAndValidate(rec, reply.Content, reply.ExecutedSeat, sw.ElapsedMilliseconds, retryUsed: attempt > 0);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
             }
             catch (Exception ex)
             {
-                errors.Add($"{seat}:{ex.Message}");
-                if (attempt + 1 < plan.Length)
-                    Console.WriteLine($"  [WARN] {rec.Id} seat {seat} failed ({ex.Message}); retrying on {plan[attempt + 1]}...");
-            }
-            finally
-            {
-                gate.Release();
+                errors.Add($"attempt{attempt + 1}:{ex.Message}");
+                if (attempt + 1 < MaxClassificationAttempts)
+                {
+                    Console.WriteLine($"  [WARN] {rec.Id} attempt {attempt + 1}/{MaxClassificationAttempts} failed ({ex.Message}); retrying unpinned via Door (model={UnpinnedModel})...");
+                    await Task.Delay(TimeSpan.FromMilliseconds(250 * (attempt + 1)), ct);
+                }
             }
         }
 
@@ -280,22 +381,26 @@ public static class FleetArchClassifier
         return sb.ToString();
     }
 
-    private static async Task<string> CallDoorAsync(HttpClient http, string seat, string userPrompt, CancellationToken ct)
+    private static async Task<DoorChatReply> CallDoorAsync(
+        HttpClient http,
+        string chatUrl,
+        string userPrompt,
+        CancellationToken ct)
     {
         var payload = new
         {
-            model = seat,
+            model = UnpinnedModel,
             messages = new object[]
             {
                 new { role = "system", content = SystemPrompt },
                 new { role = "user", content = userPrompt },
             },
-            max_tokens = 1200,
+            max_tokens = 1800,
             temperature = 0.15,
             chat_template_kwargs = new { enable_thinking = false },
         };
         string body = JsonSerializer.Serialize(payload);
-        using var req = new HttpRequestMessage(HttpMethod.Post, DoorChatUrl)
+        using var req = new HttpRequestMessage(HttpMethod.Post, chatUrl)
         {
             Content = new StringContent(body, Encoding.UTF8, "application/json"),
         };
@@ -312,7 +417,25 @@ public static class FleetArchClassifier
             .GetString();
         if (string.IsNullOrWhiteSpace(content))
             throw new InvalidDataException("Empty message.content from Door");
-        return content;
+
+        string executedSeat = ExtractExecutedSeat(resp, doc.RootElement);
+        return new DoorChatReply(content, executedSeat);
+    }
+
+    private static string ExtractExecutedSeat(HttpResponseMessage resp, JsonElement root)
+    {
+        if (resp.Headers.TryGetValues("X-Hearth-Seat", out var seatVals))
+        {
+            string? seat = seatVals.FirstOrDefault(v => !string.IsNullOrWhiteSpace(v))?.Trim();
+            if (!string.IsNullOrEmpty(seat)) return seat;
+        }
+        if (resp.Headers.TryGetValues("X-Hearth-Model", out var modelVals))
+        {
+            string? headerModel = modelVals.FirstOrDefault(v => !string.IsNullOrWhiteSpace(v))?.Trim();
+            if (!string.IsNullOrEmpty(headerModel)) return headerModel;
+        }
+        string bodyModel = ReadString(root, "model", "");
+        return string.IsNullOrWhiteSpace(bodyModel) ? UnpinnedModel : bodyModel;
     }
 
     private static ClassifiedBuildingRecord ParseAndValidate(

@@ -21,8 +21,8 @@
       "Arkansas",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T08:23:09Z",
-    "irSha256": "d0beed7ebeecc6ec1ca659b5316502d51ba4795acdda5316e237fef522fedc4e"
+    "compiledAtUtc": "2026-12-12T09:05:31Z",
+    "irSha256": "bc51fae45a6ac453895558b632476da2ac685d01fe538857f6a00e17a250e455"
   },
   "envelope": {
     "widthM": 15,

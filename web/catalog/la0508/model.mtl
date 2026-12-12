@@ -1,0 +1,19 @@
+# ArchTwin Material Library | HABS LA0508 | Public Domain (Library of Congress HABS/HAER/HALS)
+newmtl stone
+Ka 0.1000 0.1000 0.1000
+Kd 0.5800 0.6100 0.6500
+Ks 0.1200 0.1200 0.1200
+Ns 0.1200
+d 1.0000
+newmtl timber
+Ka 0.1000 0.1000 0.1000
+Kd 0.7600 0.5900 0.4000
+Ks 0.1200 0.1200 0.1200
+Ns 0.2200
+d 1.0000
+newmtl wrought_iron
+Ka 0.1000 0.1000 0.1000
+Kd 0.2200 0.2500 0.2900
+Ks 0.1200 0.1200 0.1200
+Ns 0.5800
+d 1.0000

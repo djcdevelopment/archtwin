@@ -21,8 +21,8 @@
       "Connecticut",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T08:23:09Z",
-    "irSha256": "9c23cb8a9f5bec8b87d8f02cf21bbee5d40c2559016760a30dfdc02be9f019f1"
+    "compiledAtUtc": "2026-12-12T10:37:47Z",
+    "irSha256": "b022a727f0278ca3a61f2b75c5acbcb83a66be568c2c6541eb98580bc96b620b"
   },
   "envelope": {
     "widthM": 14.5,

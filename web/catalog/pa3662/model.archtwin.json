@@ -21,8 +21,8 @@
       "Pennsylvania",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T08:23:09Z",
-    "irSha256": "99ce4c5f01363f9a403d62fc19136c21492813da885faaa7aeb0aaa5485128ab"
+    "compiledAtUtc": "2026-12-12T10:37:47Z",
+    "irSha256": "f771381c329c6b2860765155f12393133df1c9bf9d52f71a1ab933e948041f1b"
   },
   "envelope": {
     "widthM": 27.4,
@@ -1144,114 +1144,6 @@
         27.4,
         0.24,
         0.2400000000000002
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "pa3662_li0",
-      "role": "interior_light",
-      "material": "warm_plaster",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        6.85,
-        2.6,
-        2.5
-      ],
-      "size": [
-        0.36,
-        0.28,
-        0.36
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "pa3662_li1",
-      "role": "interior_light",
-      "material": "warm_plaster",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        13.7,
-        2.6,
-        2.5
-      ],
-      "size": [
-        0.36,
-        0.28,
-        0.36
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "pa3662_li2",
-      "role": "interior_light",
-      "material": "warm_plaster",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        20.549999999999997,
-        2.6,
-        2.5
-      ],
-      "size": [
-        0.36,
-        0.28,
-        0.36
       ],
       "yawDeg": 0,
       "extrudeMin": 0,

@@ -23,10 +23,15 @@ public static class MassingCompiler
         string prov = string.IsNullOrWhiteSpace(input.Provenance.SurveyId) ? input.BuildingId : input.Provenance.SurveyId;
         string archType = (input.Extravagant?.Archetype ?? "standard").Trim().ToLowerInvariant();
         bool isPolygonalBody = archType is "octagon_house" or "round_barn";
+        bool isOpenTruss = input.Extravagant?.HasOpenTrussBridge == true;
         bool isMansard = input.Extravagant?.IsMansardRoof == true
             || string.Equals(input.RoofForm, "mansard", StringComparison.OrdinalIgnoreCase);
 
-        if (isPolygonalBody)
+        if (isOpenTruss)
+        {
+            // Open HAER truss bridge: TrussAndCanopyBuilder emits abutments, deck, chords, diagonals & portal braces cleanly without house walls.
+        }
+        else if (isPolygonalBody)
         {
             BuildPolygonalEnvelope(elements, input, prov, archType == "octagon_house" ? 8 : 16, w, d, wallT, baseY, wallTopY, level2Y, stories);
         }
@@ -63,6 +68,7 @@ public static class MassingCompiler
         OrnateArcadeBuilder.AppendOrnateArcade(elements, input, baseY, wallTopY);
         BatteredGradeBuilder.AppendBatteredGrade(elements, input, baseY, wallTopY);
         CruciformAndBastionBuilder.AppendCruciformAndBastions(elements, input, baseY, wallTopY);
+        TrussAndCanopyBuilder.AppendTrussAndCanopy(elements, input, baseY, wallTopY);
 
         // 6. Envelope, FloorLevels, SHA256
         var levels = new List<FloorLevelMarker>

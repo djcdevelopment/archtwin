@@ -21,8 +21,8 @@
       "Alabama",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T08:23:09Z",
-    "irSha256": "01d8175e07dece3ce893de23521895ea476cbd6fd1d601e550b421e91c7c1a15"
+    "compiledAtUtc": "2026-12-12T09:05:31Z",
+    "irSha256": "17d80239ec8e71c47bb09c400237da56b0cd58d306b00c089352e35fe6ed338a"
   },
   "envelope": {
     "widthM": 36,
@@ -3889,1070 +3889,7 @@
       "rings": 0
     },
     {
-      "id": "al1384_arc_d1",
-      "role": "porch_deck",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        18,
-        0.225,
-        19.674999999999997
-      ],
-      "size": [
-        36.2,
-        0.45,
-        3.349999999999998
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_p1_0",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        0.24,
-        0.56,
-        20.95
-      ],
-      "size": [
-        0.43999999999999995,
-        0.22000000000000003,
-        0.4399999999999977
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_c1_0",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        0.24,
-        0.65,
-        20.95
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0.17,
-      "radiusTop": 0.145,
-      "height": 2.8199999999999994,
-      "sides": 12,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_p1_1",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        5.314285714285715,
-        0.56,
-        20.95
-      ],
-      "size": [
-        0.4399999999999995,
-        0.22000000000000003,
-        0.4399999999999977
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_c1_1",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        5.314285714285715,
-        0.65,
-        20.95
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0.17,
-      "radiusTop": 0.145,
-      "height": 2.8199999999999994,
-      "sides": 12,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_p1_2",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        10.38857142857143,
-        0.56,
-        20.95
-      ],
-      "size": [
-        0.4400000000000013,
-        0.22000000000000003,
-        0.4399999999999977
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_c1_2",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        10.38857142857143,
-        0.65,
-        20.95
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0.17,
-      "radiusTop": 0.145,
-      "height": 2.8199999999999994,
-      "sides": 12,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_p1_3",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        15.462857142857143,
-        0.56,
-        20.95
-      ],
-      "size": [
-        0.4400000000000013,
-        0.22000000000000003,
-        0.4399999999999977
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_c1_3",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        15.462857142857143,
-        0.65,
-        20.95
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0.17,
-      "radiusTop": 0.145,
-      "height": 2.8199999999999994,
-      "sides": 12,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_p1_4",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        20.537142857142857,
-        0.56,
-        20.95
-      ],
-      "size": [
-        0.4399999999999977,
-        0.22000000000000003,
-        0.4399999999999977
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_c1_4",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        20.537142857142857,
-        0.65,
-        20.95
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0.17,
-      "radiusTop": 0.145,
-      "height": 2.8199999999999994,
-      "sides": 12,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_p1_5",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        25.611428571428572,
-        0.56,
-        20.95
-      ],
-      "size": [
-        0.4399999999999977,
-        0.22000000000000003,
-        0.4399999999999977
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_c1_5",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        25.611428571428572,
-        0.65,
-        20.95
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0.17,
-      "radiusTop": 0.145,
-      "height": 2.8199999999999994,
-      "sides": 12,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_p1_6",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        30.685714285714283,
-        0.56,
-        20.95
-      ],
-      "size": [
-        0.4399999999999977,
-        0.22000000000000003,
-        0.4399999999999977
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_c1_6",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        30.685714285714283,
-        0.65,
-        20.95
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0.17,
-      "radiusTop": 0.145,
-      "height": 2.8199999999999994,
-      "sides": 12,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_p1_7",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        35.760000000000005,
-        0.56,
-        20.95
-      ],
-      "size": [
-        0.4399999999999977,
-        0.22000000000000003,
-        0.4399999999999977
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_c1_7",
-      "role": "column",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        35.760000000000005,
-        0.65,
-        20.95
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0.17,
-      "radiusTop": 0.145,
-      "height": 2.8199999999999994,
-      "sides": 12,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_a1_0",
-      "role": "arch",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "",
-      "yawDeg": 0,
-      "extrudeAxis": "z",
-      "extrudeMin": 20.779999999999998,
-      "extrudeMax": 21.12,
-      "profile2D": [
-        [
-          5.314285714285715,
-          4.25
-        ],
-        [
-          0.24,
-          4.25
-        ],
-        [
-          0.24,
-          3.4699999999999998
-        ],
-        [
-          0.7474285714285718,
-          3.4699999999999998
-        ],
-        [
-          1.3419181218430767,
-          3.9084062043356593
-        ],
-        [
-          2.7771428571428576,
-          4.09
-        ],
-        [
-          4.2123675924426385,
-          3.9084062043356593
-        ],
-        [
-          4.806857142857144,
-          3.4699999999999998
-        ],
-        [
-          5.314285714285715,
-          3.4699999999999998
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_a1_1",
-      "role": "arch",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "",
-      "yawDeg": 0,
-      "extrudeAxis": "z",
-      "extrudeMin": 20.779999999999998,
-      "extrudeMax": 21.12,
-      "profile2D": [
-        [
-          10.38857142857143,
-          4.25
-        ],
-        [
-          5.314285714285715,
-          4.25
-        ],
-        [
-          5.314285714285715,
-          3.4699999999999998
-        ],
-        [
-          5.821714285714286,
-          3.4699999999999998
-        ],
-        [
-          6.416203836128791,
-          3.9084062043356593
-        ],
-        [
-          7.851428571428572,
-          4.09
-        ],
-        [
-          9.286653306728354,
-          3.9084062043356593
-        ],
-        [
-          9.881142857142859,
-          3.4699999999999998
-        ],
-        [
-          10.38857142857143,
-          3.4699999999999998
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_a1_2",
-      "role": "arch",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "",
-      "yawDeg": 0,
-      "extrudeAxis": "z",
-      "extrudeMin": 20.779999999999998,
-      "extrudeMax": 21.12,
-      "profile2D": [
-        [
-          15.462857142857143,
-          4.25
-        ],
-        [
-          10.38857142857143,
-          4.25
-        ],
-        [
-          10.38857142857143,
-          3.4699999999999998
-        ],
-        [
-          10.896,
-          3.4699999999999998
-        ],
-        [
-          11.490489550414505,
-          3.9084062043356593
-        ],
-        [
-          12.925714285714285,
-          4.09
-        ],
-        [
-          14.360939021014065,
-          3.9084062043356593
-        ],
-        [
-          14.95542857142857,
-          3.4699999999999998
-        ],
-        [
-          15.462857142857143,
-          3.4699999999999998
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_a1_3",
-      "role": "arch",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "",
-      "yawDeg": 0,
-      "extrudeAxis": "z",
-      "extrudeMin": 20.779999999999998,
-      "extrudeMax": 21.12,
-      "profile2D": [
-        [
-          20.537142857142857,
-          4.25
-        ],
-        [
-          15.462857142857143,
-          4.25
-        ],
-        [
-          15.462857142857143,
-          3.4699999999999998
-        ],
-        [
-          15.970285714285714,
-          3.4699999999999998
-        ],
-        [
-          16.56477526470022,
-          3.9084062043356593
-        ],
-        [
-          18,
-          4.09
-        ],
-        [
-          19.43522473529978,
-          3.9084062043356593
-        ],
-        [
-          20.029714285714284,
-          3.4699999999999998
-        ],
-        [
-          20.537142857142857,
-          3.4699999999999998
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_a1_4",
-      "role": "arch",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "",
-      "yawDeg": 0,
-      "extrudeAxis": "z",
-      "extrudeMin": 20.779999999999998,
-      "extrudeMax": 21.12,
-      "profile2D": [
-        [
-          25.611428571428572,
-          4.25
-        ],
-        [
-          20.537142857142857,
-          4.25
-        ],
-        [
-          20.537142857142857,
-          3.4699999999999998
-        ],
-        [
-          21.04457142857143,
-          3.4699999999999998
-        ],
-        [
-          21.639060978985935,
-          3.9084062043356593
-        ],
-        [
-          23.074285714285715,
-          4.09
-        ],
-        [
-          24.509510449585495,
-          3.9084062043356593
-        ],
-        [
-          25.104,
-          3.4699999999999998
-        ],
-        [
-          25.611428571428572,
-          3.4699999999999998
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_a1_5",
-      "role": "arch",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "",
-      "yawDeg": 0,
-      "extrudeAxis": "z",
-      "extrudeMin": 20.779999999999998,
-      "extrudeMax": 21.12,
-      "profile2D": [
-        [
-          30.685714285714283,
-          4.25
-        ],
-        [
-          25.611428571428572,
-          4.25
-        ],
-        [
-          25.611428571428572,
-          3.4699999999999998
-        ],
-        [
-          26.118857142857145,
-          3.4699999999999998
-        ],
-        [
-          26.71334669327165,
-          3.9084062043356593
-        ],
-        [
-          28.14857142857143,
-          4.09
-        ],
-        [
-          29.58379616387121,
-          3.9084062043356593
-        ],
-        [
-          30.178285714285714,
-          3.4699999999999998
-        ],
-        [
-          30.685714285714283,
-          3.4699999999999998
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_a1_6",
-      "role": "arch",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "",
-      "yawDeg": 0,
-      "extrudeAxis": "z",
-      "extrudeMin": 20.779999999999998,
-      "extrudeMax": 21.12,
-      "profile2D": [
-        [
-          35.760000000000005,
-          4.25
-        ],
-        [
-          30.685714285714283,
-          4.25
-        ],
-        [
-          30.685714285714283,
-          3.4699999999999998
-        ],
-        [
-          31.193142857142856,
-          3.4699999999999998
-        ],
-        [
-          31.78763240755736,
-          3.9084062043356593
-        ],
-        [
-          33.222857142857144,
-          4.09
-        ],
-        [
-          34.65808187815693,
-          3.9084062043356593
-        ],
-        [
-          35.252571428571436,
-          3.4699999999999998
-        ],
-        [
-          35.760000000000005,
-          3.4699999999999998
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_b1",
-      "role": "beam",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        18,
-        4.359999999999999,
-        20.99
-      ],
-      "size": [
-        36.3,
-        0.21999999999999975,
-        0.5399999999999991
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "al1384_arc_r1",
+      "id": "al1384-roof",
       "role": "portico_roof",
       "material": "copper_patina",
       "storyIndex": 99,
@@ -4960,13 +3897,413 @@
       "provenanceRef": "",
       "center": [
         18,
-        4.6,
-        19.725
+        6.6,
+        19.674999999999997
       ],
       "size": [
-        36.5,
-        0.2600000000000007,
+        36.7,
+        0.2400000000000002,
         3.4499999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-fascia",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        18,
+        6.39,
+        21.29
+      ],
+      "size": [
+        36.599999999999994,
+        0.17999999999999972,
+        0.21999999999999886
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-knee-0",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 0.36,
+      "extrudeMax": 0.54,
+      "profile2D": [
+        [
+          18,
+          6.4799999999999995
+        ],
+        [
+          21.15,
+          6.4799999999999995
+        ],
+        [
+          18,
+          4.93
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-knee-1",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 5.3742857142857146,
+      "extrudeMax": 5.554285714285714,
+      "profile2D": [
+        [
+          18,
+          6.4799999999999995
+        ],
+        [
+          21.15,
+          6.4799999999999995
+        ],
+        [
+          18,
+          4.93
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-knee-2",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 10.388571428571428,
+      "extrudeMax": 10.568571428571428,
+      "profile2D": [
+        [
+          18,
+          6.4799999999999995
+        ],
+        [
+          21.15,
+          6.4799999999999995
+        ],
+        [
+          18,
+          4.93
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-knee-3",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 15.402857142857142,
+      "extrudeMax": 15.582857142857142,
+      "profile2D": [
+        [
+          18,
+          6.4799999999999995
+        ],
+        [
+          21.15,
+          6.4799999999999995
+        ],
+        [
+          18,
+          4.93
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-knee-4",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 20.417142857142856,
+      "extrudeMax": 20.597142857142856,
+      "profile2D": [
+        [
+          18,
+          6.4799999999999995
+        ],
+        [
+          21.15,
+          6.4799999999999995
+        ],
+        [
+          18,
+          4.93
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-knee-5",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 25.43142857142857,
+      "extrudeMax": 25.61142857142857,
+      "profile2D": [
+        [
+          18,
+          6.4799999999999995
+        ],
+        [
+          21.15,
+          6.4799999999999995
+        ],
+        [
+          18,
+          4.93
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-knee-6",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 30.445714285714285,
+      "extrudeMax": 30.625714285714285,
+      "profile2D": [
+        [
+          18,
+          6.4799999999999995
+        ],
+        [
+          21.15,
+          6.4799999999999995
+        ],
+        [
+          18,
+          4.93
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-knee-7",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 35.46,
+      "extrudeMax": 35.64000000000001,
+      "profile2D": [
+        [
+          18,
+          6.4799999999999995
+        ],
+        [
+          21.15,
+          6.4799999999999995
+        ],
+        [
+          18,
+          4.93
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "al1384-platform",
+      "role": "porch_deck",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        18,
+        0.225,
+        19.625
+      ],
+      "size": [
+        36,
+        0.45,
+        3.25
       ],
       "yawDeg": 0,
       "extrudeMin": 0,

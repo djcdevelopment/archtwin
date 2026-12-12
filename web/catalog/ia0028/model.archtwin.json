@@ -21,8 +21,8 @@
       "Iowa",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T08:23:09Z",
-    "irSha256": "6bea1e6b21d34f39461339f4f88aab1ef679218a677068e838fc00568f9f909b"
+    "compiledAtUtc": "2026-12-12T10:37:47Z",
+    "irSha256": "6efa4a22dbdefaf901a77b93d19fcab70612edff4cff3737ea65efa723b285bb"
   },
   "envelope": {
     "widthM": 32,
@@ -1144,114 +1144,6 @@
         32,
         0.24,
         0.2400000000000002
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "ia0028_li0",
-      "role": "interior_light",
-      "material": "warm_plaster",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        8,
-        2.6,
-        3.2
-      ],
-      "size": [
-        0.36,
-        0.28,
-        0.36
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "ia0028_li1",
-      "role": "interior_light",
-      "material": "warm_plaster",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        16,
-        2.6,
-        3.2
-      ],
-      "size": [
-        0.36,
-        0.28,
-        0.36
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "ia0028_li2",
-      "role": "interior_light",
-      "material": "warm_plaster",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        24,
-        2.6,
-        3.2
-      ],
-      "size": [
-        0.36,
-        0.28,
-        0.36
       ],
       "yawDeg": 0,
       "extrudeMin": 0,

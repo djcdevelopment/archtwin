@@ -362,7 +362,7 @@ public static class HabsCatalogBuilder
                     IsMansardRoof: c.IsMansardRoof,
                     BayWindowCount: clsHasOrnateArcade ? 0 : c.BayWindowCount,
                     SecondWing: secondWing,
-                    HasWarmInteriorLighting: true,
+                    HasWarmInteriorLighting: !isCoveredBridge,
                     BuildingCategory: c.BuildingCategory,
                     StateRegion: c.StateRegion,
                     YearBuilt: c.YearBuilt,
@@ -586,6 +586,7 @@ public static class HabsCatalogBuilder
             ["mansard_mansion"] = Scaled(2),
             ["lighthouse"] = Scaled(2),
             ["covered_bridge"] = Scaled(3),
+            ["truss_bridge"] = Scaled(6),
         };
         int plainCapPass1 = Math.Min(4, Math.Max(1, discoveryMax / 15));
         int plainCapHard = Math.Min(10, Math.Max(1, discoveryMax / 6));
@@ -593,12 +594,28 @@ public static class HabsCatalogBuilder
         var selected = new List<DiscoveryCandidateRow>(Math.Min(discoveryMax, candidates.Count));
         var selectedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var archCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        var coveredStates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         int plainCount = 0;
+
+        // Pass 0: Guarantee broad nationwide state representation (top iconic non-plain landmark per state first!)
+        foreach (var c in candidates)
+        {
+            if (selected.Count >= discoveryMax) break;
+            if (string.IsNullOrWhiteSpace(c.StateRegion) || c.StateRegion.Equals("USA", StringComparison.OrdinalIgnoreCase)) continue;
+            if (coveredStates.Contains(c.StateRegion)) continue;
+            bool isPlain = c.Archetype is "cabin" or "standard" or "rowhouse";
+            if (isPlain) continue;
+            coveredStates.Add(c.StateRegion);
+            archCounts[c.Archetype] = archCounts.GetValueOrDefault(c.Archetype) + 1;
+            selected.Add(c);
+            selectedIds.Add(c.ItemId);
+        }
 
         // Pass 1: diversity-capped priority scan
         foreach (var c in candidates)
         {
             if (selected.Count >= discoveryMax) break;
+            if (selectedIds.Contains(c.ItemId)) continue;
             bool isPlain = c.Archetype is "cabin" or "standard" or "rowhouse";
             if (isPlain)
             {
@@ -655,9 +672,13 @@ public static class HabsCatalogBuilder
 
         bool isPolygonal = arch is "octagon_house" or "round_barn";
         bool isCoveredBridge = arch == "covered_bridge";
-        bool isLighthouse = arch == "lighthouse" || LighthouseOrTowerTitleRegex.IsMatch(matchTitle);
+        bool isOpenTrussBridge = arch == "truss_bridge"
+            || (!isCoveredBridge && matchTitle.Contains("bridge", StringComparison.OrdinalIgnoreCase) && !matchTitle.Contains("house", StringComparison.OrdinalIgnoreCase) && !matchTitle.Contains("church", StringComparison.OrdinalIgnoreCase));
+        bool isAnyBridge = isCoveredBridge || isOpenTrussBridge;
+        bool isLighthouse = !isAnyBridge && (arch == "lighthouse" || LighthouseOrTowerTitleRegex.IsMatch(matchTitle));
         bool isObservatory = ObservatoryTitleRegex.IsMatch(matchTitle);
         bool isChurchTitle = CruciformTitleRegex.IsMatch(matchTitle);
+        bool isOrthodox = matchTitle.Contains("orthodox", StringComparison.OrdinalIgnoreCase) || matchTitle.Contains("russian", StringComparison.OrdinalIgnoreCase);
         bool isOrthodoxOrMission = OrthodoxOrMissionRegex.IsMatch(matchTitle);
         bool isCourthouse = arch == "courthouse" || CourthouseOrCapitolRegex.IsMatch(matchTitle);
         bool isVictorian = arch == "victorian_turret";
@@ -668,11 +689,11 @@ public static class HabsCatalogBuilder
         double rawE = double.IsFinite(row.EaveM) ? row.EaveM : 5.5;
         double rawR = double.IsFinite(row.RidgeM) ? row.RidgeM : rawE + 2.2;
 
-        double w = Math.Clamp(rawW, 7.5, 36.0);
-        double d = Math.Clamp(rawD, 6.5, 26.0);
-        if (isCoveredBridge && w < d)
+        double w = Math.Clamp(rawW, isOpenTrussBridge ? 18.0 : 7.5, 36.0);
+        double d = Math.Clamp(rawD, isOpenTrussBridge ? 5.6 : 6.5, isOpenTrussBridge ? 9.5 : 26.0);
+        if (isAnyBridge && w < d)
             (w, d) = (d, w);
-        double eave = Math.Clamp(rawE, 3.4, 11.5);
+        double eave = Math.Clamp(rawE, isOpenTrussBridge ? 4.8 : 3.4, isOpenTrussBridge ? 7.2 : 11.5);
         double ridge = Math.Clamp(Math.Max(rawR, eave + 1.4), eave + 1.2, eave + 5.8);
 
         string lowerMat = SanitizeWallMaterial(row.LowerMat, MaterialClass.Stone);
@@ -683,25 +704,26 @@ public static class HabsCatalogBuilder
         var tagSet = new HashSet<string>(rawTags, StringComparer.OrdinalIgnoreCase);
 
         // 1. Fort bastions, battered grades, corner buttresses, cruciform plans
-        bool hasFortBastion = !isPolygonal && !isCoveredBridge && !isLighthouse
+        bool hasFortBastion = !isPolygonal && !isAnyBridge && !isLighthouse
             && (arch == "fort" || FortBastionTitleRegex.IsMatch(matchTitle));
-        bool hasBatteredGrade = !isCoveredBridge && !isLighthouse
+        bool hasBatteredGrade = !isAnyBridge && !isLighthouse
             && (tagSet.Contains("battered_grade")
                 || arch == "fort"
                 || BatteredTitleRegex.IsMatch(matchTitle));
-        bool hasCornerButtresses = hasBatteredGrade && !isPolygonal
+        bool hasCornerButtresses = hasBatteredGrade && !isPolygonal && !hasFortBastion
             && (arch is "church" or "fort" || ButtressTitleRegex.IsMatch(matchTitle));
-        bool hasCruciformPlan = !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion && arch != "fort"
+        bool hasCruciformPlan = !isPolygonal && !isAnyBridge && !isLighthouse && !hasFortBastion && arch != "fort"
             && (((arch == "church" || isChurchTitle) && w >= 11.0)
                 || (tagSet.Contains("cruciform_plan") && arch is "civic_hall" or "courthouse"));
 
-        // 2. Vertical signature features (Dome / Tower / Spire / Cupola)
+        // 2. Vertical signature features (Dome / Tower / Spire / Cupola / Onion Dome)
         bool hasTower = false;
         double towerRadius = 2.4;
         double towerHeight = 12.0;
         int towerSides = 12;
         string towerPos = "front_center";
         bool hasDome = false;
+        bool hasOnionDome = false;
         double domeRadius = 3.2;
         double domeHeight = 3.4;
         string domeMat = MaterialClass.CopperPatina;
@@ -709,7 +731,11 @@ public static class HabsCatalogBuilder
         bool hasSpire = false;
         double spireHeight = 6.0;
 
-        if (isLighthouse)
+        if (isOpenTrussBridge)
+        {
+            // Open steel/timber truss bridge has no house towers/domes
+        }
+        else if (isLighthouse)
         {
             hasTower = true;
             towerPos = "center";
@@ -730,7 +756,12 @@ public static class HabsCatalogBuilder
         }
         else if (!isPolygonal && (arch == "church" || isChurchTitle))
         {
-            if (isOrthodoxOrMission || tagSet.Contains("onion_or_ribbed_dome") || string.Equals(row.RoofForm, "dome", StringComparison.OrdinalIgnoreCase))
+            if (isOrthodox)
+            {
+                hasOnionDome = true;
+                domeMat = MaterialClass.CopperPatina;
+            }
+            else if (isOrthodoxOrMission || tagSet.Contains("onion_or_ribbed_dome") || string.Equals(row.RoofForm, "dome", StringComparison.OrdinalIgnoreCase))
             {
                 hasDome = true;
                 domeRadius = Math.Round(Math.Clamp(Math.Min(w, d) * 0.22, 2.0, 4.4), 2);
@@ -769,7 +800,7 @@ public static class HabsCatalogBuilder
             hasSpire = true;
             spireHeight = 3.8;
         }
-        else if (!isPolygonal && !isCoveredBridge && !hasFortBastion)
+        else if (!isPolygonal && !isAnyBridge && !hasFortBastion)
         {
             if (string.Equals(row.RoofForm, "dome", StringComparison.OrdinalIgnoreCase) && arch is "civic_hall" or "grand_estate" && w >= 18.0)
             {
@@ -785,24 +816,26 @@ public static class HabsCatalogBuilder
             }
         }
 
-        // 3. Front-face mutual exclusion: Ornate Arcade OR Wrap Porch OR Classical Portico OR Simple Porch
+        // 3. Front-face mutual exclusion: Cantilever Canopy OR Ornate Arcade OR Wrap Porch OR Classical Portico OR Simple Porch
         bool hasFrontCenterTower = hasTower && string.Equals(towerPos, "front_center", StringComparison.OrdinalIgnoreCase);
-        bool hasOrnateArcade = !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFrontCenterTower && !hasFortBastion
+        bool hasCantileverCanopy = !isPolygonal && !isAnyBridge && !isLighthouse && !hasFrontCenterTower && !hasFortBastion
+            && (arch == "railroad_depot" || (tagSet.Contains("cantilever_deck") && w >= 10.0));
+        bool hasOrnateArcade = !hasCantileverCanopy && !isPolygonal && !isAnyBridge && !isLighthouse && !hasFrontCenterTower && !hasFortBastion
             && w >= 10.5
             && (tagSet.Contains("ornate_arcade") || tagSet.Contains("arch_extrusion"))
-            && (arch is "civic_hall" or "courthouse" or "grand_estate" or "railroad_depot" or "mansard_mansion"
+            && (arch is "civic_hall" or "courthouse" or "grand_estate" or "mansard_mansion"
                 || ArcadeTitleRegex.IsMatch(matchTitle));
         int arcadeBays = Math.Clamp((int)Math.Round(w / 3.8), 3, 7);
         bool isDoubleTierArcade = hasOrnateArcade && eave >= 6.4
             && (arch is "grand_estate" or "civic_hall" || DoubleTierTitleRegex.IsMatch(matchTitle));
 
-        bool hasWrapPorch = !hasOrnateArcade && !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion && !hasFrontCenterTower
+        bool hasWrapPorch = !hasCantileverCanopy && !hasOrnateArcade && !isPolygonal && !isAnyBridge && !isLighthouse && !hasFortBastion && !hasFrontCenterTower
             && (isVictorian || (arch == "grand_estate" && !GrandPorticoTitleRegex.IsMatch(matchTitle) && w >= 12.0));
-        bool hasPortico = !hasOrnateArcade && !hasWrapPorch && !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion && !hasFrontCenterTower
+        bool hasPortico = !hasCantileverCanopy && !hasOrnateArcade && !hasWrapPorch && !isPolygonal && !isAnyBridge && !isLighthouse && !hasFortBastion && !hasFrontCenterTower
             && (isCourthouse || GrandPorticoTitleRegex.IsMatch(matchTitle) || (arch == "church" && w >= 12.0));
-        bool hasPorch = !hasOrnateArcade && !hasWrapPorch && !hasPortico && !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion && !hasFrontCenterTower
+        bool hasPorch = !hasCantileverCanopy && !hasOrnateArcade && !hasWrapPorch && !hasPortico && !isPolygonal && !isAnyBridge && !isLighthouse && !hasFortBastion && !hasFrontCenterTower
             && (arch is "cabin" or "standard" or "rowhouse");
-        int bayWindowCount = !hasOrnateArcade && !hasWrapPorch && !hasPortico && !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion
+        int bayWindowCount = !hasCantileverCanopy && !hasOrnateArcade && !hasWrapPorch && !hasPortico && !isPolygonal && !isAnyBridge && !isLighthouse && !hasFortBastion
             && (isVictorian || isMansard) ? 2 : 0;
 
         // 4. Roof normalization
@@ -836,29 +869,31 @@ public static class HabsCatalogBuilder
             displayRoofForm = "gable";
         }
 
-        // 5. KnownGeometryLimits — list ONLY still-unimplemented tags (never ornate_arcade, battered_grade, cruciform_plan, fort_bastion, arch_extrusion)
+        // 5. KnownGeometryLimits — list ONLY still-unimplemented tags
         var knownLimits = new List<string>();
         foreach (var tag in rawTags)
         {
-            if (isPolygonal && string.Equals(tag, "polygon_wall_loop", StringComparison.OrdinalIgnoreCase))
-                continue;
+            if (isPolygonal && string.Equals(tag, "polygon_wall_loop", StringComparison.OrdinalIgnoreCase)) continue;
+            if (isOpenTrussBridge && string.Equals(tag, "truss_web", StringComparison.OrdinalIgnoreCase)) continue;
+            if (hasCantileverCanopy && string.Equals(tag, "cantilever_deck", StringComparison.OrdinalIgnoreCase)) continue;
+            if (hasOnionDome && string.Equals(tag, "onion_or_ribbed_dome", StringComparison.OrdinalIgnoreCase)) continue;
             if (UnimplementedPrimitiveNotes.TryGetValue(tag, out var note) && !knownLimits.Contains(note, StringComparer.Ordinal))
                 knownLimits.Add(note);
         }
 
         // 6. Openings, dormers, chimney, provenance
-        int frontBays = isCoveredBridge ? 0 : Math.Clamp((int)Math.Round(w / 3.4), 2, 7);
+        int frontBays = isAnyBridge ? 0 : Math.Clamp((int)Math.Round(w / 3.4), 2, 7);
         var openings = frontBays > 0
             ? ArchitecturalDetailExtractor.BuildRhythmicOpenings(w, d, frontBays)
             : [];
 
-        int dormers = (isCoveredBridge || isLighthouse || isPolygonal || displayRoofForm == "flat")
+        int dormers = (isAnyBridge || isLighthouse || isPolygonal || displayRoofForm == "flat")
             ? 0
             : isMansard
                 ? 3
                 : (arch is "grand_estate" or "victorian_turret" && compilerRoofForm is "gable" or "gambrel" && w >= 12.0 ? 2 : 0);
 
-        string? chimneySide = (isCoveredBridge || isLighthouse || isPolygonal || hasFortBastion || arch == "church")
+        string? chimneySide = (isAnyBridge || isLighthouse || isPolygonal || hasFortBastion || arch == "church")
             ? null
             : "west";
 
@@ -913,7 +948,7 @@ public static class HabsCatalogBuilder
             IsMansardRoof: isMansard,
             BayWindowCount: bayWindowCount,
             SecondWing: null,
-            HasWarmInteriorLighting: true,
+            HasWarmInteriorLighting: !isAnyBridge,
             BuildingCategory: row.Category,
             StateRegion: stateRegion,
             YearBuilt: row.YearBuilt.Trim(),
@@ -925,7 +960,10 @@ public static class HabsCatalogBuilder
             HasBatteredGrade: hasBatteredGrade,
             HasCornerButtresses: hasCornerButtresses,
             HasCruciformPlan: hasCruciformPlan,
-            HasFortBastion: hasFortBastion);
+            HasFortBastion: hasFortBastion,
+            HasOpenTrussBridge: isOpenTrussBridge,
+            HasCantileverCanopy: hasCantileverCanopy,
+            HasOnionDome: hasOnionDome);
 
         var footprint = new MassingFootprintInput(
             BuildingId: row.ItemId,
@@ -940,12 +978,12 @@ public static class HabsCatalogBuilder
             LowerWallMaterial: lowerMat,
             UpperWallMaterial: upperMat,
             RoofMaterial: roofMat,
-            HasFoundationPlinth: !isCoveredBridge,
+            HasFoundationPlinth: !isAnyBridge,
             HasPorch: hasPorch,
             HasPortico: hasPortico,
             ChimneySide: chimneySide,
             DormerCount: dormers,
-            IncludeInterior: !isCoveredBridge && !isLighthouse,
+            IncludeInterior: !isAnyBridge && !isLighthouse,
             Openings: openings,
             SecondaryWing: null,
             Provenance: provenance,

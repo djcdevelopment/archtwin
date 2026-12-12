@@ -1,96 +1,96 @@
 # Library of Congress HABS/HAER/HALS Corpus Map & Architectural Uniqueness Index
 
-> Generated UTC `2026-12-12T08:09:26Z` · Source DB `/home/derek/work/archtwin/data/loc-master.db` · Pure `.NET 10` Sparse TF-IDF (`V=1,214`) + Spherical K-Means++ (`K=40`, seed `42`, `10` iters, `24` CPU threads)
+> Generated UTC `2026-12-12T10:34:14Z` · Source DB `data/loc-master.db` · Pure `.NET 10` Sparse TF-IDF (`V=4,096`) + Spherical K-Means++ (`K=80`, seed `42`, `10` iters, `24` CPU threads)
 
 ## 1. Corpus Totals & Compute Telemetry
 
 | Metric | Value |
 | --- | ---: |
-| **Total Items Indexed** | **2,100** |
-| **Measured Drawings** | **465** (22.1%) · **462** structures · **2,499** total sheets |
-| **States / Territories Covered** | **7** |
-| **Architectural Clusters (`K`)** | **40** (38 with measured drawings) |
-| **Stratified Diversity Breadth** | Top 30 covers **30** clusters · Top 462 covers **38/38** measured-structure clusters |
-| **Elapsed CPU / Wall Time** | **142 ms** (**0.0676 ms/item**) — load `6ms`, tfidf `48ms`, kmeans `24ms`, rank `13ms`, sqlite `26ms` |
+| **Total Items Indexed** | **45,082** |
+| **Measured Drawings** | **10,395** (23.1%) · **10,195** structures · **70,469** total sheets |
+| **States / Territories Covered** | **53** |
+| **Architectural Clusters (`K`)** | **80** (80 with measured drawings) |
+| **Stratified Diversity Breadth** | Top 30 covers **30** clusters · Top 500 covers **80/80** measured-structure clusters |
+| **Elapsed CPU / Wall Time** | **869 ms** (**0.0193 ms/item**) — load `104ms`, tfidf `273ms`, kmeans `126ms`, rank `124ms`, sqlite `217ms` |
 
 ### Collection Split (HABS / HAER / HALS)
 
 | Collection | Items | Share | Measured | Measured Sheets |
 | --- | ---: | ---: | ---: | ---: |
-| **HABS** | 2,100 | 100.0% | 465 | 2,499 |
-| **HAER** | 0 | 0.0% | 0 | 0 |
-| **HALS** | 0 | 0.0% | 0 | 0 |
+| **HABS** | 45,062 | 100.0% | 10,390 | 70,465 |
+| **HAER** | 11 | 0.0% | 4 | 0 |
+| **HALS** | 9 | 0.0% | 1 | 4 |
 
 ### Refined Tier Distribution
 
 | Tier | Criteria | Items | Share |
 | --- | --- | ---: | ---: |
-| **Tier A** | Measured structure (`uniqueness >= 0.42` or `sheets >= 4` or non-standard archetype) | 443 | 21.1% |
-| **Tier B** | Standard measured structure | 19 | 0.9% |
-| **Tier C** | Unique photo-only landmark (`uniqueness >= 0.48`) | 181 | 8.6% |
-| **Tier D** | Common photo-only or non-structure record | 1,457 | 69.4% |
+| **Tier A** | Measured structure (`uniqueness >= 0.42` or `sheets >= 4` or non-standard archetype) | 9,052 | 20.1% |
+| **Tier B** | Standard measured structure | 1,143 | 2.5% |
+| **Tier C** | Unique photo-only landmark (`uniqueness >= 0.48`) | 1,091 | 2.4% |
+| **Tier D** | Common photo-only or non-structure record | 33,796 | 75.0% |
 
 ## 2. Top 25 Architectural Archetype Clusters
 
 | Cluster | Label | Total | Measured | Mean Uniqueness | Exemplar Landmark |
 | ---: | --- | ---: | ---: | ---: | --- |
-| #0 | Houses · Adobe Buildings · Greek Revival | 362 | 31 | 0.2449 | `al0904` McNamee-Torbert House, 410 Geneva Street, Opelika, Lee County, AL |
-| #1 | Domes · Houses · Domestic Life | 129 | 39 | 0.3523 | `ar1151` Durst House, 857 Fairview Drive, Fayetteville, Washington County, AR |
-| #2 | Forts & Fortifications · Arsenals · Naval | 107 | 48 | 0.3829 | `ak0047` Naval Operating Base Dutch Harbor & Fort Mears, Unalaska, Aleutian … |
-| #3 | Commercial Facilities · Commerce · Water | 101 | 9 | 0.2858 | `al0503` 50-52 North Commercial Street (Commercial Building), Mobile, Mobile… |
-| #4 | Ranches · Dirt Roads · Santa | 92 | 4 | 0.3327 | `az0491` William B. Back Ranch, 5525 Beaver Creek Road, Rimrock, Yavapai Cou… |
-| #5 | Multiple Dwellings · Public Housing · Easter | 79 | 5 | 0.3443 | `ak0045` Town of Dyea, Skagway, Municipality of Skagway Borough, AK |
-| #6 | Log Cabins · Lodge · Canyon | 75 | 42 | 0.3242 | `ak0435` Ptarmigan Creek Cabin, North bank of Ptarmigan Creek, Delta Junctio… |
-| #7 | Orthodox Churches · Iconostasis · Religions | 74 | 12 | 0.2559 | `ak0258` Saints Peter & Paul Russian Orthodox Church, Church Street, Saint P… |
-| #8 | Churches · Baptist · Presbyterian | 59 | 19 | 0.3622 | `al0966` Sixteenth Street Baptist Church, 1530 Sixth Avenue North, Birmingha… |
-| #9 | Civic Halls · Galleries & Museums · Libraries | 58 | 23 | 0.4457 | `al1319` Auburn University, Langdon Hall, College Street, Auburn, Lee County… |
-| #10 | Military Organizations · Cold War · Forts & Fortifications | 57 | 1 | 0.3567 | `ak0613` Fort St. Michael Armory, Eastern end of the old St. Michael airstri… |
-| #11 | Outbuildings · Houses · Wells | 54 | 5 | 0.3299 | `al0435` Waring House, 351 Government Street, Mobile, Mobile County, AL |
-| #12 | Hotels · General Stores · Post Offices | 52 | 15 | 0.4340 | `ca3305` Hotel San Diego, 301-385 West Broadway, between State & Union Stree… |
-| #13 | City & Town Halls · Streamline Moderne · Masonic Buildings | 52 | 7 | 0.4362 | `al1036` Smith Hall, Capstone Drive at Sixth Avenue, Tuscaloosa, Tuscaloosa … |
-| #14 | Naval Yards & Naval Stations · Military Training · Maritime | 51 | 2 | 0.4091 | `ak0268` City of Saint Paul, Saint Paul, Aleutians West Census Area, AK |
-| #15 | Courthouses · Brick Buildings · Industrial Mills | 47 | 15 | 0.4307 | `al0069` Cleburne County Courthouse, U.S. Route 78, Edwardsville, Cleburne C… |
-| #16 | Schools · Education · Indian | 45 | 13 | 0.4366 | `ak0432` Bureau of Indian Affairs School, Tundra Street, Bethel, Bethel Cens… |
-| #17 | Astronomy · Law Offices · Observatories | 42 | 16 | 0.4943 | `az0372` Lowell Observatory, Slipher Building, 1400 West Mars Road, Flagstaf… |
-| #18 | Civil Works · Log Buildings · Houses | 42 | 15 | 0.4061 | `al0500` Madame LeVert House & Office, 151 & 153 Government Street, Mobile, … |
-| #19 | Storage · Garages · Ammunition Industry | 41 | 19 | 0.4601 | `ak0545` Frye-Bruhn Cold Storage Building, Alley off east side of Broadway b… |
-| #20 | Ruins · Taverns (Inns) · Cliff Dwellings | 41 | 12 | 0.4601 | `az0258` Montezuma Castle, Off I-17, Camp Verde, Yavapai County, AZ |
-| #21 | Hangars · Base · Aircraft | 41 | 1 | 0.3784 | `al1172` Maxwell Air Force Base, Building No. 690, 255 East Ash Street, Mont… |
-| #22 | Officers' Quarters · Military Headquarters · Camp | 38 | 15 | 0.4409 | `ca3246` Camp Reynolds, Officer's Quarters, Angel Island State Park, Angel I… |
-| #23 | Bathhouses · Bathing · Gold Mining | 36 | 15 | 0.4468 | `ar0034` Bathhouse Row, Maurice Bathhouse, Central Avenue, Hot Springs, Garl… |
-| #24 | Apartments · Adobe Buildings · Row Houses | 34 | 4 | 0.4102 | `az0119` 447-451 South Main Avenue (House), Tucson, Pima County, AZ |
+| #0 | Houses · William · Timber | 7,025 | 1,933 | 0.2640 | `ma0158` Derby House, 168 Derby Street, Salem, Essex County, MA |
+| #1 | Domes · Houses · Domestic Life | 2,561 | 705 | 0.2949 | `tn0094` Ramsey House, Thorngrove Pike, Knoxville, Knox County, TN |
+| #2 | Grand Estates · Hotels · Taverns (Inns) | 1,703 | 508 | 0.4103 | `la0231` Riverlake Plantation, Oscar, Pointe Coupee Parish, LA |
+| #3 | Churches · Episcopal · Presbyterian | 1,661 | 491 | 0.3090 | `ny0934` Church of the Ascension, Fifth Avenue & Tenth Street, New York Coun… |
+| #4 | Forts & Fortifications · Arsenal · Mccoy | 1,498 | 366 | 0.3069 | `ny0917` Fort Rensselaer, Canajoharie, Montgomery County, NY |
+| #5 | Civil Works · Canal · Dam | 1,442 | 264 | 0.3271 | `tx0543` Main Street, 400-700 Blocks (Commercial Buildings), Calvert, Robert… |
+| #6 | Barns · Agriculture · Stone Buildings | 1,113 | 321 | 0.2610 | `ny1717` Kykuit, Coach Barn, 200 Lake Road, Pocantico Hills, Westchester Cou… |
+| #7 | Bridges · Vehicular · Houses | 1,076 | 167 | 0.2382 | `ny0765` Sayrelands, Montauk Highway, Bridgehampton, Suffolk County, NY |
+| #8 | Transportation · Vehicular Bridges · Concrete | 964 | 204 | 0.3001 | `in0218` Bells Ford Bridge, Spanning East Fork White River at State Route 25… |
+| #9 | Civic Halls · Historic House Museums · Libraries | 822 | 320 | 0.3494 | `oh0263` James Whallon House, 11000 Winton Road, Greenhills, Hamilton County… |
+| #10 | Commercial Facilities · Commerce · Civil Works | 758 | 106 | 0.2831 | `il0040` Republic Building, 209 South State Street, Chicago, Cook County, IL |
+| #11 | Stores & Shops · Offices · Commerce | 750 | 163 | 0.3774 | `nh0146` Simeon Folsom House & Stores, Pleasant & High Streets, Exeter, Rock… |
+| #12 | Naval Yards & Naval Stations · Harbor · Base | 713 | 25 | 0.3328 | `fl0050` U.S. Naval Air Station, Commandant's Quarters, Pensacola, Escambia … |
+| #13 | Company · Factories · Manufacturing | 685 | 75 | 0.3916 | `dc0260` Washington Loan & Trust Company, West End Branch, Seventeenth & G S… |
+| #14 | Farmhouses · Farm · Agriculture | 680 | 214 | 0.3626 | `nj0850` Brandt-Headley Farm House, 1827 Vauxhall Road, Union, Union County,… |
+| #15 | Air · Base · Force | 625 | 29 | 0.3139 | `oh1653` Wright-Patterson Air Force Base, Area B, Building No. 12, Technical… |
+| #16 | Railroad Bridges · Transportation · Railway | 616 | 80 | 0.3421 | `la0507` Huey P. Long Bridge, Spanning Mississippi River approximately midwa… |
+| #17 | Steel Truss Bridges · Transportation · Civil Engineering | 593 | 54 | 0.2698 | `md1305` Waverly Street Bridge, Spanning George's Creek, Westernport, MD, We… |
+| #18 | Railroad Depots · Station · Transportation | 576 | 97 | 0.3142 | `ca2187` National City Depot, 900 West Twenty-third Street, National City, S… |
+| #19 | Outbuildings · Smokehouses · Houses | 572 | 171 | 0.3600 | `va0384` Wales, U.S. Route 460 vicinity, Petersburg, Petersburg, VA |
+| #20 | Log Cabins · Lodge · Houses | 560 | 145 | 0.2504 | `fl0032` Whiddon Log Cabin, U.S. Route 98, Hampton Springs, Taylor County, FL |
+| #21 | Military Facilities · Ordnance Industry · Cold War | 544 | 33 | 0.3558 | `pr0070` Quarters No. 211, Boulevard Norzagaray, San Juan, San Juan Municipi… |
+| #22 | Schools · Education · Academy | 538 | 146 | 0.3245 | `ct0192` Bullet Hill School, U.S. Routes 6 & 202, Southbury, New Haven Count… |
+| #23 | Officers' Quarters · Forts & Fortifications · Military Headquarters | 525 | 100 | 0.2925 | `wy0005` Officer's Quarters "F", Fort Laramie, Goshen County, WY |
+| #24 | Parks · Recreation · Trees | 512 | 117 | 0.4409 | `la0499` Audubon Park, Saint Charles Avenue, New Orleans, Orleans Parish, LA |
 
 ## 3. Top 30 Highest-Priority Unique Measured Landmarks
 
 | Rank | ID | Survey | Title | State | Sheets | Uniqueness | Cluster |
 | ---: | --- | --- | --- | --- | ---: | ---: | --- |
-| 1 | `ak0556` | HABS AK0556 | YMCA Gymnasium, 475 State Street, Skagway, Municipality of … | Alaska | 26 | 0.7902 | #30 Nurseries (Horticulture) · Greenhou… |
-| 2 | `az0067` | HABS AZ0067 | Barrio Libre, West Kennedy & West Seventeenth Streets, Meye… | Arizona | 28 | 0.7172 | #24 Apartments · Adobe Buildings · Row … |
-| 3 | `ar0123` | HABS AR0123 | Lewis Brothers' Building, 1 South Bank, Fayetteville, Washi… | Arkansas | 12 | 0.7279 | #15 Courthouses · Brick Buildings · Ind… |
-| 4 | `ak0339` | HABS AK0339 | Russian-American Company, Building No. 29, 202-206 Lincoln … | Alaska | 12 | 0.7217 | #23 Bathhouses · Bathing · Gold Mining |
-| 5 | `ar0049` | HABS AR0049 | Johnson Mill, Johnson Road, Johnson, Washington County, AR | Arkansas | 10 | 0.7281 | #16 Schools · Education · Indian |
-| 6 | `al0965` | HABS AL0965 | Rickwood Field, 1137 Second Avenue West, Birmingham, Jeffer… | Alabama | 22 | 0.6902 | #13 City & Town Halls · Streamline Mode… |
-| 7 | `al0426` | HABS AL0426 | Southern Market & Municipal Building, 107-115 South Royal S… | Alabama | 16 | 0.6722 | #19 Storage · Garages · Ammunition Indu… |
-| 8 | `al0755` | HABS AL0755 | East Alabama Masonic Female Institute, 205 East South Stree… | Alabama | 13 | 0.6776 | #22 Officers' Quarters · Military Headq… |
-| 9 | `az0292` | HABS AZ0292 | Painted Desert Inn, Navajo, Apache County, AZ | Arizona | 12 | 0.6626 | #17 Astronomy · Law Offices · Observato… |
-| 10 | `ar1156` | HABS AR1156 | Deepwood House, 4697 West Finger Road, Fayetteville, Washin… | Arkansas | 19 | 0.6381 | #18 Civil Works · Log Buildings · Houses |
-| 11 | `az0258` | HABS AZ0258 | Montezuma Castle, Off I-17, Camp Verde, Yavapai County, AZ | Arizona | 20 | 0.6367 | #20 Ruins · Taverns (Inns) · Cliff Dwel… |
-| 12 | `al1383` | HABS AL1383 | Louisville & Nashville Railroad Depot, 4 Martin Luther King… | Alabama | 22 | 0.6280 | #35 Victorian Turret · Road & Roadside … |
-| 13 | `az0047` | HABS AZ0047 | Pipe Spring Fort, Moccasin, Mohave County, AZ | Arizona | 15 | 0.6279 | #2 Forts & Fortifications · Arsenals ·… |
-| 14 | `ar0001` | HABS AR0001 | Elkhorn Tavern, Telegraph Road, Pea Ridge, Benton County, AR | Arkansas | 11 | 0.6367 | #9 Civic Halls · Galleries & Museums ·… |
-| 15 | `ak0413` | HABS AK0413 | Sheldon Jackson College, Richard H. Allen Memorial Hall, Li… | Alaska | 19 | 0.6196 | #33 Colleges · Education · Educational … |
-| 16 | `al0901` | HABS AL0901 | Hightower Building, 15 South Lafayette Street, Lafayette, C… | Alabama | 14 | 0.6151 | #29 Railroad Stations · Transportation … |
-| 17 | `az0129` | HABS AZ0129 | San Jose de Tumacacori (Mission, Ruins), Tubac, Santa Cruz … | Arizona | 45 | 0.6086 | #36 Catholic Churches · Jesuit (Christi… |
-| 18 | `ak0438` | HABS AK0438 | Ed S. Orr Stage Company Superintendent's Residence, Main St… | Alaska | 13 | 0.6138 | #1 Domes · Houses · Domestic Life |
-| 19 | `al1352` | HABS AL1352 | Concert Hall, 61 & 67 Dexter Avenue, Montgomery, Montgomery… | Alabama | 16 | 0.5969 | #3 Commercial Facilities · Commerce · … |
-| 20 | `ca3305` | HABS CA3305 | Hotel San Diego, 301-385 West Broadway, between State & Uni… | California | 14 | 0.5986 | #12 Hotels · General Stores · Post Offi… |
-| 21 | `al0682` | HABS AL0682 | Kenworthy Hall, State Highway 14 (Greensboro Road), Marion,… | Alabama | 17 | 0.5920 | #11 Outbuildings · Houses · Wells |
-| 22 | `al0201` | HABS AL0201 | Rosemount, County Road 19, Forkland, Greene County, AL | Alabama | 17 | 0.5892 | #25 Slave Quarters · Outbuildings · Sum… |
-| 23 | `ak0268` | HABS AK0268 | City of Saint Paul, Saint Paul, Aleutians West Census Area,… | Alaska | 3 | 0.6596 | #14 Naval Yards & Naval Stations · Mili… |
-| 24 | `al1293` | HABS AL1293 | Early Iron Work, Mobile, Mobile County, AL | Alabama | 7 | 0.6193 | #27 Cemetery · Gates · Iron & Steel |
-| 25 | `al0711` | HABS AL0711 | Elmoreland, U.S. Highway 241, Glenville, Russell County, AL | Alabama | 16 | 0.5723 | #28 Grand Estates · Plantation Houses ·… |
-| 26 | `ak0005` | HABS AK0005 | Russian-American Company Magazin, 101 Marine Way East, Kodi… | Alaska | 13 | 0.5743 | #31 Warehouses · Forts & Fortifications… |
-| 27 | `al1325` | HABS AL1325 | Dexter Avenue King Memorial Baptist Church, 454 Dexter Aven… | Alabama | 10 | 0.5858 | #8 Churches · Baptist · Presbyterian |
-| 28 | `al1172` | HABS AL1172 | Maxwell Air Force Base, Building No. 690, 255 East Ash Stre… | Alabama | 8 | 0.5886 | #21 Hangars · Base · Aircraft |
-| 29 | `ak0045` | HABS AK0045 | Town of Dyea, Skagway, Municipality of Skagway Borough, AK | Alaska | 3 | 0.6170 | #5 Multiple Dwellings · Public Housing… |
-| 30 | `ak0111` | HABS AK0111 | Frank Slaven Roadhouse, Yukon River at Coal Creek, Circle, … | Alaska | 5 | 0.5945 | #37 Log Buildings · Sheds · Yukon |
+| 1 | `dc0776` | HABS DC0776 | L'Enfant-McMillan Plan of Washington, DC, Washington, Distr… | District of Columbia | 32 | 0.7200 | #54 Friends Meeting Houses · Privies · … |
+| 2 | `pa0654` | HABS PA0654 | Tannery, Monocacy Creek vicinity, Bethlehem, Northampton Co… | Pennsylvania | 16 | 0.7171 | #48 Missions · Adobe Buildings · Ruins |
+| 3 | `il0752` | HABS IL0752 | Center & Chestnut Streets, Le Roy, McLean County, IL | Illinois | 16 | 0.7114 | #16 Railroad Bridges · Transportation ·… |
+| 4 | `ca4333` | HABS CA4333 | Parker Center, 150 North Los Angeles Street Los Angeles Civ… | California | 30 | 0.7112 | #73 Law Offices · Governors · Green |
+| 5 | `wv0160` | HABS WV0160 | William Richards Building, Shenandoah Street, Harpers Ferry… | West Virginia | 13 | 0.7173 | #76 Smith · Houses · William |
+| 6 | `nj0313` | HABS NJ0313 | Riverside, West Delaware Street, Burlington, Burlington Cou… | New Jersey | 45 | 0.7073 | #59 Catholic Churches · Roman · Religio… |
+| 7 | `ny0656` | HABS NY0656 | Boscobel, State Route 9D, Garrison, Putnam County, NY | New York | 28 | 0.7011 | #2 Grand Estates · Hotels · Taverns (I… |
+| 8 | `hi0040` | HABS HI0040 | Ali'Iolani Hale, 463 South King Street, Honolulu, Honolulu … | Hawaii | 12 | 0.7093 | #55 Housing · Officers' Quarters · Domes |
+| 9 | `pa0508` | HABS PA0508 | The Cloisters, Ephrata, Lancaster County, PA | Pennsylvania | 61 | 0.6973 | #63 Tower · Water · Cloister |
+| 10 | `nj1777` | HABS NJ1777 | Whitesbog Village & Cranberry Bog, Whitesbog Road, Pemberto… | New Jersey | 13 | 0.7002 | #24 Parks · Recreation · Trees |
+| 11 | `pa0668` | HABS PA0668 | U.S. Naval Asylum, Biddle Hall, Gray's Ferry Avenue, Philad… | Pennsylvania | 30 | 0.6920 | #66 Gate · Society · Entrance |
+| 12 | `nj0857` | HABS NJ0857 | Reverend Jacob R. Castner Parsonage, Main Street, Asbury, W… | New Jersey | 26 | 0.6898 | #64 Methodist · Churches · Episcopal |
+| 13 | `vt0131` | HABS VT0131 | Marsh-Billings-Rockefeller National Historical Park, 54 Elm… | Vermont | 19 | 0.6880 | #69 Park · Tobacco Barns · Exhibition B… |
+| 14 | `ky0089` | HABS KY0089 | Whitehall, Clay Lane, Richmond, Madison County, KY | Kentucky | 12 | 0.6967 | #19 Outbuildings · Smokehouses · Houses |
+| 15 | `ny2019` | HABS NY2019 | Trans World Airlines Flight Center, John F. Kennedy Interna… | New York | 32 | 0.6847 | #65 Hangars · National Space Program · … |
+| 16 | `ma0417` | HABS MA0417 | Star of the Sea Youth Hostel, Western Avenue, Nantucket, Na… | Massachusetts | 11 | 0.6931 | #39 Bridges · Transportation · Concrete… |
+| 17 | `il1012` | HABS IL1012 | Beecher Mausoleum, Route 1 and Horner Lane, Beecher, Will C… | Illinois | 14 | 0.6803 | #61 Cemeteries · Tombs & Sepulchral Mon… |
+| 18 | `mo0252` | HABS MO0252 | Oakland, 7801 Genesta Street, Affton, St. Louis County, MO | Missouri | 12 | 0.6846 | #18 Railroad Depots · Station · Transpo… |
+| 19 | `tx0520` | HABS TX0520 | Schmid Brothers Building, Commerce & Park Streets, Brenham,… | Texas | 11 | 0.6887 | #75 Storefronts · Commercial Facilities… |
+| 20 | `ca0740` | HABS CA0740 | U.S. Branch Mint, Mission & Fifth Streets, San Francisco, S… | California | 23 | 0.6730 | #41 Mining · Mine · Ruins |
+| 21 | `ct0105` | HABS CT0105 | Andrews Homestead, Route 6A West, Meriden, New Haven County… | Connecticut | 10 | 0.6915 | #60 Masonic Buildings · Fraternal Lodge… |
+| 22 | `az0678` | HABS AZ0678 | Taliesin West, Drafting Studio, 12621 North Frank Lloyd Wri… | Arizona | 12 | 0.6786 | #37 Wood Structural Frames · Clapboard … |
+| 23 | `in0250` | HABS IN0250 | Knightstown Academy, Carey Street, Knightstown, Henry Count… | Indiana | 12 | 0.6777 | #58 National Cemeteries · Stages (Platf… |
+| 24 | `mo0432` | HABS MO0432 | New York Life Insurance Building, 20 West Ninth Street, Kan… | Missouri | 20 | 0.6655 | #11 Stores & Shops · Offices · Commerce |
+| 25 | `la0274` | HABS LA0274 | Avery Island Salt Works, Akzo Salt Incorporated, Avery Isla… | Louisiana | 20 | 0.6654 | #33 Plant · Steel Industry · Works |
+| 26 | `pr0095` | HABS PR0095 | Casa Blanca, San Sebastian Street (West End), San Juan, San… | Puerto Rico | 17 | 0.6648 | #67 San · Francisco · Neighborhood |
+| 27 | `ky0035` | HABS KY0035 | Piatt's Landing, Upper East Bend Bottoms, Burlington, Boone… | Kentucky | 11 | 0.6783 | #34 Maritime · Boats · Fishing Vessels |
+| 28 | `il0766` | HABS IL0766 | Public Square, Bloomington, McLean County, IL | Illinois | 12 | 0.6722 | #56 Courthouses · Jails · Capitols |
+| 29 | `dc0934` | HABS DC0934 | Vietnam Veterans Memorial, West Potomac Park, Washington, D… | District of Columbia | 21 | 0.6585 | #62 Monuments & Memorials · Commemorati… |
+| 30 | `tx0734` | HABS TX0734 | No. 61 Dallas Street, Jefferson, Marion County, TX | Texas | 10 | 0.6783 | #12 Naval Yards & Naval Stations · Harb… |

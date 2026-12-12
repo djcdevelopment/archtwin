@@ -138,7 +138,10 @@ public sealed record ExtravagantFeatureSpec(
     bool HasBatteredGrade = false,
     bool HasCornerButtresses = false,
     bool HasCruciformPlan = false,
-    bool HasFortBastion = false);
+    bool HasFortBastion = false,
+    bool HasOpenTrussBridge = false,
+    bool HasCantileverCanopy = false,
+    bool HasOnionDome = false);
 
 public sealed record MassingFootprintInput(
     string BuildingId,

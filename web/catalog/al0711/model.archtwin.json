@@ -21,8 +21,8 @@
       "Alabama",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T08:23:09Z",
-    "irSha256": "327a9b00a9c91aa6040fcc736c5b6e99114eba68a2f78298d5786ea12c872c22"
+    "compiledAtUtc": "2026-12-12T09:05:31Z",
+    "irSha256": "e4a951947e6fc6a0c8e4fa1e639b3d85483af4b2fe5979166f19df805ec01ede"
   },
   "envelope": {
     "widthM": 30,

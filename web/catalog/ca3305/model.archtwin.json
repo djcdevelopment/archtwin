@@ -21,8 +21,8 @@
       "California",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T08:23:09Z",
-    "irSha256": "4a7e43dd88c43d7be3f47d54c670ac1f0c9467862d0b0d3e7bd2243d9ddcd31d"
+    "compiledAtUtc": "2026-12-12T09:05:31Z",
+    "irSha256": "7a3c977e523470e4a6d1a6c05ce940be318cb339dfc11643d5835cb29ec0242d"
   },
   "envelope": {
     "widthM": 36,

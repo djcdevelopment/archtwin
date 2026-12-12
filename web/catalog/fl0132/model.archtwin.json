@@ -21,8 +21,8 @@
       "Florida",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T08:23:09Z",
-    "irSha256": "42b047c11a59ce2eb5de8fecaba77e1c0dfed5a48459037bb808caf80bb97d9c"
+    "compiledAtUtc": "2026-12-12T10:37:47Z",
+    "irSha256": "de27a56290d5a73ea274aa488bcdfa2031ca253658e17ce85dd5c69819fc31d2"
   },
   "envelope": {
     "widthM": 45,

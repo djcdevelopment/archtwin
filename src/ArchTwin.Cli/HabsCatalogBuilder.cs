@@ -65,6 +65,17 @@ internal sealed record DiscoveryCandidateRow(
     string Complexity,
     string MissingPrimitivesJson);
 
+internal sealed record VisualGroundingOverride(
+    string ItemId,
+    string PhotoSource,
+    string AuditMode,
+    string VlmSeat,
+    string LowerMat,
+    string UpperMat,
+    string RoofMat,
+    string DomeMat,
+    double Confidence);
+
 public static class HabsCatalogBuilder
 {
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
@@ -152,6 +163,9 @@ public static class HabsCatalogBuilder
         string compiledUtc = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
 
         var seeds = BuildCuratedSeeds();
+        var visualOverrides = LoadVisualOverrides(discoveryDbPath, minConfidence: 0.75);
+        if (visualOverrides.Count > 0)
+            Console.WriteLine($"[Catalog] Loaded {visualOverrides.Count} verified visual_grounding overrides (confidence >= 0.75) from {discoveryDbPath}");
         var manifestEntries = new List<object>();
         var compiledIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var seenShortTitles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -232,6 +246,7 @@ public static class HabsCatalogBuilder
                 Provenance: provenance,
                 Extravagant: extSpec);
 
+            footprint = ApplyVisualOverride(footprint, visualOverrides);
             var entry = CompileAndExportOne(
                 footprint,
                 outputCatalogDir,
@@ -400,6 +415,7 @@ public static class HabsCatalogBuilder
                     Provenance: provenance,
                     Extravagant: extSpec);
 
+                footprint = ApplyVisualOverride(footprint, visualOverrides);
                 var entry = CompileAndExportOne(
                     footprint,
                     outputCatalogDir,
@@ -426,6 +442,7 @@ public static class HabsCatalogBuilder
             foreach (var row in selectedDiscovery)
             {
                 var (footprint, displayRoofForm, knownLimits) = BuildDiscoveryFootprint(row, compiledUtc);
+                footprint = ApplyVisualOverride(footprint, visualOverrides);
                 var entry = CompileAndExportOne(
                     footprint,
                     outputCatalogDir,
@@ -1077,6 +1094,126 @@ public static class HabsCatalogBuilder
             MaterialClass.Stone or MaterialClass.Concrete or MaterialClass.Limestone => MaterialClass.Slate,
             MaterialClass.WroughtIron => MaterialClass.Metal,
             _ => MaterialClass.Shingle,
+        };
+    }
+
+    private static string SanitizeVisualWallMaterial(string? raw, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return fallback;
+        string m = raw.Trim().ToLowerInvariant();
+        if (m == MaterialClass.Glass) return fallback;
+        return MaterialPalette.All.ContainsKey(m) ? m : fallback;
+    }
+
+    private static string SanitizeVisualRoofMaterial(string? raw, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return fallback;
+        string m = raw.Trim().ToLowerInvariant();
+        return m switch
+        {
+            MaterialClass.Shingle or MaterialClass.Slate or MaterialClass.Metal
+                or MaterialClass.CopperPatina or MaterialClass.Terracotta or MaterialClass.Timber
+                or MaterialClass.WroughtIron => m,
+            MaterialClass.Brick => MaterialClass.Terracotta,
+            MaterialClass.Stone or MaterialClass.Concrete or MaterialClass.Limestone => MaterialClass.Slate,
+            _ => fallback,
+        };
+    }
+
+    private static Dictionary<string, VisualGroundingOverride> LoadVisualOverrides(string? dbPath, double minConfidence)
+    {
+        var map = new Dictionary<string, VisualGroundingOverride>(StringComparer.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(dbPath) || !File.Exists(dbPath))
+            return map;
+
+        try
+        {
+            var csb = new SqliteConnectionStringBuilder { DataSource = dbPath, Mode = SqliteOpenMode.ReadOnly };
+            using var conn = new SqliteConnection(csb.ToString());
+            conn.Open();
+
+            using var check = conn.CreateCommand();
+            check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'visual_grounding'";
+            if (Convert.ToInt32(check.ExecuteScalar(), CultureInfo.InvariantCulture) == 0)
+                return map;
+
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = """
+                SELECT item_id, photo_source, audit_mode, vlm_seat,
+                       resolved_lower_mat, resolved_upper_mat, resolved_roof_mat, resolved_dome_mat,
+                       confidence
+                FROM visual_grounding
+                WHERE confidence >= $minConf;
+                """;
+            cmd.Parameters.AddWithValue("$minConf", minConfidence);
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                string id = r.IsDBNull(0) ? "" : r.GetString(0).Trim();
+                if (string.IsNullOrWhiteSpace(id)) continue;
+                map[id] = new VisualGroundingOverride(
+                    ItemId: id,
+                    PhotoSource: r.IsDBNull(1) ? "wikimedia_commons" : r.GetString(1).Trim(),
+                    AuditMode: r.IsDBNull(2) ? "visual_audit" : r.GetString(2).Trim(),
+                    VlmSeat: r.IsDBNull(3) ? "" : r.GetString(3).Trim(),
+                    LowerMat: r.IsDBNull(4) ? "" : r.GetString(4).Trim(),
+                    UpperMat: r.IsDBNull(5) ? "" : r.GetString(5).Trim(),
+                    RoofMat: r.IsDBNull(6) ? "" : r.GetString(6).Trim(),
+                    DomeMat: r.IsDBNull(7) ? "" : r.GetString(7).Trim(),
+                    Confidence: r.IsDBNull(8) ? 0.0 : r.GetDouble(8));
+            }
+        }
+        catch (SqliteException ex)
+        {
+            Console.WriteLine($"[Catalog] Skipping visual_grounding load ({ex.Message})");
+        }
+        return map;
+    }
+
+    private static MassingFootprintInput ApplyVisualOverride(
+        MassingFootprintInput footprint,
+        IReadOnlyDictionary<string, VisualGroundingOverride> overrides)
+    {
+        if (!overrides.TryGetValue(footprint.BuildingId, out var ov))
+            return footprint;
+
+        string lower = SanitizeVisualWallMaterial(ov.LowerMat, footprint.LowerWallMaterial);
+        string upper = SanitizeVisualWallMaterial(ov.UpperMat, lower);
+        string roof = SanitizeVisualRoofMaterial(ov.RoofMat, footprint.RoofMaterial);
+
+        var wing = footprint.SecondaryWing is not null
+            ? footprint.SecondaryWing with { WallMaterial = lower }
+            : null;
+
+        var ext = footprint.Extravagant;
+        if (ext is not null)
+        {
+            string domeMat = !string.IsNullOrWhiteSpace(ov.DomeMat)
+                ? SanitizeVisualRoofMaterial(ov.DomeMat, ext.DomeMaterial)
+                : (ext.HasDome || ext.HasOnionDome ? roof : ext.DomeMaterial);
+            var secondWing = ext.SecondWing is not null
+                ? ext.SecondWing with { WallMaterial = lower }
+                : null;
+            ext = ext with { DomeMaterial = domeMat, SecondWing = secondWing };
+        }
+
+        var tags = footprint.Provenance.EvidenceTags
+            .Concat([
+                $"visual:{ov.PhotoSource}",
+                $"visual_mode:{ov.AuditMode}",
+                $"visual_conf:{ov.Confidence.ToString("F2", CultureInfo.InvariantCulture)}",
+            ])
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        return footprint with
+        {
+            LowerWallMaterial = lower,
+            UpperWallMaterial = upper,
+            RoofMaterial = roof,
+            SecondaryWing = wing,
+            Extravagant = ext,
+            Provenance = footprint.Provenance with { EvidenceTags = tags },
         };
     }
 

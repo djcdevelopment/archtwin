@@ -21,8 +21,8 @@
       "New Jersey",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T10:37:47Z",
-    "irSha256": "1367fba34a3584e066b758b9c972f13da206b15743777fe51e29d5d95b545950"
+    "compiledAtUtc": "2026-12-12T14:18:09Z",
+    "irSha256": "66a3a8b25051c4f441c0b720c2da468ff224dae32e09ee91f9eae95867af13dd"
   },
   "envelope": {
     "widthM": 24.4,

@@ -21,8 +21,8 @@
       "Ohio",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T10:37:47Z",
-    "irSha256": "c9d9f28001b510c24ea40c43dd415280f43274489de90d7a003cc400e2b98afc"
+    "compiledAtUtc": "2026-12-12T14:18:09Z",
+    "irSha256": "f47f04f41078df04c687e2ee6e1e1ae80c0e270695335254bc00535b96e80845"
   },
   "envelope": {
     "widthM": 14.5,

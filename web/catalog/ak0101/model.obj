@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS AK0101 | SHA256:c568f786078b8957820e1f42378b73241d750eb2c6c02f72145f0d8e6298827b
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS AK0101 | SHA256:974e443656d88bdaf39cafe2df9365112d424e9689f2351844be0326a8c66d83
 mtllib model.mtl
 o ak0101
 g beam_timber
@@ -6899,8 +6899,8 @@ v 14.4000 16.2500 12.0000
 v 13.6971 16.2500 10.3029
 vn -0.00000 1.00000 0.00000
 f 4114//1372 4115//1372 4116//1372
-g wall_exterior_stone
-usemtl stone
+g wall_exterior_painted_clapboard
+usemtl painted_clapboard
 v 0.0000 0.4500 23.7200
 v 0.8250 0.4500 23.7200
 v 0.8250 0.4500 24.0000
@@ -11005,8 +11005,8 @@ v 31.0500 13.1300 12.0000
 v 31.0500 10.5800 7.4500
 vn 0.00000 0.87234 -0.48890
 f 6574//2192 6575//2192 6576//2192
-g wing_wall_stone
-usemtl stone
+g wing_wall_painted_clapboard
+usemtl painted_clapboard
 v -6.8000 0.4500 7.7500
 v 0.2000 0.4500 7.7500
 v 0.2000 0.4500 8.0300

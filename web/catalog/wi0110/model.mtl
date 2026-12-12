@@ -1,4 +1,10 @@
 # ArchTwin Material Library | HABS WI-14 | Public Domain (Library of Congress HABS/HAER/HALS)
+newmtl brick
+Ka 0.1000 0.1000 0.1000
+Kd 0.6600 0.3300 0.2500
+Ks 0.1200 0.1200 0.1200
+Ns 0.1400
+d 1.0000
 newmtl copper_patina
 Ka 0.1000 0.1000 0.1000
 Kd 0.3200 0.6000 0.5200
@@ -23,17 +29,17 @@ Kd 0.8900 0.8700 0.8200
 Ks 0.1200 0.1200 0.1200
 Ns 0.2800
 d 1.0000
-newmtl shingle
-Ka 0.1000 0.1000 0.1000
-Kd 0.3200 0.4200 0.5200
-Ks 0.1200 0.1200 0.1200
-Ns 0.1800
-d 1.0000
 newmtl stone
 Ka 0.1000 0.1000 0.1000
 Kd 0.5800 0.6100 0.6500
 Ks 0.1200 0.1200 0.1200
 Ns 0.1200
+d 1.0000
+newmtl terracotta
+Ka 0.1000 0.1000 0.1000
+Kd 0.7600 0.3800 0.2500
+Ks 0.1200 0.1200 0.1200
+Ns 0.2000
 d 1.0000
 newmtl timber
 Ka 0.1000 0.1000 0.1000

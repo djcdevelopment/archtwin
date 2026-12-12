@@ -25,6 +25,10 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 
 const manifest = readJson(MANIFEST_PATH);
+const onlyIdx = process.argv.indexOf('--only');
+const onlySet = onlyIdx >= 0 && process.argv[onlyIdx + 1]
+  ? new Set(process.argv[onlyIdx + 1].split(',').map(s => s.trim().toLowerCase()).filter(Boolean))
+  : null;
 const browser = await chromium.launch({
   headless: true,
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'],
@@ -36,6 +40,11 @@ try {
 
   let rendered = 0;
   for (const b of manifest.buildings) {
+    const thumbRel = `catalog/${b.id}/thumb.png`;
+    if (onlySet && !onlySet.has(String(b.id).toLowerCase())) {
+      if (fs.existsSync(path.join(WEB_DIR, thumbRel))) b.artifacts.thumb = thumbRel;
+      continue;
+    }
     const irRel = b.artifacts?.ir;
     if (!irRel) continue;
     const irPath = path.join(WEB_DIR, irRel);
@@ -57,7 +66,6 @@ try {
       v.setViewMode('iso');
     }, ir);
 
-    const thumbRel = `catalog/${b.id}/thumb.png`;
     await page.screenshot({ path: path.join(WEB_DIR, thumbRel), type: 'png' });
     b.artifacts.thumb = thumbRel;
     rendered++;

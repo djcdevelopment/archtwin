@@ -1,0 +1,2334 @@
+{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "co0395",
+  "title": "Altman Farm, Barn",
+  "subtitle": "Gambrel Barn & 1934 Grain Elevator · Denver, CO (1923)",
+  "provenance": {
+    "archive": "Library of Congress HABS",
+    "surveyId": "HABS CO-125-B",
+    "buildingId": "co0395",
+    "sourceUrl": "https://www.loc.gov/item/co0395/",
+    "license": "Public Domain · No Copyright",
+    "sheetCitation": "Sheets 1–2 of 2 · Karen Hardaway, 1992",
+    "reconciliationMaxDeltaMm": 18.4,
+    "reconciliationGateMm": 25,
+    "solverStatus": "CONVERGED",
+    "compilationMethod": "benchmark-fixture",
+    "evidenceTags": [
+      "gambrel-roof",
+      "concrete-lower",
+      "timber-upper",
+      "metal-elevator-wing",
+      "stairwell-cutout"
+    ],
+    "compiledAtUtc": "2026-12-12T03:00:00Z",
+    "irSha256": "2835c78d6bf948f7b053b761f2ef4805143de87606e223644c21f96554ef62b0"
+  },
+  "envelope": {
+    "widthM": 24.38,
+    "depthM": 8.84,
+    "eaveHeightM": 4.6,
+    "ridgeHeightM": 9.45,
+    "roofPitchDeg": 38.5,
+    "roofForm": "gambrel",
+    "stories": 2
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1 Cutaway",
+      "elevationM": 1.75
+    },
+    {
+      "storyIndex": 2,
+      "label": "Level 2 Hay Mow",
+      "elevationM": 3.95
+    },
+    {
+      "storyIndex": 3,
+      "label": "Truss / Headhouse",
+      "elevationM": 6.4
+    }
+  ],
+  "elements": [
+    {
+      "id": "foundation_plinth",
+      "role": "foundation",
+      "material": "concrete",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Concrete foundation",
+      "center": [
+        0,
+        -0.225,
+        0
+      ],
+      "size": [
+        24.78,
+        0.45,
+        9.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "floor_l1_slab",
+      "role": "floor_slab",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: First floor concrete slab",
+      "center": [
+        0,
+        0.08,
+        0
+      ],
+      "size": [
+        23.74,
+        0.16,
+        8.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_seg_0",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        -10.395,
+        1.37,
+        4.26
+      ],
+      "size": [
+        3.59,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_sill_1",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        -7.9,
+        0.525,
+        4.26
+      ],
+      "size": [
+        1.4,
+        1.05,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_lintel_1",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        -7.9,
+        2.445,
+        4.26
+      ],
+      "size": [
+        1.4,
+        0.59,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_glass_1",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        -7.9,
+        1.6,
+        4.26
+      ],
+      "size": [
+        1.28,
+        0.98,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_seg_2",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        -6.2,
+        1.37,
+        4.26
+      ],
+      "size": [
+        2,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_sill_3",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        -4.5,
+        0.525,
+        4.26
+      ],
+      "size": [
+        1.4,
+        1.05,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_lintel_3",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        -4.5,
+        2.445,
+        4.26
+      ],
+      "size": [
+        1.4,
+        0.59,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_glass_3",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        -4.5,
+        1.6,
+        4.26
+      ],
+      "size": [
+        1.28,
+        0.98,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_seg_4",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        -2.7,
+        1.37,
+        4.26
+      ],
+      "size": [
+        2.2,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_lintel_5",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        0,
+        2.545,
+        4.26
+      ],
+      "size": [
+        3.2,
+        0.39,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_seg_6",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        2.7,
+        1.37,
+        4.26
+      ],
+      "size": [
+        2.2,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_sill_7",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        4.5,
+        0.525,
+        4.26
+      ],
+      "size": [
+        1.4,
+        1.05,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_lintel_7",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        4.5,
+        2.445,
+        4.26
+      ],
+      "size": [
+        1.4,
+        0.59,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_glass_7",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        4.5,
+        1.6,
+        4.26
+      ],
+      "size": [
+        1.28,
+        0.98,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_seg_8",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        6.2,
+        1.37,
+        4.26
+      ],
+      "size": [
+        2,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_sill_9",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        7.9,
+        0.525,
+        4.26
+      ],
+      "size": [
+        1.4,
+        1.05,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_lintel_9",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        7.9,
+        2.445,
+        4.26
+      ],
+      "size": [
+        1.4,
+        0.59,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_glass_9",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        7.9,
+        1.6,
+        4.26
+      ],
+      "size": [
+        1.28,
+        0.98,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l1_seg_10",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: South concrete wall",
+      "center": [
+        10.395,
+        1.37,
+        4.26
+      ],
+      "size": [
+        3.59,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_seg_0",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        -10.395,
+        1.37,
+        -4.26
+      ],
+      "size": [
+        3.59,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_sill_1",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        -7.9,
+        0.525,
+        -4.26
+      ],
+      "size": [
+        1.4,
+        1.05,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_lintel_1",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        -7.9,
+        2.445,
+        -4.26
+      ],
+      "size": [
+        1.4,
+        0.59,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_glass_1",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        -7.9,
+        1.6,
+        -4.26
+      ],
+      "size": [
+        1.28,
+        0.98,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_seg_2",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        -5.4,
+        1.37,
+        -4.26
+      ],
+      "size": [
+        3.6,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_sill_3",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        -2.9,
+        0.525,
+        -4.26
+      ],
+      "size": [
+        1.4,
+        1.05,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_lintel_3",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        -2.9,
+        2.445,
+        -4.26
+      ],
+      "size": [
+        1.4,
+        0.59,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_glass_3",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        -2.9,
+        1.6,
+        -4.26
+      ],
+      "size": [
+        1.28,
+        0.98,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_seg_4",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        0,
+        1.37,
+        -4.26
+      ],
+      "size": [
+        4.4,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_sill_5",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        2.9,
+        0.525,
+        -4.26
+      ],
+      "size": [
+        1.4,
+        1.05,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_lintel_5",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        2.9,
+        2.445,
+        -4.26
+      ],
+      "size": [
+        1.4,
+        0.59,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_glass_5",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        2.9,
+        1.6,
+        -4.26
+      ],
+      "size": [
+        1.28,
+        0.98,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_seg_6",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        5.4,
+        1.37,
+        -4.26
+      ],
+      "size": [
+        3.6,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_sill_7",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        7.9,
+        0.525,
+        -4.26
+      ],
+      "size": [
+        1.4,
+        1.05,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_lintel_7",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        7.9,
+        2.445,
+        -4.26
+      ],
+      "size": [
+        1.4,
+        0.59,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_glass_7",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        7.9,
+        1.6,
+        -4.26
+      ],
+      "size": [
+        1.28,
+        0.98,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l1_seg_8",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North elevation wall",
+      "center": [
+        10.395,
+        1.37,
+        -4.26
+      ],
+      "size": [
+        3.59,
+        2.74,
+        0.32
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_w_l1_seg_0",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: West entry gable wall",
+      "center": [
+        -12.03,
+        1.37,
+        -2.6
+      ],
+      "size": [
+        0.32,
+        2.74,
+        3
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_w_l1_lintel_1",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: West entry gable wall",
+      "center": [
+        -12.03,
+        2.545,
+        0
+      ],
+      "size": [
+        0.32,
+        0.39,
+        2.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_w_l1_seg_2",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: West entry gable wall",
+      "center": [
+        -12.03,
+        1.37,
+        2.6
+      ],
+      "size": [
+        0.32,
+        2.74,
+        3
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_e_l1_seg_0",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: East grain chute wall",
+      "center": [
+        12.03,
+        1.37,
+        -2.5
+      ],
+      "size": [
+        0.32,
+        2.74,
+        3.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_e_l1_lintel_1",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: East grain chute wall",
+      "center": [
+        12.03,
+        2.47,
+        0
+      ],
+      "size": [
+        0.32,
+        0.54,
+        1.8
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_e_l1_seg_2",
+      "role": "wall_exterior",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: East grain chute wall",
+      "center": [
+        12.03,
+        1.37,
+        2.5
+      ],
+      "size": [
+        0.32,
+        2.74,
+        3.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "int_stall_west_n",
+      "role": "wall_interior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Livestock stall divider",
+      "center": [
+        -5.71,
+        1.45,
+        -2.65
+      ],
+      "size": [
+        0.18,
+        2.58,
+        2.9
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "int_stall_west_s",
+      "role": "wall_interior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Livestock stall divider",
+      "center": [
+        -5.71,
+        1.45,
+        2.65
+      ],
+      "size": [
+        0.18,
+        2.58,
+        2.9
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "int_feed_room_e",
+      "role": "wall_interior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Grain bin feed partition",
+      "center": [
+        5.49,
+        1.45,
+        -1.35
+      ],
+      "size": [
+        0.18,
+        2.58,
+        5.5
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "int_feed_room_cross",
+      "role": "wall_interior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Grain bin enclosure",
+      "center": [
+        8.725,
+        1.45,
+        1.31
+      ],
+      "size": [
+        6.29,
+        2.58,
+        0.18
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_m8m4_m1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        -8.4,
+        1.45,
+        -1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_m8m4_1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        -8.4,
+        1.45,
+        1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_m4m2_m1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        -4.2,
+        1.45,
+        -1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_m4m2_1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        -4.2,
+        1.45,
+        1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_0_m1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        0,
+        1.45,
+        -1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_0_1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        0,
+        1.45,
+        1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_4m2_m1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        4.2,
+        1.45,
+        -1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_4m2_1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        4.2,
+        1.45,
+        1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_8m4_m1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        8.4,
+        1.45,
+        -1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "col_l1_8m4_1m7",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Heavy timber post",
+      "center": [
+        8.4,
+        1.45,
+        1.7
+      ],
+      "size": [
+        0.24,
+        2.58,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "beam_gird_n",
+      "role": "beam",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Longitudinal timber girder",
+      "center": [
+        0,
+        2.62,
+        -1.7
+      ],
+      "size": [
+        23.74,
+        0.24,
+        0.28
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "beam_gird_s",
+      "role": "beam",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Longitudinal timber girder",
+      "center": [
+        0,
+        2.62,
+        1.7
+      ],
+      "size": [
+        23.74,
+        0.24,
+        0.28
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "hearth_feed_base",
+      "role": "hearth",
+      "material": "hearth_masonry",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Feed room masonry stove hearth",
+      "center": [
+        -9,
+        0.655,
+        -3.45
+      ],
+      "size": [
+        1.6,
+        0.99,
+        1.1
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "chimney_flue",
+      "role": "chimney",
+      "material": "brick",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Masonry flue stack",
+      "center": [
+        -9,
+        5.3,
+        -3.5
+      ],
+      "size": [
+        0.7,
+        8.3,
+        0.7
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "floor_l2_west",
+      "role": "floor_slab",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Hay mow deck (west)",
+      "center": [
+        -7.575,
+        2.84,
+        0
+      ],
+      "size": [
+        8.75,
+        0.2,
+        8.36
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "floor_l2_east",
+      "role": "floor_slab",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Hay mow deck (east)",
+      "center": [
+        5.775,
+        2.84,
+        0
+      ],
+      "size": [
+        12.35,
+        0.2,
+        8.36
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "floor_l2_north_strip",
+      "role": "floor_slab",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Hay mow deck (north of stair)",
+      "center": [
+        -1.8,
+        2.84,
+        -2.79
+      ],
+      "size": [
+        2.8,
+        0.2,
+        2.78
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "floor_l2_south_strip",
+      "role": "floor_slab",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Hay mow deck (south of stair)",
+      "center": [
+        -1.8,
+        2.84,
+        2.19
+      ],
+      "size": [
+        2.8,
+        0.2,
+        3.98
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_1",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -3.0527,
+        0.3327,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_2",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -2.7982,
+        0.5855,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_3",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -2.5436,
+        0.8382,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_4",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -2.2891,
+        1.0909,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_5",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -2.0345,
+        1.3436,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_6",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -1.78,
+        1.5964,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_7",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -1.5255,
+        1.8491,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_8",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -1.2709,
+        2.1018,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_9",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -1.0164,
+        2.3545,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_10",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -0.7618,
+        2.6073,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "stair_tread_11",
+      "role": "stair",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Hay-mow timber stair",
+      "center": [
+        -0.5073,
+        2.86,
+        -0.6
+      ],
+      "size": [
+        0.2945,
+        0.16,
+        1.44
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_seg_0",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        -9.845,
+        3.67,
+        4.3
+      ],
+      "size": [
+        4.69,
+        1.86,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_sill_1",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        -6.9,
+        3.015,
+        4.3
+      ],
+      "size": [
+        1.2,
+        0.55,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_lintel_1",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        -6.9,
+        4.45,
+        4.3
+      ],
+      "size": [
+        1.2,
+        0.3,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_glass_1",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        -6.9,
+        3.795,
+        4.3
+      ],
+      "size": [
+        1.08,
+        0.89,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_seg_2",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        -3.6,
+        3.67,
+        4.3
+      ],
+      "size": [
+        5.4,
+        1.86,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_sill_3",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        0,
+        2.915,
+        4.3
+      ],
+      "size": [
+        1.8,
+        0.35,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_lintel_3",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        0,
+        4.5,
+        4.3
+      ],
+      "size": [
+        1.8,
+        0.2,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_glass_3",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        0,
+        3.745,
+        4.3
+      ],
+      "size": [
+        1.68,
+        1.19,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_seg_4",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        3.6,
+        3.67,
+        4.3
+      ],
+      "size": [
+        5.4,
+        1.86,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_sill_5",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        6.9,
+        3.015,
+        4.3
+      ],
+      "size": [
+        1.2,
+        0.55,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_lintel_5",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        6.9,
+        4.45,
+        4.3
+      ],
+      "size": [
+        1.2,
+        0.3,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_glass_5",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        6.9,
+        3.795,
+        4.3
+      ],
+      "size": [
+        1.08,
+        0.89,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_s_l2_seg_6",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Second-floor clapboard wall",
+      "center": [
+        9.845,
+        3.67,
+        4.3
+      ],
+      "size": [
+        4.69,
+        1.86,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l2_seg_0",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North clapboard wall",
+      "center": [
+        -9.845,
+        3.67,
+        -4.3
+      ],
+      "size": [
+        4.69,
+        1.86,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l2_sill_1",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North clapboard wall",
+      "center": [
+        -6.9,
+        3.015,
+        -4.3
+      ],
+      "size": [
+        1.2,
+        0.55,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l2_lintel_1",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North clapboard wall",
+      "center": [
+        -6.9,
+        4.45,
+        -4.3
+      ],
+      "size": [
+        1.2,
+        0.3,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l2_glass_1",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North clapboard wall",
+      "center": [
+        -6.9,
+        3.795,
+        -4.3
+      ],
+      "size": [
+        1.08,
+        0.89,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l2_seg_2",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North clapboard wall",
+      "center": [
+        0,
+        3.67,
+        -4.3
+      ],
+      "size": [
+        12.6,
+        1.86,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l2_sill_3",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North clapboard wall",
+      "center": [
+        6.9,
+        3.015,
+        -4.3
+      ],
+      "size": [
+        1.2,
+        0.55,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l2_lintel_3",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North clapboard wall",
+      "center": [
+        6.9,
+        4.45,
+        -4.3
+      ],
+      "size": [
+        1.2,
+        0.3,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l2_glass_3",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North clapboard wall",
+      "center": [
+        6.9,
+        3.795,
+        -4.3
+      ],
+      "size": [
+        1.08,
+        0.89,
+        0.05
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_n_l2_seg_4",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: North clapboard wall",
+      "center": [
+        9.845,
+        3.67,
+        -4.3
+      ],
+      "size": [
+        4.69,
+        1.86,
+        0.24
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_w_l2_seg_0",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: West hay-mow door",
+      "center": [
+        -12.07,
+        3.67,
+        -2.64
+      ],
+      "size": [
+        0.24,
+        1.86,
+        3.08
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_w_l2_sill_1",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: West hay-mow door",
+      "center": [
+        -12.07,
+        2.84,
+        0
+      ],
+      "size": [
+        0.24,
+        0.2,
+        2.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_w_l2_lintel_1",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: West hay-mow door",
+      "center": [
+        -12.07,
+        4.525,
+        0
+      ],
+      "size": [
+        0.24,
+        0.15,
+        2.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_w_l2_seg_2",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: West hay-mow door",
+      "center": [
+        -12.07,
+        3.67,
+        2.64
+      ],
+      "size": [
+        0.24,
+        1.86,
+        3.08
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wall_e_l2",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: East gable wall",
+      "center": [
+        12.07,
+        3.67,
+        0
+      ],
+      "size": [
+        0.24,
+        1.86,
+        8.36
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "int_l2_bin_wall",
+      "role": "wall_interior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Upper grain bin partition",
+      "center": [
+        5.49,
+        3.73,
+        0
+      ],
+      "size": [
+        0.18,
+        1.58,
+        8.36
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "int_l2_bin_divider",
+      "role": "wall_interior",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: Upper feed mix divider",
+      "center": [
+        8.765,
+        3.73,
+        0
+      ],
+      "size": [
+        6.37,
+        1.58,
+        0.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "roof_gambrel_s_lo",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 3,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Gambrel plank-truss lower south slope",
+      "extrudeAxis": "x",
+      "extrudeMin": -12.64,
+      "extrudeMax": 12.64,
+      "profile2D": [
+        [
+          4.87,
+          4.4
+        ],
+        [
+          4.61,
+          4.4
+        ],
+        [
+          2.4076,
+          6.77
+        ],
+        [
+          2.5636,
+          6.9
+        ]
+      ]
+    },
+    {
+      "id": "roof_gambrel_s_hi",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 3,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Gambrel plank-truss upper south slope",
+      "extrudeAxis": "x",
+      "extrudeMin": -12.64,
+      "extrudeMax": 12.64,
+      "profile2D": [
+        [
+          2.5636,
+          6.9
+        ],
+        [
+          2.4336,
+          6.705
+        ],
+        [
+          0,
+          8.34
+        ],
+        [
+          0,
+          8.6
+        ]
+      ]
+    },
+    {
+      "id": "roof_gambrel_n_lo",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 3,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Gambrel plank-truss lower north slope",
+      "extrudeAxis": "x",
+      "extrudeMin": -12.64,
+      "extrudeMax": 12.64,
+      "profile2D": [
+        [
+          -4.87,
+          4.4
+        ],
+        [
+          -2.5636,
+          6.9
+        ],
+        [
+          -2.4076,
+          6.77
+        ],
+        [
+          -4.61,
+          4.4
+        ]
+      ]
+    },
+    {
+      "id": "roof_gambrel_n_hi",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 3,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Gambrel plank-truss upper north slope",
+      "extrudeAxis": "x",
+      "extrudeMin": -12.64,
+      "extrudeMax": 12.64,
+      "profile2D": [
+        [
+          -2.5636,
+          6.9
+        ],
+        [
+          0,
+          8.6
+        ],
+        [
+          0,
+          8.34
+        ],
+        [
+          -2.4336,
+          6.705
+        ]
+      ]
+    },
+    {
+      "id": "gable_end_west",
+      "role": "gable_end",
+      "material": "timber",
+      "storyIndex": 3,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "HABS CO-125-B Sheet 1: West gambrel end wall",
+      "extrudeAxis": "x",
+      "extrudeMin": -12.19,
+      "extrudeMax": -11.95,
+      "profile2D": [
+        [
+          -4.42,
+          4.6
+        ],
+        [
+          4.42,
+          4.6
+        ],
+        [
+          2.5636,
+          6.82
+        ],
+        [
+          0,
+          8.46
+        ],
+        [
+          -2.5636,
+          6.82
+        ]
+      ]
+    },
+    {
+      "id": "gable_end_east",
+      "role": "gable_end",
+      "material": "timber",
+      "storyIndex": 3,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "HABS CO-125-B Sheet 2: East gambrel end wall",
+      "extrudeAxis": "x",
+      "extrudeMin": 11.95,
+      "extrudeMax": 12.19,
+      "profile2D": [
+        [
+          -4.42,
+          4.6
+        ],
+        [
+          4.42,
+          4.6
+        ],
+        [
+          2.5636,
+          6.82
+        ],
+        [
+          0,
+          8.46
+        ],
+        [
+          -2.5636,
+          6.82
+        ]
+      ]
+    },
+    {
+      "id": "wing_elevator_base",
+      "role": "wing_wall",
+      "material": "concrete",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: 1934 grain receiving pit",
+      "center": [
+        13.39,
+        -0.145,
+        0
+      ],
+      "size": [
+        2.4,
+        0.61,
+        4.4
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wing_elevator_shaft",
+      "role": "wing_wall",
+      "material": "metal",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 2: 1934 corrugated metal elevator wing",
+      "center": [
+        13.39,
+        3.88,
+        0
+      ],
+      "size": [
+        2.4,
+        7.44,
+        4.2
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wing_headhouse",
+      "role": "dormer",
+      "material": "metal",
+      "storyIndex": 3,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS CO-125-B Sheet 1: 31ft grain elevator headhouse",
+      "center": [
+        11.69,
+        8.25,
+        0
+      ],
+      "size": [
+        5.8,
+        1.7,
+        3.3
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "wing_headhouse_roof",
+      "role": "wing_roof",
+      "material": "metal",
+      "storyIndex": 3,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "HABS CO-125-B Sheet 1: Headhouse sheet-metal ridge (9.45m)",
+      "extrudeAxis": "x",
+      "extrudeMin": 8.54,
+      "extrudeMax": 14.84,
+      "profile2D": [
+        [
+          -1.95,
+          9.05
+        ],
+        [
+          1.95,
+          9.05
+        ],
+        [
+          0,
+          9.45
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historic 3D Twin Explorer — HABS Public Domain Atlas</title>
+  <link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+  <header>
+    <h1>Historic 3D Twin Explorer</h1>
+    <span class="badge">46,000+ Public Domain HABS Structures · Live loc.gov intake in Slice 2</span>
+    <span class="spacer"></span>
+    <input id="catalog-filter" class="filter-input" type="search" placeholder="Filter HABS landmarks..." aria-label="Filter HABS landmarks">
+    <button id="btn-open-ir" class="cta" type="button">Open .archtwin.json</button>
+    <input id="ir-file-input" type="file" accept=".json,.archtwin.json,application/json" hidden>
+  </header>
+
+  <main>
+    <aside data-panel="catalog">
+      <div class="panel-header">
+        <span class="panel-title">HABS Catalog</span>
+        <span id="catalog-count" class="panel-meta">Loading…</span>
+      </div>
+      <div id="catalog-list" class="catalog-list" role="listbox" aria-label="HABS Landmark Catalog"></div>
+      <div id="catalog-empty" class="catalog-empty" hidden>
+        <div id="catalog-empty-msg">No landmarks match this filter.</div>
+        <button id="btn-clear-filter" class="btn-inline" type="button">Clear filter</button>
+      </div>
+      <div id="prov-honesty" class="prov">
+        <div class="h">PROVENANCE HONESTY</div>
+        <div id="prov-license" class="b">Public Domain · No Copyright</div>
+        <div id="prov-sha" class="b mono">SHA256: —</div>
+        <a id="prov-link" class="prov-link" href="https://www.loc.gov/collections/historic-american-buildings-engineering-landscape/" target="_blank" rel="noopener noreferrer">Library of Congress Source ↗</a>
+      </div>
+    </aside>
+
+    <section data-panel="viewport">
+      <div class="viewport-top">
+        <span id="viewport-title" class="t">Loading Historic 3D Twin…</span>
+        <span class="spacer"></span>
+        <div class="chip-group" role="group" aria-label="Camera view presets">
+          <button class="chip on" type="button" data-view="iso" aria-pressed="true">Iso</button>
+          <button class="chip" type="button" data-view="front" aria-pressed="false">Front</button>
+          <button class="chip" type="button" data-view="plan" aria-pressed="false">Plan</button>
+          <button class="chip" type="button" data-view="4-quad" aria-pressed="false">4-Quad</button>
+        </div>
+      </div>
+
+      <div id="viewport-stage" class="viewport-stage">
+        <canvas id="viewport-gl"></canvas>
+        <canvas id="viewport-overlay"></canvas>
+        <div id="pick-hud" class="pick-hud" hidden>
+          <div class="pick-row">
+            <span id="pick-line1" class="pick-l1"></span>
+            <button id="btn-clear-pick" class="pick-close" type="button" aria-label="Clear selection">×</button>
+          </div>
+          <div id="pick-line2" class="pick-l2"></div>
+        </div>
+        <div id="gl-fallback" class="gl-fallback" hidden>
+          WebGL2 context unavailable in this browser. Export buttons remain active from loaded IR.
+        </div>
+        <div class="viewport-hint">Drag orbit · Scroll zoom · Shift-drag pan · Click solid to inspect</div>
+      </div>
+
+      <div class="slice-row">
+        <div class="slice-header">
+          <label id="slice-readout" class="slice-label" for="slice-slider">Floor Slice Y = Full Exterior</label>
+          <div id="level-pills" class="level-pills" role="group" aria-label="Floor slice quick snaps"></div>
+        </div>
+        <div class="slider-wrap">
+          <input id="slice-slider" class="slice-slider" type="range" min="0" max="10" step="0.05" value="10" aria-label="Floor slice elevation in meters">
+        </div>
+        <div id="mat-bar" class="matbar" role="group" aria-label="Material breakdown and isolation"></div>
+      </div>
+    </section>
+
+    <aside data-panel="export">
+      <div class="panel-header">
+        <span class="panel-title">One-Click Multi-Target Export</span>
+      </div>
+      <div class="export-stack">
+        <button id="btn-export-glb" class="btn primary" type="button">Download glTF (.glb) — Blender / FreeCAD</button>
+        <button id="btn-export-stl" class="btn cyan" type="button">Download Watertight STL (1:100 mm Z-up) — 3D Print</button>
+        <button id="btn-export-obj" class="btn cyan" type="button">Download OBJ + MTL — CAD/BIM</button>
+        <button id="btn-copy-link" class="btn dark" type="button">Copy Shareable ?build= Link</button>
+        <div id="export-status" class="export-status" role="status" aria-live="polite">
+          Ready — choose an export target above or drop any .archtwin.json file.
+        </div>
+      </div>
+
+      <div class="valheim">
+        <div class="t">Playable Survival Physics Adapter</div>
+        <div class="sub">Optional downstream adapter · Core IR is 100% game-agnostic</div>
+        <button id="btn-export-blueprint" class="btn cyan" type="button">Export Valheim (.blueprint)</button>
+      </div>
+
+      <div id="receipt-box" class="receipt">
+        <div class="t">Archival Provenance Receipt</div>
+        <div id="receipt-body" class="b">Loading receipt…</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>Engineers · Architects · Preservationists · Makers · Zero-Install WebGL2</span>
+    <span>Pure .NET 10 Core · Zero-Backend Static Explorer</span>
+  </footer>
+
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-card">
+      <div class="drop-title">Drop .archtwin.json to Inspect &amp; Export</div>
+      <div class="drop-sub">Parsed 100% locally in your browser (ArchTwinMassingIR.v1)</div>
+    </div>
+  </div>
+
+  <script src="massing_gl.js"></script>
+  <script src="client_exporters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

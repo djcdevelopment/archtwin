@@ -1,0 +1,60 @@
+{
+  "schema": "ArchTwinCatalog.v1",
+  "generatedAtUtc": "2026-12-12T03:00:00Z",
+  "buildings": [
+    {
+      "id": "co0395",
+      "surveyId": "HABS CO-125-B",
+      "title": "Altman Farm, Barn",
+      "subtitle": "Gambrel Barn & 1934 Grain Elevator · Denver, CO (1923)",
+      "roofForm": "gambrel",
+      "primaryMaterial": "concrete / timber",
+      "widthM": 24.38,
+      "depthM": 8.84,
+      "eaveHeightM": 4.6,
+      "ridgeHeightM": 9.45,
+      "reconciliationMaxDeltaMm": 18.4,
+      "compilationMethod": "benchmark-fixture",
+      "sourceUrl": "https://www.loc.gov/item/co0395/",
+      "irSha256": "2835c78d6bf948f7b053b761f2ef4805143de87606e223644c21f96554ef62b0",
+      "glbSha256": null,
+      "solidCount": 116,
+      "triangleCount": 1396,
+      "artifacts": {
+        "ir": "catalog/co0395-sample/model.archtwin.json",
+        "glb": null,
+        "stl": null,
+        "obj": null,
+        "mtl": null,
+        "blueprint": null
+      }
+    },
+    {
+      "id": "va0044",
+      "surveyId": "HABS VA-1007",
+      "title": "117 Cream Street House",
+      "subtitle": "Jeffersonian Raised Cottage · Charlottesville, VA (1850)",
+      "roofForm": "gable",
+      "primaryMaterial": "brick / timber / slate",
+      "widthM": 8.47,
+      "depthM": 8.17,
+      "eaveHeightM": 5.45,
+      "ridgeHeightM": 7.95,
+      "reconciliationMaxDeltaMm": 14.2,
+      "compilationMethod": "benchmark-fixture",
+      "sourceUrl": "https://www.loc.gov/item/va0044/",
+      "irSha256": "8bab467c16fd08261ec1fb2544419435386d2607a5f5c334605f6a4070552902",
+      "glbSha256": null,
+      "solidCount": 98,
+      "triangleCount": 1168,
+      "artifacts": {
+        "ir": "catalog/va0044-sample/model.archtwin.json",
+        "glb": null,
+        "stl": null,
+        "obj": null,
+        "mtl": null,
+        "blueprint": null
+      }
+    }
+  ]
+}

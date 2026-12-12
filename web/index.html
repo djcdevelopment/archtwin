@@ -14,7 +14,7 @@
   <meta name="twitter:title" content="ArchTwin — Historic 3D Architectural Atlas">
   <meta name="twitter:description" content="275 interactive 3D CAD landmarks & game-dev world structures across all 50 US states from Public-Domain Library of Congress surveys.">
   <meta name="twitter:image" content="https://djcdevelopment.github.io/archtwin/preview.png">
-  <link rel="stylesheet" href="explorer.css?v=275">
+  <link rel="stylesheet" href="explorer.css?v=276">
 </head>
 <body>
   <!-- True 100vw x 100vh Edge-to-Edge 3D Studio Viewport -->
@@ -268,6 +268,70 @@
               <div id="mat-bar" class="mat-list" role="group" aria-label="Click a material to isolate it in 3D"></div>
             </div>
           </div>
+
+          <div class="menu-anchor scale-anchor">
+            <button id="btn-scale-menu" class="dock-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="scale-popover" title="Human scale reference &amp; 3D print sizing">
+              <span id="scale-active-dot" class="scale-indicator-dot" aria-hidden="true" hidden></span>
+              <svg id="scale-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="5.2" cy="3.4" r="1.5" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M5.2 5.4V10.2M3.2 7.2L5.2 6.2L7.2 7.2M5.2 10.2L3.6 13.8M5.2 10.2L6.8 13.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.6 2.4V13.6M10.2 2.4H13M10.6 5.2H12.6M10.2 8H13M10.6 10.8H12.6M10.2 13.6H13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <span>Scale</span>
+            </button>
+
+            <div id="scale-popover" class="glass-popover scale-popover" role="dialog" aria-label="Scale and 3D print sizing" hidden>
+              <div class="pop-header">
+                <span class="pop-title">Scale &amp; 3D Print</span>
+                <button id="btn-reset-scale" class="pop-text-action" type="button" hidden>Reset</button>
+              </div>
+
+              <button id="btn-toggle-human" class="scale-toggle-row" type="button" aria-pressed="false">
+                <span class="scale-toggle-label">
+                  <span class="scale-toggle-dot" aria-hidden="true"></span>
+                  <span>1.80 m (5'11") Human Reference</span>
+                </span>
+                <span id="human-toggle-pill" class="scale-state-pill">OFF</span>
+              </button>
+
+              <div class="scale-block">
+                <div class="scale-label-row">
+                  <label class="scale-sub-label" for="scale-mult-slider">Architectural Scale</label>
+                  <span id="scale-mult-readout" class="scale-mult-readout">1.00× True HABS</span>
+                </div>
+                <input id="scale-mult-slider" class="scale-mult-slider" type="range" min="0.25" max="3.00" step="0.05" value="1.00" aria-label="Architectural scale multiplier">
+              </div>
+
+              <div class="scale-block">
+                <div class="scale-label-row">
+                  <span class="scale-sub-label">STL Print Scale</span>
+                </div>
+                <div id="scale-preset-pills" class="scale-preset-pills" role="group" aria-label="Tabletop and model-railroad STL print scale presets">
+                  <button class="scale-preset-pill" type="button" data-divisor="56" aria-pressed="false">1:56 · 28mm</button>
+                  <button class="scale-preset-pill" type="button" data-divisor="87" aria-pressed="false">1:87 · HO</button>
+                  <button class="scale-preset-pill on" type="button" data-divisor="100" aria-pressed="true">1:100 · Arch</button>
+                  <button class="scale-preset-pill" type="button" data-divisor="160" aria-pressed="false">1:160 · N</button>
+                  <button class="scale-preset-pill" type="button" data-divisor="220" aria-pressed="false">1:220 · Z</button>
+                </div>
+              </div>
+
+              <div id="scale-bed-readout" class="scale-bed-readout">
+                <div class="scale-bed-head">
+                  <span class="scale-bed-title">Print-Bed Footprint</span>
+                  <span id="scale-bed-badge" class="scale-bed-badge emerald">Fits 256 mm bed</span>
+                </div>
+                <div id="scale-bed-dims" class="scale-bed-dims">—</div>
+              </div>
+
+              <button id="btn-scale-export-stl" class="scale-export-btn" type="button">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.2V10.2M8 10.2L4.8 7M8 10.2L11.2 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2.6 12.6H13.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span id="scale-export-stl-label">Download Scaled STL (1:100 · Arch)</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <span class="pill-divider" aria-hidden="true"></span>
@@ -354,8 +418,8 @@
     </div>
   </div>
 
-  <script src="massing_gl.js?v=275"></script>
-  <script src="client_exporters.js?v=275"></script>
-  <script src="app.js?v=275"></script>
+  <script src="massing_gl.js?v=276"></script>
+  <script src="client_exporters.js?v=276"></script>
+  <script src="app.js?v=276"></script>
 </body>
 </html>

@@ -876,6 +876,8 @@ void main() { fragColor = uColor; }`;
       viewMode: 'iso', // 'iso' | 'front' | 'plan' | '4-quad'
       sliceY: Infinity,
       warmGlow: true,
+      showScaleFigure: false,
+      visualScale: 1.0,
       isolatedMaterial: null,
       selectedId: null,
       gizmoHits: [],
@@ -1127,6 +1129,73 @@ void main() { fragColor = uColor; }`;
       ];
     }
 
+    function getScaleFigureAnchor() {
+      const b = state.bounds;
+      const gridY = Math.min(0, b.minY);
+      const hx = b.maxX + Math.max(1.2, Math.min(2.8, b.width * 0.08));
+      const hz = b.maxZ - Math.min(1.0, b.depth * 0.15);
+      const figH = 1.80 / Math.max(0.25, Math.min(3.0, state.visualScale || 1.0));
+      return { hx, gridY, hz, figH };
+    }
+
+    function buildHumanFigureGeometry(hx, baseY, hz, H) {
+      const triPts = [];
+      const edgePts = [];
+      const ringPts = [];
+
+      const pushBox = (cx, y0, y1, sx, sz) => {
+        const x0 = cx - sx * 0.5, x1 = cx + sx * 0.5;
+        const z0 = hz - sz * 0.5, z1 = hz + sz * 0.5;
+        const v = [
+          [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1],
+          [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1],
+        ];
+        const tris = [
+          0, 1, 2,  0, 2, 3,
+          4, 7, 6,  4, 6, 5,
+          3, 2, 6,  3, 6, 7,
+          1, 0, 4,  1, 4, 5,
+          2, 1, 5,  2, 5, 6,
+          0, 3, 7,  0, 7, 4,
+        ];
+        for (let i = 0; i < tris.length; i++) {
+          const p = v[tris[i]];
+          triPts.push(p[0], p[1], p[2]);
+        }
+        const edges = [
+          0, 1, 1, 2, 2, 3, 3, 0,
+          4, 5, 5, 6, 6, 7, 7, 4,
+          0, 4, 1, 5, 2, 6, 3, 7,
+        ];
+        for (let i = 0; i < edges.length; i++) {
+          const p = v[edges[i]];
+          edgePts.push(p[0], p[1], p[2]);
+        }
+      };
+
+      // Clean 1.80 m (5'11") architectural human mannequin (6 boxes = 72 triangles)
+      pushBox(hx - 0.064 * H, baseY,             baseY + 0.465 * H, 0.068 * H, 0.082 * H); // left leg
+      pushBox(hx + 0.064 * H, baseY,             baseY + 0.465 * H, 0.068 * H, 0.082 * H); // right leg
+      pushBox(hx,             baseY + 0.455 * H, baseY + 0.830 * H, 0.206 * H, 0.112 * H); // torso
+      pushBox(hx - 0.142 * H, baseY + 0.450 * H, baseY + 0.812 * H, 0.052 * H, 0.064 * H); // left arm
+      pushBox(hx + 0.142 * H, baseY + 0.450 * H, baseY + 0.812 * H, 0.052 * H, 0.064 * H); // right arm
+      pushBox(hx,             baseY + 0.852 * H, baseY + 1.000 * H, 0.112 * H, 0.120 * H); // head
+
+      // Subtle circular ground contact ring beneath feet
+      const ringSegs = 20;
+      const ringR = 0.24 * H;
+      const ringY = baseY + 0.005;
+      for (let i = 0; i < ringSegs; i++) {
+        const a0 = (Math.PI * 2 * i) / ringSegs;
+        const a1 = (Math.PI * 2 * (i + 1)) / ringSegs;
+        ringPts.push(
+          hx + Math.cos(a0) * ringR, ringY, hz + Math.sin(a0) * ringR,
+          hx + Math.cos(a1) * ringR, ringY, hz + Math.sin(a1) * ringR
+        );
+      }
+      return { triPts, edgePts, ringPts };
+    }
+
     function drawGLSubView(vp, cam, sliceVal, sliceActive) {
       const dpr = state.dpr;
       const gx = Math.round(vp.x * dpr);
@@ -1204,6 +1273,41 @@ void main() { fragColor = uColor; }`;
       if (opaqueCount > 0) {
         bindSolidAttribs(vboOpaque);
         gl.drawArrays(gl.TRIANGLES, 0, opaqueCount);
+      }
+
+      // 1.5. 1.80 m Architectural Human Scale Reference Figure (depth-tested against building & grid)
+      if (state.showScaleFigure && state.meshes.length > 0) {
+        const { hx, gridY, hz, figH } = getScaleFigureAnchor();
+        const fig = buildHumanFigureGeometry(hx, gridY, hz, figH);
+
+        gl.useProgram(progPlane);
+        setCommonUniforms(uPlane);
+        gl.bindBuffer(gl.ARRAY_BUFFER, vboPlane);
+        disableSolidExtraAttribs();
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
+
+        // Solid vivid cyan-mint (#34D399) mannequin
+        gl.disable(gl.BLEND);
+        gl.depthMask(true);
+        gl.uniform4f(uPlane.uColor, 0.204, 0.827, 0.600, 1.0);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(fig.triPts), gl.DYNAMIC_DRAW);
+        gl.drawArrays(gl.TRIANGLES, 0, fig.triPts.length / 3);
+
+        // Crisp architectural crease lines on mannequin boxes
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.uniform4f(uPlane.uColor, 0.024, 0.306, 0.231, 0.68);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(fig.edgePts), gl.DYNAMIC_DRAW);
+        gl.drawArrays(gl.LINES, 0, fig.edgePts.length / 3);
+
+        // Subtle glowing ground contact ring at feet
+        gl.uniform4f(uPlane.uColor, 0.204, 0.827, 0.600, 0.72);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(fig.ringPts), gl.DYNAMIC_DRAW);
+        gl.drawArrays(gl.LINES, 0, fig.ringPts.length / 3);
+
+        gl.useProgram(progSolid);
       }
 
       // 2. Glazing (procedural 2x3 historic muntins + warm tungsten glow)
@@ -1288,6 +1392,7 @@ void main() { fragColor = uColor; }`;
       ctx.fillStyle = '#7DD3FC';
       ctx.textAlign = 'left';
       ctx.fillText(text, bx + 5, by + 12);
+      return { x: bx, y: by, w: tw, h: th };
     }
 
     function drawOverlaySubView(vp, cam, sliceActive, showDims) {
@@ -1336,25 +1441,27 @@ void main() { fragColor = uColor; }`;
       }
 
       // Metric dimension callouts (W, D, H) in single-viewport mode
+      const dimRects = [];
       if (showDims && state.ir) {
         const env = state.ir.envelope || {};
-        const W = env.widthM || b.width;
-        const D = env.depthM || b.depth;
-        const H = Math.max(env.ridgeHeightM || 0, b.maxY);
+        const vs = Math.max(0.25, Math.min(3.0, state.visualScale || 1.0));
+        const W = (env.widthM || b.width) * vs;
+        const D = (env.depthM || b.depth) * vs;
+        const H = Math.max(env.ridgeHeightM || 0, b.maxY) * vs;
         const dimOff = Math.max(1.2, Math.min(2.6, Math.max(b.width, b.depth) * 0.08));
 
         // Width along South (+Z) front
         const w0 = projectPoint([b.minX, gridY, b.maxZ + dimOff], vp, cam);
         const w1 = projectPoint([b.maxX, gridY, b.maxZ + dimOff], vp, cam);
         drawArrowLine(w0, w1, 'rgba(56, 189, 248, 0.85)');
-        drawDimPill(`${W.toFixed(2)} m length`, (w0.x + w1.x) * 0.5, (w0.y + w1.y) * 0.5 + 14, 'center');
+        dimRects.push(drawDimPill(`${W.toFixed(2)} m length`, (w0.x + w1.x) * 0.5, (w0.y + w1.y) * 0.5 + 14, 'center'));
 
         // Depth along East (+X) side
         if (state.viewMode !== 'front') {
           const d0 = projectPoint([b.maxX + dimOff, gridY, b.maxZ], vp, cam);
           const d1 = projectPoint([b.maxX + dimOff, gridY, b.minZ], vp, cam);
           drawArrowLine(d0, d1, 'rgba(56, 189, 248, 0.85)');
-          drawDimPill(`${D.toFixed(2)} m span`, (d0.x + d1.x) * 0.5 + 10, (d0.y + d1.y) * 0.5, 'left');
+          dimRects.push(drawDimPill(`${D.toFixed(2)} m span`, (d0.x + d1.x) * 0.5 + 10, (d0.y + d1.y) * 0.5, 'left'));
         }
 
         // Height along East-North corner
@@ -1365,8 +1472,58 @@ void main() { fragColor = uColor; }`;
           const hLbl = `${H.toFixed(2)} m height`;
           const rightX = Math.max(h0.x, h1.x) + 10;
           const align = (rightX + 95 <= vp.x + vp.w - 10) ? 'left' : 'right';
-          drawDimPill(hLbl, align === 'left' ? rightX : Math.min(h0.x, h1.x) - 10, (h0.y + h1.y) * 0.5, align);
+          dimRects.push(drawDimPill(hLbl, align === 'left' ? rightX : Math.min(h0.x, h1.x) - 10, (h0.y + h1.y) * 0.5, align));
         }
+      }
+
+      // 1.80 m (5'11") vertical tick + pill label above human scale reference figure
+      if (state.showScaleFigure && !callbacks.cleanThumb && state.meshes.length > 0) {
+        const { hx, gridY: figY, hz, figH } = getScaleFigureAnchor();
+        const pFoot = projectPoint([hx, figY, hz], vp, cam);
+        const pHead = projectPoint([hx, figY + figH, hz], vp, cam);
+        const tickDx = Math.max(0.24 * figH, 0.22);
+        const t0 = projectPoint([hx + tickDx, figY, hz], vp, cam);
+        const t1 = projectPoint([hx + tickDx, figY + figH, hz], vp, cam);
+        const tickSpan = Math.hypot(t1.x - t0.x, t1.y - t0.y);
+
+        if (tickSpan >= 5) {
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.90)';
+          ctx.lineWidth = 1.35;
+          ctx.beginPath();
+          ctx.moveTo(t0.x, t0.y);
+          ctx.lineTo(t1.x, t1.y);
+          ctx.moveTo(t0.x - 3.5, t0.y);
+          ctx.lineTo(t0.x + 3.5, t0.y);
+          ctx.moveTo(t1.x - 3.5, t1.y);
+          ctx.lineTo(t1.x + 3.5, t1.y);
+          ctx.stroke();
+        }
+
+        const label = state.viewMode === '4-quad' ? '1.8 m' : "1.8 m (5'11\")";
+        ctx.font = '600 10px ui-monospace, monospace';
+        const tw = ctx.measureText(label).width + 10;
+        const th = 16;
+        const topY = Math.min(pHead.y, pFoot.y);
+        const lx = Math.max(vp.x + 8, Math.min(vp.x + vp.w - tw - 8, pHead.x - tw * 0.5));
+        let ly = Math.max(vp.y + 8, Math.min(vp.y + vp.h - th - 8, topY - th - 7));
+        // Avoid overlapping any nearby W/D/H dimension pill
+        for (const r of dimRects) {
+          const hitX = lx < r.x + r.w + 4 && lx + tw + 4 > r.x;
+          const hitY = ly < r.y + r.h + 4 && ly + th + 4 > r.y;
+          if (hitX && hitY) {
+            ly = Math.max(vp.y + 8, r.y - th - 6);
+          }
+        }
+        ctx.fillStyle = 'rgba(6, 18, 28, 0.88)';
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.72)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(lx, ly, tw, th, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#6EE7B7';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, lx + 5, ly + 11.5);
       }
 
       // 4-Quad sub-viewport corner label
@@ -1680,6 +1837,17 @@ void main() { fragColor = uColor; }`;
       render();
     }
 
+    function setScaleFigure(enabled) {
+      state.showScaleFigure = Boolean(enabled);
+      render();
+    }
+
+    function setVisualScale(mult) {
+      const v = Number(mult);
+      state.visualScale = Number.isFinite(v) ? Math.max(0.25, Math.min(3.0, v)) : 1.0;
+      render();
+    }
+
     function setIsolatedMaterial(mat) {
       state.isolatedMaterial = mat || null;
       rebuildBuffers();
@@ -1698,6 +1866,8 @@ void main() { fragColor = uColor; }`;
       setViewMode,
       setSliceY,
       setWarmGlow,
+      setScaleFigure,
+      setVisualScale,
       setIsolatedMaterial,
       clearSelection,
       render,
@@ -1707,6 +1877,8 @@ void main() { fragColor = uColor; }`;
         viewMode: state.viewMode,
         sliceY: state.sliceY,
         warmGlow: state.warmGlow,
+        showScaleFigure: state.showScaleFigure,
+        visualScale: state.visualScale,
         bounds: state.bounds,
         isolatedMaterial: state.isolatedMaterial,
         selectedId: state.selectedId,

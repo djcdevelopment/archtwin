@@ -101,6 +101,14 @@
 
   const MAX_KIT_PACK_ITEMS = 120;
 
+  const PRINT_SCALE_PRESETS = {
+    56:  { divisor: 56,  short: '1:56 · 28mm',  slug: '1to56-28mm' },
+    87:  { divisor: 87,  short: '1:87 · HO',    slug: '1to87-HO' },
+    100: { divisor: 100, short: '1:100 · Arch', slug: '1to100mm' },
+    160: { divisor: 160, short: '1:160 · N',    slug: '1to160-N' },
+    220: { divisor: 220, short: '1:220 · Z',    slug: '1to220-Z' },
+  };
+
   const STATE_ABBR = {
     'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR',
     'California': 'CA', 'Colorado': 'CO', 'Connecticut': 'CT', 'Delaware': 'DE',
@@ -223,6 +231,21 @@
     clearMaterialBtn: document.getElementById('btn-clear-material'),
     matBar: document.getElementById('mat-bar'),
 
+    scaleMenuBtn: document.getElementById('btn-scale-menu'),
+    scalePopover: document.getElementById('scale-popover'),
+    scaleActiveDot: document.getElementById('scale-active-dot'),
+    resetScaleBtn: document.getElementById('btn-reset-scale'),
+    toggleHumanBtn: document.getElementById('btn-toggle-human'),
+    humanTogglePill: document.getElementById('human-toggle-pill'),
+    scaleMultSlider: document.getElementById('scale-mult-slider'),
+    scaleMultReadout: document.getElementById('scale-mult-readout'),
+    scalePresetPills: document.getElementById('scale-preset-pills'),
+    scaleBedReadout: document.getElementById('scale-bed-readout'),
+    scaleBedBadge: document.getElementById('scale-bed-badge'),
+    scaleBedDims: document.getElementById('scale-bed-dims'),
+    btnScaleExportStl: document.getElementById('btn-scale-export-stl'),
+    scaleExportStlLabel: document.getElementById('scale-export-stl-label'),
+
     filmstripToggleBtn: document.getElementById('btn-filmstrip-toggle'),
     filmstripCount: document.getElementById('filmstrip-count'),
 
@@ -275,6 +298,10 @@
     atlasOpen: false,
     filmstripOpen: false,
     warmGlow: true,
+    showScaleFigure: false,
+    scaleFigureUserToggledOff: false,
+    visualScale: 1.0,
+    printScaleDivisor: 100,
     kitPackBusy: false,
     toastTimer: null,
   };
@@ -598,7 +625,9 @@
   function showToast(msg, tone = 'ok') {
     if (appState.toastTimer) clearTimeout(appState.toastTimer);
     dom.toastBanner.textContent = msg;
-    dom.toastBanner.className = `toast-banner${tone === 'err' ? ' err' : ''}${appState.filmstripOpen ? ' above-strip' : ''}`;
+    const dockPopOpen = !dom.scalePopover.hidden || !dom.materialsPopover.hidden;
+    const posCls = dockPopOpen ? ' top-anchor' : (appState.filmstripOpen ? ' above-strip' : '');
+    dom.toastBanner.className = `toast-banner${tone === 'err' ? ' err' : ''}${posCls}`;
     dom.toastBanner.hidden = false;
     appState.toastTimer = setTimeout(() => {
       dom.toastBanner.hidden = true;
@@ -640,6 +669,11 @@
       dom.materialsMenuBtn.setAttribute('aria-expanded', 'false');
       dom.materialsMenuBtn.classList.remove('open');
     }
+    if (except !== 'scale') {
+      dom.scalePopover.hidden = true;
+      dom.scaleMenuBtn.setAttribute('aria-expanded', 'false');
+      dom.scaleMenuBtn.classList.remove('open');
+    }
   }
 
   function togglePopover(which) {
@@ -663,6 +697,16 @@
       dom.materialsPopover.hidden = !opening;
       dom.materialsMenuBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
       dom.materialsMenuBtn.classList.toggle('open', opening);
+    } else if (which === 'scale') {
+      const opening = dom.scalePopover.hidden;
+      if (opening && appState.filmstripOpen) setFilmstripOpen(false);
+      closePopovers('scale');
+      dom.scalePopover.hidden = !opening;
+      dom.scaleMenuBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      dom.scaleMenuBtn.classList.toggle('open', opening);
+      if (opening && !appState.showScaleFigure && !appState.scaleFigureUserToggledOff) {
+        setScaleFigure(true, false);
+      }
     }
   }
 
@@ -711,6 +755,127 @@
     dom.lightingToggleBtn.classList.toggle('on', appState.warmGlow);
     dom.lightingToggleBtn.setAttribute('aria-pressed', appState.warmGlow ? 'true' : 'false');
     viewport.setWarmGlow(appState.warmGlow);
+  }
+
+  function formatVisualScaleReadout(mult) {
+    if (Math.abs(mult - 1.0) < 0.005) return '1.00× True HABS';
+    if (mult < 0.70) return `${mult.toFixed(2)}× Miniature`;
+    if (mult < 1.0) return `${mult.toFixed(2)}× Compact`;
+    if (mult < 1.8) return `${mult.toFixed(2)}× Oversized`;
+    return `${mult.toFixed(2)}× Gargantuan`;
+  }
+
+  function getStlScaleMeta() {
+    const div = Number(appState.printScaleDivisor) > 0 ? Number(appState.printScaleDivisor) : 100;
+    const mult = Math.max(0.25, Math.min(3.0, Number(appState.visualScale) || 1.0));
+    const isDefaultMult = Math.abs(mult - 1.0) < 0.001;
+    const isDefault = div === 100 && isDefaultMult;
+    const preset = PRINT_SCALE_PRESETS[div] || { divisor: div, short: `1:${div}`, slug: `1to${div}` };
+    const effectiveDivisor = div / mult;
+    const multClean = String(Number(mult.toFixed(2)));
+    const label = isDefaultMult ? preset.short : `${preset.short} · ${multClean}×`;
+    const fileSuffix = isDefaultMult ? preset.slug : `${preset.slug}-${multClean}x`;
+    return { divisor: div, mult, isDefault, isDefaultMult, preset, effectiveDivisor, label, fileSuffix };
+  }
+
+  function syncScaleUI() {
+    const meta = getStlScaleMeta();
+    const humanOn = appState.showScaleFigure;
+
+    dom.toggleHumanBtn.classList.toggle('on', humanOn);
+    dom.toggleHumanBtn.setAttribute('aria-pressed', humanOn ? 'true' : 'false');
+    dom.humanTogglePill.textContent = humanOn ? 'ON' : 'OFF';
+
+    const pct = ((meta.mult - 0.25) / (3.0 - 0.25)) * 100;
+    dom.scaleMultSlider.value = meta.mult.toFixed(2);
+    dom.scaleMultSlider.style.setProperty('--scale-pct', `${Math.max(0, Math.min(100, pct)).toFixed(1)}%`);
+    dom.scaleMultSlider.classList.toggle('custom', !meta.isDefaultMult);
+    dom.scaleMultReadout.textContent = formatVisualScaleReadout(meta.mult);
+    dom.scaleMultReadout.classList.toggle('custom', !meta.isDefaultMult);
+
+    for (const btn of dom.scalePresetPills.querySelectorAll('.scale-preset-pill')) {
+      const on = Number(btn.dataset.divisor) === meta.divisor;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    dom.resetScaleBtn.hidden = meta.isDefault;
+
+    const dotActive = humanOn || !meta.isDefault;
+    dom.scaleActiveDot.hidden = !dotActive;
+    dom.scaleMenuBtn.classList.toggle('active-state', dotActive);
+
+    const b = appState.bounds;
+    if (b) {
+      const mmPerM = 1000.0 / meta.effectiveDivisor;
+      const wMm = b.width * mmPerM;
+      const dMm = b.depth * mmPerM;
+      const hMm = b.height * mmPerM;
+      const wIn = wMm / 25.4;
+      const dIn = dMm / 25.4;
+      const hIn = hMm / 25.4;
+      const maxMm = Math.max(wMm, dMm, hMm);
+
+      dom.scaleBedDims.textContent = `${Math.round(wMm)} × ${Math.round(dMm)} × ${Math.round(hMm)} mm (${wIn.toFixed(1)} × ${dIn.toFixed(1)} × ${hIn.toFixed(1)} in)`;
+      if (maxMm <= 256) {
+        dom.scaleBedBadge.textContent = 'Fits 256 mm bed';
+        dom.scaleBedBadge.className = 'scale-bed-badge emerald';
+      } else if (maxMm <= 350) {
+        dom.scaleBedBadge.textContent = 'Fits 350 mm bed';
+        dom.scaleBedBadge.className = 'scale-bed-badge sky';
+      } else {
+        dom.scaleBedBadge.textContent = 'Split / scale down';
+        dom.scaleBedBadge.className = 'scale-bed-badge amber';
+      }
+
+      const stlMain = dom.btnStl?.querySelector('.pop-btn-main');
+      const stlSub = dom.btnStl?.querySelector('.pop-btn-sub');
+      if (stlMain) {
+        stlMain.textContent = meta.isDefault
+          ? 'Watertight STL (1:100 mm Z-up) — 3D Print'
+          : `Watertight STL (${meta.label} Z-up) — 3D Print`;
+      }
+      if (stlSub) {
+        stlSub.textContent = `${Math.round(wMm)} × ${Math.round(dMm)} × ${Math.round(hMm)} mm · Manifold solids resting on Z = 0`;
+      }
+    } else {
+      dom.scaleBedDims.textContent = '—';
+    }
+
+    dom.scaleExportStlLabel.textContent = `Download Scaled STL (${meta.label})`;
+  }
+
+  function setScaleFigure(enabled, fromUser = false) {
+    const next = Boolean(enabled);
+    appState.showScaleFigure = next;
+    if (fromUser) {
+      appState.scaleFigureUserToggledOff = !next;
+    } else if (next) {
+      appState.scaleFigureUserToggledOff = false;
+    }
+    viewport.setScaleFigure(next);
+    syncScaleUI();
+  }
+
+  function setVisualScale(mult) {
+    const v = Number(mult);
+    const clamped = Number.isFinite(v) ? Math.max(0.25, Math.min(3.0, v)) : 1.0;
+    appState.visualScale = Math.round(clamped * 100) / 100;
+    viewport.setVisualScale(appState.visualScale);
+    syncScaleUI();
+  }
+
+  function setPrintScale(divisor) {
+    const d = Number(divisor);
+    appState.printScaleDivisor = Number.isFinite(d) && d > 0 ? Math.round(d) : 100;
+    syncScaleUI();
+  }
+
+  function resetScaleSettings() {
+    appState.visualScale = 1.0;
+    appState.printScaleDivisor = 100;
+    viewport.setVisualScale(1.0);
+    syncScaleUI();
   }
 
   function syncViewChips(mode) {
@@ -1288,10 +1453,13 @@
     renderPickHud(null);
     viewport.setModel(ir, meshes);
     viewport.setWarmGlow(appState.warmGlow);
+    viewport.setScaleFigure(appState.showScaleFigure);
+    viewport.setVisualScale(appState.visualScale);
     renderLevelPills(ir);
     const maxVal = Math.ceil((bounds.maxY + 0.2) * 20) / 20;
     updateSliceUI(maxVal);
     renderMaterialBar(meshes);
+    syncScaleUI();
     renderProvenance(ir, entry, meshes);
     renderAtlasGrid();
     syncFilmstripActive();
@@ -1359,13 +1527,26 @@
         const src = pre ? '.NET 10 compiled' : 'client IR export';
         setExportStatus(`Downloaded ${fname} (${formatBytes(size)}, ${src}) — open in Blender (File → Import → glTF 2.0) or FreeCAD.`, 'ok', true);
       } else if (kind === 'stl') {
-        const pre = await tryFetchPrebuilt('stl');
-        const fname = `${base}-1to100mm.stl`;
-        const size = pre
-          ? triggerBlobDownload(pre, 'application/sla', fname)
-          : triggerBlobDownload(window.ArchTwinExporters.exportStl(ir, appState.activeMeshes, 100.0), 'application/sla', fname);
-        const src = pre ? '.NET 10 compiled' : 'client IR export';
-        setExportStatus(`Downloaded ${fname} (${formatBytes(size)}, 1:100 mm Z-up, ${src}) — drop directly into PrusaSlicer, OrcaSlicer, or Bambu Studio.`, 'ok', true);
+        const meta = getStlScaleMeta();
+        const fname = `${base}-${meta.fileSuffix}.stl`;
+        let size = 0;
+        let src = 'client IR export';
+        if (meta.isDefault) {
+          const pre = await tryFetchPrebuilt('stl');
+          size = pre
+            ? triggerBlobDownload(pre, 'application/sla', fname)
+            : triggerBlobDownload(window.ArchTwinExporters.exportStl(ir, appState.activeMeshes, 100.0), 'application/sla', fname);
+          src = pre ? '.NET 10 compiled' : 'client IR export';
+        } else {
+          const stlBytes = window.ArchTwinExporters.exportStl(ir, appState.activeMeshes, meta.effectiveDivisor);
+          size = triggerBlobDownload(stlBytes, 'application/sla', fname);
+          src = 'client scaled export';
+        }
+        const b = appState.bounds;
+        const dimNote = b
+          ? `, ${Math.round(b.width * 1000 / meta.effectiveDivisor)}×${Math.round(b.depth * 1000 / meta.effectiveDivisor)}×${Math.round(b.height * 1000 / meta.effectiveDivisor)} mm`
+          : '';
+        setExportStatus(`Downloaded ${fname} (${formatBytes(size)}, ${meta.label}${dimNote} Z-up, ${src}) — drop directly into PrusaSlicer, OrcaSlicer, or Bambu Studio.`, 'ok', true);
       } else if (kind === 'obj') {
         const preObj = await tryFetchPrebuilt('obj');
         const preMtl = await tryFetchPrebuilt('mtl');
@@ -1668,9 +1849,31 @@
     setIsolatedMaterial(null);
   });
 
+  dom.scaleMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePopover('scale');
+  });
+  dom.resetScaleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    resetScaleSettings();
+  });
+  dom.toggleHumanBtn.addEventListener('click', () => {
+    setScaleFigure(!appState.showScaleFigure, true);
+  });
+  dom.scaleMultSlider.addEventListener('input', (e) => {
+    setVisualScale(Number(e.target.value));
+  });
+  for (const pill of dom.scalePresetPills.querySelectorAll('.scale-preset-pill')) {
+    pill.addEventListener('click', () => {
+      setPrintScale(Number(pill.dataset.divisor));
+    });
+  }
+  dom.btnScaleExportStl.addEventListener('click', () => handleExport('stl'));
+
   dom.exportPopover.addEventListener('click', (e) => e.stopPropagation());
   dom.accountPopover.addEventListener('click', (e) => e.stopPropagation());
   dom.materialsPopover.addEventListener('click', (e) => e.stopPropagation());
+  dom.scalePopover.addEventListener('click', (e) => e.stopPropagation());
 
   // Matterport Filmstrip controls
   dom.filmstripToggleBtn.addEventListener('click', (e) => {
@@ -1709,7 +1912,10 @@
         setAtlasOpen(false);
         return;
       }
-      const anyPopOpen = !dom.exportPopover.hidden || !dom.accountPopover.hidden || !dom.materialsPopover.hidden;
+      const anyPopOpen = !dom.exportPopover.hidden
+        || !dom.accountPopover.hidden
+        || !dom.materialsPopover.hidden
+        || !dom.scalePopover.hidden;
       if (anyPopOpen) {
         closePopovers();
         return;
@@ -1829,6 +2035,10 @@
       atlasOpen: appState.atlasOpen,
       filmstripOpen: appState.filmstripOpen,
       materialsOpen: !dom.materialsPopover.hidden,
+      scaleOpen: !dom.scalePopover.hidden,
+      showScaleFigure: appState.showScaleFigure,
+      visualScale: appState.visualScale,
+      printScaleDivisor: appState.printScaleDivisor,
       lastExportStatus: appState.lastExportStatus,
     }),
     setSliceY: (y) => updateSliceUI(Number(y)),
@@ -1837,6 +2047,9 @@
       viewport.setViewMode(mode, false);
     },
     setWarmGlow: (on) => setWarmGlow(Boolean(on)),
+    setScaleFigure: (on) => setScaleFigure(Boolean(on), false),
+    setVisualScale: (mult) => setVisualScale(Number(mult)),
+    setPrintScale: (div) => setPrintScale(Number(div)),
     setAtlasOpen: (open) => setAtlasOpen(Boolean(open)),
     setFilmstripOpen: (open) => setFilmstripOpen(Boolean(open)),
     selectBuild: (id) => selectBuild(id),
@@ -1845,7 +2058,7 @@
 
   async function init() {
     try {
-      const resp = await fetch('catalog/manifest.json?v=275', { cache: 'no-store' });
+      const resp = await fetch('catalog/manifest.json?v=276', { cache: 'no-store' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching catalog/manifest.json`);
       const manifest = await resp.json();
       const rawList = Array.isArray(manifest.buildings) ? manifest.buildings : [];

@@ -1,0 +1,37 @@
+# ArchTwin Material Library | HABS RI0349 | Public Domain (Library of Congress HABS/HAER/HALS)
+newmtl copper_patina
+Ka 0.1000 0.1000 0.1000
+Kd 0.3200 0.6000 0.5200
+Ks 0.1200 0.1200 0.1200
+Ns 0.4800
+d 1.0000
+newmtl limestone
+Ka 0.1000 0.1000 0.1000
+Kd 0.8200 0.7900 0.7100
+Ks 0.1200 0.1200 0.1200
+Ns 0.1800
+d 1.0000
+newmtl stone
+Ka 0.1000 0.1000 0.1000
+Kd 0.5800 0.6100 0.6500
+Ks 0.1200 0.1200 0.1200
+Ns 0.1200
+d 1.0000
+newmtl terracotta
+Ka 0.1000 0.1000 0.1000
+Kd 0.7600 0.3800 0.2500
+Ks 0.1200 0.1200 0.1200
+Ns 0.2000
+d 1.0000
+newmtl warm_plaster
+Ka 0.1000 0.1000 0.1000
+Kd 0.9100 0.8500 0.7300
+Ks 0.1200 0.1200 0.1200
+Ns 0.1000
+d 1.0000
+newmtl wrought_iron
+Ka 0.1000 0.1000 0.1000
+Kd 0.2200 0.2500 0.2900
+Ks 0.1200 0.1200 0.1200
+Ns 0.5800
+d 1.0000

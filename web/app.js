@@ -2,15 +2,104 @@
 // True 100vw x 100vh canvas + 3 frosted-glass floating islands + Centered Visual Atlas Modal + Matterport Filmstrip
 (() => {
   const CATEGORY_ORDER = [
+    'World Kits',
     'Lighthouses',
     'Octagon & Round',
     'Domes',
     'Mansions',
     'Churches',
     'Barns & Mills',
-    'Bridges & Forts',
     'Cabins',
   ];
+
+  const WORLD_KIT_SUBGROUPS = [
+    { key: 'all', label: 'All Kits' },
+    { key: 'bridges', label: 'Bridges & Spans' },
+    { key: 'ships', label: 'Ships & Piers' },
+    { key: 'towers', label: 'Towers & Lookouts' },
+    { key: 'industry', label: 'Rail & Industry' },
+    { key: 'forts', label: 'Forts & Defense' },
+    { key: 'monuments', label: 'Ruins & Monuments' },
+  ];
+
+  const WORLD_KIT_SUBGROUP_LABELS = Object.fromEntries(WORLD_KIT_SUBGROUPS.map(g => [g.key, g.label]));
+
+  const WORLD_KIT_KINDS = new Set([
+    'stone_arch_viaduct',
+    'suspension_bridge',
+    'dam_and_lock',
+    'water_tower',
+    'fire_lookout',
+    'windmill',
+    'watermill_wheel',
+    'blast_furnace',
+    'obelisk',
+    'triumphal_arch',
+    'gazebo_pavilion',
+    'pueblo_terraces',
+    'historic_ship',
+    'timber_pier',
+    'timber_trestle',
+    'railroad_roundhouse',
+    'drawbridge',
+    'star_fort',
+    'mine_headframe',
+    'radar_observatory',
+  ]);
+
+  const WORLD_KIT_SUBGROUP = {
+    stone_arch_viaduct: 'bridges',
+    suspension_bridge: 'bridges',
+    timber_trestle: 'bridges',
+    drawbridge: 'bridges',
+    historic_ship: 'ships',
+    timber_pier: 'ships',
+    dam_and_lock: 'ships',
+    water_tower: 'towers',
+    fire_lookout: 'towers',
+    radar_observatory: 'towers',
+    railroad_roundhouse: 'industry',
+    mine_headframe: 'industry',
+    blast_furnace: 'industry',
+    windmill: 'industry',
+    watermill_wheel: 'industry',
+    star_fort: 'forts',
+    obelisk: 'monuments',
+    triumphal_arch: 'monuments',
+    gazebo_pavilion: 'monuments',
+    pueblo_terraces: 'monuments',
+  };
+
+  const SHOWCASE_HERO_SLOTS = [
+    { kind: 'wk', value: 'suspension_bridge', preferId: 'ny1234' },
+    { kind: 'wk', value: 'drawbridge', preferId: 'il0632' },
+    { kind: 'wk', value: 'historic_ship', preferId: 'ca1493' },
+    { kind: 'id', value: 'il0901' },
+    { kind: 'wk', value: 'timber_trestle', preferId: 'nj1798' },
+    { kind: 'wk', value: 'star_fort', preferId: 'pr0076' },
+    { kind: 'wk', value: 'railroad_roundhouse', preferId: 'pa3371' },
+    { kind: 'wk', value: 'mine_headframe', preferId: 'pa3867' },
+    { kind: 'wk', value: 'radar_observatory', preferId: 'nm0139' },
+    { kind: 'wk', value: 'stone_arch_viaduct', preferId: 'ny0309' },
+    { kind: 'id', value: 'mn0049' },
+    { kind: 'wk', value: 'fire_lookout', preferId: 'id0291' },
+    { kind: 'wk', value: 'windmill', preferId: 'tx0555' },
+    { kind: 'wk', value: 'blast_furnace', preferId: 'al0249' },
+    { kind: 'wk', value: 'pueblo_terraces', preferId: 'nm0095' },
+    { kind: 'id', value: 'co0395' },
+    { kind: 'wk', value: 'triumphal_arch', preferId: 'pa3439' },
+    { kind: 'wk', value: 'dam_and_lock', preferId: 'pa0837' },
+    { kind: 'wk', value: 'timber_pier', preferId: 'ca4327' },
+    { kind: 'wk', value: 'watermill_wheel', preferId: 'nh0154' },
+    { kind: 'wk', value: 'water_tower', preferId: 'ks0207' },
+    { kind: 'wk', value: 'gazebo_pavilion', preferId: 'oh0356' },
+    { kind: 'wk', value: 'obelisk', preferId: 'dc0261' },
+    { kind: 'cat', value: 'Domes' },
+    { kind: 'cat', value: 'Mansions' },
+    { kind: 'cat', value: 'Churches' },
+  ];
+
+  const MAX_KIT_PACK_ITEMS = 120;
 
   const STATE_ABBR = {
     'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR',
@@ -29,23 +118,6 @@
     'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY',
   };
 
-  const WORLD_KIT_CATEGORIES = {
-    stone_arch_viaduct: 'Bridges & Forts',
-    suspension_bridge: 'Bridges & Forts',
-    dam_and_lock: 'Bridges & Forts',
-    timber_pier: 'Bridges & Forts',
-    historic_ship: 'Bridges & Forts',
-    triumphal_arch: 'Bridges & Forts',
-    obelisk: 'Bridges & Forts',
-    pueblo_terraces: 'Bridges & Forts',
-    water_tower: 'Lighthouses',
-    fire_lookout: 'Lighthouses',
-    windmill: 'Barns & Mills',
-    watermill_wheel: 'Barns & Mills',
-    blast_furnace: 'Barns & Mills',
-    gazebo_pavilion: 'Octagon & Round',
-  };
-
   const WORLD_KIT_KEYWORDS = {
     stone_arch_viaduct: 'world kit world props bridge stone arch viaduct aqueduct span masonry',
     suspension_bridge: 'world kit world props bridge suspension cable bascule swing lift span',
@@ -61,6 +133,12 @@
     pueblo_terraces: 'world kit world props pueblo terraces adobe cliff dwelling kiva southwest mesa',
     historic_ship: 'world kit world props historic ship schooner sailing ship vessel steamboat boat tall ship maritime',
     timber_pier: 'world kit world props timber pier dock wharf dry dock boathouse harbor maritime',
+    timber_trestle: 'world kit world props bridge timber trestle railroad viaduct wooden bent rails',
+    railroad_roundhouse: 'world kit world props railroad roundhouse turntable locomotive depot rail yard',
+    drawbridge: 'world kit world props bridge drawbridge bascule lift swing span steel counterweight',
+    star_fort: 'world kit world props star fort bastion coastal fort fortress battery cannon rampart military',
+    mine_headframe: 'world kit world props mine headframe coal breaker colliery shaft hoist gallows industrial',
+    radar_observatory: 'world kit world props radar observatory launch pad rocket dome missile gantry bunker cold war',
   };
 
   // Canonical 17-material labels synchronized with ArchTwin.Core.MaterialPalette
@@ -119,6 +197,7 @@
     btnStl: document.getElementById('btn-export-stl'),
     btnObj: document.getElementById('btn-export-obj'),
     btnCopyLink: document.getElementById('btn-copy-link'),
+    btnExportKitPack: document.getElementById('btn-export-kit-pack'),
     btnBlueprint: document.getElementById('btn-export-blueprint'),
     exportStatus: document.getElementById('export-status'),
 
@@ -162,6 +241,10 @@
     clearFilterBtn: document.getElementById('btn-clear-filter'),
     closeAtlasBtn: document.getElementById('btn-close-atlas'),
     atlasCategoryTabs: document.getElementById('atlas-category-tabs'),
+    atlasKitSubbar: document.getElementById('atlas-kit-subbar'),
+    atlasKitChips: document.getElementById('atlas-kit-chips'),
+    btnDownloadKitPack: document.getElementById('btn-download-kit-pack'),
+    kitPackBtnLabel: document.getElementById('kit-pack-btn-label'),
     atlasState: document.getElementById('atlas-state'),
     atlasSort: document.getElementById('atlas-sort'),
     atlasScroll: document.getElementById('atlas-scroll'),
@@ -186,11 +269,13 @@
     lastExportStatus: '',
     filterQuery: '',
     activeCategory: 'all',
+    activeKitSubgroup: 'all',
     activeState: 'all',
     sortBy: 'featured',
     atlasOpen: false,
     filmstripOpen: false,
     warmGlow: true,
+    kitPackBusy: false,
     toastTimer: null,
   };
 
@@ -258,15 +343,21 @@
     return STATE_ABBR[norm] || (norm.length <= 4 ? norm : norm.slice(0, 2).toUpperCase());
   }
 
-  // Map manifest sub-categories into 8 concise editorial tabs
+  // Map manifest sub-categories into 8 concise editorial tabs (+ All = 9 tabs)
   function consolidateCategory(b) {
     const wk = String(b.worldKit || '').trim().toLowerCase();
-    if (wk && WORLD_KIT_CATEGORIES[wk]) return WORLD_KIT_CATEGORIES[wk];
+    if (wk && (WORLD_KIT_KINDS.has(wk) || wk.length > 0)) return 'World Kits';
 
     const rawCat = String(b.category || b.buildingCategory || '').trim();
+    const arch = String(b.archetype || '').trim().toLowerCase();
     const titleText = `${b.title || ''} ${b.archetype || ''} ${b.subtitle || ''}`.toLowerCase();
 
-    if (rawCat === 'World Props') return 'Bridges & Forts';
+    if (rawCat === 'World Props' || rawCat === 'Bridges & Engineering' || rawCat === 'Forts & Military') {
+      return 'World Kits';
+    }
+    if (arch === 'truss_bridge' || arch === 'covered_bridge' || arch === 'fort' || arch === 'fort_mill') {
+      return 'World Kits';
+    }
     if (rawCat === 'Lighthouses & Towers') return 'Lighthouses';
     if (rawCat === 'Octagon & Round Houses' || rawCat === 'Round & Polygonal Barns' || rawCat === 'Octagon & Round') {
       return 'Octagon & Round';
@@ -285,12 +376,11 @@
     }
     if (rawCat === 'Churches & Steeples') return 'Churches';
     if (rawCat === 'Agricultural & Barns' || rawCat === 'Barns & Mills') return 'Barns & Mills';
-    if (rawCat === 'Bridges & Engineering' || rawCat === 'Forts & Military') return 'Bridges & Forts';
     if (rawCat === 'Industrial & Civil') {
       return /\b(depot|railroad_depot|station|terminal)\b/.test(titleText) ? 'Mansions' : 'Barns & Mills';
     }
     if (rawCat === 'Forts & Stone Mills') {
-      return /\bmill\b/.test(titleText) ? 'Barns & Mills' : 'Bridges & Forts';
+      return /\bmill\b/.test(titleText) ? 'Barns & Mills' : 'World Kits';
     }
     if (rawCat === 'Log & Stone Cabins' || rawCat === 'Historic Residences' || rawCat === 'Cabins & Cottages') {
       return 'Cabins';
@@ -300,14 +390,184 @@
     if (/octagon|round\s+barn|polygonal/.test(titleText)) return 'Octagon & Round';
     if (/capitol|courthouse|rotunda|dome|civic|observatory|\b(market|hall|bathhouse|bank)\b/.test(titleText)) return 'Domes';
     if (/church|chapel|steeple|cathedral|meetinghouse|mission/.test(titleText)) return 'Churches';
-    if (/bridge|viaduct|truss|\b(fort|arsenal|armory|castle)\b/.test(titleText)) return 'Bridges & Forts';
+    if (/bridge|viaduct|truss|trestle|drawbridge|roundhouse|headframe|\b(fort|arsenal|armory|castle|bastion)\b/.test(titleText)) return 'World Kits';
     if (/barn|mill|elevator|granary|gambrel/.test(titleText)) return 'Barns & Mills';
     if (/mansion|manor|estate|plantation|victorian|mansard|depot|chateau|\b(hotel|lodge|inn)\b/.test(titleText)) return 'Mansions';
     return 'Cabins';
   }
 
+  function classifyKitSubgroup(b, category) {
+    if (category !== 'World Kits') return null;
+    const wk = String(b.worldKit || '').trim().toLowerCase();
+    if (wk && WORLD_KIT_SUBGROUP[wk]) return WORLD_KIT_SUBGROUP[wk];
+
+    const arch = String(b.archetype || '').trim().toLowerCase();
+    const rawCat = String(b.category || b.buildingCategory || '').trim();
+    const text = `${b.title || ''} ${b.subtitle || ''} ${arch}`.toLowerCase();
+
+    if (arch === 'covered_bridge' || arch === 'truss_bridge') {
+      if (/\bcanal\b/.test(text) && !/\bbridge\b/.test(text)) return 'ships';
+      if (/\b(railway|railroad|edison)\b/.test(text) && !/\bbridge\b/.test(text)) return 'industry';
+      return 'bridges';
+    }
+    if (arch === 'fort' || rawCat === 'Forts & Military') return 'forts';
+    if (arch === 'fort_mill') {
+      return /\bfort\b/.test(text) ? 'forts' : 'industry';
+    }
+    if (/\b(cutter|ship|vessel|boat|pier|wharf|dock|canal|dam|lock|harbor|maritime)\b/.test(text)) return 'ships';
+    if (/\b(fort|arsenal|armory|bastion|bateria|battery|naval air|air force|military|castillo|fortin)\b/.test(text)) return 'forts';
+    if (/\b(tower|lookout|radar|observatory|launch|missile|gantry)\b/.test(text)) return 'towers';
+    if (/\b(railroad|railway|rail shops|trainshed|roundhouse|headframe|mine|furnace|mill|factory|edison|atchison|depot)\b/.test(text)) return 'industry';
+    if (/\b(obelisk|monument|memorial|arch|gazebo|pavilion|pueblo|ruin|heiau)\b/.test(text)) return 'monuments';
+    return 'bridges';
+  }
+
+  function entryComplexityScore(b) {
+    return (Number(b.solidCount) || 0) * 1000 + (Number(b.triangleCount) || 0);
+  }
+
+  function assignShowcaseRanks(catalog) {
+    if (!Array.isArray(catalog) || catalog.length === 0) return;
+
+    const assigned = new Set();
+    let rank = 0;
+
+    // Local dropped IR files float to the front without mutating catalog[0]
+    for (const b of catalog) {
+      if (b._localIr && b._origIdx < 0) {
+        b._showcaseRank = -100 + rank++;
+        assigned.add(b.id);
+      }
+    }
+
+    const pickBest = (candidates, preferId = null) => {
+      const pool = candidates.filter(b => !assigned.has(b.id));
+      if (!pool.length) return null;
+      if (preferId) {
+        const pref = pool.find(b => b.id === preferId && b._thumbUrl);
+        if (pref) return pref;
+      }
+      pool.sort((a, b) => {
+        const ta = a._thumbUrl ? 1 : 0;
+        const tb = b._thumbUrl ? 1 : 0;
+        if (tb !== ta) return tb - ta;
+        return entryComplexityScore(b) - entryComplexityScore(a) || a._origIdx - b._origIdx;
+      });
+      return pool[0];
+    };
+
+    // Pass 1: Curated Front-Row showcase interleaving distinct worldKit heroes + iconic landmarks
+    for (const slot of SHOWCASE_HERO_SLOTS) {
+      let chosen = null;
+      if (slot.kind === 'id') {
+        const found = catalog.find(b => b.id === slot.value && !assigned.has(b.id));
+        if (found) chosen = found;
+      } else if (slot.kind === 'wk') {
+        const matches = catalog.filter(b => String(b.worldKit || '').toLowerCase() === slot.value);
+        chosen = pickBest(matches, slot.preferId);
+      } else if (slot.kind === 'cat') {
+        const matches = catalog.filter(b => b._category === slot.value);
+        chosen = pickBest(matches);
+      }
+      if (chosen) {
+        chosen._showcaseRank = rank++;
+        assigned.add(chosen.id);
+      }
+    }
+
+    // Pass 2: Remaining explicit worldKit models interleaved round-robin by kind
+    const wkBuckets = new Map();
+    for (const b of catalog) {
+      if (assigned.has(b.id)) continue;
+      const wk = String(b.worldKit || '').trim().toLowerCase();
+      if (!wk) continue;
+      if (!wkBuckets.has(wk)) wkBuckets.set(wk, []);
+      wkBuckets.get(wk).push(b);
+    }
+    for (const arr of wkBuckets.values()) {
+      arr.sort((a, b) => entryComplexityScore(b) - entryComplexityScore(a) || a._origIdx - b._origIdx);
+    }
+    let moreWk = true;
+    while (moreWk) {
+      moreWk = false;
+      for (const arr of wkBuckets.values()) {
+        if (arr.length > 0) {
+          const item = arr.shift();
+          item._showcaseRank = rank++;
+          assigned.add(item.id);
+          moreWk = true;
+        }
+      }
+    }
+
+    // Pass 3: Remaining landmarks (featured architectural styles first, cabins at tail)
+    const remaining = catalog.filter(b => !assigned.has(b.id));
+    remaining.sort((a, b) => {
+      const ca = a._category === 'Cabins' ? 1 : 0;
+      const cb = b._category === 'Cabins' ? 1 : 0;
+      if (ca !== cb) return ca - cb;
+      const ka = a._category === 'World Kits' ? 0 : 1;
+      const kb = b._category === 'World Kits' ? 0 : 1;
+      if (ka !== kb) return ka - kb;
+      return a._origIdx - b._origIdx;
+    });
+    for (const b of remaining) {
+      b._showcaseRank = rank++;
+      assigned.add(b.id);
+    }
+
+    // Compute dedicated _kitSortRank for "Sort: World Kits First"
+    let kitRank = 0;
+    const kitAssigned = new Set();
+
+    // First: explicit worldKit models interleaved round-robin across all distinct kinds
+    const allWkBuckets = new Map();
+    const preferredOrder = SHOWCASE_HERO_SLOTS.filter(s => s.kind === 'wk').map(s => s.value);
+    for (const wk of preferredOrder) allWkBuckets.set(wk, []);
+    for (const b of catalog) {
+      const wk = String(b.worldKit || '').trim().toLowerCase();
+      if (!wk) continue;
+      if (!allWkBuckets.has(wk)) allWkBuckets.set(wk, []);
+      allWkBuckets.get(wk).push(b);
+    }
+    for (const arr of allWkBuckets.values()) {
+      arr.sort((a, b) => entryComplexityScore(b) - entryComplexityScore(a) || a._origIdx - b._origIdx);
+    }
+    let moreAllWk = true;
+    while (moreAllWk) {
+      moreAllWk = false;
+      for (const arr of allWkBuckets.values()) {
+        if (arr.length > 0) {
+          const item = arr.shift();
+          item._kitSortRank = kitRank++;
+          kitAssigned.add(item.id);
+          moreAllWk = true;
+        }
+      }
+    }
+
+    // Second: remaining World Kits (bridges, forts, rail structures) by complexity desc
+    const otherKits = catalog
+      .filter(b => !kitAssigned.has(b.id) && b._category === 'World Kits')
+      .sort((a, b) => entryComplexityScore(b) - entryComplexityScore(a) || a._origIdx - b._origIdx);
+    for (const b of otherKits) {
+      b._kitSortRank = kitRank++;
+      kitAssigned.add(b.id);
+    }
+
+    // Third: all remaining non-kit landmarks in showcase order
+    const nonKits = catalog
+      .filter(b => !kitAssigned.has(b.id))
+      .sort((a, b) => a._showcaseRank - b._showcaseRank);
+    for (const b of nonKits) {
+      b._kitSortRank = kitRank++;
+      kitAssigned.add(b.id);
+    }
+  }
+
   function normalizeEntry(raw, origIdx) {
     const category = consolidateCategory(raw);
+    const kitSubgroup = classifyKitSubgroup(raw, category);
     const yr = parseYearFromEntry(raw);
     const stateRegion = parseStateFromEntry(raw);
     const thumbUrl = raw.artifacts?.thumb || null;
@@ -317,6 +577,9 @@
       _origIdx: origIdx,
       _rawCategory: String(raw.category || category),
       _category: category,
+      _kitSubgroup: kitSubgroup,
+      _showcaseRank: origIdx,
+      _kitSortRank: origIdx,
       _stateRegion: stateRegion,
       _stateAbbr: abbreviateState(stateRegion),
       _yearDisplay: yr.display,
@@ -327,6 +590,7 @@
 
   function hasActiveFilters() {
     return appState.activeCategory !== 'all'
+      || appState.activeKitSubgroup !== 'all'
       || appState.activeState !== 'all'
       || appState.filterQuery.trim().length > 0;
   }
@@ -519,6 +783,7 @@
       btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="atlas-tab-n">${count}</span>`;
       btn.addEventListener('click', () => {
         appState.activeCategory = catKey;
+        if (catKey !== 'World Kits') appState.activeKitSubgroup = 'all';
         renderCategoryTabs();
         renderAtlasGrid();
       });
@@ -531,29 +796,38 @@
     }
   }
 
+  function matchesStateAndQuery(b, st, q, qs) {
+    if (st !== 'all' && b._stateRegion !== st) return false;
+    if (!q) return true;
+    const matPretty = String(b.primaryMaterial || '')
+      .split(/[\/,]/)
+      .map(s => MATERIAL_LABELS[s.trim().toLowerCase()] || s.trim())
+      .join(' ');
+    const wk = String(b.worldKit || '').trim().toLowerCase();
+    const wkKw = wk ? `${wk} ${wk.replace(/_/g, ' ')} ${WORLD_KIT_KEYWORDS[wk] || 'world kit world props'}` : '';
+    const subLbl = b._kitSubgroup ? (WORLD_KIT_SUBGROUP_LABELS[b._kitSubgroup] || '') : '';
+    const hay = `${b.id} ${b.surveyId} ${b.title} ${b.subtitle} ${b._category} ${b._rawCategory} ${subLbl} ${b._stateRegion} ${b._stateAbbr} ${b._yearDisplay} ${b.roofForm} ${b.archetype || ''} ${wkKw} ${b.primaryMaterial} ${matPretty}`.toLowerCase();
+    return hay.includes(q) || hay.replace(/[-_\s]+/g, '').includes(qs);
+  }
+
   function getFilteredSortedCatalog() {
     const q = appState.filterQuery.trim().toLowerCase();
     const qs = q.replace(/[-_\s]+/g, '');
     const cat = appState.activeCategory;
+    const sub = appState.activeKitSubgroup;
     const st = appState.activeState;
 
     const filtered = appState.catalog.filter(b => {
       if (cat !== 'all' && b._category !== cat) return false;
-      if (st !== 'all' && b._stateRegion !== st) return false;
-      if (!q) return true;
-      const matPretty = String(b.primaryMaterial || '')
-        .split(/[\/,]/)
-        .map(s => MATERIAL_LABELS[s.trim().toLowerCase()] || s.trim())
-        .join(' ');
-      const wk = String(b.worldKit || '').trim().toLowerCase();
-      const wkKw = wk ? `${wk} ${wk.replace(/_/g, ' ')} ${WORLD_KIT_KEYWORDS[wk] || 'world kit world props'}` : '';
-      const hay = `${b.id} ${b.surveyId} ${b.title} ${b.subtitle} ${b._category} ${b._rawCategory} ${b._stateRegion} ${b._stateAbbr} ${b._yearDisplay} ${b.roofForm} ${b.archetype || ''} ${wkKw} ${b.primaryMaterial} ${matPretty}`.toLowerCase();
-      return hay.includes(q) || hay.replace(/[-_\s]+/g, '').includes(qs);
+      if (cat === 'World Kits' && sub !== 'all' && b._kitSubgroup !== sub) return false;
+      return matchesStateAndQuery(b, st, q, qs);
     });
 
     const sorted = [...filtered];
-    if (appState.sortBy === 'complexity') {
-      sorted.sort((a, b) => ((b.solidCount || 0) * 1000 + (b.triangleCount || 0)) - ((a.solidCount || 0) * 1000 + (a.triangleCount || 0)));
+    if (appState.sortBy === 'world-kits') {
+      sorted.sort((a, b) => a._kitSortRank - b._kitSortRank);
+    } else if (appState.sortBy === 'complexity') {
+      sorted.sort((a, b) => entryComplexityScore(b) - entryComplexityScore(a));
     } else if (appState.sortBy === 'tallest') {
       sorted.sort((a, b) => (b.ridgeHeightM || 0) - (a.ridgeHeightM || 0));
     } else if (appState.sortBy === 'largest') {
@@ -561,9 +835,107 @@
     } else if (appState.sortBy === 'oldest') {
       sorted.sort((a, b) => a._yearNum - b._yearNum);
     } else {
-      sorted.sort((a, b) => a._origIdx - b._origIdx);
+      sorted.sort((a, b) => a._showcaseRank - b._showcaseRank);
     }
     return sorted;
+  }
+
+  function getExportPopoverKitPackTarget() {
+    if (appState.activeCategory === 'World Kits') {
+      const list = getFilteredSortedCatalog();
+      if (list.length > 0) {
+        const lbl = appState.activeKitSubgroup === 'all'
+          ? 'World Kits'
+          : (WORLD_KIT_SUBGROUP_LABELS[appState.activeKitSubgroup] || 'World Kits');
+        return { entries: list, label: lbl, isStarter: false };
+      }
+    }
+    const active = appState.activeEntry;
+    if (active && active._category === 'World Kits' && active._kitSubgroup) {
+      const grp = active._kitSubgroup;
+      const list = appState.catalog
+        .filter(b => b._category === 'World Kits' && b._kitSubgroup === grp)
+        .sort((a, b) => a._kitSortRank - b._kitSortRank);
+      if (list.length > 0) {
+        return { entries: list, label: WORLD_KIT_SUBGROUP_LABELS[grp] || 'World Kits', isStarter: false };
+      }
+    }
+    // Default starter pack: 12 iconic distinct worldKit heroes
+    const seenKinds = new Set();
+    const starter = [];
+    const byShowcase = [...appState.catalog].sort((a, b) => a._showcaseRank - b._showcaseRank);
+    for (const b of byShowcase) {
+      const wk = String(b.worldKit || '').trim().toLowerCase();
+      if (!wk || seenKinds.has(wk)) continue;
+      seenKinds.add(wk);
+      starter.push(b);
+      if (starter.length >= 12) break;
+    }
+    return { entries: starter, label: 'World Kits Starter', isStarter: true };
+  }
+
+  function syncExportKitPackButton() {
+    if (!dom.btnExportKitPack || appState.kitPackBusy) return;
+    const target = getExportPopoverKitPackTarget();
+    const count = Math.min(target.entries.length, MAX_KIT_PACK_ITEMS);
+    const mainEl = dom.btnExportKitPack.querySelector('.pop-btn-main');
+    const subEl = dom.btnExportKitPack.querySelector('.pop-btn-sub');
+    if (target.isStarter) {
+      if (mainEl) mainEl.textContent = `Download World Kits Starter Pack (.zip · ${count})`;
+      if (subEl) subEl.textContent = `${count} iconic bridges, ships, forts & towers (.glb + LoC credits)`;
+    } else {
+      if (mainEl) mainEl.textContent = `Download ${target.label} Pack (.zip · ${count})`;
+      if (subEl) subEl.textContent = `${count} .glb models + MIT / Public-Domain LoC credits`;
+    }
+    dom.btnExportKitPack.disabled = count === 0;
+  }
+
+  function renderKitSubbar(filteredList) {
+    if (!dom.atlasKitSubbar) return;
+    const isKits = appState.activeCategory === 'World Kits';
+    dom.atlasKitSubbar.hidden = !isKits;
+    syncExportKitPackButton();
+    if (!isKits) return;
+
+    const q = appState.filterQuery.trim().toLowerCase();
+    const qs = q.replace(/[-_\s]+/g, '');
+    const st = appState.activeState;
+
+    const counts = { all: 0, bridges: 0, ships: 0, towers: 0, industry: 0, forts: 0, monuments: 0 };
+    for (const b of appState.catalog) {
+      if (b._category !== 'World Kits') continue;
+      if (!matchesStateAndQuery(b, st, q, qs)) continue;
+      counts.all++;
+      if (b._kitSubgroup && counts[b._kitSubgroup] !== undefined) {
+        counts[b._kitSubgroup]++;
+      }
+    }
+
+    dom.atlasKitChips.innerHTML = '';
+    for (const sg of WORLD_KIT_SUBGROUPS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      const isOn = appState.activeKitSubgroup === sg.key;
+      btn.className = `kit-chip${isOn ? ' on' : ''}`;
+      btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+      btn.dataset.subgroup = sg.key;
+      const n = counts[sg.key] || 0;
+      btn.innerHTML = `<span>${escapeHtml(sg.label)}</span><span class="kit-chip-n">${n}</span>`;
+      btn.addEventListener('click', () => {
+        appState.activeKitSubgroup = sg.key;
+        renderAtlasGrid();
+      });
+      dom.atlasKitChips.appendChild(btn);
+    }
+
+    if (!appState.kitPackBusy) {
+      const packCount = Math.min(filteredList.length, MAX_KIT_PACK_ITEMS);
+      dom.kitPackBtnLabel.textContent = packCount > 0
+        ? `Download Pack (.zip · ${packCount})`
+        : 'Download Pack (.zip)';
+      dom.btnDownloadKitPack.disabled = packCount === 0;
+    }
   }
 
   function updateStepperTooltips(list) {
@@ -616,11 +988,12 @@
     const filtered = hasActiveFilters();
 
     dom.filmstripCount.textContent = String(total);
-    dom.atlasSearch.placeholder = `Search ${total} historic landmarks, states, or styles…`;
+    dom.atlasSearch.placeholder = `Search ${total} landmarks, bridges, ships, windmills, or states…`;
     dom.atlasCount.textContent = filtered
       ? `${list.length} of ${total}`
       : `${total} results`;
     dom.clearFilterBtn.hidden = !filtered;
+    renderKitSubbar(list);
     updateStepperTooltips(list);
 
     dom.atlasGrid.innerHTML = '';
@@ -634,7 +1007,8 @@
     }
     dom.atlasEmpty.hidden = true;
 
-    list.forEach((b, idx) => {
+    let eagerImgs = 0;
+    list.forEach((b) => {
       const isActive = appState.activeEntry && appState.activeEntry.id === b.id;
       const card = document.createElement('button');
       card.type = 'button';
@@ -647,7 +1021,9 @@
 
       const media = document.createElement('div');
       media.className = 'acard-media';
-      media.appendChild(createThumbMediaNode(b, 'acard-img', idx < 12));
+      const isEager = Boolean(b._thumbUrl) && eagerImgs < 12;
+      if (isEager) eagerImgs++;
+      media.appendChild(createThumbMediaNode(b, 'acard-img', isEager));
 
       if (isActive) {
         const dot = document.createElement('span');
@@ -683,7 +1059,9 @@
 
   function renderFilmstrip() {
     dom.filmstripTrack.innerHTML = '';
-    appState.catalog.forEach((b, idx) => {
+    const ordered = [...appState.catalog].sort((a, b) => a._showcaseRank - b._showcaseRank);
+    let eagerImgs = 0;
+    ordered.forEach((b) => {
       const isActive = appState.activeEntry && appState.activeEntry.id === b.id;
       const card = document.createElement('button');
       card.type = 'button';
@@ -695,7 +1073,9 @@
 
       const box = document.createElement('div');
       box.className = 'strip-thumb-box';
-      box.appendChild(createThumbMediaNode(b, 'strip-thumb-img', idx < 12));
+      const isEager = Boolean(b._thumbUrl) && eagerImgs < 12;
+      if (isEager) eagerImgs++;
+      box.appendChild(createThumbMediaNode(b, 'strip-thumb-img', isEager));
 
       const name = document.createElement('span');
       name.className = 'strip-card-name';
@@ -727,6 +1107,7 @@
   function resetAtlasFilters() {
     appState.filterQuery = '';
     appState.activeCategory = 'all';
+    appState.activeKitSubgroup = 'all';
     appState.activeState = 'all';
     dom.atlasSearch.value = '';
     dom.atlasState.value = 'all';
@@ -1019,6 +1400,164 @@
     }
   }
 
+  function slugifyFilename(str, maxLen = 40) {
+    return String(str || 'model')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, maxLen) || 'model';
+  }
+
+  function csvEscape(val) {
+    const s = String(val ?? '');
+    if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    return s;
+  }
+
+  async function fetchEntryGlbBytes(entry) {
+    if (entry.artifacts?.glb && !/^https?:\/\//i.test(entry.artifacts.glb)) {
+      const resp = await fetch(entry.artifacts.glb, { cache: 'no-store' });
+      if (resp.ok) {
+        return new Uint8Array(await resp.arrayBuffer());
+      }
+    }
+    if (entry._localIr) {
+      return window.ArchTwinExporters.exportGlb(entry._localIr);
+    }
+    if (entry.artifacts?.ir && !/^https?:\/\//i.test(entry.artifacts.ir)) {
+      const resp = await fetch(entry.artifacts.ir, { cache: 'no-store' });
+      if (resp.ok) {
+        const ir = await resp.json();
+        return window.ArchTwinExporters.exportGlb(ir);
+      }
+    }
+    return null;
+  }
+
+  async function handleDownloadKitPack(entries, packLabel, triggerBtn) {
+    if (appState.kitPackBusy) return;
+    const target = (Array.isArray(entries) ? entries : []).slice(0, MAX_KIT_PACK_ITEMS);
+    if (target.length === 0) {
+      const msg = 'No World Kit models match the current filter.';
+      setExportStatus(msg, 'err', true);
+      showToast(msg, 'err');
+      return;
+    }
+
+    appState.kitPackBusy = true;
+    const labelTarget = triggerBtn === dom.btnDownloadKitPack
+      ? dom.kitPackBtnLabel
+      : (triggerBtn?.querySelector('.pop-btn-main') || triggerBtn);
+    const origText = labelTarget ? labelTarget.textContent : '';
+    if (triggerBtn) triggerBtn.disabled = true;
+    if (dom.btnDownloadKitPack) dom.btnDownloadKitPack.disabled = true;
+    if (dom.btnExportKitPack) dom.btnExportKitPack.disabled = true;
+
+    const setProgress = (done) => {
+      if (labelTarget) labelTarget.textContent = `Packing ${done}/${target.length}…`;
+    };
+    setProgress(0);
+
+    try {
+      const files = [];
+      const usedNames = new Set();
+      const csvRows = ['id,survey_id,title,state,world_kit,triangles,loc_url'];
+      let completed = 0;
+      let packedCount = 0;
+      const BATCH_SIZE = 8;
+
+      for (let i = 0; i < target.length; i += BATCH_SIZE) {
+        const batch = target.slice(i, i + BATCH_SIZE);
+        const results = await Promise.all(batch.map(async (entry) => {
+          try {
+            const bytes = await fetchEntryGlbBytes(entry);
+            return { entry, bytes };
+          } catch {
+            return { entry, bytes: null };
+          } finally {
+            completed++;
+            setProgress(completed);
+          }
+        }));
+
+        for (const { entry, bytes } of results) {
+          if (!bytes || bytes.byteLength < 28) continue;
+          const idPart = slugifyFilename(entry.id || 'model', 24);
+          const titleSlug = slugifyFilename(entry.title || entry.id, 38);
+          let fileName = `${idPart}-${titleSlug}.glb`;
+          let dup = 2;
+          while (usedNames.has(fileName)) {
+            fileName = `${idPart}-${titleSlug}-${dup++}.glb`;
+          }
+          usedNames.add(fileName);
+          files.push({ name: fileName, data: bytes });
+          packedCount++;
+
+          const locUrl = entry.sourceUrl || '';
+          csvRows.push([
+            csvEscape(entry.id || ''),
+            csvEscape(entry.surveyId || ''),
+            csvEscape(entry.title || ''),
+            csvEscape(entry._stateRegion || entry.stateRegion || ''),
+            csvEscape(entry.worldKit || entry.archetype || ''),
+            csvEscape(entry.triangleCount ?? ''),
+            csvEscape(locUrl),
+          ].join(','));
+        }
+      }
+
+      if (packedCount === 0) {
+        throw new Error('Could not load any .glb models for this pack.');
+      }
+
+      const packSlug = slugifyFilename(packLabel || 'world-kits', 36);
+      const zipName = `archtwin-${packSlug}-glb-pack.zip`;
+      const readmeText = [
+        `ArchTwin World Kits Pack — ${packLabel || 'World Kits'}`,
+        '==============================================================',
+        `Models included: ${packedCount} watertight glTF 2.0 (.glb) assets`,
+        'Coordinate system: Right-handed Y-up (+X East, +Y Up, +Z South), meters',
+        'Materials: Canonical 17-material PBR metallic-roughness palette',
+        '',
+        'Direct Import Targets:',
+        '  - Blender:  File -> Import -> glTF 2.0 (.glb/.gltf)',
+        '  - Godot 4:  Drop .glb files directly into res:// (auto-imports scenes)',
+        '  - Unity:    Import via glTFast (com.unity.cloud.gltfast) or UnityGLTF',
+        '  - Unreal 5: Drag .glb directly into Content Drawer (glTF Importer)',
+        '  - Valheim:  Use individual .blueprint export in ArchTwin Export menu',
+        '',
+        'License & Public-Domain Provenance:',
+        '  - Architectural geometry & source surveys: Public Domain',
+        '    Library of Congress Historic American Buildings Survey (HABS),',
+        '    Historic American Engineering Record (HAER), and HALS.',
+        '  - ArchTwin parametric compiler & generated 3D meshes: MIT License.',
+        '  - Full per-model Library of Congress survey citations are listed in',
+        '    CREDITS-LOC.csv inside this archive.',
+        '',
+        'Generated locally in-browser by ArchTwin (zero backend, zero tracking).',
+        '',
+      ].join('\n');
+
+      files.push({ name: 'README-LICENSE.txt', data: readmeText });
+      files.push({ name: 'CREDITS-LOC.csv', data: csvRows.join('\n') + '\n' });
+
+      const zipBytes = window.ArchTwinExporters.buildZip(files);
+      const size = triggerBlobDownload(zipBytes, 'application/zip', zipName);
+      const msg = `Downloaded ${zipName} (${packedCount} .glb models, ${formatBytes(size)})`;
+      setExportStatus(`${msg} — ready for Blender, Godot, Unity, Unreal & Valheim.`, 'ok', false);
+      showToast(msg, 'ok');
+    } catch (err) {
+      const msg = `Kit pack download failed: ${err.message}`;
+      setExportStatus(msg, 'err', false);
+      showToast(msg, 'err');
+    } finally {
+      appState.kitPackBusy = false;
+      if (labelTarget && origText) labelTarget.textContent = origText;
+      if (triggerBtn) triggerBtn.disabled = false;
+      renderKitSubbar(getFilteredSortedCatalog());
+    }
+  }
+
   async function handleCopyShareLink() {
     const id = appState.activeIr?.buildingId || '';
     const url = new URL(window.location.href);
@@ -1085,6 +1624,7 @@
       if (existingIdx >= 0) appState.catalog[existingIdx] = entry;
       else appState.catalog.unshift(entry);
 
+      assignShowcaseRanks(appState.catalog);
       renderStateDropdown();
       renderCategoryTabs();
       renderFilmstrip();
@@ -1242,6 +1782,17 @@
   dom.btnObj.addEventListener('click', () => handleExport('obj'));
   dom.btnBlueprint.addEventListener('click', () => handleExport('blueprint'));
   dom.btnCopyLink.addEventListener('click', handleCopyShareLink);
+  dom.btnDownloadKitPack?.addEventListener('click', () => {
+    const entries = getFilteredSortedCatalog();
+    const label = appState.activeKitSubgroup === 'all'
+      ? 'World Kits'
+      : (WORLD_KIT_SUBGROUP_LABELS[appState.activeKitSubgroup] || 'World Kits');
+    handleDownloadKitPack(entries, label, dom.btnDownloadKitPack);
+  });
+  dom.btnExportKitPack?.addEventListener('click', () => {
+    const target = getExportPopoverKitPackTarget();
+    handleDownloadKitPack(target.entries, target.label, dom.btnExportKitPack);
+  });
 
   // Full-window drag-and-drop for .archtwin.json
   let dragDepth = 0;
@@ -1272,6 +1823,7 @@
       catalogCount: appState.catalog.length,
       visibleCatalogCount: getFilteredSortedCatalog().length,
       activeCategory: appState.activeCategory,
+      activeKitSubgroup: appState.activeKitSubgroup,
       activeState: appState.activeState,
       sortBy: appState.sortBy,
       atlasOpen: appState.atlasOpen,
@@ -1293,11 +1845,12 @@
 
   async function init() {
     try {
-      const resp = await fetch('catalog/manifest.json', { cache: 'no-store' });
+      const resp = await fetch('catalog/manifest.json?v=275', { cache: 'no-store' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching catalog/manifest.json`);
       const manifest = await resp.json();
       const rawList = Array.isArray(manifest.buildings) ? manifest.buildings : [];
       appState.catalog = rawList.map((b, i) => normalizeEntry(b, i));
+      assignShowcaseRanks(appState.catalog);
       renderStateDropdown();
       renderCategoryTabs();
       renderAtlasGrid();

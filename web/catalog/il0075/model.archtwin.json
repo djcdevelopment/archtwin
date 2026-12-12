@@ -21,8 +21,8 @@
       "Illinois",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T11:16:25Z",
-    "irSha256": "4aa038e4f28dc36e4ef393de448a8c0e6a549ac5bd33d69b27beb24eb36fa894"
+    "compiledAtUtc": "2026-12-12T12:22:05Z",
+    "irSha256": "70c03fb2b0e17fd9bd0155076db3a5f88249add5b283104c7a2bb5d11441f285"
   },
   "envelope": {
     "widthM": 12.5,

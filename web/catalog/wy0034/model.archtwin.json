@@ -1,0 +1,434 @@
+{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "wy0034",
+  "title": "Piedmont Charcoal Kilns",
+  "subtitle": "HABS WY0034 \u00B7 Wyoming (3 sheets)",
+  "provenance": {
+    "archive": "LoC HABS",
+    "surveyId": "HABS WY0034",
+    "buildingId": "wy0034",
+    "sourceUrl": "https://www.loc.gov/item/wy0034/",
+    "license": "Public Domain (Library of Congress HABS/HAER/HALS)",
+    "sheetCitation": "LoC HABS WY0034 \u00B7 3 Measured Drawing Sheets",
+    "reconciliationMaxDeltaMm": 0,
+    "reconciliationGateMm": 25,
+    "solverStatus": "PARAMETRIC_ESTIMATE",
+    "compilationMethod": "parametric-world-kit",
+    "evidenceTags": [
+      "blast_furnace",
+      "World Props",
+      "Wyoming",
+      "sheets:3"
+    ],
+    "compiledAtUtc": "2026-12-12T12:22:05Z",
+    "irSha256": "c43150a9a795ab1571d8afa59701d2e30767f4d8dfc8c775bbea703bce35452c"
+  },
+  "envelope": {
+    "widthM": 13.71,
+    "depthM": 13.1,
+    "eaveHeightM": 9.78,
+    "ridgeHeightM": 14.78,
+    "roofPitchDeg": 37.36,
+    "roofForm": "hip",
+    "stories": 2
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 2,
+      "label": "Level 2",
+      "elevationM": 4.99
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 9.78
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 14.78
+    }
+  ],
+  "elements": [
+    {
+      "id": "wy0034_bf_st",
+      "role": "tower",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "frustum",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 2.1936,
+      "baseMaxX": 9.3228,
+      "baseMinZ": 2.9853999999999994,
+      "baseMaxZ": 10.1146,
+      "baseY": 0,
+      "topMinX": 3.7620240000000003,
+      "topMaxX": 7.754376000000001,
+      "topMinZ": 4.553824,
+      "topMaxZ": 8.546176,
+      "topY": 9.78,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0034_bf_col",
+      "role": "balustrade",
+      "material": "brick",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.7582,
+        10.355,
+        6.55
+      ],
+      "size": [
+        4.311740160000001,
+        1.1500000000000004,
+        4.311740160000001
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0034_bf_hr",
+      "role": "hearth",
+      "material": "hearth_masonry",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.7582,
+        1.1,
+        9.758140000000001
+      ],
+      "size": [
+        2.3000000000000007,
+        2.2,
+        1.4258400000000009
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0034_bf_arch",
+      "role": "arch",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 9.686848000000001,
+      "extrudeMax": 10.970104,
+      "profile2D": [
+        [
+          7.408200000000001,
+          3.55
+        ],
+        [
+          4.1082,
+          3.55
+        ],
+        [
+          4.1082,
+          1.75
+        ],
+        [
+          4.4712000000000005,
+          1.75
+        ],
+        [
+          4.8481535726129135,
+          2.5278174593052025
+        ],
+        [
+          5.7582,
+          2.85
+        ],
+        [
+          6.668246427387087,
+          2.5278174593052025
+        ],
+        [
+          7.0452,
+          1.7500000000000002
+        ],
+        [
+          7.408200000000001,
+          1.75
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0034_bf_ch",
+      "role": "chimney",
+      "material": "brick",
+      "storyIndex": 2,
+      "primitiveKind": "cylinder",
+      "provenanceRef": "",
+      "center": [
+        11.653500000000001,
+        0,
+        6.55
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 1.15,
+      "radiusTop": 0.65,
+      "height": 14.28,
+      "sides": 12,
+      "rings": 0
+    },
+    {
+      "id": "wy0034_bf_flue",
+      "role": "beam",
+      "material": "brick",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        9.604129200000001,
+        2.9000000000000004,
+        6.55
+      ],
+      "size": [
+        4.0987416,
+        1.4,
+        1.0999999999999996
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0034_bf_shed",
+      "role": "wing_wall",
+      "material": "brick",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        5.7582,
+        1.7,
+        11.457184000000002
+      ],
+      "size": [
+        3.5999999999999996,
+        3.4,
+        2.4000000000000004
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0034_bf_br",
+      "role": "floor_slab",
+      "material": "timber",
+      "storyIndex": 2,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        2.04070608,
+        9.379999999999999,
+        6.55
+      ],
+      "size": [
+        4.08141216,
+        0.3000000000000007,
+        2.200000000000001
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0034_bf_bl",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        0.45,
+        4.614999999999999,
+        5.8
+      ],
+      "size": [
+        0.4,
+        9.229999999999999,
+        0.40000000000000036
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "wy0034_bf_br2",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        0.45,
+        4.614999999999999,
+        7.3
+      ],
+      "size": [
+        0.4,
+        9.229999999999999,
+        0.40000000000000036
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    }
+  ]
+}

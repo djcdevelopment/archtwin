@@ -515,6 +515,129 @@ window.ArchTwinExporters = (() => {
     return lines.join('\n') + '\n';
   }
 
+  // =========================================================================
+  // 5. Pure Zero-Dependency PKZIP Store (method = 0) Archive Builder
+  // =========================================================================
+  const CRC32_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) {
+      c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    }
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function toUint8Array(data) {
+    if (typeof data === 'string') return te.encode(data);
+    if (data instanceof Uint8Array) return data;
+    if (ArrayBuffer.isView(data)) return new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+    if (data instanceof ArrayBuffer) return new Uint8Array(data);
+    return new Uint8Array(0);
+  }
+
+  function buildZip(files) {
+    const list = Array.isArray(files) ? files : [];
+    const now = new Date();
+    const dosTime = ((now.getHours() & 0x1F) << 11)
+      | ((now.getMinutes() & 0x3F) << 5)
+      | ((now.getSeconds() >> 1) & 0x1F);
+    const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9)
+      | (((now.getMonth() + 1) & 0x0F) << 5)
+      | (now.getDate() & 0x1F);
+
+    const prepared = [];
+    let localTotal = 0;
+    let cdTotal = 0;
+
+    for (const f of list) {
+      const cleanName = String(f?.name || 'file.bin').replace(/\\/g, '/').replace(/^\/+/, '');
+      const nameBytes = te.encode(cleanName);
+      const dataBytes = toUint8Array(f?.data);
+      const crc = crc32(dataBytes);
+      const localOffset = localTotal;
+      localTotal += 30 + nameBytes.length + dataBytes.length;
+      cdTotal += 46 + nameBytes.length;
+      prepared.push({ nameBytes, dataBytes, crc, localOffset });
+    }
+
+    const totalSize = localTotal + cdTotal + 22;
+    const out = new Uint8Array(totalSize);
+    const dv = new DataView(out.buffer);
+    let pos = 0;
+
+    // Local File Headers + File Data (method = 0 Store, UTF-8 flag = 0x0800)
+    for (const item of prepared) {
+      const nLen = item.nameBytes.length;
+      const dLen = item.dataBytes.length;
+      dv.setUint32(pos, 0x04034b50, true);
+      dv.setUint16(pos + 4, 20, true);
+      dv.setUint16(pos + 6, 0x0800, true);
+      dv.setUint16(pos + 8, 0, true);
+      dv.setUint16(pos + 10, dosTime, true);
+      dv.setUint16(pos + 12, dosDate, true);
+      dv.setUint32(pos + 14, item.crc, true);
+      dv.setUint32(pos + 18, dLen, true);
+      dv.setUint32(pos + 22, dLen, true);
+      dv.setUint16(pos + 26, nLen, true);
+      dv.setUint16(pos + 28, 0, true);
+      pos += 30;
+      out.set(item.nameBytes, pos);
+      pos += nLen;
+      out.set(item.dataBytes, pos);
+      pos += dLen;
+    }
+
+    // Central Directory File Headers
+    const cdOffset = pos;
+    for (const item of prepared) {
+      const nLen = item.nameBytes.length;
+      const dLen = item.dataBytes.length;
+      dv.setUint32(pos, 0x02014b50, true);
+      dv.setUint16(pos + 4, 20, true);
+      dv.setUint16(pos + 6, 20, true);
+      dv.setUint16(pos + 8, 0x0800, true);
+      dv.setUint16(pos + 10, 0, true);
+      dv.setUint16(pos + 12, dosTime, true);
+      dv.setUint16(pos + 14, dosDate, true);
+      dv.setUint32(pos + 16, item.crc, true);
+      dv.setUint32(pos + 20, dLen, true);
+      dv.setUint32(pos + 24, dLen, true);
+      dv.setUint16(pos + 28, nLen, true);
+      dv.setUint16(pos + 30, 0, true);
+      dv.setUint16(pos + 32, 0, true);
+      dv.setUint16(pos + 34, 0, true);
+      dv.setUint16(pos + 36, 0, true);
+      dv.setUint32(pos + 38, 0, true);
+      dv.setUint32(pos + 42, item.localOffset, true);
+      pos += 46;
+      out.set(item.nameBytes, pos);
+      pos += nLen;
+    }
+
+    // End of Central Directory Record
+    dv.setUint32(pos, 0x06054b50, true);
+    dv.setUint16(pos + 4, 0, true);
+    dv.setUint16(pos + 6, 0, true);
+    dv.setUint16(pos + 8, prepared.length, true);
+    dv.setUint16(pos + 10, prepared.length, true);
+    dv.setUint32(pos + 12, cdTotal, true);
+    dv.setUint32(pos + 16, cdOffset, true);
+    dv.setUint16(pos + 20, 0, true);
+
+    return out;
+  }
+
   return {
     MATERIAL_PALETTE,
     triangulateCylinder,
@@ -523,5 +646,6 @@ window.ArchTwinExporters = (() => {
     exportStl,
     exportObjMtl,
     exportValheimBlueprint,
+    buildZip,
   };
 })();

@@ -16,20 +16,20 @@
     "solverStatus": "PARAMETRIC_ESTIMATE",
     "compilationMethod": "parametric-world-kit",
     "evidenceTags": [
-      "blast_furnace",
+      "mine_headframe",
       "World Props",
       "Pennsylvania",
       "sheets:7"
     ],
-    "compiledAtUtc": "2026-12-12T11:16:25Z",
-    "irSha256": "ccd528a184a2620dc5609ff5ef777eabcf5077466c8bd040215fb5a3ef94bc8f"
+    "compiledAtUtc": "2026-12-12T12:22:05Z",
+    "irSha256": "4229ba05e67438435524aeca812f8a332d1cb2ce4de008b3defefd353c11c70e"
   },
   "envelope": {
-    "widthM": 15.39,
-    "depthM": 11.33,
-    "eaveHeightM": 11.66,
-    "ridgeHeightM": 16.66,
-    "roofPitchDeg": 41.43,
+    "widthM": 27.08,
+    "depthM": 11.25,
+    "eaveHeightM": 17.88,
+    "ridgeHeightM": 22.08,
+    "roofPitchDeg": 36.75,
     "roofForm": "hip",
     "stories": 2
   },
@@ -42,40 +42,76 @@
     {
       "storyIndex": 2,
       "label": "Level 2",
-      "elevationM": 5.93
+      "elevationM": 9.04
     },
     {
       "storyIndex": 3,
       "label": "Eave",
-      "elevationM": 11.66
+      "elevationM": 17.88
     },
     {
       "storyIndex": 99,
       "label": "Ridge",
-      "elevationM": 16.66
+      "elevationM": 22.08
     }
   ],
   "elements": [
     {
-      "id": "pa3867_bf_st",
-      "role": "tower",
-      "material": "stone",
+      "id": "pa3867_mh_col",
+      "role": "foundation",
+      "material": "concrete",
+      "storyIndex": 0,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        11.3736,
+        0.425,
+        5.625000000000001
+      ],
+      "size": [
+        7.200000000000002,
+        0.85,
+        7.200000000000001
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_leg0",
+      "role": "column",
+      "material": "wrought_iron",
       "storyIndex": 1,
       "primitiveKind": "frustum",
       "provenanceRef": "",
       "yawDeg": 0,
       "extrudeMin": 0,
       "extrudeMax": 0,
-      "baseMinX": 2.6638,
-      "baseMaxX": 10.2638,
-      "baseMinZ": 1.8650000000000002,
-      "baseMaxZ": 9.465,
-      "baseY": 0,
-      "topMinX": 4.3358,
-      "topMaxX": 8.5918,
-      "topMinZ": 3.537,
-      "topMaxZ": 7.793,
-      "topY": 11.66,
+      "baseMinX": 8.353599999999998,
+      "baseMaxX": 8.7936,
+      "baseMinZ": 2.605,
+      "baseMaxZ": 3.0450000000000004,
+      "baseY": 0.85,
+      "topMinX": 10.0436,
+      "topMaxX": 10.403599999999999,
+      "topMinZ": 4.295,
+      "topMaxZ": 4.654999999999999,
+      "topY": 17.88,
       "radiusBottom": 0,
       "radiusTop": 0,
       "height": 0,
@@ -83,35 +119,25 @@
       "rings": 0
     },
     {
-      "id": "pa3867_bf_col",
-      "role": "balustrade",
-      "material": "brick",
-      "storyIndex": 2,
-      "primitiveKind": "box",
+      "id": "pa3867_mh_leg1",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "frustum",
       "provenanceRef": "",
-      "center": [
-        6.4638,
-        12.235,
-        5.665
-      ],
-      "size": [
-        4.5964800000000015,
-        1.1500000000000004,
-        4.5964800000000015
-      ],
       "yawDeg": 0,
       "extrudeMin": 0,
       "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
+      "baseMinX": 13.9536,
+      "baseMaxX": 14.393600000000001,
+      "baseMinZ": 2.605,
+      "baseMaxZ": 3.0450000000000004,
+      "baseY": 0.85,
+      "topMinX": 12.3436,
+      "topMaxX": 12.7036,
+      "topMinZ": 4.295,
+      "topMaxZ": 4.654999999999999,
+      "topY": 17.88,
       "radiusBottom": 0,
       "radiusTop": 0,
       "height": 0,
@@ -119,21 +145,73 @@
       "rings": 0
     },
     {
-      "id": "pa3867_bf_hr",
-      "role": "hearth",
-      "material": "hearth_masonry",
+      "id": "pa3867_mh_leg2",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "frustum",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 13.9536,
+      "baseMaxX": 14.393600000000001,
+      "baseMinZ": 8.205,
+      "baseMaxZ": 8.645000000000001,
+      "baseY": 0.85,
+      "topMinX": 12.3436,
+      "topMaxX": 12.7036,
+      "topMinZ": 6.595000000000001,
+      "topMaxZ": 6.955,
+      "topY": 17.88,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_leg3",
+      "role": "column",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "frustum",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 8.353599999999998,
+      "baseMaxX": 8.7936,
+      "baseMinZ": 8.205,
+      "baseMaxZ": 8.645000000000001,
+      "baseY": 0.85,
+      "topMinX": 10.0436,
+      "topMaxX": 10.403599999999999,
+      "topMinZ": 6.595000000000001,
+      "topMaxZ": 6.955,
+      "topY": 17.88,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_gn1",
+      "role": "beam",
+      "material": "wrought_iron",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
       "center": [
-        6.4638,
-        1.1,
-        9.084999999999999
+        11.3736,
+        5.107499999999999,
+        3.2375000000000003
       ],
       "size": [
-        2.299999999999999,
-        2.2,
-        1.5199999999999996
+        4.774999999999999,
+        0.27999999999999936,
+        0.28000000000000025
       ],
       "yawDeg": 0,
       "extrudeMin": 0,
@@ -155,52 +233,428 @@
       "rings": 0
     },
     {
-      "id": "pa3867_bf_arch",
-      "role": "arch",
-      "material": "stone",
+      "id": "pa3867_mh_gs1",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        11.3736,
+        5.107499999999999,
+        8.0125
+      ],
+      "size": [
+        4.774999999999999,
+        0.27999999999999936,
+        0.28000000000000025
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_gw1",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        8.9861,
+        5.107499999999999,
+        5.625
+      ],
+      "size": [
+        0.28000000000000114,
+        0.27999999999999936,
+        4.774999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_ge1",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        13.761099999999999,
+        5.107499999999999,
+        5.625
+      ],
+      "size": [
+        0.28000000000000114,
+        0.27999999999999936,
+        4.774999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_gn2",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        11.3736,
+        9.364999999999998,
+        3.6500000000000004
+      ],
+      "size": [
+        3.9499999999999993,
+        0.28000000000000114,
+        0.28000000000000025
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_gs2",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        11.3736,
+        9.364999999999998,
+        7.6
+      ],
+      "size": [
+        3.9499999999999993,
+        0.28000000000000114,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_gw2",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        9.3986,
+        9.364999999999998,
+        5.625
+      ],
+      "size": [
+        0.28000000000000114,
+        0.28000000000000114,
+        3.9499999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_ge2",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        13.3486,
+        9.364999999999998,
+        5.625
+      ],
+      "size": [
+        0.28000000000000114,
+        0.28000000000000114,
+        3.9499999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_gn3",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        11.3736,
+        13.622499999999997,
+        4.0625
+      ],
+      "size": [
+        3.125,
+        0.28000000000000114,
+        0.2799999999999998
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_gs3",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        11.3736,
+        13.622499999999997,
+        7.1875
+      ],
+      "size": [
+        3.125,
+        0.28000000000000114,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_gw3",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        9.8111,
+        13.622499999999997,
+        5.625
+      ],
+      "size": [
+        0.28000000000000114,
+        0.28000000000000114,
+        3.125
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_ge3",
+      "role": "beam",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        12.9361,
+        13.622499999999997,
+        5.625
+      ],
+      "size": [
+        0.28000000000000114,
+        0.28000000000000114,
+        3.125
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_bsn",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
       "storyIndex": 1,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "",
       "yawDeg": 0,
       "extrudeAxis": "z",
-      "extrudeMin": 9.009,
-      "extrudeMax": 10.376999999999999,
+      "extrudeMin": 4.255,
+      "extrudeMax": 4.694999999999999,
       "profile2D": [
         [
-          8.1138,
-          3.55
+          1.3607999999999993,
+          0.85
         ],
         [
-          4.8138000000000005,
-          3.55
+          10.2236,
+          17.43
         ],
         [
-          4.8138000000000005,
-          1.75
+          10.2236,
+          17.98
         ],
         [
-          5.1768,
-          1.75
-        ],
-        [
-          5.553753572612914,
-          2.5278174593052025
-        ],
-        [
-          6.4638,
-          2.85
-        ],
-        [
-          7.373846427387087,
-          2.5278174593052025
-        ],
-        [
-          7.7508,
-          1.7500000000000002
-        ],
-        [
-          8.1138,
-          1.75
+          1.9107999999999994,
+          0.85
         ]
       ],
       "baseMinX": 0,
@@ -220,20 +674,34 @@
       "rings": 0
     },
     {
-      "id": "pa3867_bf_ch",
-      "role": "chimney",
-      "material": "brick",
-      "storyIndex": 2,
-      "primitiveKind": "cylinder",
+      "id": "pa3867_mh_bss",
+      "role": "bridge_truss",
+      "material": "wrought_iron",
+      "storyIndex": 1,
+      "primitiveKind": "extruded_poly",
       "provenanceRef": "",
-      "center": [
-        13.0815,
-        0,
-        5.665
-      ],
       "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 6.555000000000001,
+      "extrudeMax": 6.995,
+      "profile2D": [
+        [
+          1.3607999999999993,
+          0.85
+        ],
+        [
+          10.2236,
+          17.43
+        ],
+        [
+          10.2236,
+          17.98
+        ],
+        [
+          1.9107999999999994,
+          0.85
+        ]
+      ],
       "baseMinX": 0,
       "baseMaxX": 0,
       "baseMinZ": 0,
@@ -244,28 +712,28 @@
       "topMinZ": 0,
       "topMaxZ": 0,
       "topY": 0,
-      "radiusBottom": 1.15,
-      "radiusTop": 0.65,
-      "height": 16.16,
-      "sides": 12,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
       "rings": 0
     },
     {
-      "id": "pa3867_bf_flue",
-      "role": "beam",
-      "material": "brick",
-      "storyIndex": 1,
+      "id": "pa3867_mh_plat",
+      "role": "floor_slab",
+      "material": "metal",
+      "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "",
       "center": [
-        10.73025,
-        2.9000000000000004,
-        5.665
+        11.3736,
+        18.055,
+        5.625
       ],
       "size": [
-        4.702500000000001,
-        1.4,
-        1.0999999999999996
+        3.400000000000002,
+        0.3500000000000014,
+        3.4000000000000004
       ],
       "yawDeg": 0,
       "extrudeMin": 0,
@@ -287,21 +755,98 @@
       "rings": 0
     },
     {
-      "id": "pa3867_bf_shed",
+      "id": "pa3867_mh_shv",
+      "role": "tower",
+      "material": "barn_red",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 5.405,
+      "extrudeMax": 5.845,
+      "profile2D": [
+        [
+          13.323599999999999,
+          20.08
+        ],
+        [
+          13.062349537379655,
+          21.055
+        ],
+        [
+          12.3486,
+          21.768749537379655
+        ],
+        [
+          11.3736,
+          22.029999999999998
+        ],
+        [
+          10.3986,
+          21.768749537379655
+        ],
+        [
+          9.684850462620345,
+          21.055
+        ],
+        [
+          9.4236,
+          20.08
+        ],
+        [
+          9.684850462620345,
+          19.105
+        ],
+        [
+          10.398599999999998,
+          18.391250462620345
+        ],
+        [
+          11.3736,
+          18.13
+        ],
+        [
+          12.3486,
+          18.39125046262034
+        ],
+        [
+          13.062349537379655,
+          19.104999999999997
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_hh",
       "role": "wing_wall",
       "material": "brick",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
       "center": [
-        6.4638,
-        1.7,
-        10.817
+        1.0803999999999996,
+        2.1,
+        5.625
       ],
       "size": [
-        3.5999999999999996,
-        3.4,
-        2.4000000000000004
+        2.160799999999999,
+        4.2,
+        5.199999999999999
       ],
       "yawDeg": 0,
       "extrudeMin": 0,
@@ -323,21 +868,83 @@
       "rings": 0
     },
     {
-      "id": "pa3867_bf_br",
-      "role": "floor_slab",
-      "material": "timber",
+      "id": "pa3867_mh_hhr",
+      "role": "wing_roof",
+      "material": "slate",
+      "storyIndex": 99,
+      "primitiveKind": "frustum",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 2.3607999999999993,
+      "baseMinZ": 2.825,
+      "baseMaxZ": 8.425,
+      "baseY": 4.2,
+      "topMinX": 0.2,
+      "topMaxX": 1.9607999999999994,
+      "topMinZ": 5.525,
+      "topMaxZ": 5.725,
+      "topY": 5.8,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_bn1",
+      "role": "wall_exterior",
+      "material": "metal",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        20.6268,
+        5.1,
+        5.625
+      ],
+      "size": [
+        12.106399999999999,
+        5.8,
+        6.3999999999999995
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_bn2",
+      "role": "wall_exterior",
+      "material": "metal",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "",
       "center": [
-        2.33814,
-        11.26,
-        5.665
+        19.250344,
+        9.6,
+        5.625
       ],
       "size": [
-        4.67628,
-        0.3000000000000007,
-        2.200000000000001
+        9.353487999999997,
+        3.1999999999999993,
+        5.199999999999999
       ],
       "yawDeg": 0,
       "extrudeMin": 0,
@@ -359,21 +966,92 @@
       "rings": 0
     },
     {
-      "id": "pa3867_bf_bl",
-      "role": "column",
+      "id": "pa3867_mh_bnr",
+      "role": "roof_slope",
+      "material": "slate",
+      "storyIndex": 99,
+      "primitiveKind": "frustum",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 14.373600000000001,
+      "baseMaxX": 24.127087999999997,
+      "baseMinZ": 2.825,
+      "baseMaxZ": 8.425,
+      "baseY": 11.2,
+      "topMinX": 14.7736,
+      "topMaxX": 23.727088,
+      "topMinZ": 5.475,
+      "topMaxZ": 5.775,
+      "topY": 13,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_cht",
+      "role": "wing_wall",
       "material": "timber",
-      "storyIndex": 1,
+      "storyIndex": 2,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "",
+      "yawDeg": 0,
+      "extrudeAxis": "z",
+      "extrudeMin": 4.475,
+      "extrudeMax": 6.775,
+      "profile2D": [
+        [
+          11.573599999999999,
+          10.6
+        ],
+        [
+          14.973600000000001,
+          8.8
+        ],
+        [
+          14.973600000000001,
+          10.2
+        ],
+        [
+          11.573599999999999,
+          12
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "pa3867_mh_bl1",
+      "role": "column",
+      "material": "concrete",
+      "storyIndex": 0,
       "primitiveKind": "box",
       "provenanceRef": "",
       "center": [
-        0.45,
-        5.555,
-        4.915
+        15.1236,
+        1.1,
+        5.625
       ],
       "size": [
-        0.4,
-        11.11,
-        0.40000000000000036
+        0.7000000000000011,
+        2.2,
+        6
       ],
       "yawDeg": 0,
       "extrudeMin": 0,
@@ -395,21 +1073,21 @@
       "rings": 0
     },
     {
-      "id": "pa3867_bf_br2",
+      "id": "pa3867_mh_bl2",
       "role": "column",
-      "material": "timber",
-      "storyIndex": 1,
+      "material": "concrete",
+      "storyIndex": 0,
       "primitiveKind": "box",
       "provenanceRef": "",
       "center": [
-        0.45,
-        5.555,
-        6.415
+        26.130000000000003,
+        1.1,
+        5.625
       ],
       "size": [
-        0.4,
-        11.11,
-        0.40000000000000036
+        0.6999999999999993,
+        2.2,
+        6
       ],
       "yawDeg": 0,
       "extrudeMin": 0,

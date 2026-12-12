@@ -28,7 +28,9 @@ public static class MassingCompiler
             "stone_arch_viaduct" or "suspension_bridge" or "dam_and_lock" or
             "water_tower" or "fire_lookout" or "windmill" or "blast_furnace" or
             "obelisk" or "triumphal_arch" or "gazebo_pavilion" or "pueblo_terraces" or
-            "historic_ship" or "timber_pier";
+            "historic_ship" or "timber_pier" or
+            "timber_trestle" or "railroad_roundhouse" or "drawbridge" or
+            "star_fort" or "mine_headframe" or "radar_observatory";
         bool isOpenTruss = input.Extravagant?.HasOpenTrussBridge == true;
         bool isMansard = input.Extravagant?.IsMansardRoof == true
             || string.Equals(input.RoofForm, "mansard", StringComparison.OrdinalIgnoreCase);
@@ -81,6 +83,7 @@ public static class MassingCompiler
         SpansAndWaterBuilder.AppendSpansAndWater(elements, input, baseY, wallTopY);
         TowersAndIndustryBuilder.AppendTowersAndIndustry(elements, input, baseY, wallTopY);
         LandmarksAndPropsBuilder.AppendLandmarksAndProps(elements, input, baseY, wallTopY);
+        HeavyInfraAndDefenseBuilder.AppendHeavyInfraAndDefense(elements, input, baseY, wallTopY);
 
         // 6. Envelope, FloorLevels, SHA256
         var levels = new List<FloorLevelMarker>

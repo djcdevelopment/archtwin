@@ -120,7 +120,7 @@ public static class HabsCatalogBuilder
             CompileRx(@"\b(house|residence|church|cottage|mansion|hotel|school|furnaces?|smelter|covered\s+bridge|suspension|bascule|swing\s+bridge|lift\s+bridge|roads?\s*&\s*bridges?|bridges?\s*&\s*aqueducts?)\b"),
             null),
         new("suspension_bridge",
-            CompileRx(@"\b(suspension\s+bridge|swing\s+bridge|bascule(\s+bridge)?|lift\s+bridge|brooklyn\s+bridge|tacoma\s+narrows\s+bridge)\b"),
+            CompileRx(@"\b(suspension\s+bridge|brooklyn\s+bridge|tacoma\s+narrows\s+bridge)\b"),
             CompileRx(@"\b(house|residence|church|cottage|mansion|hotel|bridges\s*,\s*austin)\b"),
             CompileRx(@"\b(suspension\s+bridge|brooklyn\s+bridge)\b")),
         new("dam_and_lock",
@@ -144,9 +144,9 @@ public static class HabsCatalogBuilder
             CompileRx(@"\b(town\s+of|hospital|house|residence|cottage|church|school|hotel|store|office|ruins|site)\b"),
             null),
         new("blast_furnace",
-            CompileRx(@"\b(blast\s+furnaces?|iron\s+furnaces?|steel\s*&\s*iron\s+company\s+furnaces?|smelter|lime\s+kilns?|charcoal\s+kilns?|coal\s+breaker|central\s+breaker|foundry)\b"),
+            CompileRx(@"\b(blast\s+furnaces?|iron\s+furnaces?|steel\s*&\s*iron\s+company\s+furnaces?|smelter|lime\s+kilns?|charcoal\s+kilns?|foundry)\b"),
             CompileRx(@"\b(icebreaker|circuit\s+breaker|bridge|blowing\s+engine\s+house|foundry\s+building|house|residence|ruins|hotel|school|church|pattern\s+shop|machine\s+shop|plant)\b"),
-            CompileRx(@"\b(blast\s+furnaces?|iron\s+furnaces?|company\s+furnaces?|coal\s+breaker|central\s+breaker|charcoal\s+kilns?)\b")),
+            CompileRx(@"\b(blast\s+furnaces?|iron\s+furnaces?|company\s+furnaces?|charcoal\s+kilns?)\b")),
         new("obelisk",
             CompileRx(@"\b(washington\s+monument|bunker\s+hill\s+monument|obelisk|[\w\.']+\s+monument)\b"),
             CompileRx(@"\b(national\s+monument|monument\s+(?:street|avenue|road|park|place|square)|monumental|church|house|residence|cottage|fort|chateau|chalet|lighthouse|tower|barn|cabin|tavern|mansion|estate|grave|housing|block|cemetery)\b"),
@@ -171,6 +171,30 @@ public static class HabsCatalogBuilder
             CompileRx(@"\b(municipal\s+pier|north\s+pier|south\s+pier|pier\s+no\.?\s*\d+|ferry\s+slips?|boathouse|wharf|dry\s?dock)\b"),
             CompileRx(@"\b(ship\s+|schooner|steamboat|tugboat|steam\s+tug|ferry\s+|lightship|vessel|cutter|skiff|uss\s|house|residence|courthouse|shop|warehouse|stores?|building|chandlery|club|works|engine\s+works|streets?|avenue|road|structural\s+shop|pump\s+house|naval\s+base|shipyard|barn)\b"),
             CompileRx(@"\b(municipal\s+pier|north\s+pier|pier\s+no\.|boathouse|ferry\s+slip)\b")),
+        new("timber_trestle",
+            CompileRx(@"\b(trestle|railroad\s+trestle|timber\s+trestle)\b"),
+            CompileRx(@"\b(house|residence|church|cottage|mansion|water\s+tower|furnace|breaker)\b"),
+            CompileRx(@"\b(mahoning\s+creek|linn\s+crossing|trestle\s+bridge|railroad\s+trestle)\b")),
+        new("railroad_roundhouse",
+            CompileRx(@"\b(roundhouse|turntable|locomotive\s+house|locomotive\s*&\s*machine\s+works)\b"),
+            CompileRx(@"\b(fire\s+engine|firehouse|pumping\s+engine|blowing\s+engine|house\s*,|residence|church|cottage|school|hotel)\b"),
+            CompileRx(@"\b(roundhouse|turntable)\b")),
+        new("drawbridge",
+            CompileRx(@"\b(drawbridge|bascule(\s+bridge)?|vertical[\s-]+lift\s+bridge|lift\s+bridge|swing\s+bridge)\b"),
+            CompileRx(@"\b(house|residence|church|cottage|mansion|hotel|suspension)\b"),
+            CompileRx(@"\b(bascule|drawbridge|lift\s+bridge)\b")),
+        new("star_fort",
+            CompileRx(@"\b(castillo\s+de\s+san|fort\s+(?:moultrie|adams|sumter|pulaski|mchenry|monroe|jefferson|pickens|clinch|macon|morgan|gaines|washington|delaware|niagara|ticonderoga|warren|independence|barrancas|marion)|star\s+fort)\b"),
+            CompileRx(@"\b(house|residence|church|cottage|quarters|officers|hospital|chapel|lighthouse|cemetery|school|street|avenue|road)\b"),
+            CompileRx(@"\b(castillo\s+de\s+san\s+marcos|castillo\s+de\s+san\s+felipe|fort\s+(?:moultrie|adams|sumter|pulaski|mchenry|jefferson))\b")),
+        new("mine_headframe",
+            CompileRx(@"\b(headframe|head\s+frame|coal\s+breaker|central\s+breaker|colliery|mine\s+shaft|hoist\s+house|tipple)\b"),
+            CompileRx(@"\b(icebreaker|circuit\s+breaker|house\s*,|residence|church|cottage|hotel|school|store|office|ruins|site)\b"),
+            CompileRx(@"\b(headframe|huber\s+coal\s+breaker|central\s+breaker|colliery)\b")),
+        new("radar_observatory",
+            CompileRx(@"\b(rocket\s+engine\s+testing|missile\s+(?:range|battery|site|launch)|launch\s+(?:complex|pad)|radar\s+(?:station|tower|site|dome)|boswell\s+observatory|astronomical\s+observatory)\b"),
+            CompileRx(@"\b(house|residence|church|cottage|hotel|school|street|avenue|road|quarters|barracks)\b"),
+            CompileRx(@"\b(rocket\s+engine\s+testing|white\s+sands|nike\s+hercules|launch\s+complex|boswell\s+observatory|radar)\b")),
     ];
 
     private static Regex CompileRx(string pattern) =>
@@ -237,7 +261,7 @@ public static class HabsCatalogBuilder
         string? classifiedPackPath = null,
         string? discoveryDbPath = null,
         int discoveryMax = 60,
-        int worldKitMax = 45)
+        int worldKitMax = 65)
     {
         var packEntries = LoadBenchPack(benchPackPath);
         Directory.CreateDirectory(outputCatalogDir);
@@ -1143,7 +1167,7 @@ public static class HabsCatalogBuilder
                 rule_material,
                 priority_rank
             FROM loc_items
-            WHERE has_measured_drawings = 1 OR photo_count >= 3
+            WHERE has_measured_drawings = 1 OR photo_count >= 1
             ORDER BY has_measured_drawings DESC, sheet_count DESC, photo_count DESC, priority_rank ASC
             """;
 
@@ -1476,6 +1500,78 @@ public static class HabsCatalogBuilder
                 roofMat = MaterialClass.PaintedClapboard;
                 compilerRoofForm = "hip";
                 displayRoofForm = "rigged";
+                break;
+
+            case "timber_trestle":
+                w = Lerp(28.0, 38.0, uW);
+                d = Lerp(4.8, 6.0, uD);
+                eave = Lerp(8.5, 13.0, uE);
+                ridge = Math.Round(eave + 1.2, 2);
+                lowerMat = MaterialClass.Log;
+                upperMat = MaterialClass.Timber;
+                roofMat = MaterialClass.WroughtIron;
+                compilerRoofForm = "hip";
+                displayRoofForm = "trestle";
+                break;
+
+            case "railroad_roundhouse":
+                w = Lerp(28.0, 34.0, uW);
+                d = Lerp(22.0, 27.0, uD);
+                eave = Lerp(5.5, 6.8, uE);
+                ridge = Math.Round(eave + 2.8, 2);
+                lowerMat = ruleMat is MaterialClass.Stone or MaterialClass.Concrete ? ruleMat : MaterialClass.Brick;
+                upperMat = MaterialClass.Slate;
+                roofMat = MaterialClass.Slate;
+                compilerRoofForm = "hip";
+                displayRoofForm = "roundhouse";
+                break;
+
+            case "drawbridge":
+                w = Lerp(30.0, 38.0, uW);
+                d = Lerp(6.8, 8.6, uD);
+                eave = Lerp(4.6, 6.2, uE);
+                ridge = Math.Round(eave + 11.5, 2);
+                lowerMat = MaterialClass.Concrete;
+                upperMat = MaterialClass.WroughtIron;
+                roofMat = MaterialClass.CopperPatina;
+                compilerRoofForm = "hip";
+                displayRoofForm = "bascule";
+                break;
+
+            case "star_fort":
+                w = Lerp(28.0, 36.0, uW);
+                d = w;
+                eave = Lerp(5.8, 7.6, uE);
+                ridge = Math.Round(eave + 3.2, 2);
+                lowerMat = ruleMat is MaterialClass.Brick or MaterialClass.Limestone ? ruleMat : MaterialClass.Stone;
+                upperMat = MaterialClass.Limestone;
+                roofMat = MaterialClass.Terracotta;
+                compilerRoofForm = "hip";
+                displayRoofForm = "bastion";
+                break;
+
+            case "mine_headframe":
+                w = Lerp(22.0, 28.0, uW);
+                d = Lerp(11.0, 14.0, uD);
+                eave = Lerp(15.0, 19.0, uE);
+                ridge = Math.Round(eave + 4.2, 2);
+                lowerMat = MaterialClass.WroughtIron;
+                upperMat = MaterialClass.Metal;
+                roofMat = MaterialClass.Slate;
+                compilerRoofForm = "hip";
+                displayRoofForm = "headframe";
+                break;
+
+            case "radar_observatory":
+                w = Lerp(24.0, 30.0, uW);
+                d = Lerp(15.0, 19.0, uD);
+                eave = Lerp(9.5, 12.5, uE);
+                ridge = Math.Round(eave + 9.5, 2);
+                lowerMat = MaterialClass.Concrete;
+                upperMat = MaterialClass.PaintedClapboard;
+                roofMat = MaterialClass.Metal;
+                compilerRoofForm = "dome";
+                displayRoofForm = "radome";
                 break;
 
             case "timber_pier":

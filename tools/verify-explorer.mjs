@@ -441,6 +441,28 @@ async function main() {
     await page.waitForTimeout(120);
     const openedByCtrlK = await page.locator('#atlas-modal').isVisible();
 
+    // World Kits tab + 7 contextual sub-chips + Bridges & Spans filter + real .zip Kit Pack download
+    await page.click('#atlas-category-tabs .atlas-tab[data-category="World Kits"]');
+    await page.waitForTimeout(80);
+    const wkSubbarVisible = await page.locator('#atlas-kit-subbar').isVisible();
+    const wkChipCount = await page.locator('#atlas-kit-chips .kit-chip').count();
+    const wkAllCount = await page.locator('#atlas-grid .atlas-card').count();
+    await page.click('#atlas-kit-chips .kit-chip[data-subgroup="towers"]');
+    await page.waitForTimeout(80);
+    const wkTowersCount = await page.locator('#atlas-grid .atlas-card').count();
+    const dlZipP = page.waitForEvent('download');
+    await page.click('#btn-download-kit-pack');
+    const zipFile = await readDownloadBytes(await dlZipP);
+    const zipMagicOk = zipFile.bytes.length > 50000
+      && zipFile.bytes[0] === 0x50 && zipFile.bytes[1] === 0x4B
+      && zipFile.bytes[2] === 0x03 && zipFile.bytes[3] === 0x04;
+    const zipTextProbe = Buffer.from(zipFile.bytes).toString('latin1');
+    const zipHasCreditsAndGlb = zipTextProbe.includes('CREDITS-LOC.csv') && zipTextProbe.includes('.glb');
+    await page.selectOption('#atlas-sort', 'world-kits');
+    await page.waitForTimeout(60);
+    await page.selectOption('#atlas-sort', 'featured');
+    await page.waitForTimeout(60);
+
     // Category tab filter ("Lighthouses")
     await page.click('#atlas-category-tabs .atlas-tab[data-category="Lighthouses"]');
     await page.waitForTimeout(80);
@@ -491,6 +513,19 @@ async function main() {
       octagonalSearchCount: octSearchCount,
       octAutoClosed,
       octagonPixels: octPixels.nonEmpty,
+    };
+
+    checks.world_kits_and_zip_pack = {
+      ok: wkSubbarVisible && wkChipCount === 7 && wkAllCount >= 65 && wkTowersCount >= 6
+        && zipMagicOk && zipHasCreditsAndGlb && /\.zip$/i.test(zipFile.filename),
+      wkSubbarVisible,
+      wkChipCount,
+      wkAllCount,
+      wkTowersCount,
+      zipFilename: zipFile.filename,
+      zipBytes: zipFile.bytes.length,
+      zipMagicOk,
+      zipHasCreditsAndGlb,
     };
 
     // 8. Collapsible Matterport Bottom Filmstrip (real 3D thumbnails + live switching without blocking center building)

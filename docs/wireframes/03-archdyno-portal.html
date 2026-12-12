@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ArchDyno — Sovereign Local-GPU Spatial AI Benchmark Portal</title>
+<style>
+* { box-sizing: border-box; }
+html { width: 1440px; height: 900px; margin: 0; padding: 0; overflow: hidden; background: #0B1120; }
+body { width: 1440px; height: 900px; margin: 0; padding: 14px 16px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; background: #0B1120; background-image: linear-gradient(rgba(56,189,248,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.045) 1px, transparent 1px); background-size: 24px 24px; color: #E2E8F0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+header { height: 60px; flex: 0 0 60px; display: flex; align-items: center; gap: 14px; background: #111827; border: 1px solid #24324A; border-radius: 10px; padding: 0 16px; }
+header h1 { font-size: 19px; margin: 0; color: #E2E8F0; letter-spacing: .3px; }
+header .sub { font-size: 12px; color: #94A3B8; }
+.pill { background: #151F32; border: 1px solid #24324A; border-radius: 20px; padding: 5px 12px; font-size: 12px; color: #CBD5E1; white-space: nowrap; }
+.pill b { color: #38BDF8; }
+.cta { margin-left: auto; background: #F59E0B; color: #0B1120; font-weight: 700; font-size: 13px; border: none; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+main { flex: 1; min-height: 0; overflow: hidden; display: grid; grid-template-columns: 1.32fr 1fr; gap: 12px; }
+.col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+section { min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: #111827; border: 1px solid #24324A; border-radius: 10px; padding: 10px 12px; }
+section h2 { font-size: 13px; margin: 0 0 6px; color: #CBD5E1; letter-spacing: .2px; }
+section h2 .tag { color: #38BDF8; font-weight: 700; }
+svg.hero { width: 100%; flex: 1; min-height: 0; display: block; }
+.term { background: #0B1120; border: 1px solid #24324A; border-radius: 8px; padding: 8px 10px; font-family: 'Consolas','SF Mono',monospace; font-size: 11px; color: #94A3B8; overflow: hidden; }
+.term .cmd { color: #38BDF8; word-break: break-all; }
+.term .lbl { color: #F59E0B; font-weight: 700; }
+.term .note { color: #64748B; font-size: 10px; margin-top: 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.metric { background: #151F32; border: 1px solid #24324A; border-radius: 8px; padding: 8px 10px; }
+.metric .k { font-size: 10px; color: #94A3B8; }
+.metric .v { font-size: 16px; font-weight: 700; color: #38BDF8; }
+.metric .v.amber { color: #F59E0B; } .metric .v.em { color: #10B981; }
+.hash { font-family: monospace; font-size: 10px; color: #64748B; margin-top: 8px; }
+footer { height: 34px; flex: 0 0 34px; display: flex; align-items: center; justify-content: space-between; background: #111827; border: 1px solid #24324A; border-radius: 10px; padding: 0 16px; font-size: 11px; color: #94A3B8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ArchDyno Spatial AI Benchmark</h1>
+  <span class="sub">HABS-10 Public Domain · .NET 10 + Roslyn 4.8.0 Grader</span>
+  <span class="pill"><b>7-Model</b> Shootout</span>
+  <span class="pill"><b>118.3</b> tok/s Agg</span>
+  <span class="pill"><b>$0.00</b> Cloud</span>
+  <button class="cta">Run 1-Command CLI →</button>
+</header>
+<main>
+  <div class="col">
+    <section data-panel="dyno-chart" style="flex:1.45">
+      <h2><span class="tag">Orthogonal 7-Model Sovereign Dyno</span> — tok/s · HABS Grounding · Roslyn 3D Compile</h2>
+      <svg class="hero" viewBox="0 0 760 350" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="ar" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#38BDF8"/></marker>
+        </defs>
+        <!-- legend -->
+        <rect x="20" y="10" width="12" height="12" fill="#38BDF8"/><text x="37" y="20" font-size="11" fill="#CBD5E1">Speed (tok/s)</text>
+        <rect x="150" y="10" width="12" height="12" fill="#F59E0B"/><text x="167" y="20" font-size="11" fill="#CBD5E1">HABS Grounding (%)</text>
+        <circle cx="320" cy="16" r="6" fill="#10B981"/><text x="330" y="20" font-size="11" fill="#CBD5E1">Roslyn 3D Compile</text>
+        <!-- gridlines -->
+        <g stroke="#24324A" stroke-width="1">
+          <line x1="210" y1="35" x2="210" y2="330"/><line x1="330" y1="35" x2="330" y2="330"/>
+          <line x1="450" y1="35" x2="450" y2="330"/><line x1="570" y1="35" x2="570" y2="330"/><line x1="670" y1="35" x2="670" y2="330"/>
+        </g>
+        <g font-size="10" fill="#64748B" text-anchor="middle">
+          <text x="210" y="340">40</text><text x="330" y="340">60</text><text x="450" y="340">80</text><text x="570" y="340">100</text><text x="670" y="340">120</text>
+        </g>
+        <!-- rows: label x=10, cyan bar from 200, amber bar from 200 (scaled), badge x=690 -->
+        <g font-size="11">
+          <!-- r1 -->
+          <text x="10" y="59" fill="#CBD5E1">qwen3.8-27b (AM4 2×B50)</text>
+          <rect x="200" y="49" width="130" height="10" fill="#38BDF8"/><text x="335" y="58" fill="#38BDF8">42.6</text>
+          <rect x="200" y="61" width="293" height="8" fill="#F59E0B" opacity="0.85"/><text x="498" y="68" fill="#F59E0B">94.2%</text>
+          <rect x="685" y="49" width="60" height="18" rx="9" fill="#10B981"/><text x="715" y="62" fill="#0B1120" text-anchor="middle" font-weight="700">18/18</text>
+          <!-- r2 -->
+          <text x="10" y="101" fill="#CBD5E1">phi4-14b (OMEN B70#1)</text>
+          <rect x="200" y="91" width="270" height="10" fill="#38BDF8"/><text x="475" y="100" fill="#38BDF8">86.4</text>
+          <rect x="200" y="103" width="284" height="8" fill="#F59E0B" opacity="0.85"/><text x="489" y="110" fill="#F59E0B">89.5%</text>
+          <rect x="685" y="91" width="60" height="18" rx="9" fill="#10B981"/><text x="715" y="104" fill="#0B1120" text-anchor="middle" font-weight="700">17/18</text>
+          <!-- r3 -->
+          <text x="10" y="143" fill="#CBD5E1">gemma3-12b (OMEN B70#1)</text>
+          <rect x="200" y="133" width="286" height="10" fill="#38BDF8"/><text x="491" y="142" fill="#38BDF8">91.2</text>
+          <rect x="200" y="145" width="276" height="8" fill="#F59E0B" opacity="0.85"/><text x="481" y="152" fill="#F59E0B">87.8%</text>
+          <rect x="685" y="133" width="60" height="18" rx="9" fill="#10B981"/><text x="715" y="146" fill="#0B1120" text-anchor="middle" font-weight="700">16/18</text>
+          <!-- r4 -->
+          <text x="10" y="185" fill="#CBD5E1">qwen3-8b (i7 RTX 5070)</text>
+          <rect x="200" y="175" width="338" height="10" fill="#38BDF8"/><text x="543" y="184" fill="#38BDF8">107.8</text>
+          <rect x="200" y="187" width="264" height="8" fill="#F59E0B" opacity="0.85"/><text x="469" y="194" fill="#F59E0B">84.1%</text>
+          <rect x="685" y="175" width="60" height="18" rx="9" fill="#10B981"/><text x="715" y="188" fill="#0B1120" text-anchor="middle" font-weight="700">16/18</text>
+          <!-- r5 -->
+          <text x="10" y="227" fill="#CBD5E1">qwen3-8b (AM4 4070Ti)</text>
+          <rect x="200" y="217" width="274" height="10" fill="#38BDF8"/><text x="479" y="226" fill="#38BDF8">87.5</text>
+          <rect x="200" y="229" width="261" height="8" fill="#F59E0B" opacity="0.85"/><text x="466" y="236" fill="#F59E0B">83.6%</text>
+          <rect x="685" y="217" width="60" height="18" rx="9" fill="#10B981"/><text x="715" y="230" fill="#0B1120" text-anchor="middle" font-weight="700">15/18</text>
+          <!-- r6 -->
+          <text x="10" y="269" fill="#CBD5E1">ministral-8b (OMEN B70#0)</text>
+          <rect x="200" y="259" width="276" height="10" fill="#38BDF8"/><text x="481" y="268" fill="#38BDF8">88.1</text>
+          <rect x="200" y="271" width="249" height="8" fill="#F59E0B" opacity="0.85"/><text x="454" y="278" fill="#F59E0B">79.4%</text>
+          <rect x="685" y="259" width="60" height="18" rx="9" fill="#10B981"/><text x="715" y="272" fill="#0B1120" text-anchor="middle" font-weight="700">14/18</text>
+          <!-- r7 -->
+          <text x="10" y="311" fill="#CBD5E1">granite-8b (OMEN B70#0)</text>
+          <rect x="200" y="301" width="260" height="10" fill="#38BDF8"/><text x="465" y="310" fill="#38BDF8">83.3</text>
+          <rect x="200" y="313" width="239" height="8" fill="#F59E0B" opacity="0.85"/><text x="444" y="320" fill="#F59E0B">76.2%</text>
+          <rect x="685" y="301" width="60" height="18" rx="9" fill="#10B981"/><text x="715" y="314" fill="#0B1120" text-anchor="middle" font-weight="700">13/18</text>
+        </g>
+      </svg>
+    </section>
+    <section data-panel="cli-quickstart" style="flex:0.85">
+      <h2><span class="tag">1-Command Local GPU Dyno CLI</span> — Ollama · vLLM · llama.cpp</h2>
+      <div class="term"><span class="lbl">Ollama</span> $ <span class="cmd">archdyno run --endpoint http://localhost:11434/v1 --model qwen3:8b --suite habs-10</span></div>
+      <div class="term" style="margin-top:6px"><span class="lbl">vLLM / llama.cpp</span> $ <span class="cmd">archdyno run --endpoint http://127.0.0.1:8000/v1 --model qwen3.8-27b --emit-trophy</span></div>
+      <div class="term note">Zero cloud API keys · 100% Public Domain LoC HABS-10 fixtures · Emits ArchDynoReceipt.v1 + SVG Dyno + 3D Trophy</div>
+    </section>
+  </div>
+  <div class="col">
+    <section data-panel="trophy-3d" style="flex:1.4">
+      <h2><span class="tag">Click-to-Orbit 3D Compiled Trophy</span> — HABS PA-1102 Gambrel Mill</h2>
+      <svg class="hero" viewBox="0 0 540 340" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="ar2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#F59E0B"/></marker>
+        </defs>
+        <!-- turntable rings -->
+        <g fill="none" stroke="#24324A">
+          <ellipse cx="270" cy="255" rx="195" ry="48" stroke="#38BDF8" stroke-opacity="0.5"/>
+          <ellipse cx="270" cy="255" rx="145" ry="35"/>
+          <ellipse cx="270" cy="255" rx="95" ry="22"/>
+        </g>
+        <g stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1">
+          <line x1="270" y1="207" x2="270" y2="299"/><line x1="75" y1="255" x2="465" y2="255"/>
+          <line x1="133" y1="220" x2="407" y2="290"/><line x1="407" y1="220" x2="133" y2="290"/>
+        </g>
+        <!-- isometric gambrel mill -->
+        <g stroke="#38BDF8" stroke-width="1.4" stroke-linejoin="round">
+          <!-- base walls -->
+          <polygon points="200,250 270,285 340,250 270,215" fill="#151F32"/>
+          <polygon points="200,250 200,175 270,210 270,285" fill="#0E1A2E"/>
+          <polygon points="340,250 340,175 270,210 270,285" fill="#12203A"/>
+          <!-- gambrel roof faces (amber glow) -->
+          <polygon points="200,175 230,150 270,165 270,210" fill="#F59E0B" fill-opacity="0.35"/>
+          <polygon points="340,175 310,150 270,165 270,210" fill="#F59E0B" fill-opacity="0.55"/>
+          <polygon points="230,150 310,150 270,165" fill="#F59E0B" fill-opacity="0.7"/>
+          <!-- dormer -->
+          <polygon points="255,175 285,175 285,195 255,195" fill="#151F32"/>
+          <polygon points="255,175 270,163 285,175" fill="#F59E0B" fill-opacity="0.6"/>
+          <!-- structural ribs -->
+          <line x1="200" y1="212" x2="270" y2="247"/><line x1="340" y1="212" x2="270" y2="247"/>
+          <line x1="235" y1="232" x2="235" y2="262"/><line x1="305" y1="232" x2="305" y2="262"/>
+        </g>
+        <!-- waterwheel accent -->
+        <g stroke="#10B981" stroke-width="1.4" fill="none">
+          <circle cx="360" cy="235" r="20"/>
+          <line x1="360" y1="215" x2="360" y2="255"/><line x1="340" y1="235" x2="380" y2="235"/>
+          <line x1="346" y1="221" x2="374" y2="249"/><line x1="374" y1="221" x2="346" y2="249"/>
+        </g>
+        <!-- HUD callout pills -->
+        <g font-size="10" font-weight="700">
+          <rect x="18" y="18" width="86" height="20" rx="10" fill="#151F32" stroke="#38BDF8"/><text x="61" y="31" fill="#38BDF8" text-anchor="middle">685 Pieces</text>
+          <rect x="436" y="18" width="86" height="20" rx="10" fill="#151F32" stroke="#F59E0B"/><text x="479" y="31" fill="#F59E0B" text-anchor="middle">19.2 mm Δ</text>
+          <rect x="18" y="300" width="96" height="20" rx="10" fill="#151F32" stroke="#10B981"/><text x="66" y="313" fill="#10B981" text-anchor="middle">Roslyn 0 Errors</text>
+          <rect x="426" y="300" width="96" height="20" rx="10" fill="#151F32" stroke="#38BDF8"/><text x="474" y="313" fill="#38BDF8" text-anchor="middle">Compiled in 6.4 s</text>
+        </g>
+      </svg>
+    </section>
+    <section data-panel="receipt-card" style="flex:0.9">
+      <h2><span class="tag">ArchDynoReceipt.v1</span> — Orthogonal Provenance Scorecard</h2>
+      <div class="grid2">
+        <div class="metric"><div class="k">HABS Grounding</div><div class="v amber">94.2%</div></div>
+        <div class="metric"><div class="k">Roslyn 3D Compile</div><div class="v em">18/18</div></div>
+        <div class="metric"><div class="k">Peak Fleet</div><div class="v">118.3 tok/s</div></div>
+        <div class="metric"><div class="k">Cost</div><div class="v">$0.00 Local</div></div>
+      </div>
+      <div class="hash">SHA256: 3a9d7e...7c21 · LoC HABS Public Domain · mm Δ verified</div>
+    </section>
+  </div>
+</main>
+<footer>
+  <span>AI/ML Engineers · Local-LLM Builders · Hardware Reviewers · Sovereign FabShop Moat</span>
+  <span>Public Domain LoC HABS-10 · Open-Source .NET 10</span>
+</footer>
+</body>
+</html>

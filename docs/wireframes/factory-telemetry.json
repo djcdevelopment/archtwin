@@ -1,0 +1,132 @@
+{
+  "generated_utc": "2026-12-12T02:36:00Z",
+  "project": "valheim-arch-intake",
+  "lab": "4-Way Parallel MechNet.Factory PNG Wireframe Evolution Lab (Zero Mermaid)",
+  "oracle": {
+    "script": "/home/derek/work/valheim-arch-intake/tools/verify-wireframe-png.mjs",
+    "runtime": "Node v24.21.0 ESM + Playwright Chromium (1440x900, dpr=1) + live omen-perception (:18099 CLIP ViT-L-14 + LAION aesthetic head)",
+    "loc": 196,
+    "holdout_seeds": 10
+  },
+  "promoted_winners": [
+    {
+      "id": "01-historic-twin-explorer",
+      "mode": "atlas",
+      "run_id": "gtm-wf1-atlas-v4",
+      "generation": 1,
+      "cell_id": "cell-finish-27b",
+      "seat": "am4-vllm",
+      "model": "qwen3.8-27b (AM4 Dual-B50)",
+      "oracle_score": 1.0,
+      "passed_seeds": "10/10",
+      "viewport_scroll": "1440x900",
+      "panels": 5,
+      "svg_primitives": "1 SVG / 42 primitives",
+      "clip_status": "live_clip_vit_l14",
+      "clip_pos": 0.2499,
+      "clip_neg": 0.1375,
+      "aesthetic": 5.259,
+      "png_bytes": 157667,
+      "html_path": "/home/derek/work/valheim-arch-intake/docs/wireframes/01-historic-twin-explorer.html",
+      "png_path": "/home/derek/work/valheim-arch-intake/docs/wireframes/01-historic-twin-explorer.png",
+      "visual_audit": "PASS (zero overlap, zero clipping, crisp isometric gambrel barn cutaway with glowing amber floor slice at Y=3.20m, dimension arrows, floor slice slider, non-gamer exports leading + Valheim WearNTear adapter separated)"
+    },
+    {
+      "id": "02-measured-sheet-studio",
+      "mode": "studio",
+      "run_id": "gtm-wf2-studio-v4",
+      "generation": 1,
+      "cell_id": "cell-finish-27b",
+      "seat": "am4-vllm",
+      "model": "qwen3.8-27b (AM4 Dual-B50)",
+      "oracle_score": 1.0,
+      "passed_seeds": "10/10",
+      "viewport_scroll": "1440x900",
+      "panels": 5,
+      "svg_primitives": "2 SVGs / 69 primitives",
+      "clip_status": "live_clip_vit_l14",
+      "clip_pos": 0.2633,
+      "clip_neg": 0.1386,
+      "aesthetic": 5.321,
+      "png_bytes": 151303,
+      "html_path": "/home/derek/work/valheim-arch-intake/docs/wireframes/02-measured-sheet-studio.html",
+      "png_path": "/home/derek/work/valheim-arch-intake/docs/wireframes/02-measured-sheet-studio.png",
+      "visual_audit": "PASS (zero overlap, zero clipping, authentic 1936 HABS elevation + floor plan drafting plate beside synchronized 3D isometric cutaway with amber floor slice & delta callouts E3/R2/W1/F1, dark-contrast delta table, I3 honesty card)"
+    },
+    {
+      "id": "03-archdyno-portal",
+      "mode": "dyno",
+      "run_id": "gtm-wf3-dyno-v5",
+      "generation": 1,
+      "cell_id": "cell-finish-27b-a",
+      "seat": "am4-vllm",
+      "model": "qwen3.8-27b (AM4 Dual-B50, Batched CoW n=2)",
+      "oracle_score": 0.9905,
+      "passed_seeds": "10/10",
+      "viewport_scroll": "1440x900",
+      "panels": 8,
+      "svg_primitives": "2 SVGs / 59 primitives",
+      "clip_status": "live_clip_vit_l14",
+      "clip_pos": 0.2313,
+      "clip_neg": 0.1526,
+      "aesthetic": 4.966,
+      "png_bytes": 166766,
+      "html_path": "/home/derek/work/valheim-arch-intake/docs/wireframes/03-archdyno-portal.html",
+      "png_path": "/home/derek/work/valheim-arch-intake/docs/wireframes/03-archdyno-portal.png",
+      "visual_audit": "PASS (selected visually over CoW sibling cell-finish-27b-b [0.9941] because cell-finish-27b-a renders unclipped rounded emerald 18/18..13/18 pills, labeled X-axis ticks, clean Ollama & vLLM/llama.cpp CLI strips, and crisp isometric 3D Gambrel Mill trophy with waterwheel on concentric turntable)"
+    },
+    {
+      "id": "04-product-gtm-architecture",
+      "mode": "gtm-map",
+      "run_id": "gtm-wf4-gtm-map-v4",
+      "generation": 1,
+      "cell_id": "cell-finish-27b",
+      "seat": "am4-vllm",
+      "model": "qwen3.8-27b (AM4 Dual-B50)",
+      "oracle_score": 0.991,
+      "passed_seeds": "10/10",
+      "viewport_scroll": "1440x900",
+      "panels": 7,
+      "svg_primitives": "1 SVG / 40 primitives",
+      "clip_status": "live_clip_vit_l14",
+      "clip_pos": 0.2473,
+      "clip_neg": 0.1701,
+      "aesthetic": 5.041,
+      "png_bytes": 192231,
+      "html_path": "/home/derek/work/valheim-arch-intake/docs/wireframes/04-product-gtm-architecture.html",
+      "png_path": "/home/derek/work/valheim-arch-intake/docs/wireframes/04-product-gtm-architecture.png",
+      "visual_audit": "PASS (zero overlap, zero clipping, executive 4-stage horizontal vector bus architecture mapping LoC HABS -> Shared .NET 10 Core -> 4 color-coded offerings -> 4 ICPs, plus 3-column bottom row for 85/15 GTM, I4 honesty, and Valheim adapter boundary)"
+    }
+  ],
+  "contact_sheet": {
+    "path": "/home/derek/work/valheim-arch-intake/docs/wireframes/00-gtm-wireframes-contact-sheet.png",
+    "dimensions": "1920x1260"
+  },
+  "evolution_history_honest_log": [
+    {
+      "wave": "v1",
+      "runs": ["gtm-wf1-atlas-v1", "gtm-wf2-studio-v1", "gtm-wf3-dyno-v1", "gtm-wf4-gtm-map-v1"],
+      "outcome": "1/4 completed (gtm-wf2-studio-v1 via i7-tool-5070, oracle=0.9478, rejected after visual inspection for missing <style> block & black-on-dark table text); 3/4 hit 240s wall timeout under 8-way AM4 27B contention while fast/phi4 Gen-1 drafts missed S3 due to missing box-sizing:border-box (1472x928)."
+    },
+    {
+      "wave": "v2",
+      "runs": ["gtm-wf1-atlas-v2", "gtm-wf3-dyno-v2", "gtm-wf4-gtm-map-v2"],
+      "outcome": "3/3 completed 10/10 (wf1 omen-swarm-phi4 Gen 2 evolved 0.405->0.9983; wf3 omen-swarm-phi4 Gen 2 evolved 0.405->0.9434; wf4 omen-swarm-gemma3 Gen 1 0.9400). Visual inspection revealed 12B/14B models produced clean dark CSS shells but minimal box SVGs while am4-vllm 27B hit truncated_code_fence at 4608 tokens."
+    },
+    {
+      "wave": "v3",
+      "runs": ["gtm-wf1-atlas-v3", "gtm-wf2-studio-v3", "gtm-wf3-dyno-v3", "gtm-wf4-gtm-map-v3"],
+      "outcome": "Cancelled immediately after noticing i7-tool-5070 went offline while pinned via spindle_override; validated unpinned FabShop OperationDemand rule."
+    },
+    {
+      "wave": "v4",
+      "runs": ["gtm-wf1-atlas-v4", "gtm-wf2-studio-v4", "gtm-wf3-dyno-v4", "gtm-wf4-gtm-map-v4"],
+      "outcome": "4/4 completed 10/10 with tightened oracle (SVG clip check, degenerate-line filter, min SVG box 220x140, dark-theme & <style> gate) + earlyStopOnPass=false + 8192 token cap. am4-vllm (qwen3.8-27b) won wf1 (1.0000), wf2 (1.0000), and wf4 (0.9910) with Figma-grade isometric/architectural SVGs; omen-swarm-phi4 won wf3 (0.9400) while am4-vllm truncated right before closing fence at 8192."
+    },
+    {
+      "wave": "v5",
+      "runs": ["gtm-wf3-dyno-v5"],
+      "outcome": "1/1 completed 10/10 via am4-vllm Batched CoW n=2 at 12288 max tokens: both CoW siblings passed (cell-finish-27b-a 0.9905, cell-finish-27b-b 0.9941). Visual audit promoted cell-finish-27b-a for crisp unclipped 18/18..13/18 pills and labeled axes."
+    }
+  ]
+}

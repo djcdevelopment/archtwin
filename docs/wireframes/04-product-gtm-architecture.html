@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Offerings &amp; Go-To-Market Architecture</title>
+<style>
+* { box-sizing: border-box; }
+html { width: 1440px; height: 900px; margin: 0; padding: 0; overflow: hidden; background: #0B1120; }
+body { width: 1440px; height: 900px; margin: 0; padding: 14px 16px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; background: #0B1120; background-image: linear-gradient(rgba(56,189,248,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.045) 1px, transparent 1px); background-size: 24px 24px; color: #E2E8F0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+header { height: 58px; flex: 0 0 58px; display: flex; align-items: center; gap: 14px; }
+header h1 { font-size: 19px; margin: 0; color: #E2E8F0; letter-spacing: .3px; }
+header .sub { font-size: 12px; color: #94A3B8; }
+.pills { margin-left: auto; display: flex; gap: 8px; }
+.pill { background: #151F32; border: 1px solid #24324A; border-radius: 999px; padding: 5px 12px; font-size: 11px; color: #CBD5E1; white-space: nowrap; }
+.pill b { color: #38BDF8; }
+main { flex: 1; min-height: 0; overflow: hidden; display: grid; grid-template-rows: 1.65fr 0.95fr; gap: 12px; }
+section, article { min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: #111827; border: 1px solid #24324A; border-radius: 10px; }
+section[data-panel="arch-diagram"] { border-color: #1E3A5F; }
+.ph { flex: 0 0 auto; padding: 8px 14px; font-size: 13px; color: #CBD5E1; border-bottom: 1px solid #24324A; display: flex; align-items: center; gap: 8px; }
+.ph .tag { font-size: 10px; color: #38BDF8; background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.35); border-radius: 5px; padding: 1px 7px; }
+.bottomrow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; min-height: 0; }
+.bottomrow article { padding: 8px 12px; }
+.bottomrow h3 { margin: 0 0 6px; font-size: 12px; color: #E2E8F0; }
+.bottomrow .body { font-size: 10.5px; color: #94A3B8; line-height: 1.5; }
+.bottomrow .body b { color: #CBD5E1; }
+.bottomrow .ok { color: #10B981; }
+.bottomrow .warn { color: #F59E0B; }
+svg { width: 100%; flex: 1; min-height: 0; display: block; }
+footer { height: 34px; flex: 0 0 34px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #94A3B8; background: #111827; border: 1px solid #24324A; border-radius: 8px; }
+footer b { color: #38BDF8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Product Offerings &amp; Go-To-Market Architecture</h1>
+  <span class="sub">From Niche Game Modding Tool → Open Public-Domain 3D Twin Platform</span>
+  <div class="pills">
+    <span class="pill"><b>46,000+</b> LoC HABS</span>
+    <span class="pill"><b>1</b> Shared .NET 10 Core</span>
+    <span class="pill"><b>4</b> Offerings</span>
+    <span class="pill"><b>85/15</b> GTM</span>
+  </div>
+</header>
+<main>
+  <section data-panel="arch-diagram">
+    <div class="ph"><span class="tag">HERO</span> One Shared .NET 10 Core Engine (~85% Game-Agnostic) → Four Product Offerings &amp; Non-Gamer ICPs</div>
+    <svg viewBox="0 0 1360 390" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#38BDF8"/></marker>
+        <marker id="ahA" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F59E0B"/></marker>
+        <marker id="ahE" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10B981"/></marker>
+        <marker id="ahV" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#A78BFA"/></marker>
+      </defs>
+      <!-- Stage 1 -->
+      <rect x="12" y="35" width="250" height="320" rx="10" fill="#0E1A2E" stroke="#38BDF8" stroke-width="1.5"/>
+      <rect x="12" y="35" width="250" height="30" rx="10" fill="#12304A"/>
+      <text x="24" y="55" font-size="13" fill="#E2E8F0" font-weight="700">1. PUBLIC ARCHIVE SOURCE</text>
+      <rect x="26" y="80" width="222" height="34" rx="6" fill="#151F32" stroke="#24324A"/>
+      <text x="36" y="95" font-size="11" fill="#CBD5E1">Library of Congress</text>
+      <text x="36" y="108" font-size="10" fill="#94A3B8">HABS / HAER / HALS</text>
+      <rect x="26" y="122" width="222" height="30" rx="6" fill="#151F32" stroke="#24324A"/>
+      <text x="36" y="141" font-size="11" fill="#38BDF8">46,000+ Historic Structures</text>
+      <rect x="26" y="160" width="222" height="30" rx="6" fill="#151F32" stroke="#24324A"/>
+      <text x="36" y="179" font-size="11" fill="#38BDF8">581,000+ Digitized Items</text>
+      <rect x="26" y="198" width="222" height="30" rx="6" fill="#151F32" stroke="#24324A"/>
+      <text x="36" y="217" font-size="11" fill="#10B981">100% Public Domain</text>
+      <rect x="26" y="236" width="222" height="30" rx="6" fill="#151F32" stroke="#24324A"/>
+      <text x="36" y="255" font-size="11" fill="#CBD5E1">loc.gov/?fo=json API</text>
+      <rect x="26" y="274" width="222" height="30" rx="6" fill="#151F32" stroke="#24324A"/>
+      <text x="36" y="293" font-size="11" fill="#F59E0B">SHA256 &amp; Sheet Citations</text>
+      <rect x="26" y="312" width="222" height="30" rx="6" fill="#151F32" stroke="#24324A"/>
+      <text x="36" y="331" font-size="10" fill="#94A3B8">Provenance-locked source</text>
+      <!-- bus 1->2 -->
+      <line x1="262" y1="195" x2="312" y2="195" stroke="#38BDF8" stroke-width="2" marker-end="url(#ah)"/>
+      <!-- Stage 2 container -->
+      <rect x="312" y="20" width="320" height="350" rx="10" fill="#0E1A2E" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="324" y="42" font-size="13" fill="#E2E8F0" font-weight="700">2. SHARED .NET 10 CORE ENGINE</text>
+      <rect x="330" y="58" width="284" height="70" rx="8" fill="#151F32" stroke="#38BDF8"/>
+      <text x="342" y="80" font-size="12" fill="#E2E8F0" font-weight="700">2A · Archive Ingest</text>
+      <text x="342" y="98" font-size="10.5" fill="#94A3B8">CLIP / OCR · 16-slot local GPU</text>
+      <text x="342" y="114" font-size="10.5" fill="#10B981">$0.00 local fleet</text>
+      <line x1="472" y1="128" x2="472" y2="146" stroke="#38BDF8" stroke-width="2" marker-end="url(#ah)"/>
+      <rect x="330" y="146" width="284" height="70" rx="8" fill="#151F32" stroke="#38BDF8"/>
+      <text x="342" y="168" font-size="12" fill="#E2E8F0" font-weight="700">2B · RelationalEnvelopeSolver</text>
+      <text x="342" y="186" font-size="10.5" fill="#94A3B8">Cross-sheet reconciliation</text>
+      <text x="342" y="202" font-size="10.5" fill="#10B981">&lt; 25 mm Δ verified</text>
+      <line x1="472" y1="216" x2="472" y2="234" stroke="#38BDF8" stroke-width="2" marker-end="url(#ah)"/>
+      <rect x="330" y="234" width="284" height="90" rx="8" fill="#151F32" stroke="#38BDF8"/>
+      <text x="342" y="256" font-size="12" fill="#E2E8F0" font-weight="700">2C · Massing IR + Exporters</text>
+      <text x="342" y="274" font-size="10.5" fill="#94A3B8">glTF / STL / OBJ / IFC</text>
+      <text x="342" y="290" font-size="10.5" fill="#F59E0B">+ Valheim .rewind Adapter</text>
+      <text x="342" y="306" font-size="10.5" fill="#94A3B8">~85% game-agnostic</text>
+      <!-- fan-out 2C -> 3A..3D -->
+      <path d="M614,279 L650,279 L650,110 L688,110" fill="none" stroke="#F59E0B" stroke-width="1.6" marker-end="url(#ahA)"/>
+      <path d="M614,279 L650,279 L650,190 L688,190" fill="none" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#ah)"/>
+      <path d="M614,279 L650,279 L650,270 L688,270" fill="none" stroke="#10B981" stroke-width="1.6" marker-end="url(#ahE)"/>
+      <path d="M614,279 L650,279 L650,350 L688,350" fill="none" stroke="#A78BFA" stroke-width="1.6" marker-end="url(#ahV)"/>
+      <!-- Stage 3 cards -->
+      <rect x="688" y="78" width="340" height="64" rx="8" fill="#151F32" stroke="#F59E0B" stroke-width="1.5"/>
+      <rect x="688" y="78" width="6" height="64" rx="3" fill="#F59E0B"/>
+      <text x="704" y="100" font-size="12" fill="#E2E8F0" font-weight="700">1. Historic Twin Explorer (Atlas)</text>
+      <text x="704" y="118" font-size="10.5" fill="#94A3B8">URL Drop · Floor Slice · glTF/STL</text>
+      <rect x="688" y="158" width="340" height="64" rx="8" fill="#151F32" stroke="#38BDF8" stroke-width="1.5"/>
+      <rect x="688" y="158" width="6" height="64" rx="3" fill="#38BDF8"/>
+      <text x="704" y="180" font-size="12" fill="#E2E8F0" font-weight="700">2. Measured-Sheet Studio</text>
+      <text x="704" y="198" font-size="10.5" fill="#94A3B8">Split-Pane LoC Audit · mm Δ · CAD/BIM</text>
+      <rect x="688" y="238" width="340" height="64" rx="8" fill="#151F32" stroke="#10B981" stroke-width="1.5"/>
+      <rect x="688" y="238" width="6" height="64" rx="3" fill="#10B981"/>
+      <text x="704" y="260" font-size="12" fill="#E2E8F0" font-weight="700">3. ArchDyno AI Benchmark</text>
+      <text x="704" y="278" font-size="10.5" fill="#94A3B8">7-Model Sovereign Dyno · 3D Trophy</text>
+      <rect x="688" y="318" width="340" height="64" rx="8" fill="#151F32" stroke="#A78BFA" stroke-width="1.5"/>
+      <rect x="688" y="318" width="6" height="64" rx="3" fill="#A78BFA"/>
+      <text x="704" y="340" font-size="12" fill="#E2E8F0" font-weight="700">4. Maker &amp; Playable Sandbox Kit</text>
+      <text x="704" y="358" font-size="10.5" fill="#94A3B8">Watertight STL + Valheim .rewind</text>
+      <!-- 3 -> 4 horizontal -->
+      <line x1="1028" y1="110" x2="1080" y2="110" stroke="#F59E0B" stroke-width="1.6" marker-end="url(#ahA)"/>
+      <line x1="1028" y1="190" x2="1080" y2="190" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#ah)"/>
+      <line x1="1028" y1="270" x2="1080" y2="270" stroke="#10B981" stroke-width="1.6" marker-end="url(#ahE)"/>
+      <line x1="1028" y1="350" x2="1080" y2="350" stroke="#A78BFA" stroke-width="1.6" marker-end="url(#ahV)"/>
+      <!-- Stage 4 ICP -->
+      <rect x="1080" y="78" width="268" height="64" rx="8" fill="#0E1A2E" stroke="#24324A"/>
+      <text x="1092" y="100" font-size="11.5" fill="#E2E8F0" font-weight="700">ICP 1</text>
+      <text x="1092" y="116" font-size="10" fill="#94A3B8">Non-Gamer Engineers, Architects,</text>
+      <text x="1092" y="130" font-size="10" fill="#94A3B8">History Buffs (HN / Viral Web)</text>
+      <rect x="1080" y="158" width="268" height="64" rx="8" fill="#0E1A2E" stroke="#24324A"/>
+      <text x="1092" y="180" font-size="11.5" fill="#E2E8F0" font-weight="700">ICP 2</text>
+      <text x="1092" y="196" font-size="10" fill="#94A3B8">Structural / Preservation Pros</text>
+      <text x="1092" y="210" font-size="10" fill="#94A3B8">&amp; GovCon HBIM</text>
+      <rect x="1080" y="238" width="268" height="64" rx="8" fill="#0E1A2E" stroke="#24324A"/>
+      <text x="1092" y="260" font-size="11.5" fill="#E2E8F0" font-weight="700">ICP 3</text>
+      <text x="1092" y="276" font-size="10" fill="#94A3B8">AI/ML &amp; Local-LLM Builders</text>
+      <text x="1092" y="290" font-size="10" fill="#94A3B8">(GitHub / FabShop Moat)</text>
+      <rect x="1080" y="318" width="268" height="64" rx="8" fill="#0E1A2E" stroke="#24324A"/>
+      <text x="1092" y="340" font-size="11.5" fill="#E2E8F0" font-weight="700">ICP 4</text>
+      <text x="1092" y="356" font-size="10" fill="#94A3B8">3D-Print Makers, Educators</text>
+      <text x="1092" y="370" font-size="10" fill="#94A3B8">&amp; Valheim Builders</text>
+    </svg>
+  </section>
+  <div class="bottomrow">
+    <article data-panel="gtm-85-15">
+      <h3>85/15 Loading-Dock Go-To-Market</h3>
+      <div class="body">
+        <b>85% Builder / 15% Publisher</b> cadence eliminates unshipped-inventory hazard.<br>
+        <span class="ok">Slice 1</span> MeshExporter glTF/STL + Non-Gamer Front Door<br>
+        <span class="ok">Slice 2</span> Live loc.gov API + Yield 46%→65%+<br>
+        <span class="ok">Slice 3</span> Public GitHub + 7-Model Dyno Launch
+      </div>
+    </article>
+    <article data-panel="honesty-i4">
+      <h3>Honest Verification vs Demand Validation (I4)</h3>
+      <div class="body">
+        <span class="ok">Verified Form/Setup</span> — 18/18 Roslyn, 21/21 WebGL2, 100% WearNTear, $0.00 local fleet.<br>
+        <span class="warn">Unknown Demand</span> — cold uncoached non-gamer engineer URL paste + glTF/STL download ritual next.
+      </div>
+    </article>
+    <article data-panel="valheim-wedge">
+      <h3>Valheim Adapter Without the Brand Cage (I1)</h3>
+      <div class="body">
+        Preserve <b>100% of Valheim .rewind/.blueprint WearNTear physics</b> as an optional playable export adapter, while leading with open <span class="ok">glTF/STL/OBJ</span> + LoC Public Domain provenance (<span class="ok">SHA256 &amp; mm delta</span>).
+      </div>
+    </article>
+  </div>
+</main>
+<footer>
+  <b>Library of Congress HABS Public Domain Provenance</b> · Bounded Ownership (I1) · Orthogonal State (I2) · Anti-Widget UX (I3) · $0.00 Local Fleet
+</footer>
+</body>
+</html>

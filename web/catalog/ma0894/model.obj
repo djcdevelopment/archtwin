@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS MA-2-22 | SHA256:0ac56f1312e8c98a9f04dd25bebb1aa2ce5f61723217a5439a638cf9ed3087f5
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS MA-2-22 | SHA256:b463d891f6d99b99353ded1afb474908190cb57ce91153920f199460d85083f8
 mtllib model.mtl
 o ma0894
 g balustrade_wrought_iron
@@ -2297,8 +2297,8 @@ v 8.5250 2.7000 0.1650
 v 8.5250 2.7000 0.1150
 vn -1.00000 0.00000 0.00000
 f 1366//456 1367//456 1368//456
-g roof_slope_slate
-usemtl slate
+g roof_slope_copper_patina
+usemtl copper_patina
 v -0.3500 4.1000 -0.3500
 v -0.3500 3.8800 -0.3500
 v -0.3500 5.9520 1.8040

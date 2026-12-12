@@ -20,8 +20,8 @@
       "meta:log-walls",
       "meta:wing-north"
     ],
-    "compiledAtUtc": "2026-12-12T12:22:05Z",
-    "irSha256": "2fab371ae1c77f2ea4b5c450ca75e72ab9dfd89937f82b1f5c9175d1c88b1ebc"
+    "compiledAtUtc": "2026-12-12T19:55:50Z",
+    "irSha256": "ca4668329abce9bb49185b83e4d6147476e5b002b7802e27a4214f05b72385a6"
   },
   "envelope": {
     "widthM": 6.3048,

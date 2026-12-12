@@ -19,10 +19,13 @@
       "church",
       "Churches \u0026 Steeples",
       "Alaska",
-      "gpu:i7-tool-5070"
+      "gpu:i7-tool-5070",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95"
     ],
-    "compiledAtUtc": "2026-12-12T12:22:05Z",
-    "irSha256": "a1ec8be50147c1235c11c32e1c2e13fa9b93a128caac8961d4191cf48ca69491"
+    "compiledAtUtc": "2026-12-12T19:55:50Z",
+    "irSha256": "a78f16eb5d36cf002a3c16c5f6c28e6b3ed09aada575ff74642885c3a2392ca6"
   },
   "envelope": {
     "widthM": 24,
@@ -131,7 +134,7 @@
     {
       "id": "south-s1-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier0",
@@ -167,7 +170,7 @@
     {
       "id": "south-s1-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier1",
@@ -203,7 +206,7 @@
     {
       "id": "south-s1-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier2",
@@ -239,7 +242,7 @@
     {
       "id": "south-s1-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier3",
@@ -275,7 +278,7 @@
     {
       "id": "south-s1-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier4",
@@ -311,7 +314,7 @@
     {
       "id": "south-s1-pier5",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier5",
@@ -347,7 +350,7 @@
     {
       "id": "south-s1-win-south-l0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l0-apron",
@@ -383,7 +386,7 @@
     {
       "id": "south-s1-win-south-l0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l0-lintel",
@@ -455,7 +458,7 @@
     {
       "id": "south-s1-win-south-l1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l1-apron",
@@ -491,7 +494,7 @@
     {
       "id": "south-s1-win-south-l1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l1-lintel",
@@ -563,7 +566,7 @@
     {
       "id": "south-s1-door-south-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-door-south-lintel",
@@ -599,7 +602,7 @@
     {
       "id": "south-s1-win-south-r1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r1-apron",
@@ -635,7 +638,7 @@
     {
       "id": "south-s1-win-south-r1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r1-lintel",
@@ -707,7 +710,7 @@
     {
       "id": "south-s1-win-south-r0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r0-apron",
@@ -743,7 +746,7 @@
     {
       "id": "south-s1-win-south-r0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r0-lintel",
@@ -815,7 +818,7 @@
     {
       "id": "north-s1-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier0",
@@ -851,7 +854,7 @@
     {
       "id": "north-s1-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier1",
@@ -887,7 +890,7 @@
     {
       "id": "north-s1-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier2",
@@ -923,7 +926,7 @@
     {
       "id": "north-s1-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier3",
@@ -959,7 +962,7 @@
     {
       "id": "north-s1-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier4",
@@ -995,7 +998,7 @@
     {
       "id": "north-s1-pier5",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier5",
@@ -1031,7 +1034,7 @@
     {
       "id": "north-s1-win-north-0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-0-apron",
@@ -1067,7 +1070,7 @@
     {
       "id": "north-s1-win-north-0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-0-lintel",
@@ -1139,7 +1142,7 @@
     {
       "id": "north-s1-win-north-1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-1-apron",
@@ -1175,7 +1178,7 @@
     {
       "id": "north-s1-win-north-1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-1-lintel",
@@ -1247,7 +1250,7 @@
     {
       "id": "north-s1-win-north-2-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-2-apron",
@@ -1283,7 +1286,7 @@
     {
       "id": "north-s1-win-north-2-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-2-lintel",
@@ -1355,7 +1358,7 @@
     {
       "id": "north-s1-win-north-3-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-3-apron",
@@ -1391,7 +1394,7 @@
     {
       "id": "north-s1-win-north-3-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-3-lintel",
@@ -1463,7 +1466,7 @@
     {
       "id": "north-s1-win-north-4-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-4-apron",
@@ -1499,7 +1502,7 @@
     {
       "id": "north-s1-win-north-4-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-4-lintel",
@@ -1571,7 +1574,7 @@
     {
       "id": "west-s1-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "west-s1-solid",
@@ -1607,7 +1610,7 @@
     {
       "id": "east-s1-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "east-s1-solid",
@@ -1643,7 +1646,7 @@
     {
       "id": "south-s2-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier0",
@@ -1679,7 +1682,7 @@
     {
       "id": "south-s2-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier1",
@@ -1715,7 +1718,7 @@
     {
       "id": "south-s2-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier2",
@@ -1751,7 +1754,7 @@
     {
       "id": "south-s2-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier3",
@@ -1787,7 +1790,7 @@
     {
       "id": "south-s2-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier4",
@@ -1823,7 +1826,7 @@
     {
       "id": "south-s2-win-south-l0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l0-apron",
@@ -1859,7 +1862,7 @@
     {
       "id": "south-s2-win-south-l0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l0-lintel",
@@ -1931,7 +1934,7 @@
     {
       "id": "south-s2-win-south-l1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l1-apron",
@@ -1967,7 +1970,7 @@
     {
       "id": "south-s2-win-south-l1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l1-lintel",
@@ -2039,7 +2042,7 @@
     {
       "id": "south-s2-win-south-r1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r1-apron",
@@ -2075,7 +2078,7 @@
     {
       "id": "south-s2-win-south-r1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r1-lintel",
@@ -2147,7 +2150,7 @@
     {
       "id": "south-s2-win-south-r0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r0-apron",
@@ -2183,7 +2186,7 @@
     {
       "id": "south-s2-win-south-r0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r0-lintel",
@@ -2255,7 +2258,7 @@
     {
       "id": "north-s2-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier0",
@@ -2291,7 +2294,7 @@
     {
       "id": "north-s2-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier1",
@@ -2327,7 +2330,7 @@
     {
       "id": "north-s2-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier2",
@@ -2363,7 +2366,7 @@
     {
       "id": "north-s2-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier3",
@@ -2399,7 +2402,7 @@
     {
       "id": "north-s2-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier4",
@@ -2435,7 +2438,7 @@
     {
       "id": "north-s2-pier5",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier5",
@@ -2471,7 +2474,7 @@
     {
       "id": "north-s2-win-north-0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-0-apron",
@@ -2507,7 +2510,7 @@
     {
       "id": "north-s2-win-north-0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-0-lintel",
@@ -2579,7 +2582,7 @@
     {
       "id": "north-s2-win-north-1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-1-apron",
@@ -2615,7 +2618,7 @@
     {
       "id": "north-s2-win-north-1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-1-lintel",
@@ -2687,7 +2690,7 @@
     {
       "id": "north-s2-win-north-2-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-2-apron",
@@ -2723,7 +2726,7 @@
     {
       "id": "north-s2-win-north-2-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-2-lintel",
@@ -2795,7 +2798,7 @@
     {
       "id": "north-s2-win-north-3-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-3-apron",
@@ -2831,7 +2834,7 @@
     {
       "id": "north-s2-win-north-3-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-3-lintel",
@@ -2903,7 +2906,7 @@
     {
       "id": "north-s2-win-north-4-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-4-apron",
@@ -2939,7 +2942,7 @@
     {
       "id": "north-s2-win-north-4-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-4-lintel",
@@ -3011,7 +3014,7 @@
     {
       "id": "west-s2-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "west-s2-solid",
@@ -3047,7 +3050,7 @@
     {
       "id": "east-s2-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "east-s2-solid",
@@ -4570,7 +4573,7 @@
     {
       "id": "ak0101_cb_wn_w",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -4606,7 +4609,7 @@
     {
       "id": "ak0101_cb_ws_w",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -4642,7 +4645,7 @@
     {
       "id": "ak0101_cb_wo_w",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -4755,7 +4758,7 @@
     {
       "id": "ak0101_cb_wn_e",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -4791,7 +4794,7 @@
     {
       "id": "ak0101_cb_ws_e",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -4827,7 +4830,7 @@
     {
       "id": "ak0101_cb_wo_e",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -4935,7 +4938,7 @@
     {
       "id": "ak0101_cb_apse_w",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "painted_clapboard",
       "storyIndex": 1,
       "primitiveKind": "cylinder",
       "provenanceRef": "",

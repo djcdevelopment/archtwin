@@ -19,10 +19,16 @@
       "fort",
       "Forts \u0026 Military",
       "Florida",
-      "gpu:i7-tool-5070"
+      "gpu:i7-tool-5070",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_roof:flat",
+      "visual_tint:wall_exterior=#A5A09D",
+      "visual_tint:roof_slope=#7C8370"
     ],
-    "compiledAtUtc": "2026-12-12T12:22:05Z",
-    "irSha256": "316e22c3e4c13b5d582b96225d757eb7d0a586eea349ca0a11487a076e19533f"
+    "compiledAtUtc": "2026-12-12T19:55:50Z",
+    "irSha256": "1cd6f03d890c2725ad048548da4b07e4ab364da5adcd8fbebaa3d7183125ac1d"
   },
   "envelope": {
     "widthM": 36,
@@ -30,7 +36,7 @@
     "eaveHeightM": 11.5,
     "ridgeHeightM": 12.9,
     "roofPitchDeg": 6.15,
-    "roofForm": "gable",
+    "roofForm": "hip",
     "stories": 2
   },
   "floorLevels": [
@@ -3693,171 +3699,25 @@
       "rings": 0
     },
     {
-      "id": "roof-gable-near",
+      "id": "roof-hip",
       "role": "roof_slope",
-      "material": "slate",
+      "material": "metal",
       "storyIndex": 99,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "roof:gable:near",
+      "primitiveKind": "frustum",
+      "provenanceRef": "roof:hip",
       "yawDeg": 0,
-      "extrudeAxis": "x",
-      "extrudeMin": -0.35,
-      "extrudeMax": 36.35,
-      "profile2D": [
-        [
-          -0.35,
-          11.28
-        ],
-        [
-          13,
-          12.68
-        ],
-        [
-          13,
-          12.9
-        ],
-        [
-          -0.35,
-          11.5
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "roof-gable-far",
-      "role": "roof_slope",
-      "material": "slate",
-      "storyIndex": 99,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "roof:gable:far",
-      "yawDeg": 0,
-      "extrudeAxis": "x",
-      "extrudeMin": -0.35,
-      "extrudeMax": 36.35,
-      "profile2D": [
-        [
-          13,
-          12.68
-        ],
-        [
-          26.35,
-          11.28
-        ],
-        [
-          26.35,
-          11.5
-        ],
-        [
-          13,
-          12.9
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "roof-gable-gable-near",
-      "role": "gable_end",
-      "material": "stone",
-      "storyIndex": 99,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "roof:gable:gable-near",
-      "yawDeg": 0,
-      "extrudeAxis": "x",
       "extrudeMin": 0,
-      "extrudeMax": 0.28,
-      "profile2D": [
-        [
-          0,
-          11.5
-        ],
-        [
-          26,
-          11.5
-        ],
-        [
-          13,
-          12.790000000000001
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "roof-gable-gable-far",
-      "role": "gable_end",
-      "material": "stone",
-      "storyIndex": 99,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "roof:gable:gable-far",
-      "yawDeg": 0,
-      "extrudeAxis": "x",
-      "extrudeMin": 35.72,
-      "extrudeMax": 36,
-      "profile2D": [
-        [
-          0,
-          11.5
-        ],
-        [
-          26,
-          11.5
-        ],
-        [
-          13,
-          12.790000000000001
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
+      "extrudeMax": 0,
+      "baseMinX": -0.35,
+      "baseMaxX": 36.35,
+      "baseMinZ": -0.35,
+      "baseMaxZ": 26.35,
+      "baseY": 11.5,
+      "topMinX": 11.350000000000001,
+      "topMaxX": 24.65,
+      "topMinZ": 11.350000000000001,
+      "topMaxZ": 14.65,
+      "topY": 12.9,
       "radiusBottom": 0,
       "radiusTop": 0,
       "height": 0,

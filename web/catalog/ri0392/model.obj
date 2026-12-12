@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS RI0392 | SHA256:42ace4b32a18663ec93671f33270d65188e85a0c346a7c6722a40ed2cc62c805
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS RI0392 | SHA256:bcb4d6ea09ae2a7c976b1e8bc9a5c4f293587c55e74edcd91e81b017e8b007fa
 mtllib model.mtl
 o ri0392
 g balustrade_wrought_iron
@@ -323,8 +323,8 @@ v 8.4844 20.0200 9.0000
 v 8.2953 20.0200 8.0493
 vn -0.00000 1.00000 0.00000
 f 190//64 191//64 192//64
-g dome_copper_patina
-usemtl copper_patina
+g dome_wrought_iron
+usemtl wrought_iron
 v 6.0000 22.1000 9.0000
 v 7.7410 22.1000 9.0000
 v 7.6084 22.1000 9.6662
@@ -2795,8 +2795,8 @@ v 10.0250 6.7250 0.1650
 v 10.0250 6.7250 0.1150
 vn -1.00000 0.00000 0.00000
 f 1666//556 1667//556 1668//556
-g roof_slope_metal
-usemtl metal
+g roof_slope_slate
+usemtl slate
 v -0.3500 8.5000 -0.3500
 v 12.3500 8.5000 -0.3500
 v 12.3500 8.5000 18.3500

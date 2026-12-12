@@ -19,10 +19,14 @@
       "church",
       "Churches \u0026 Steeples",
       "Arizona",
-      "gpu:am4-tool-4070ti"
+      "gpu:am4-tool-4070ti",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#F4EFE6"
     ],
-    "compiledAtUtc": "2026-12-12T12:22:05Z",
-    "irSha256": "22c68632a12a74090aabb83df31eaf31ab371ce2fe2e70e23c840737de57d767"
+    "compiledAtUtc": "2026-12-12T19:55:50Z",
+    "irSha256": "de9cadbfb80414e87d75a598c55e06da88ec2c983ca39ec792db8354aeb1e9cd"
   },
   "envelope": {
     "widthM": 36,
@@ -131,7 +135,7 @@
     {
       "id": "south-s1-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier0",
@@ -167,7 +171,7 @@
     {
       "id": "south-s1-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier1",
@@ -203,7 +207,7 @@
     {
       "id": "south-s1-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier2",
@@ -239,7 +243,7 @@
     {
       "id": "south-s1-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier3",
@@ -275,7 +279,7 @@
     {
       "id": "south-s1-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier4",
@@ -311,7 +315,7 @@
     {
       "id": "south-s1-pier5",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier5",
@@ -347,7 +351,7 @@
     {
       "id": "south-s1-win-south-l0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l0-apron",
@@ -383,7 +387,7 @@
     {
       "id": "south-s1-win-south-l0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l0-lintel",
@@ -455,7 +459,7 @@
     {
       "id": "south-s1-win-south-l1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l1-apron",
@@ -491,7 +495,7 @@
     {
       "id": "south-s1-win-south-l1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l1-lintel",
@@ -563,7 +567,7 @@
     {
       "id": "south-s1-door-south-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-door-south-lintel",
@@ -599,7 +603,7 @@
     {
       "id": "south-s1-win-south-r1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r1-apron",
@@ -635,7 +639,7 @@
     {
       "id": "south-s1-win-south-r1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r1-lintel",
@@ -707,7 +711,7 @@
     {
       "id": "south-s1-win-south-r0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r0-apron",
@@ -743,7 +747,7 @@
     {
       "id": "south-s1-win-south-r0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r0-lintel",
@@ -815,7 +819,7 @@
     {
       "id": "north-s1-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier0",
@@ -851,7 +855,7 @@
     {
       "id": "north-s1-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier1",
@@ -887,7 +891,7 @@
     {
       "id": "north-s1-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier2",
@@ -923,7 +927,7 @@
     {
       "id": "north-s1-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier3",
@@ -959,7 +963,7 @@
     {
       "id": "north-s1-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier4",
@@ -995,7 +999,7 @@
     {
       "id": "north-s1-pier5",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier5",
@@ -1031,7 +1035,7 @@
     {
       "id": "north-s1-win-north-0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-0-apron",
@@ -1067,7 +1071,7 @@
     {
       "id": "north-s1-win-north-0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-0-lintel",
@@ -1139,7 +1143,7 @@
     {
       "id": "north-s1-win-north-1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-1-apron",
@@ -1175,7 +1179,7 @@
     {
       "id": "north-s1-win-north-1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-1-lintel",
@@ -1247,7 +1251,7 @@
     {
       "id": "north-s1-win-north-2-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-2-apron",
@@ -1283,7 +1287,7 @@
     {
       "id": "north-s1-win-north-2-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-2-lintel",
@@ -1355,7 +1359,7 @@
     {
       "id": "north-s1-win-north-3-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-3-apron",
@@ -1391,7 +1395,7 @@
     {
       "id": "north-s1-win-north-3-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-3-lintel",
@@ -1463,7 +1467,7 @@
     {
       "id": "north-s1-win-north-4-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-4-apron",
@@ -1499,7 +1503,7 @@
     {
       "id": "north-s1-win-north-4-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-4-lintel",
@@ -1571,7 +1575,7 @@
     {
       "id": "west-s1-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "west-s1-solid",
@@ -1607,7 +1611,7 @@
     {
       "id": "east-s1-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "east-s1-solid",
@@ -1643,7 +1647,7 @@
     {
       "id": "south-s2-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier0",
@@ -1679,7 +1683,7 @@
     {
       "id": "south-s2-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier1",
@@ -1715,7 +1719,7 @@
     {
       "id": "south-s2-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier2",
@@ -1751,7 +1755,7 @@
     {
       "id": "south-s2-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier3",
@@ -1787,7 +1791,7 @@
     {
       "id": "south-s2-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier4",
@@ -1823,7 +1827,7 @@
     {
       "id": "south-s2-win-south-l0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l0-apron",
@@ -1859,7 +1863,7 @@
     {
       "id": "south-s2-win-south-l0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l0-lintel",
@@ -1931,7 +1935,7 @@
     {
       "id": "south-s2-win-south-l1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l1-apron",
@@ -1967,7 +1971,7 @@
     {
       "id": "south-s2-win-south-l1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l1-lintel",
@@ -2039,7 +2043,7 @@
     {
       "id": "south-s2-win-south-r1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r1-apron",
@@ -2075,7 +2079,7 @@
     {
       "id": "south-s2-win-south-r1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r1-lintel",
@@ -2147,7 +2151,7 @@
     {
       "id": "south-s2-win-south-r0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r0-apron",
@@ -2183,7 +2187,7 @@
     {
       "id": "south-s2-win-south-r0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r0-lintel",
@@ -2255,7 +2259,7 @@
     {
       "id": "north-s2-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier0",
@@ -2291,7 +2295,7 @@
     {
       "id": "north-s2-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier1",
@@ -2327,7 +2331,7 @@
     {
       "id": "north-s2-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier2",
@@ -2363,7 +2367,7 @@
     {
       "id": "north-s2-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier3",
@@ -2399,7 +2403,7 @@
     {
       "id": "north-s2-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier4",
@@ -2435,7 +2439,7 @@
     {
       "id": "north-s2-pier5",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier5",
@@ -2471,7 +2475,7 @@
     {
       "id": "north-s2-win-north-0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-0-apron",
@@ -2507,7 +2511,7 @@
     {
       "id": "north-s2-win-north-0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-0-lintel",
@@ -2579,7 +2583,7 @@
     {
       "id": "north-s2-win-north-1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-1-apron",
@@ -2615,7 +2619,7 @@
     {
       "id": "north-s2-win-north-1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-1-lintel",
@@ -2687,7 +2691,7 @@
     {
       "id": "north-s2-win-north-2-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-2-apron",
@@ -2723,7 +2727,7 @@
     {
       "id": "north-s2-win-north-2-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-2-lintel",
@@ -2795,7 +2799,7 @@
     {
       "id": "north-s2-win-north-3-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-3-apron",
@@ -2831,7 +2835,7 @@
     {
       "id": "north-s2-win-north-3-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-3-lintel",
@@ -2903,7 +2907,7 @@
     {
       "id": "north-s2-win-north-4-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-4-apron",
@@ -2939,7 +2943,7 @@
     {
       "id": "north-s2-win-north-4-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-4-lintel",
@@ -3011,7 +3015,7 @@
     {
       "id": "west-s2-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "west-s2-solid",
@@ -3047,7 +3051,7 @@
     {
       "id": "east-s2-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "east-s2-solid",
@@ -3695,7 +3699,7 @@
     {
       "id": "roof-hip",
       "role": "roof_slope",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "frustum",
       "provenanceRef": "roof:hip",
@@ -3752,7 +3756,7 @@
     {
       "id": "az0061_d2",
       "role": "dome",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 1,
       "primitiveKind": "dome",
       "provenanceRef": "",
@@ -3814,7 +3818,7 @@
     {
       "id": "az0061_d4",
       "role": "cupola",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 1,
       "primitiveKind": "dome",
       "provenanceRef": "",
@@ -5016,7 +5020,7 @@
     {
       "id": "az0061_arc_r1",
       "role": "portico_roof",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -5248,7 +5252,7 @@
     {
       "id": "az0061_bt0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "frustum",
       "provenanceRef": "",
@@ -5274,7 +5278,7 @@
     {
       "id": "az0061_bt1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "frustum",
       "provenanceRef": "",
@@ -5300,7 +5304,7 @@
     {
       "id": "az0061_bt2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "frustum",
       "provenanceRef": "",
@@ -5326,7 +5330,7 @@
     {
       "id": "az0061_bt3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "frustum",
       "provenanceRef": "",
@@ -5352,7 +5356,7 @@
     {
       "id": "az0061_btN",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "frustum",
       "provenanceRef": "",
@@ -5414,7 +5418,7 @@
     {
       "id": "az0061_cb_wn_w",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -5450,7 +5454,7 @@
     {
       "id": "az0061_cb_ws_w",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -5486,7 +5490,7 @@
     {
       "id": "az0061_cb_wo_w",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -5522,7 +5526,7 @@
     {
       "id": "az0061_cb_wr_w",
       "role": "wing_roof",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "",
@@ -5599,7 +5603,7 @@
     {
       "id": "az0061_cb_wn_e",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -5635,7 +5639,7 @@
     {
       "id": "az0061_cb_ws_e",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -5671,7 +5675,7 @@
     {
       "id": "az0061_cb_wo_e",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "",
@@ -5707,7 +5711,7 @@
     {
       "id": "az0061_cb_wr_e",
       "role": "wing_roof",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "",
@@ -5779,7 +5783,7 @@
     {
       "id": "az0061_cb_apse_w",
       "role": "wing_wall",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "cylinder",
       "provenanceRef": "",
@@ -5810,7 +5814,7 @@
     {
       "id": "az0061_cb_apse_d",
       "role": "dome",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "dome",
       "provenanceRef": "",

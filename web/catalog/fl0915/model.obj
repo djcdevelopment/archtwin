@@ -1,4 +1,4 @@
-# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS FL0915 | SHA256:771318f1e68a098bd42fffade008895432f83b59768f7ba844ddf75edeb4accd
+# ArchTwin OBJ (Right-Handed Y-Up Meters) | HABS FL0915 | SHA256:0624977409acc57f8eb7ea1b208cbe8296957e9adab1a97f5c477a0aa17f93e7
 mtllib model.mtl
 o fl0915
 g balustrade_wrought_iron
@@ -323,8 +323,8 @@ v 8.1620 18.0200 5.0000
 v 7.9974 18.0200 4.1726
 vn -0.00000 1.00000 0.00000
 f 190//64 191//64 192//64
-g dome_copper_patina
-usemtl copper_patina
+g dome_wrought_iron
+usemtl wrought_iron
 v 6.0000 20.1000 5.0000
 v 7.4508 20.1000 5.0000
 v 7.3404 20.1000 5.5552
@@ -2795,8 +2795,8 @@ v 10.0250 5.7250 0.1650
 v 10.0250 5.7250 0.1150
 vn -1.00000 0.00000 0.00000
 f 1666//556 1667//556 1668//556
-g roof_slope_metal
-usemtl metal
+g roof_slope_wrought_iron
+usemtl wrought_iron
 v -0.3500 6.5000 -0.3500
 v 12.3500 6.5000 -0.3500
 v 12.3500 6.5000 10.3500
@@ -2857,8 +2857,8 @@ v 4.1500 7.9000 5.8500
 v 4.1500 7.9000 4.1500
 vn -0.29707 0.95486 0.00000
 f 1702//568 1703//568 1704//568
-g tower_concrete
-usemtl concrete
+g tower_stone
+usemtl stone
 v 8.6000 0.4500 5.0000
 v 7.6120 17.9500 5.0000
 v 7.4893 17.9500 5.6169
@@ -3179,8 +3179,8 @@ v 7.6120 17.9500 5.0000
 v 7.4893 17.9500 4.3831
 vn -0.00000 1.00000 0.00000
 f 1894//632 1895//632 1896//632
-g wall_exterior_concrete
-usemtl concrete
+g wall_exterior_stone
+usemtl stone
 v 0.0000 0.4500 9.7200
 v 0.8250 0.4500 9.7200
 v 0.8250 0.4500 10.0000
@@ -4981,8 +4981,6 @@ v 11.7200 3.4750 10.0000
 v 11.7200 3.4750 0.0000
 vn -1.00000 0.00000 0.00000
 f 2974//992 2975//992 2976//992
-g wall_exterior_limestone
-usemtl limestone
 v 0.0000 3.4750 9.7200
 v 0.8250 3.4750 9.7200
 v 0.8250 3.4750 10.0000

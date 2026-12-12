@@ -88,6 +88,21 @@ internal sealed record WorldKitRule(
     Regex ExcludeRegex,
     Regex? BoostRegex);
 
+internal sealed record VisualGroundingOverride(
+    string ItemId,
+    string PhotoSource,
+    string AuditMode,
+    string VlmSeat,
+    string LowerMat,
+    string UpperMat,
+    string RoofMat,
+    string DomeMat,
+    double Confidence,
+    string DaymarkPattern = "none",
+    string AlbedoTintsJson = "{}",
+    string ResolvedArchetype = "",
+    string ResolvedRoofForm = "");
+
 public static class HabsCatalogBuilder
 {
     private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
@@ -268,6 +283,9 @@ public static class HabsCatalogBuilder
         string compiledUtc = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
 
         var seeds = BuildCuratedSeeds();
+        var visualOverrides = LoadVisualOverrides(discoveryDbPath, minConfidence: 0.75);
+        if (visualOverrides.Count > 0)
+            Console.WriteLine($"[Catalog] Loaded {visualOverrides.Count} verified visual_grounding overrides (confidence >= 0.75) from {discoveryDbPath}");
         var manifestEntries = new List<object>();
         var compiledIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var seenShortTitles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -349,6 +367,7 @@ public static class HabsCatalogBuilder
                 Provenance: provenance,
                 Extravagant: extSpec);
 
+            footprint = ApplyVisualOverride(footprint, visualOverrides);
             var entry = CompileAndExportOne(
                 footprint,
                 outputCatalogDir,
@@ -518,6 +537,7 @@ public static class HabsCatalogBuilder
                     Provenance: provenance,
                     Extravagant: extSpec);
 
+                footprint = ApplyVisualOverride(footprint, visualOverrides);
                 var entry = CompileAndExportOne(
                     footprint,
                     outputCatalogDir,
@@ -569,18 +589,20 @@ public static class HabsCatalogBuilder
             Console.WriteLine($"[Catalog] Compiling {selectedDiscovery.Count} newly discovered measured-drawing LoC landmarks from {discoveryDbPath}...");
             foreach (var row in selectedDiscovery)
             {
-                var (footprint, displayRoofForm, knownLimits) = BuildDiscoveryFootprint(row, compiledUtc);
+                var (effectiveRow, archLocked, roofLocked) = ApplyVisualDiscoveryHints(row, visualOverrides);
+                var (footprint, displayRoofForm, knownLimits) = BuildDiscoveryFootprint(effectiveRow, compiledUtc, archLocked, roofLocked);
+                footprint = ApplyVisualOverride(footprint, visualOverrides);
                 var entry = CompileAndExportOne(
                     footprint,
                     outputCatalogDir,
                     displayRoofForm: displayRoofForm,
-                    category: row.Category,
-                    stateRegion: NormalizeStateRegion(row.StateRegion),
-                    yearBuilt: row.YearBuilt.Trim(),
-                    complexityTier: string.IsNullOrWhiteSpace(row.Complexity) ? "Standard" : row.Complexity.Trim(),
-                    archetype: row.Archetype,
+                    category: effectiveRow.Category,
+                    stateRegion: NormalizeStateRegion(effectiveRow.StateRegion),
+                    yearBuilt: effectiveRow.YearBuilt.Trim(),
+                    complexityTier: string.IsNullOrWhiteSpace(effectiveRow.Complexity) ? "Standard" : effectiveRow.Complexity.Trim(),
+                    archetype: effectiveRow.Archetype,
                     knownGeometryLimits: knownLimits,
-                    classifierSeat: string.IsNullOrWhiteSpace(row.Seat) ? "loc-discovery-db" : row.Seat.Trim());
+                    classifierSeat: string.IsNullOrWhiteSpace(effectiveRow.Seat) ? "loc-discovery-db" : effectiveRow.Seat.Trim());
                 manifestEntries.Add(entry);
                 compiledIds.Add(row.ItemId);
                 seenShortTitles.Add(NormalizeTitleKey(row.ShortTitle));
@@ -809,7 +831,9 @@ public static class HabsCatalogBuilder
 
     private static (MassingFootprintInput Footprint, string DisplayRoofForm, IReadOnlyList<string> KnownLimits) BuildDiscoveryFootprint(
         DiscoveryCandidateRow row,
-        string compiledUtc)
+        string compiledUtc,
+        bool archetypeLockedByVision = false,
+        bool roofLockedByVision = false)
     {
         string arch = string.IsNullOrWhiteSpace(row.Archetype) ? "standard" : row.Archetype.Trim().ToLowerInvariant();
         string matchTitle = row.MatchTitle;
@@ -817,14 +841,14 @@ public static class HabsCatalogBuilder
         bool isPolygonal = arch is "octagon_house" or "round_barn";
         bool isCoveredBridge = arch == "covered_bridge";
         bool isOpenTrussBridge = arch == "truss_bridge"
-            || (!isCoveredBridge && matchTitle.Contains("bridge", StringComparison.OrdinalIgnoreCase) && !matchTitle.Contains("house", StringComparison.OrdinalIgnoreCase) && !matchTitle.Contains("church", StringComparison.OrdinalIgnoreCase));
+            || (!archetypeLockedByVision && !isCoveredBridge && matchTitle.Contains("bridge", StringComparison.OrdinalIgnoreCase) && !matchTitle.Contains("house", StringComparison.OrdinalIgnoreCase) && !matchTitle.Contains("church", StringComparison.OrdinalIgnoreCase));
         bool isAnyBridge = isCoveredBridge || isOpenTrussBridge;
-        bool isLighthouse = !isAnyBridge && (arch == "lighthouse" || LighthouseOrTowerTitleRegex.IsMatch(matchTitle));
-        bool isObservatory = ObservatoryTitleRegex.IsMatch(matchTitle);
-        bool isChurchTitle = CruciformTitleRegex.IsMatch(matchTitle);
-        bool isOrthodox = matchTitle.Contains("orthodox", StringComparison.OrdinalIgnoreCase) || matchTitle.Contains("russian", StringComparison.OrdinalIgnoreCase);
-        bool isOrthodoxOrMission = OrthodoxOrMissionRegex.IsMatch(matchTitle);
-        bool isCourthouse = arch == "courthouse" || CourthouseOrCapitolRegex.IsMatch(matchTitle);
+        bool isLighthouse = !isAnyBridge && (arch == "lighthouse" || (!archetypeLockedByVision && LighthouseOrTowerTitleRegex.IsMatch(matchTitle)));
+        bool isObservatory = !archetypeLockedByVision && ObservatoryTitleRegex.IsMatch(matchTitle);
+        bool isChurchTitle = !archetypeLockedByVision && CruciformTitleRegex.IsMatch(matchTitle);
+        bool isOrthodox = (matchTitle.Contains("orthodox", StringComparison.OrdinalIgnoreCase) || matchTitle.Contains("russian", StringComparison.OrdinalIgnoreCase)) && arch == "church";
+        bool isOrthodoxOrMission = !roofLockedByVision && OrthodoxOrMissionRegex.IsMatch(matchTitle);
+        bool isCourthouse = arch == "courthouse" || (!archetypeLockedByVision && CourthouseOrCapitolRegex.IsMatch(matchTitle));
         bool isVictorian = arch == "victorian_turret";
         bool isMansard = arch == "mansard_mansion" || string.Equals(row.RoofForm, "mansard", StringComparison.OrdinalIgnoreCase);
 
@@ -849,15 +873,15 @@ public static class HabsCatalogBuilder
 
         // 1. Fort bastions, battered grades, corner buttresses, cruciform plans
         bool hasFortBastion = !isPolygonal && !isAnyBridge && !isLighthouse
-            && (arch == "fort" || FortBastionTitleRegex.IsMatch(matchTitle));
+            && (arch == "fort" || (!archetypeLockedByVision && FortBastionTitleRegex.IsMatch(matchTitle)));
         bool hasBatteredGrade = !isAnyBridge && !isLighthouse
             && (tagSet.Contains("battered_grade")
                 || arch == "fort"
-                || BatteredTitleRegex.IsMatch(matchTitle));
+                || (!archetypeLockedByVision && BatteredTitleRegex.IsMatch(matchTitle)));
         bool hasCornerButtresses = hasBatteredGrade && !isPolygonal && !hasFortBastion
-            && (arch is "church" or "fort" || ButtressTitleRegex.IsMatch(matchTitle));
+            && (arch is "church" or "fort" || (!archetypeLockedByVision && ButtressTitleRegex.IsMatch(matchTitle)));
         bool hasCruciformPlan = !isPolygonal && !isAnyBridge && !isLighthouse && !hasFortBastion && arch != "fort"
-            && (((arch == "church" || isChurchTitle) && w >= 11.0)
+            && (((arch == "church" || isChurchTitle) && w >= 11.0 && !(roofLockedByVision && !string.Equals(row.RoofForm, "dome", StringComparison.OrdinalIgnoreCase)))
                 || (tagSet.Contains("cruciform_plan") && arch is "civic_hall" or "courthouse"));
 
         // 2. Vertical signature features (Dome / Tower / Spire / Cupola / Onion Dome)
@@ -900,12 +924,13 @@ public static class HabsCatalogBuilder
         }
         else if (!isPolygonal && (arch == "church" || isChurchTitle))
         {
-            if (isOrthodox)
+            if (isOrthodox && !(roofLockedByVision && !string.Equals(row.RoofForm, "dome", StringComparison.OrdinalIgnoreCase)))
             {
                 hasOnionDome = true;
                 domeMat = MaterialClass.CopperPatina;
             }
-            else if (isOrthodoxOrMission || tagSet.Contains("onion_or_ribbed_dome") || string.Equals(row.RoofForm, "dome", StringComparison.OrdinalIgnoreCase))
+            else if (string.Equals(row.RoofForm, "dome", StringComparison.OrdinalIgnoreCase)
+                || (!roofLockedByVision && (isOrthodoxOrMission || tagSet.Contains("onion_or_ribbed_dome"))))
             {
                 hasDome = true;
                 domeRadius = Math.Round(Math.Clamp(Math.Min(w, d) * 0.22, 2.0, 4.4), 2);
@@ -914,6 +939,11 @@ public static class HabsCatalogBuilder
                     ? MaterialClass.Terracotta
                     : MaterialClass.CopperPatina;
                 hasCupola = true;
+            }
+            else if (roofLockedByVision && row.RoofForm is "gable" or "hip" or "flat")
+            {
+                // Clean historic gable/hip church or mission without phantom dome or oversized spire
+                hasCupola = row.RoofForm != "flat" && w >= 11.5;
             }
             else
             {
@@ -1770,6 +1800,210 @@ public static class HabsCatalogBuilder
             MaterialClass.Stone or MaterialClass.Concrete or MaterialClass.Limestone => MaterialClass.Slate,
             MaterialClass.WroughtIron => MaterialClass.Metal,
             _ => MaterialClass.Shingle,
+        };
+    }
+
+    private static string SanitizeVisualWallMaterial(string? raw, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return fallback;
+        string m = raw.Trim().ToLowerInvariant();
+        if (m == MaterialClass.Glass) return fallback;
+        return MaterialPalette.All.ContainsKey(m) ? m : fallback;
+    }
+
+    private static string SanitizeVisualRoofMaterial(string? raw, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return fallback;
+        string m = raw.Trim().ToLowerInvariant();
+        return m switch
+        {
+            MaterialClass.Shingle or MaterialClass.Slate or MaterialClass.Metal
+                or MaterialClass.CopperPatina or MaterialClass.Terracotta or MaterialClass.Timber
+                or MaterialClass.WroughtIron => m,
+            MaterialClass.Brick => MaterialClass.Terracotta,
+            MaterialClass.Stone or MaterialClass.Concrete or MaterialClass.Limestone => MaterialClass.Slate,
+            _ => fallback,
+        };
+    }
+
+    private static Dictionary<string, VisualGroundingOverride> LoadVisualOverrides(string? dbPath, double minConfidence)
+    {
+        var map = new Dictionary<string, VisualGroundingOverride>(StringComparer.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(dbPath) || !File.Exists(dbPath))
+            return map;
+
+        try
+        {
+            var csb = new SqliteConnectionStringBuilder { DataSource = dbPath, Mode = SqliteOpenMode.ReadOnly };
+            using var conn = new SqliteConnection(csb.ToString());
+            conn.Open();
+
+            using var check = conn.CreateCommand();
+            check.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'visual_grounding'";
+            if (Convert.ToInt32(check.ExecuteScalar(), CultureInfo.InvariantCulture) == 0)
+                return map;
+
+            var cols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            using (var info = conn.CreateCommand())
+            {
+                info.CommandText = "PRAGMA table_info(visual_grounding);";
+                using var ir = info.ExecuteReader();
+                while (ir.Read()) cols.Add(ir.GetString(1));
+            }
+            bool hasDaymark = cols.Contains("daymark_pattern");
+            bool hasTints = cols.Contains("albedo_tints_json");
+            bool hasArch = cols.Contains("resolved_archetype");
+            bool hasRoofForm = cols.Contains("resolved_roof_form");
+
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = $"""
+                SELECT item_id, photo_source, audit_mode, vlm_seat,
+                       resolved_lower_mat, resolved_upper_mat, resolved_roof_mat, resolved_dome_mat,
+                       confidence,
+                       {(hasDaymark ? "COALESCE(daymark_pattern, 'none')" : "'none'")},
+                       {(hasTints ? "COALESCE(albedo_tints_json, '{}')" : "'{}'")},
+                       {(hasArch ? "COALESCE(resolved_archetype, '')" : "''")},
+                       {(hasRoofForm ? "COALESCE(resolved_roof_form, '')" : "''")}
+                FROM visual_grounding
+                WHERE confidence >= $minConf;
+                """;
+            cmd.Parameters.AddWithValue("$minConf", minConfidence);
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                string id = r.IsDBNull(0) ? "" : r.GetString(0).Trim();
+                if (string.IsNullOrWhiteSpace(id)) continue;
+                map[id] = new VisualGroundingOverride(
+                    ItemId: id,
+                    PhotoSource: r.IsDBNull(1) ? "wikimedia_commons" : r.GetString(1).Trim(),
+                    AuditMode: r.IsDBNull(2) ? "visual_audit" : r.GetString(2).Trim(),
+                    VlmSeat: r.IsDBNull(3) ? "" : r.GetString(3).Trim(),
+                    LowerMat: r.IsDBNull(4) ? "" : r.GetString(4).Trim(),
+                    UpperMat: r.IsDBNull(5) ? "" : r.GetString(5).Trim(),
+                    RoofMat: r.IsDBNull(6) ? "" : r.GetString(6).Trim(),
+                    DomeMat: r.IsDBNull(7) ? "" : r.GetString(7).Trim(),
+                    Confidence: r.IsDBNull(8) ? 0.0 : r.GetDouble(8),
+                    DaymarkPattern: r.IsDBNull(9) ? "none" : r.GetString(9).Trim().ToLowerInvariant(),
+                    AlbedoTintsJson: r.IsDBNull(10) ? "{}" : r.GetString(10).Trim(),
+                    ResolvedArchetype: r.IsDBNull(11) ? "" : r.GetString(11).Trim().ToLowerInvariant(),
+                    ResolvedRoofForm: r.IsDBNull(12) ? "" : r.GetString(12).Trim().ToLowerInvariant());
+            }
+        }
+        catch (SqliteException ex)
+        {
+            Console.WriteLine($"[Catalog] Skipping visual_grounding load ({ex.Message})");
+        }
+        return map;
+    }
+
+    private static readonly HashSet<string> ValidVisualArchetypes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "church", "fort", "lighthouse", "courthouse", "civic_hall", "grand_estate",
+        "mansard_mansion", "victorian_turret", "octagon_house", "round_barn",
+        "railroad_depot", "barn", "industrial_mill", "cabin", "standard", "rowhouse",
+    };
+
+    private static readonly HashSet<string> ValidVisualRoofForms = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "gable", "hip", "gambrel", "mansard", "flat", "dome",
+    };
+
+    private static (DiscoveryCandidateRow Row, bool ArchLocked, bool RoofLocked) ApplyVisualDiscoveryHints(
+        DiscoveryCandidateRow row,
+        IReadOnlyDictionary<string, VisualGroundingOverride> overrides)
+    {
+        if (!overrides.TryGetValue(row.ItemId, out var ov) || ov.Confidence < 0.85)
+            return (row, false, false);
+
+        string arch = row.Archetype;
+        bool archLocked = false;
+        if (!string.IsNullOrWhiteSpace(ov.ResolvedArchetype) && ValidVisualArchetypes.Contains(ov.ResolvedArchetype))
+        {
+            arch = ov.ResolvedArchetype;
+            archLocked = true;
+        }
+
+        string roof = row.RoofForm;
+        bool roofLocked = false;
+        if (!string.IsNullOrWhiteSpace(ov.ResolvedRoofForm) && ValidVisualRoofForms.Contains(ov.ResolvedRoofForm))
+        {
+            roof = ov.ResolvedRoofForm;
+            roofLocked = true;
+        }
+
+        return (row with { Archetype = arch, RoofForm = roof }, archLocked, roofLocked);
+    }
+
+    private static MassingFootprintInput ApplyVisualOverride(
+        MassingFootprintInput footprint,
+        IReadOnlyDictionary<string, VisualGroundingOverride> overrides)
+    {
+        if (!overrides.TryGetValue(footprint.BuildingId, out var ov))
+            return footprint;
+
+        string lower = SanitizeVisualWallMaterial(ov.LowerMat, footprint.LowerWallMaterial);
+        string upper = SanitizeVisualWallMaterial(ov.UpperMat, lower);
+        string roof = SanitizeVisualRoofMaterial(ov.RoofMat, footprint.RoofMaterial);
+
+        var wing = footprint.SecondaryWing is not null
+            ? footprint.SecondaryWing with { WallMaterial = lower }
+            : null;
+
+        var ext = footprint.Extravagant;
+        if (ext is not null)
+        {
+            string domeMat = !string.IsNullOrWhiteSpace(ov.DomeMat)
+                ? SanitizeVisualRoofMaterial(ov.DomeMat, ext.DomeMaterial)
+                : (ext.HasDome || ext.HasOnionDome ? roof : ext.DomeMaterial);
+            var secondWing = ext.SecondWing is not null
+                ? ext.SecondWing with { WallMaterial = lower }
+                : null;
+            ext = ext with { DomeMaterial = domeMat, SecondWing = secondWing };
+        }
+
+        var extraTags = new List<string>
+        {
+            $"visual:{ov.PhotoSource}",
+            $"visual_mode:{ov.AuditMode}",
+            $"visual_conf:{ov.Confidence.ToString("F2", CultureInfo.InvariantCulture)}",
+        };
+        if (ov.DaymarkPattern is "horizontal_bands" or "spiral_bands")
+            extraTags.Add($"visual_daymark:{ov.DaymarkPattern}");
+        if (!string.IsNullOrWhiteSpace(ov.ResolvedArchetype) && ValidVisualArchetypes.Contains(ov.ResolvedArchetype))
+            extraTags.Add($"visual_arch:{ov.ResolvedArchetype}");
+        if (!string.IsNullOrWhiteSpace(ov.ResolvedRoofForm) && ValidVisualRoofForms.Contains(ov.ResolvedRoofForm))
+            extraTags.Add($"visual_roof:{ov.ResolvedRoofForm}");
+        if (!string.IsNullOrWhiteSpace(ov.AlbedoTintsJson) && ov.AlbedoTintsJson.StartsWith('{'))
+        {
+            try
+            {
+                using var td = JsonDocument.Parse(ov.AlbedoTintsJson);
+                if (td.RootElement.ValueKind == JsonValueKind.Object)
+                {
+                    foreach (var prop in td.RootElement.EnumerateObject())
+                    {
+                        string hex = prop.Value.ValueKind == JsonValueKind.String ? (prop.Value.GetString() ?? "").Trim() : "";
+                        if (hex.Length == 7 && hex[0] == '#')
+                            extraTags.Add($"visual_tint:{prop.Name.Trim().ToLowerInvariant()}={hex.ToUpperInvariant()}");
+                    }
+                }
+            }
+            catch (JsonException) { }
+        }
+
+        var tags = footprint.Provenance.EvidenceTags
+            .Concat(extraTags)
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        return footprint with
+        {
+            LowerWallMaterial = lower,
+            UpperWallMaterial = upper,
+            RoofMaterial = roof,
+            SecondaryWing = wing,
+            Extravagant = ext,
+            Provenance = footprint.Provenance with { EvidenceTags = tags },
         };
     }
 

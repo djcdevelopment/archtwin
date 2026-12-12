@@ -21,8 +21,8 @@
       "Rhode Island",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T12:22:05Z",
-    "irSha256": "370e30ecd57f76375717a854ec5a37842eff8f93233a35df04a094b1e64dbd3c"
+    "compiledAtUtc": "2026-12-12T19:55:50Z",
+    "irSha256": "78988ea5a9241539320517bb009a6885e93027a954a023c34b94ca1cc37ca55a"
   },
   "envelope": {
     "widthM": 24,

@@ -19,10 +19,15 @@
       "church",
       "Churches \u0026 Steeples",
       "Alabama",
-      "gpu:am4-tool-4070ti"
+      "gpu:am4-tool-4070ti",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#7F5243",
+      "visual_tint:roof_slope=#765D58"
     ],
-    "compiledAtUtc": "2026-12-12T12:22:05Z",
-    "irSha256": "9a77cfbc8c6c671fcf1161574e5101d22eb0dfd56fce6395be18e5ed83bccd46"
+    "compiledAtUtc": "2026-12-12T19:55:50Z",
+    "irSha256": "fcc77eee026209b03e843cc8a07092d802b13d94082c505446edf792d6a3be8d"
   },
   "envelope": {
     "widthM": 24,

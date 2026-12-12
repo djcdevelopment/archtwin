@@ -19,10 +19,15 @@
       "church",
       "Churches \u0026 Steeples",
       "Connecticut",
-      "gpu:am4-vllm"
+      "gpu:am4-vllm",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_tint:wall_exterior=#F4F4F4",
+      "visual_tint:roof_slope=#7A8FA3"
     ],
-    "compiledAtUtc": "2026-12-12T12:22:05Z",
-    "irSha256": "d089d8488d00fa390af615c9c4c609f88c39ebff2686641d78025654d44d9e36"
+    "compiledAtUtc": "2026-12-12T19:55:50Z",
+    "irSha256": "177c69e06d8eabfaa4a18ea3284d079e202c3072e38aeb2682c078fe836dd632"
   },
   "envelope": {
     "widthM": 14.5,
@@ -3407,7 +3412,7 @@
     {
       "id": "roof-gable-near",
       "role": "roof_slope",
-      "material": "shingle",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gable:near",
@@ -3452,7 +3457,7 @@
     {
       "id": "roof-gable-far",
       "role": "roof_slope",
-      "material": "shingle",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "roof:gable:far",
@@ -4135,7 +4140,7 @@
     {
       "id": "ct0736-portico-pediment",
       "role": "portico_roof",
-      "material": "shingle",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "ct0736",
@@ -4346,7 +4351,7 @@
     {
       "id": "ct0736_t3",
       "role": "tower",
-      "material": "shingle",
+      "material": "metal",
       "storyIndex": 1,
       "primitiveKind": "cylinder",
       "provenanceRef": "",
@@ -4629,7 +4634,7 @@
     {
       "id": "ct0736_cb_wr_w",
       "role": "wing_roof",
-      "material": "shingle",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "",
@@ -4814,7 +4819,7 @@
     {
       "id": "ct0736_cb_wr_e",
       "role": "wing_roof",
-      "material": "shingle",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "",
@@ -4917,7 +4922,7 @@
     {
       "id": "ct0736_cb_apse_d",
       "role": "dome",
-      "material": "shingle",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "dome",
       "provenanceRef": "",

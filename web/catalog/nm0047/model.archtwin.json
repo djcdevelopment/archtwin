@@ -19,10 +19,15 @@
       "church",
       "Churches \u0026 Steeples",
       "New Mexico",
-      "gpu:i7-tool-5070"
+      "gpu:i7-tool-5070",
+      "visual:wikipedia_commons_lead",
+      "visual_mode:vlm_direct",
+      "visual_conf:0.95",
+      "visual_roof:gable",
+      "visual_tint:wall_exterior=#C9A581"
     ],
-    "compiledAtUtc": "2026-12-12T12:22:05Z",
-    "irSha256": "b5f4260e301c3ad052c249b7f26d8c739c5300c5e622cf79c3b9e9629745b2a9"
+    "compiledAtUtc": "2026-12-12T19:55:50Z",
+    "irSha256": "b572cc353da2b721e91e1bd9f931e3bf3e5fb51fbb8cec115a92982ec6a62587"
   },
   "envelope": {
     "widthM": 20,
@@ -30,7 +35,7 @@
     "eaveHeightM": 10,
     "ridgeHeightM": 15,
     "roofPitchDeg": 26.57,
-    "roofForm": "hip",
+    "roofForm": "gable",
     "stories": 2
   },
   "floorLevels": [
@@ -131,7 +136,7 @@
     {
       "id": "south-s1-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier0",
@@ -167,7 +172,7 @@
     {
       "id": "south-s1-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier1",
@@ -203,7 +208,7 @@
     {
       "id": "south-s1-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier2",
@@ -239,7 +244,7 @@
     {
       "id": "south-s1-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier3",
@@ -275,7 +280,7 @@
     {
       "id": "south-s1-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier4",
@@ -311,7 +316,7 @@
     {
       "id": "south-s1-pier5",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-pier5",
@@ -347,7 +352,7 @@
     {
       "id": "south-s1-win-south-l0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l0-apron",
@@ -383,7 +388,7 @@
     {
       "id": "south-s1-win-south-l0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l0-lintel",
@@ -455,7 +460,7 @@
     {
       "id": "south-s1-win-south-l1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l1-apron",
@@ -491,7 +496,7 @@
     {
       "id": "south-s1-win-south-l1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-l1-lintel",
@@ -563,7 +568,7 @@
     {
       "id": "south-s1-door-south-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-door-south-lintel",
@@ -599,7 +604,7 @@
     {
       "id": "south-s1-win-south-r1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r1-apron",
@@ -635,7 +640,7 @@
     {
       "id": "south-s1-win-south-r1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r1-lintel",
@@ -707,7 +712,7 @@
     {
       "id": "south-s1-win-south-r0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r0-apron",
@@ -743,7 +748,7 @@
     {
       "id": "south-s1-win-south-r0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "south-s1-win-south-r0-lintel",
@@ -815,7 +820,7 @@
     {
       "id": "north-s1-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier0",
@@ -851,7 +856,7 @@
     {
       "id": "north-s1-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier1",
@@ -887,7 +892,7 @@
     {
       "id": "north-s1-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier2",
@@ -923,7 +928,7 @@
     {
       "id": "north-s1-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier3",
@@ -959,7 +964,7 @@
     {
       "id": "north-s1-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier4",
@@ -995,7 +1000,7 @@
     {
       "id": "north-s1-pier5",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-pier5",
@@ -1031,7 +1036,7 @@
     {
       "id": "north-s1-win-north-0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-0-apron",
@@ -1067,7 +1072,7 @@
     {
       "id": "north-s1-win-north-0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-0-lintel",
@@ -1139,7 +1144,7 @@
     {
       "id": "north-s1-win-north-1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-1-apron",
@@ -1175,7 +1180,7 @@
     {
       "id": "north-s1-win-north-1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-1-lintel",
@@ -1247,7 +1252,7 @@
     {
       "id": "north-s1-win-north-2-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-2-apron",
@@ -1283,7 +1288,7 @@
     {
       "id": "north-s1-win-north-2-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-2-lintel",
@@ -1355,7 +1360,7 @@
     {
       "id": "north-s1-win-north-3-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-3-apron",
@@ -1391,7 +1396,7 @@
     {
       "id": "north-s1-win-north-3-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-3-lintel",
@@ -1463,7 +1468,7 @@
     {
       "id": "north-s1-win-north-4-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-4-apron",
@@ -1499,7 +1504,7 @@
     {
       "id": "north-s1-win-north-4-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "north-s1-win-north-4-lintel",
@@ -1571,7 +1576,7 @@
     {
       "id": "west-s1-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "west-s1-solid",
@@ -1607,7 +1612,7 @@
     {
       "id": "east-s1-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "warm_plaster",
       "storyIndex": 1,
       "primitiveKind": "box",
       "provenanceRef": "east-s1-solid",
@@ -1643,7 +1648,7 @@
     {
       "id": "south-s2-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier0",
@@ -1679,7 +1684,7 @@
     {
       "id": "south-s2-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier1",
@@ -1715,7 +1720,7 @@
     {
       "id": "south-s2-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier2",
@@ -1751,7 +1756,7 @@
     {
       "id": "south-s2-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier3",
@@ -1787,7 +1792,7 @@
     {
       "id": "south-s2-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-pier4",
@@ -1823,7 +1828,7 @@
     {
       "id": "south-s2-win-south-l0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l0-apron",
@@ -1859,7 +1864,7 @@
     {
       "id": "south-s2-win-south-l0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l0-lintel",
@@ -1931,7 +1936,7 @@
     {
       "id": "south-s2-win-south-l1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l1-apron",
@@ -1967,7 +1972,7 @@
     {
       "id": "south-s2-win-south-l1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-l1-lintel",
@@ -2039,7 +2044,7 @@
     {
       "id": "south-s2-win-south-r1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r1-apron",
@@ -2075,7 +2080,7 @@
     {
       "id": "south-s2-win-south-r1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r1-lintel",
@@ -2147,7 +2152,7 @@
     {
       "id": "south-s2-win-south-r0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r0-apron",
@@ -2183,7 +2188,7 @@
     {
       "id": "south-s2-win-south-r0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "south-s2-win-south-r0-lintel",
@@ -2255,7 +2260,7 @@
     {
       "id": "north-s2-pier0",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier0",
@@ -2291,7 +2296,7 @@
     {
       "id": "north-s2-pier1",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier1",
@@ -2327,7 +2332,7 @@
     {
       "id": "north-s2-pier2",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier2",
@@ -2363,7 +2368,7 @@
     {
       "id": "north-s2-pier3",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier3",
@@ -2399,7 +2404,7 @@
     {
       "id": "north-s2-pier4",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier4",
@@ -2435,7 +2440,7 @@
     {
       "id": "north-s2-pier5",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-pier5",
@@ -2471,7 +2476,7 @@
     {
       "id": "north-s2-win-north-0-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-0-apron",
@@ -2507,7 +2512,7 @@
     {
       "id": "north-s2-win-north-0-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-0-lintel",
@@ -2579,7 +2584,7 @@
     {
       "id": "north-s2-win-north-1-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-1-apron",
@@ -2615,7 +2620,7 @@
     {
       "id": "north-s2-win-north-1-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-1-lintel",
@@ -2687,7 +2692,7 @@
     {
       "id": "north-s2-win-north-2-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-2-apron",
@@ -2723,7 +2728,7 @@
     {
       "id": "north-s2-win-north-2-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-2-lintel",
@@ -2795,7 +2800,7 @@
     {
       "id": "north-s2-win-north-3-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-3-apron",
@@ -2831,7 +2836,7 @@
     {
       "id": "north-s2-win-north-3-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-3-lintel",
@@ -2903,7 +2908,7 @@
     {
       "id": "north-s2-win-north-4-apron",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-4-apron",
@@ -2939,7 +2944,7 @@
     {
       "id": "north-s2-win-north-4-lintel",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "north-s2-win-north-4-lintel",
@@ -3011,7 +3016,7 @@
     {
       "id": "west-s2-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "west-s2-solid",
@@ -3047,7 +3052,7 @@
     {
       "id": "east-s2-solid",
       "role": "wall_exterior",
-      "material": "stone",
+      "material": "timber",
       "storyIndex": 2,
       "primitiveKind": "box",
       "provenanceRef": "east-s2-solid",
@@ -3693,25 +3698,171 @@
       "rings": 0
     },
     {
-      "id": "roof-hip",
+      "id": "roof-gable-near",
       "role": "roof_slope",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 99,
-      "primitiveKind": "frustum",
-      "provenanceRef": "roof:hip",
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gable:near",
       "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": -0.35,
+      "extrudeMax": 20.35,
+      "profile2D": [
+        [
+          -0.35,
+          9.78
+        ],
+        [
+          10,
+          14.78
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          -0.35,
+          10
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "roof-gable-far",
+      "role": "roof_slope",
+      "material": "metal",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gable:far",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": -0.35,
+      "extrudeMax": 20.35,
+      "profile2D": [
+        [
+          10,
+          14.78
+        ],
+        [
+          20.35,
+          9.78
+        ],
+        [
+          20.35,
+          10
+        ],
+        [
+          10,
+          15
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "roof-gable-gable-near",
+      "role": "gable_end",
+      "material": "timber",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gable:gable-near",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
       "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": -0.35,
-      "baseMaxX": 20.35,
-      "baseMinZ": -0.35,
-      "baseMaxZ": 20.35,
-      "baseY": 10,
-      "topMinX": 8.65,
-      "topMaxX": 11.350000000000001,
-      "topMinZ": 8.65,
-      "topMaxZ": 11.350000000000001,
-      "topY": 15,
+      "extrudeMax": 0.28,
+      "profile2D": [
+        [
+          0,
+          10
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          10,
+          14.89
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "roof-gable-gable-far",
+      "role": "gable_end",
+      "material": "timber",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gable:gable-far",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 19.72,
+      "extrudeMax": 20,
+      "profile2D": [
+        [
+          0,
+          10
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          10,
+          14.89
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
       "radiusBottom": 0,
       "radiusTop": 0,
       "height": 0,
@@ -4277,7 +4428,7 @@
     {
       "id": "nm0047-portico-pediment",
       "role": "portico_roof",
-      "material": "terracotta",
+      "material": "metal",
       "storyIndex": 99,
       "primitiveKind": "extruded_poly",
       "provenanceRef": "nm0047",
@@ -4424,69 +4575,7 @@
       "rings": 0
     },
     {
-      "id": "nm0047_d1",
-      "role": "tower",
-      "material": "limestone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        10,
-        14.4,
-        10
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 4.620000000000001,
-      "radiusTop": 4.488,
-      "height": 2.4200000000000004,
-      "sides": 16,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_d2",
-      "role": "dome",
-      "material": "terracotta",
-      "storyIndex": 1,
-      "primitiveKind": "dome",
-      "provenanceRef": "",
-      "center": [
-        10,
-        16.82,
-        10
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 4.4,
-      "radiusTop": 0,
-      "height": 5,
-      "sides": 16,
-      "rings": 6
-    },
-    {
-      "id": "nm0047_d3",
+      "id": "nm0047_c1",
       "role": "cupola",
       "material": "limestone",
       "storyIndex": 1,
@@ -4494,7 +4583,7 @@
       "provenanceRef": "",
       "center": [
         10,
-        21.67,
+        14.8,
         10
       ],
       "yawDeg": 0,
@@ -4510,22 +4599,22 @@
       "topMinZ": 0,
       "topMaxZ": 0,
       "topY": 0,
-      "radiusBottom": 1.2320000000000002,
-      "radiusTop": 1.2320000000000002,
+      "radiusBottom": 0.8,
+      "radiusTop": 0.8,
       "height": 1.6,
       "sides": 8,
       "rings": 0
     },
     {
-      "id": "nm0047_d4",
+      "id": "nm0047_c2",
       "role": "cupola",
-      "material": "terracotta",
+      "material": "copper_patina",
       "storyIndex": 1,
       "primitiveKind": "dome",
       "provenanceRef": "",
       "center": [
         10,
-        23.17,
+        16.3,
         10
       ],
       "yawDeg": 0,
@@ -4541,7 +4630,7 @@
       "topMinZ": 0,
       "topMaxZ": 0,
       "topY": 0,
-      "radiusBottom": 1.32,
+      "radiusBottom": 0.85,
       "radiusTop": 0,
       "height": 0.85,
       "sides": 8,
@@ -4654,531 +4743,6 @@
       "height": 0,
       "sides": 0,
       "rings": 0
-    },
-    {
-      "id": "nm0047_cb_fs_w",
-      "role": "floor_slab",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        -3.3,
-        0.225,
-        10
-      ],
-      "size": [
-        7,
-        0.45,
-        7.199999999999999
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_wn_w",
-      "role": "wing_wall",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        -3.3,
-        4.825,
-        6.540000000000001
-      ],
-      "size": [
-        7,
-        8.750000000000002,
-        0.28000000000000025
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_ws_w",
-      "role": "wing_wall",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        -3.3,
-        4.825,
-        13.46
-      ],
-      "size": [
-        7,
-        8.750000000000002,
-        0.27999999999999936
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_wo_w",
-      "role": "wing_wall",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        -6.66,
-        4.825,
-        10
-      ],
-      "size": [
-        0.28000000000000025,
-        8.750000000000002,
-        6.64
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_wr_w",
-      "role": "wing_roof",
-      "material": "terracotta",
-      "storyIndex": 99,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "",
-      "yawDeg": 0,
-      "extrudeAxis": "x",
-      "extrudeMin": -7.05,
-      "extrudeMax": 0.45,
-      "profile2D": [
-        [
-          6.1000000000000005,
-          9.200000000000001
-        ],
-        [
-          13.9,
-          9.200000000000001
-        ],
-        [
-          10,
-          13.450000000000001
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_fs_e",
-      "role": "floor_slab",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        23.3,
-        0.225,
-        10
-      ],
-      "size": [
-        7,
-        0.45,
-        7.199999999999999
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_wn_e",
-      "role": "wing_wall",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        23.3,
-        4.825,
-        6.540000000000001
-      ],
-      "size": [
-        7,
-        8.750000000000002,
-        0.28000000000000025
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_ws_e",
-      "role": "wing_wall",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        23.3,
-        4.825,
-        13.46
-      ],
-      "size": [
-        7,
-        8.750000000000002,
-        0.27999999999999936
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_wo_e",
-      "role": "wing_wall",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "box",
-      "provenanceRef": "",
-      "center": [
-        26.66,
-        4.825,
-        10
-      ],
-      "size": [
-        0.28000000000000114,
-        8.750000000000002,
-        6.64
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_wr_e",
-      "role": "wing_roof",
-      "material": "terracotta",
-      "storyIndex": 99,
-      "primitiveKind": "extruded_poly",
-      "provenanceRef": "",
-      "yawDeg": 0,
-      "extrudeAxis": "x",
-      "extrudeMin": 19.55,
-      "extrudeMax": 27.05,
-      "profile2D": [
-        [
-          6.1000000000000005,
-          9.200000000000001
-        ],
-        [
-          13.9,
-          9.200000000000001
-        ],
-        [
-          10,
-          13.450000000000001
-        ]
-      ],
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 0,
-      "radiusTop": 0,
-      "height": 0,
-      "sides": 0,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_apse_f",
-      "role": "foundation",
-      "material": "stone",
-      "storyIndex": 0,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        10,
-        0,
-        0
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 4.72,
-      "radiusTop": 4.72,
-      "height": 0.45,
-      "sides": 10,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_apse_w",
-      "role": "wing_wall",
-      "material": "stone",
-      "storyIndex": 1,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        10,
-        0.45,
-        0
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 4.6,
-      "radiusTop": 4.6,
-      "height": 8.750000000000002,
-      "sides": 10,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_apse_d",
-      "role": "dome",
-      "material": "terracotta",
-      "storyIndex": 99,
-      "primitiveKind": "dome",
-      "provenanceRef": "",
-      "center": [
-        10,
-        9.200000000000001,
-        0
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 4.75,
-      "radiusTop": 0,
-      "height": 2.9899999999999998,
-      "sides": 12,
-      "rings": 5
-    },
-    {
-      "id": "nm0047_cb_lan_c",
-      "role": "cupola",
-      "material": "limestone",
-      "storyIndex": 99,
-      "primitiveKind": "cylinder",
-      "provenanceRef": "",
-      "center": [
-        10,
-        14.75,
-        10
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 1.45,
-      "radiusTop": 1.45,
-      "height": 1.45,
-      "sides": 8,
-      "rings": 0
-    },
-    {
-      "id": "nm0047_cb_lan_d",
-      "role": "dome",
-      "material": "copper_patina",
-      "storyIndex": 99,
-      "primitiveKind": "dome",
-      "provenanceRef": "",
-      "center": [
-        10,
-        16.15,
-        10
-      ],
-      "yawDeg": 0,
-      "extrudeMin": 0,
-      "extrudeMax": 0,
-      "baseMinX": 0,
-      "baseMaxX": 0,
-      "baseMinZ": 0,
-      "baseMaxZ": 0,
-      "baseY": 0,
-      "topMinX": 0,
-      "topMaxX": 0,
-      "topMinZ": 0,
-      "topMaxZ": 0,
-      "topY": 0,
-      "radiusBottom": 1.566,
-      "radiusTop": 0,
-      "height": 1.2325,
-      "sides": 10,
-      "rings": 4
     }
   ]
 }

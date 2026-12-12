@@ -488,6 +488,8 @@ void main() {
   float specMul = 0.11;
   float specPow = 26.0;
   vec3 emissive = vec3(0.0);
+  float bumpH = 0.0;
+  float bumpFade = 0.0;
 
   // --- Procedural World-Space Architectural Materials ---
   if (tk > 0.5 && tk < 1.5) {
@@ -502,6 +504,8 @@ void main() {
       float plankVar = (hash21(vec2(floor(cy), floor(horizCoord * 0.35))) - 0.5) * 0.035;
       albedo *= mix(1.0, bevel + plankVar, fade * 0.85);
       albedo *= (1.0 - groove * 0.16);
+      bumpH = f * 0.65;
+      bumpFade = fade;
     } else {
       // Deck / plank flooring
       float px = vWorldPos.x / 0.22;
@@ -538,6 +542,8 @@ void main() {
       vec3 brickCol = albedo * (1.0 + jitter * fade);
       vec3 mortarCol = mix(albedo * 0.86, vec3(0.74, 0.71, 0.66), 0.52);
       albedo = mix(brickCol, mortarCol, mortar * 0.28 * fade);
+      bumpH = (1.0 - mortar * 0.85) * 0.75;
+      bumpFade = fade;
     }
   } else if (tk > 3.5 && tk < 4.5) {
     // 4: Dressed Ashlar Stone / Limestone / Concrete walls (~40% softer joints, refined architectural scale)
@@ -572,6 +578,8 @@ void main() {
       float fade = 1.0 - smoothstep(0.24, 0.56, fwidth(rowCoord));
       float grad = mix(0.90, 1.05, fract(rowCoord));
       albedo = albedo * mix(1.0, grad + shVar, fade * 0.85) * (1.0 - cLine * 0.22 - sLine * 0.09);
+      bumpH = fract(rowCoord) * 0.65;
+      bumpFade = fade;
     } else {
       float jX = aaGridLine(vWorldPos.x / 0.45, 0.8);
       float jZ = aaGridLine(vWorldPos.z / 0.45, 0.8);
@@ -591,6 +599,8 @@ void main() {
     float patinaVar = (hash21(vec2(floor(seamCoord), floor(vWorldPos.y * 0.35))) - 0.5) * 0.055;
     albedo = albedo * (panelSheen + patinaVar);
     albedo = mix(albedo, albedo * 0.70, rib * 0.52);
+    bumpH = (1.0 - rib * 0.85) * 0.55;
+    bumpFade = 0.75;
     specMul = 0.30;
     specPow = 44.0;
   } else if (tk > 6.5 && tk < 7.5) {
@@ -687,15 +697,41 @@ void main() {
     specMul = 0.13;
     specPow = 28.0;
   } else if (tk > 9.5 && tk < 10.5) {
-    // 10: Warm Interior Plaster with subtle chair-rail molding at ~1.05m
+    // 10: Warm Plaster / Stucco with subtle masonry grain & chair-rail molding
     float rail = 1.0 - smoothstep(0.02, 0.05, abs(fract(vWorldPos.y / 2.8) - 0.36));
-    albedo *= (1.0 - rail * 0.08);
-  } else if (tk > 10.5) {
+    float stucco = (hash21(floor(vec2(horizCoord, vWorldPos.y) * 14.0)) - 0.5) * 0.032;
+    albedo *= (1.0 + stucco) * (1.0 - rail * 0.06);
+    bumpH = stucco * 6.0;
+    bumpFade = 0.35;
+  } else if (tk > 10.5 && tk < 11.5) {
     // 11: Interior Light / Lantern Beacon
     if (uWarmGlow > 0.5) {
       albedo = vec3(1.0, 0.86, 0.52);
       emissive = vec3(0.95, 0.72, 0.34) * 0.78;
     }
+  } else if (tk > 11.5 && tk < 12.5) {
+    // 12: Lighthouse Horizontal Daymark Bands (e.g. Bodie Island black & white painted masonry)
+    float spanY = max(2.0, uMaxY - uMinY);
+    float bandPeriod = max(1.8, spanY * 0.22);
+    float band = step(0.5, fract((vWorldPos.y - uMinY) / bandPeriod));
+    albedo = mix(vec3(0.10, 0.11, 0.13), vec3(0.94, 0.93, 0.90), band);
+    float fine = (hash21(floor(vec2(ang * 12.0, vWorldPos.y * 5.0))) - 0.5) * 0.03;
+    albedo *= (1.0 + fine);
+    specMul = 0.18;
+    specPow = 32.0;
+  } else if (tk > 12.5) {
+    // 13: Lighthouse Spiral Daymark Bands (e.g. Cape Hatteras barber-pole masonry)
+    float spanY = max(2.0, uMaxY - uMinY);
+    float band = step(0.5, fract((ang / 6.2831853 + (vWorldPos.y - uMinY) / spanY) * 3.0));
+    albedo = mix(vec3(0.10, 0.11, 0.13), vec3(0.94, 0.93, 0.90), band);
+    specMul = 0.18;
+    specPow = 32.0;
+  }
+
+  // --- Analytical Screen-Space Procedural Normal Perturbation (dFdx/dFdy, Vision Lab proven 3/3) ---
+  if (bumpFade > 0.01 && selBoost < 0.5) {
+    vec3 bumpGrad = clamp(vec3(dFdx(bumpH), dFdy(bumpH), dFdx(bumpH) * 0.5), vec3(-0.55), vec3(0.55));
+    n = normalize(n - bumpGrad * (0.28 * bumpFade));
   }
 
   // --- Architectural Vertical Grounding AO & Elevation Highlight Gradient ---
@@ -957,6 +993,33 @@ void main() { fragColor = uColor; }`;
       const POST_BEAM_ROLES = new Set(['column', 'beam', 'balustrade', 'bridge_truss']);
       const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
+      // Parse optional Vision-grounded procedural metadata from provenance.evidenceTags (zero Core schema break)
+      let visualDaymark = '';
+      const visualTints = new Map();
+      const evTags = state.ir?.provenance?.evidenceTags;
+      if (Array.isArray(evTags)) {
+        for (const tag of evTags) {
+          if (typeof tag !== 'string') continue;
+          if (tag.startsWith('visual_daymark:')) {
+            visualDaymark = tag.slice('visual_daymark:'.length).trim().toLowerCase();
+          } else if (tag.startsWith('visual_tint:')) {
+            const rest = tag.slice('visual_tint:'.length);
+            const eq = rest.indexOf('=');
+            if (eq > 0) {
+              const k = rest.slice(0, eq).trim().toLowerCase();
+              const hex = rest.slice(eq + 1).trim();
+              if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+                visualTints.set(k, [
+                  parseInt(hex.slice(1, 3), 16) / 255,
+                  parseInt(hex.slice(3, 5), 16) / 255,
+                  parseInt(hex.slice(5, 7), 16) / 255,
+                ]);
+              }
+            }
+          }
+        }
+      }
+
       let idxSeed = 0;
       for (const m of state.meshes) {
         const el = m.element;
@@ -980,7 +1043,11 @@ void main() { fragColor = uColor; }`;
           ];
         } else {
           const jitter = 0.96 + (((idxSeed * 2654435761) >>> 0) % 9) * 0.01;
-          col = [Math.min(1, pal.r * jitter), Math.min(1, pal.g * jitter), Math.min(1, pal.b * jitter)];
+          const tint = visualTints.get(role) || visualTints.get(matKey);
+          const br = tint ? tint[0] : pal.r;
+          const bg = tint ? tint[1] : pal.g;
+          const bb = tint ? tint[2] : pal.b;
+          col = [Math.min(1, br * jitter), Math.min(1, bg * jitter), Math.min(1, bb * jitter)];
         }
 
         const alpha = isGlass ? (isoMat && !isIsoMatch ? 0.16 : 0.56) : 1.0;
@@ -990,6 +1057,10 @@ void main() { fragColor = uColor; }`;
           texKind = 11.0;
         } else if (isoMat && !isIsoMatch) {
           texKind = 0.0;
+        } else if (visualDaymark === 'horizontal_bands' && (role === 'tower' || (kind === 'cylinder' && !POST_BEAM_ROLES.has(role)))) {
+          texKind = 12.0;
+        } else if (visualDaymark === 'spiral_bands' && (role === 'tower' || (kind === 'cylinder' && !POST_BEAM_ROLES.has(role)))) {
+          texKind = 13.0;
         } else if (POST_BEAM_ROLES.has(role) && STONE_LIKE.has(matKey)) {
           texKind = 8.0; // Classical fluted stone/limestone/concrete column or carved plinth/capital
         } else if (POST_BEAM_ROLES.has(role) && WOOD_LIKE.has(matKey)) {

@@ -21,8 +21,8 @@
       "Wyoming",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T12:22:05Z",
-    "irSha256": "e32ef970918472d558abe2119d16852f3b802342f3625ba5399d553246aa0b5f"
+    "compiledAtUtc": "2026-12-12T19:55:50Z",
+    "irSha256": "da2a60141dc7b0e3bb0e6b3174b23c4f76fa272f7c8b27b45c7c28f8d50f42c2"
   },
   "envelope": {
     "widthM": 30,

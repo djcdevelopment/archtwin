@@ -57,9 +57,12 @@ public static class MassingCompiler
                 RoofMassingBuilder.AppendRoofAndDormers(elements, input, wallTopY);
         }
 
-        // 5b. Appendages & Extravagant Architectural Features
+        // 5b. Appendages, Extravagant Features & Discovery-Driven Architectural Primitives
         AppendageMassingBuilder.AppendWingsAndPortico(elements, input, baseY, wallTopY);
         ExtravagantFormBuilder.AppendExtravagantFeatures(elements, input, baseY, wallTopY);
+        OrnateArcadeBuilder.AppendOrnateArcade(elements, input, baseY, wallTopY);
+        BatteredGradeBuilder.AppendBatteredGrade(elements, input, baseY, wallTopY);
+        CruciformAndBastionBuilder.AppendCruciformAndBastions(elements, input, baseY, wallTopY);
 
         // 6. Envelope, FloorLevels, SHA256
         var levels = new List<FloorLevelMarker>

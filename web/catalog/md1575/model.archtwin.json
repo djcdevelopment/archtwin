@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "md1575",
@@ -21,8 +21,8 @@
       "Maryland",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "394d2018a105e0477faa2d0b3c0d5663b89022089e5fb652f491f7c51e0351dc"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "2263bb199649a57af5377b35d39d2ca3507fbd33bb0cfd57aefa50ccc52dbe8e"
   },
   "envelope": {
     "widthM": 10.5,

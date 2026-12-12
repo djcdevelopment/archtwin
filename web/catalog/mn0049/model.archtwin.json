@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "mn0049",
@@ -21,8 +21,8 @@
       "Minnesota",
       "gpu:i7-tool-5070"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "ef34b29713f3c05c7b0cb5e0e27e5262ad215b1740a712d4ba1bcd09449a0649"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "6d70c4b7f001ee87635ed9def5c6b58145839e16d566f3fb7157ce79cb57477b"
   },
   "envelope": {
     "widthM": 13.5,

@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "oh0045",
@@ -21,8 +21,8 @@
       "Ohio",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "257f2e551d5d2ddd9344e7fbc4ed33f7b9973a08e815a69e4442750e842e0541"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "727d6e595e68d6b5125868ee4994360a3e61681c0aa68136e47780531b1098d9"
   },
   "envelope": {
     "widthM": 24.4,

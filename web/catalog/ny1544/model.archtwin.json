@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "ny1544",
@@ -21,8 +21,8 @@
       "New York",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "b87c68333156d6d396ccdaa0cfc422bde4321ca68093b4cf8a823fb3d95464b0"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "99e85a23e292475eebc2fa11a0de5b55662b4851f90b7a7352ead29a5479ceb9"
   },
   "envelope": {
     "widthM": 9.5,

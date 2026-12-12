@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "ak0535",
@@ -20,8 +20,8 @@
       "meta:log-walls",
       "meta:wing-north"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "dd9e246dc93d39b872020c91183d32fa9dbbfbc5b125472859ecfcdb0f9ac942"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "048a36681478c69b5478b72ff8edeae6b51b28ae32c640675d26605908978e51"
   },
   "envelope": {
     "widthM": 6.3048,

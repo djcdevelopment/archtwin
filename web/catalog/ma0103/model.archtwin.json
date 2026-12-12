@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "ma0103",
@@ -21,8 +21,8 @@
       "Massachusetts",
       "gpu:i7-tool-5070"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "d19e7d4cd74cf3705865a05afacb93b317cf6b19ebf4d4f2f8ff2e042b5170c7"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "7971f4bcf0c092603d3c1118bfeeeb4961a9255a7e13657bfc8ad9ef242e9afd"
   },
   "envelope": {
     "widthM": 18.5,

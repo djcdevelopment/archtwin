@@ -2,8 +2,10 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using ArchTwin.Adapters.Valheim;
 using ArchTwin.Core;
+using Microsoft.Data.Sqlite;
 
 namespace ArchTwin.Cli;
 
@@ -36,9 +38,114 @@ internal sealed record CuratedBuildingSeed(
     string? ChimneyOverride = null,
     string? SyntheticMetaText = null);
 
+internal sealed record DiscoveryCandidateRow(
+    string ItemId,
+    string SurveyId,
+    string Collection,
+    string Title,
+    string ShortTitle,
+    string MatchTitle,
+    string StateRegion,
+    string YearBuilt,
+    string SourceUrl,
+    string Description,
+    int SheetCount,
+    int PriorityRank,
+    string Seat,
+    string Archetype,
+    string Category,
+    string RoofForm,
+    string LowerMat,
+    string UpperMat,
+    string RoofMat,
+    double WidthM,
+    double DepthM,
+    double EaveM,
+    double RidgeM,
+    string Complexity,
+    string MissingPrimitivesJson);
+
 public static class HabsCatalogBuilder
 {
-    public static int BuildCatalog(string benchPackPath, string outputCatalogDir, string? classifiedPackPath = null)
+    private static readonly UTF8Encoding Utf8NoBom = new(encoderShouldEmitUTF8Identifier: false);
+
+    private static readonly Regex ArchitecturalBuildingWordRegex = new(
+        @"\b(building|hall|house|hospital|church|fort|depot|mill|inn|castle|lodge|hotel|market|observatory|tower|capitol|courthouse|mission|cathedral|chapel|school|college|theatre|theater|bank|tavern|station|armory|arsenal|academy|institute|mansion|villa|plantation|cabin|barn|saloon|bathhouse|residence|store|magazin|gymnasium|clinic|opera)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex NonArchitecturalTitleRegex = new(
+        @"early\s+iron\s+work|barrio\s+libre|main\s+street|streetscape|settlement\s+site|\bcorrals\b|\bboiler\b|russian-american\s+architecture|historic\s+district|ammunition\s+storage",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex DecorativeGateOrFenceRegex = new(
+        @"\b(gates?|fences?|iron\s*work)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex AddressSegmentRegex = new(
+        @"^\s*\d|\b(street|avenue|road|highway|route|boulevard|lane|drive|place|county|square|vicinity|river|island|borough|census\s+area|park|way|mile|block|intersection|bounded\s+by|corner)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex ArcadeTitleRegex = new(
+        @"\b(market|hotel|inn|hall|bathhouse|depot|institute|lodge|bank|theater|theatre|opera|mission)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex DoubleTierTitleRegex = new(
+        @"\b(hotel|hall|institute|house|mansion|tavern|inn)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex BatteredTitleRegex = new(
+        @"\b(castle|fort|mission|pueblo|adobe|canyon|lodge|inn|tower|arsenal|barracks|ruins)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex ButtressTitleRegex = new(
+        @"\b(mission|castle|fort|adobe|arsenal|tower)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex CruciformTitleRegex = new(
+        @"\b(church|cathedral|chapel|mission|basilica)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex FortBastionTitleRegex = new(
+        @"\b(fort|arsenal|armory|bastion|citadel|barracks|magazine)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex OrthodoxOrMissionRegex = new(
+        @"\b(orthodox|cathedral|mission|basilica)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex ObservatoryTitleRegex = new(
+        @"\b(observatory|pluto\s+dome|clark\s+dome)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex LighthouseOrTowerTitleRegex = new(
+        @"\b(lighthouse|water\s+tower|watchtower|beacon)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex CourthouseOrCapitolRegex = new(
+        @"\b(courthouse|court\s+house|capitol)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Regex GrandPorticoTitleRegex = new(
+        @"\b(plantation|capitol|courthouse|court\s+house|academy|college|university|mansion|villa|white\s+house|hospital|theatre|theater)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static readonly Dictionary<string, string> UnimplementedPrimitiveNotes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["industrial_machinery"] = "Interior industrial machinery and mechanical equipment omitted (industrial_machinery)",
+        ["truss_web"] = "Open structural iron/timber truss web members simplified to envelope solids (truss_web)",
+        ["spiral_interior"] = "Spiral staircases and complex interior circulation approximated as straight treads (spiral_interior)",
+        ["cantilever_deck"] = "Cantilevered overhanging decks and balconies simplified (cantilever_deck)",
+        ["curved_mansard"] = "Concave/convex bell-cast mansard curvature approximated as straight frustum slopes (curved_mansard)",
+        ["onion_or_ribbed_dome"] = "Onion-bulb or ribbed dome profile approximated as smooth hemispherical dome (onion_or_ribbed_dome)",
+        ["polygon_wall_loop"] = "Irregular non-orthogonal or multi-wing perimeter wall loops approximated as primary envelope (polygon_wall_loop)",
+    };
+
+    public static int BuildCatalog(
+        string benchPackPath,
+        string outputCatalogDir,
+        string? classifiedPackPath = null,
+        string? discoveryDbPath = null,
+        int discoveryMax = 60)
     {
         var packEntries = LoadBenchPack(benchPackPath);
         Directory.CreateDirectory(outputCatalogDir);
@@ -46,6 +153,8 @@ public static class HabsCatalogBuilder
 
         var seeds = BuildCuratedSeeds();
         var manifestEntries = new List<object>();
+        var compiledIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var seenShortTitles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         int totalCompiled = 0;
         int totalWatertight = 0;
 
@@ -135,6 +244,8 @@ public static class HabsCatalogBuilder
                 knownGeometryLimits: seed.KnownGeometryLimits,
                 classifierSeat: "measured-habs-ocr");
             manifestEntries.Add(entry);
+            compiledIds.Add(seed.BuildingId);
+            seenShortTitles.Add(NormalizeTitleKey(seed.ShortTitle));
             totalCompiled++;
             totalWatertight++;
         }
@@ -148,8 +259,10 @@ public static class HabsCatalogBuilder
             Console.WriteLine($"[Catalog] Compiling {classified.Buildings.Count} local-GPU-classified LoC extravagant structures...");
             foreach (var c in classified.Buildings)
             {
-                bool isCoveredBridge = string.Equals(c.Archetype, "covered_bridge", StringComparison.OrdinalIgnoreCase);
-                bool isLighthouse = string.Equals(c.Archetype, "lighthouse", StringComparison.OrdinalIgnoreCase);
+                string clsArch = string.IsNullOrWhiteSpace(c.Archetype) ? "standard" : c.Archetype.Trim().ToLowerInvariant();
+                bool isCoveredBridge = clsArch == "covered_bridge";
+                bool isLighthouse = clsArch == "lighthouse";
+                bool isPolygonal = clsArch is "octagon_house" or "round_barn";
                 bool includeInterior = !isCoveredBridge && !isLighthouse;
 
                 // Normalize covered bridge span onto X axis so abutments & trusses run lengthwise
@@ -157,6 +270,29 @@ public static class HabsCatalogBuilder
                 double bd = c.DepthM;
                 if (isCoveredBridge && bw < bd)
                     (bw, bd) = (bd, bw);
+
+                string clsTitle = $"{c.ShortTitle} {c.Title}";
+                bool isFortClassified = clsArch == "fort"
+                    || (clsArch == "fort_mill" && FortBastionTitleRegex.IsMatch(clsTitle));
+                bool isChurchClassified = clsArch == "church"
+                    || (!isPolygonal && CruciformTitleRegex.IsMatch(clsTitle));
+
+                bool clsHasFortBastion = !isPolygonal && !isCoveredBridge && !isLighthouse && isFortClassified;
+                bool clsHasCruciformPlan = !isPolygonal && !isCoveredBridge && !isLighthouse && !clsHasFortBastion
+                    && isChurchClassified && bw >= 14.0;
+                bool clsHasBatteredGrade = !isCoveredBridge && !isLighthouse
+                    && (isFortClassified
+                        || clsArch == "fort_mill"
+                        || (string.Equals(c.LowerWallMaterial, MaterialClass.Stone, StringComparison.OrdinalIgnoreCase) && isChurchClassified));
+                bool clsHasCornerButtresses = clsHasBatteredGrade && !isPolygonal && (isFortClassified || isChurchClassified);
+                bool clsHasOrnateArcade = !isPolygonal && !isCoveredBridge && !isLighthouse && !clsHasFortBastion
+                    && !c.HasPortico && !c.HasWrapPorch && bw >= 14.0
+                    && !isChurchClassified
+                    && (clsArch is "courthouse" or "grand_estate" or "mansard_mansion")
+                    && !clsTitle.Contains("barn", StringComparison.OrdinalIgnoreCase)
+                    && !clsTitle.Contains("cottage", StringComparison.OrdinalIgnoreCase);
+                int clsArcadeBays = Math.Clamp((int)Math.Round(bw / 3.8), 3, 7);
+                bool clsDoubleTierArcade = clsHasOrnateArcade && c.EaveHeightM >= 6.4;
 
                 string compilerRoofForm = c.IsMansardRoof || string.Equals(c.RoofForm, "mansard", StringComparison.OrdinalIgnoreCase)
                     ? "hip"
@@ -168,7 +304,7 @@ public static class HabsCatalogBuilder
                     ? ArchitecturalDetailExtractor.BuildRhythmicOpenings(bw, bd, frontBays)
                     : [];
 
-                WingInput? primaryWing = c.HasWing && !isCoveredBridge && !isLighthouse
+                WingInput? primaryWing = c.HasWing && !isCoveredBridge && !isLighthouse && !clsHasCruciformPlan && !clsHasFortBastion && !isPolygonal
                     ? new WingInput(
                         Side: c.WingSide,
                         WidthM: Math.Round(Math.Clamp(bw * 0.36, 3.2, 7.2), 2),
@@ -179,7 +315,7 @@ public static class HabsCatalogBuilder
                     : null;
 
                 WingInput? secondWing = null;
-                if (primaryWing is not null && bw >= 18.0 && c.Archetype is "courthouse" or "grand_estate" or "mansard_mansion")
+                if (primaryWing is not null && bw >= 18.0 && clsArch is "courthouse" or "grand_estate" or "mansard_mansion")
                 {
                     string oppSide = primaryWing.Side switch { "east" => "west", "west" => "east", _ => "west" };
                     secondWing = primaryWing with { Side = oppSide };
@@ -205,11 +341,11 @@ public static class HabsCatalogBuilder
                     ReconciliationGateMm: 25.0,
                     SolverStatus: "PARAMETRIC_ESTIMATE",
                     CompilationMethod: "parametric-habs",
-                    EvidenceTags: [c.Archetype, c.BuildingCategory, c.StateRegion, $"gpu:{c.ClassifierSeat}"],
+                    EvidenceTags: [clsArch, c.BuildingCategory, c.StateRegion, $"gpu:{c.ClassifierSeat}"],
                     CompiledAtUtc: compiledUtc);
 
                 var extSpec = new ExtravagantFeatureSpec(
-                    Archetype: c.Archetype,
+                    Archetype: clsArch,
                     HasTower: c.HasTower,
                     TowerRadiusM: c.TowerRadiusM,
                     TowerHeightM: c.TowerHeightM,
@@ -224,14 +360,21 @@ public static class HabsCatalogBuilder
                     SpireHeightM: c.SpireHeightM,
                     HasWrapPorch: c.HasWrapPorch,
                     IsMansardRoof: c.IsMansardRoof,
-                    BayWindowCount: c.BayWindowCount,
+                    BayWindowCount: clsHasOrnateArcade ? 0 : c.BayWindowCount,
                     SecondWing: secondWing,
                     HasWarmInteriorLighting: true,
                     BuildingCategory: c.BuildingCategory,
                     StateRegion: c.StateRegion,
                     YearBuilt: c.YearBuilt,
                     ComplexityTier: c.ComplexityTier,
-                    KnownGeometryLimits: c.KnownGeometryLimits);
+                    KnownGeometryLimits: c.KnownGeometryLimits,
+                    HasOrnateArcade: clsHasOrnateArcade,
+                    ArcadeBays: clsArcadeBays,
+                    IsDoubleTierArcade: clsDoubleTierArcade,
+                    HasBatteredGrade: clsHasBatteredGrade,
+                    HasCornerButtresses: clsHasCornerButtresses,
+                    HasCruciformPlan: clsHasCruciformPlan,
+                    HasFortBastion: clsHasFortBastion);
 
                 var footprint = new MassingFootprintInput(
                     BuildingId: c.Id,
@@ -247,8 +390,8 @@ public static class HabsCatalogBuilder
                     UpperWallMaterial: c.UpperWallMaterial,
                     RoofMaterial: c.RoofMaterial,
                     HasFoundationPlinth: !isCoveredBridge,
-                    HasPorch: c.HasPorch && !c.HasWrapPorch && !c.HasPortico && !isCoveredBridge,
-                    HasPortico: c.HasPortico && !isCoveredBridge,
+                    HasPorch: c.HasPorch && !c.HasWrapPorch && !c.HasPortico && !clsHasOrnateArcade && !isCoveredBridge,
+                    HasPortico: c.HasPortico && !clsHasOrnateArcade && !isCoveredBridge,
                     ChimneySide: isCoveredBridge || isLighthouse ? null : c.ChimneySide,
                     DormerCount: isCoveredBridge || isLighthouse ? 0 : c.DormerCount,
                     IncludeInterior: includeInterior,
@@ -265,10 +408,38 @@ public static class HabsCatalogBuilder
                     stateRegion: c.StateRegion,
                     yearBuilt: c.YearBuilt,
                     complexityTier: c.ComplexityTier,
-                    archetype: c.Archetype,
+                    archetype: clsArch,
                     knownGeometryLimits: c.KnownGeometryLimits,
                     classifierSeat: c.ClassifierSeat);
                 manifestEntries.Add(entry);
+                compiledIds.Add(c.Id);
+                seenShortTitles.Add(NormalizeTitleKey(c.ShortTitle));
+                totalCompiled++;
+                totalWatertight++;
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(discoveryDbPath) && discoveryMax > 0 && File.Exists(discoveryDbPath))
+        {
+            var selectedDiscovery = SelectDiscoveryCandidates(discoveryDbPath, discoveryMax, compiledIds, seenShortTitles);
+            Console.WriteLine($"[Catalog] Compiling {selectedDiscovery.Count} newly discovered measured-drawing LoC landmarks from {discoveryDbPath}...");
+            foreach (var row in selectedDiscovery)
+            {
+                var (footprint, displayRoofForm, knownLimits) = BuildDiscoveryFootprint(row, compiledUtc);
+                var entry = CompileAndExportOne(
+                    footprint,
+                    outputCatalogDir,
+                    displayRoofForm: displayRoofForm,
+                    category: row.Category,
+                    stateRegion: string.IsNullOrWhiteSpace(row.StateRegion) ? "USA" : row.StateRegion.Trim(),
+                    yearBuilt: row.YearBuilt.Trim(),
+                    complexityTier: string.IsNullOrWhiteSpace(row.Complexity) ? "Standard" : row.Complexity.Trim(),
+                    archetype: row.Archetype,
+                    knownGeometryLimits: knownLimits,
+                    classifierSeat: string.IsNullOrWhiteSpace(row.Seat) ? "loc-discovery-db" : row.Seat.Trim());
+                manifestEntries.Add(entry);
+                compiledIds.Add(row.ItemId);
+                seenShortTitles.Add(NormalizeTitleKey(row.ShortTitle));
                 totalCompiled++;
                 totalWatertight++;
             }
@@ -288,9 +459,612 @@ public static class HabsCatalogBuilder
             buildings = manifestEntries,
         };
         string manifestPath = Path.Combine(outputCatalogDir, "manifest.json");
-        File.WriteAllText(manifestPath, JsonSerializer.Serialize(manifest, new JsonSerializerOptions { WriteIndented = true }), Encoding.UTF8);
+        File.WriteAllText(manifestPath, JsonSerializer.Serialize(manifest, new JsonSerializerOptions { WriteIndented = true }), Utf8NoBom);
         Console.WriteLine($"Catalog written: {manifestPath} ({totalWatertight}/{totalCompiled} buildings 100% WATERTIGHT)");
         return 0;
+    }
+
+    private static List<DiscoveryCandidateRow> SelectDiscoveryCandidates(
+        string discoveryDbPath,
+        int discoveryMax,
+        HashSet<string> existingIds,
+        HashSet<string> existingTitleKeys)
+    {
+        var csb = new SqliteConnectionStringBuilder
+        {
+            DataSource = discoveryDbPath,
+            Mode = SqliteOpenMode.ReadOnly,
+        };
+        using var conn = new SqliteConnection(csb.ToString());
+        conn.Open();
+
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = """
+            SELECT
+                i.item_id,
+                i.survey_id,
+                i.collection,
+                i.title,
+                i.state_region,
+                i.year_built,
+                i.source_url,
+                i.description,
+                i.sheet_count,
+                i.priority_rank,
+                f.seat,
+                f.archetype,
+                f.category,
+                f.roof_form,
+                f.lower_mat,
+                f.upper_mat,
+                f.roof_mat,
+                f.width_m,
+                f.depth_m,
+                f.eave_m,
+                f.ridge_m,
+                f.complexity,
+                f.missing_primitives_json
+            FROM loc_items i
+            JOIN fleet_specs f ON f.item_id = i.item_id
+            WHERE i.has_measured_drawings = 1 AND i.is_non_structure = 0
+            ORDER BY CASE WHEN f.complexity = 'Extravagant' THEN 0 WHEN f.complexity = 'Compound' THEN 1 ELSE 2 END, i.priority_rank ASC
+            """;
+
+        var candidates = new List<DiscoveryCandidateRow>();
+        var localSeenIds = new HashSet<string>(existingIds, StringComparer.OrdinalIgnoreCase);
+        var localSeenTitles = new HashSet<string>(existingTitleKeys, StringComparer.OrdinalIgnoreCase);
+
+        using (var reader = cmd.ExecuteReader())
+        {
+            while (reader.Read())
+            {
+                string itemId = reader.IsDBNull(0) ? "" : reader.GetString(0).Trim();
+                if (string.IsNullOrWhiteSpace(itemId) || localSeenIds.Contains(itemId))
+                    continue;
+
+                string fullTitle = reader.IsDBNull(3) ? "" : reader.GetString(3).Trim();
+                string shortTitle = ExtractCleanShortTitle(fullTitle);
+                if (string.IsNullOrWhiteSpace(shortTitle) || IsNonArchitecturalTitle(shortTitle))
+                    continue;
+
+                string titleKey = NormalizeTitleKey(shortTitle);
+                if (string.IsNullOrWhiteSpace(titleKey) || localSeenTitles.Contains(titleKey))
+                    continue;
+
+                string matchTitle = BuildMatchTitle(fullTitle, shortTitle);
+                localSeenIds.Add(itemId);
+                localSeenTitles.Add(titleKey);
+
+                candidates.Add(new DiscoveryCandidateRow(
+                    ItemId: itemId,
+                    SurveyId: reader.IsDBNull(1) ? "" : reader.GetString(1).Trim(),
+                    Collection: reader.IsDBNull(2) ? "HABS" : reader.GetString(2).Trim(),
+                    Title: fullTitle,
+                    ShortTitle: shortTitle,
+                    MatchTitle: matchTitle,
+                    StateRegion: reader.IsDBNull(4) ? "USA" : reader.GetString(4).Trim(),
+                    YearBuilt: reader.IsDBNull(5) ? "" : reader.GetString(5).Trim(),
+                    SourceUrl: reader.IsDBNull(6) ? "" : reader.GetString(6).Trim(),
+                    Description: reader.IsDBNull(7) ? "" : reader.GetString(7).Trim(),
+                    SheetCount: reader.IsDBNull(8) ? 0 : reader.GetInt32(8),
+                    PriorityRank: reader.IsDBNull(9) ? int.MaxValue : reader.GetInt32(9),
+                    Seat: reader.IsDBNull(10) ? "" : reader.GetString(10).Trim(),
+                    Archetype: reader.IsDBNull(11) ? "standard" : reader.GetString(11).Trim().ToLowerInvariant(),
+                    Category: reader.IsDBNull(12) ? "Civic & Domes" : reader.GetString(12).Trim(),
+                    RoofForm: reader.IsDBNull(13) ? "gable" : reader.GetString(13).Trim().ToLowerInvariant(),
+                    LowerMat: reader.IsDBNull(14) ? MaterialClass.Stone : reader.GetString(14).Trim().ToLowerInvariant(),
+                    UpperMat: reader.IsDBNull(15) ? MaterialClass.Timber : reader.GetString(15).Trim().ToLowerInvariant(),
+                    RoofMat: reader.IsDBNull(16) ? MaterialClass.Shingle : reader.GetString(16).Trim().ToLowerInvariant(),
+                    WidthM: reader.IsDBNull(17) ? 16.0 : reader.GetDouble(17),
+                    DepthM: reader.IsDBNull(18) ? 12.0 : reader.GetDouble(18),
+                    EaveM: reader.IsDBNull(19) ? 5.5 : reader.GetDouble(19),
+                    RidgeM: reader.IsDBNull(20) ? 8.0 : reader.GetDouble(20),
+                    Complexity: reader.IsDBNull(21) ? "Standard" : reader.GetString(21).Trim(),
+                    MissingPrimitivesJson: reader.IsDBNull(22) ? "[]" : reader.GetString(22)));
+            }
+        }
+
+        // Balanced archetype diversity selection up to discoveryMax:
+        // cap standard/cabin/rowhouse so Missions, Forts, Civic Halls, Grand Estates, Depots, Mills,
+        // Observatories, Octagon Houses, Churches, and Lodges dominate.
+        double scale = Math.Max(1.0, discoveryMax / 60.0);
+        int Scaled(int baseQuota) => Math.Max(1, (int)Math.Round(baseQuota * scale));
+
+        var pass1Caps = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["church"] = Scaled(9),
+            ["civic_hall"] = Scaled(9),
+            ["grand_estate"] = Scaled(9),
+            ["courthouse"] = Scaled(7),
+            ["fort"] = Scaled(6),
+            ["octagon_house"] = Scaled(5),
+            ["railroad_depot"] = Scaled(4),
+            ["industrial_mill"] = Scaled(3),
+            ["barn"] = Scaled(3),
+            ["round_barn"] = Scaled(2),
+            ["victorian_turret"] = Scaled(2),
+            ["mansard_mansion"] = Scaled(2),
+            ["lighthouse"] = Scaled(2),
+            ["covered_bridge"] = Scaled(3),
+        };
+        int plainCapPass1 = Math.Min(4, Math.Max(1, discoveryMax / 15));
+        int plainCapHard = Math.Min(10, Math.Max(1, discoveryMax / 6));
+
+        var selected = new List<DiscoveryCandidateRow>(Math.Min(discoveryMax, candidates.Count));
+        var selectedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var archCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        int plainCount = 0;
+
+        // Pass 1: diversity-capped priority scan
+        foreach (var c in candidates)
+        {
+            if (selected.Count >= discoveryMax) break;
+            bool isPlain = c.Archetype is "cabin" or "standard" or "rowhouse";
+            if (isPlain)
+            {
+                if (plainCount >= plainCapPass1) continue;
+                plainCount++;
+            }
+            else
+            {
+                int cap = pass1Caps.TryGetValue(c.Archetype, out int quota) ? quota : Scaled(4);
+                int cur = archCounts.GetValueOrDefault(c.Archetype);
+                if (cur >= cap) continue;
+                archCounts[c.Archetype] = cur + 1;
+            }
+            selected.Add(c);
+            selectedIds.Add(c.ItemId);
+        }
+
+        // Pass 2: backfill non-plain showcase buildings first, then plain up to hard cap
+        if (selected.Count < discoveryMax)
+        {
+            foreach (var c in candidates)
+            {
+                if (selected.Count >= discoveryMax) break;
+                if (selectedIds.Contains(c.ItemId)) continue;
+                bool isPlain = c.Archetype is "cabin" or "standard" or "rowhouse";
+                if (isPlain && plainCount >= plainCapHard) continue;
+                if (isPlain) plainCount++;
+                selected.Add(c);
+                selectedIds.Add(c.ItemId);
+            }
+        }
+
+        // Pass 3: only if caller requested more than all non-plain + capped plain items available
+        if (selected.Count < discoveryMax)
+        {
+            foreach (var c in candidates)
+            {
+                if (selected.Count >= discoveryMax) break;
+                if (selectedIds.Contains(c.ItemId)) continue;
+                selected.Add(c);
+                selectedIds.Add(c.ItemId);
+            }
+        }
+
+        return selected;
+    }
+
+    private static (MassingFootprintInput Footprint, string DisplayRoofForm, IReadOnlyList<string> KnownLimits) BuildDiscoveryFootprint(
+        DiscoveryCandidateRow row,
+        string compiledUtc)
+    {
+        string arch = string.IsNullOrWhiteSpace(row.Archetype) ? "standard" : row.Archetype.Trim().ToLowerInvariant();
+        string matchTitle = row.MatchTitle;
+
+        bool isPolygonal = arch is "octagon_house" or "round_barn";
+        bool isCoveredBridge = arch == "covered_bridge";
+        bool isLighthouse = arch == "lighthouse" || LighthouseOrTowerTitleRegex.IsMatch(matchTitle);
+        bool isObservatory = ObservatoryTitleRegex.IsMatch(matchTitle);
+        bool isChurchTitle = CruciformTitleRegex.IsMatch(matchTitle);
+        bool isOrthodoxOrMission = OrthodoxOrMissionRegex.IsMatch(matchTitle);
+        bool isCourthouse = arch == "courthouse" || CourthouseOrCapitolRegex.IsMatch(matchTitle);
+        bool isVictorian = arch == "victorian_turret";
+        bool isMansard = arch == "mansard_mansion" || string.Equals(row.RoofForm, "mansard", StringComparison.OrdinalIgnoreCase);
+
+        double rawW = double.IsFinite(row.WidthM) ? row.WidthM : 16.0;
+        double rawD = double.IsFinite(row.DepthM) ? row.DepthM : 12.0;
+        double rawE = double.IsFinite(row.EaveM) ? row.EaveM : 5.5;
+        double rawR = double.IsFinite(row.RidgeM) ? row.RidgeM : rawE + 2.2;
+
+        double w = Math.Clamp(rawW, 7.5, 36.0);
+        double d = Math.Clamp(rawD, 6.5, 26.0);
+        if (isCoveredBridge && w < d)
+            (w, d) = (d, w);
+        double eave = Math.Clamp(rawE, 3.4, 11.5);
+        double ridge = Math.Clamp(Math.Max(rawR, eave + 1.4), eave + 1.2, eave + 5.8);
+
+        string lowerMat = SanitizeWallMaterial(row.LowerMat, MaterialClass.Stone);
+        string upperMat = SanitizeWallMaterial(row.UpperMat, lowerMat);
+        string roofMat = SanitizeRoofMaterial(row.RoofMat);
+
+        var rawTags = ParseStringArray(row.MissingPrimitivesJson);
+        var tagSet = new HashSet<string>(rawTags, StringComparer.OrdinalIgnoreCase);
+
+        // 1. Fort bastions, battered grades, corner buttresses, cruciform plans
+        bool hasFortBastion = !isPolygonal && !isCoveredBridge && !isLighthouse
+            && (arch == "fort" || FortBastionTitleRegex.IsMatch(matchTitle));
+        bool hasBatteredGrade = !isCoveredBridge && !isLighthouse
+            && (tagSet.Contains("battered_grade")
+                || arch == "fort"
+                || BatteredTitleRegex.IsMatch(matchTitle));
+        bool hasCornerButtresses = hasBatteredGrade && !isPolygonal
+            && (arch is "church" or "fort" || ButtressTitleRegex.IsMatch(matchTitle));
+        bool hasCruciformPlan = !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion && arch != "fort"
+            && (((arch == "church" || isChurchTitle) && w >= 11.0)
+                || (tagSet.Contains("cruciform_plan") && arch is "civic_hall" or "courthouse"));
+
+        // 2. Vertical signature features (Dome / Tower / Spire / Cupola)
+        bool hasTower = false;
+        double towerRadius = 2.4;
+        double towerHeight = 12.0;
+        int towerSides = 12;
+        string towerPos = "front_center";
+        bool hasDome = false;
+        double domeRadius = 3.2;
+        double domeHeight = 3.4;
+        string domeMat = MaterialClass.CopperPatina;
+        bool hasCupola = false;
+        bool hasSpire = false;
+        double spireHeight = 6.0;
+
+        if (isLighthouse)
+        {
+            hasTower = true;
+            towerPos = "center";
+            towerSides = 16;
+            towerRadius = Math.Round(Math.Clamp(Math.Min(w, d) * 0.26, 1.8, 3.2), 2);
+            towerHeight = Math.Round(Math.Clamp(eave + 11.0, 14.0, 22.0), 2);
+            hasDome = true;
+            domeRadius = Math.Round(towerRadius * 0.65, 2);
+            domeHeight = 1.8;
+            domeMat = MaterialClass.CopperPatina;
+        }
+        else if (isObservatory)
+        {
+            hasDome = true;
+            domeRadius = Math.Round(Math.Clamp(Math.Min(w, d) * 0.28, 2.8, 5.2), 2);
+            domeHeight = Math.Round(Math.Clamp(domeRadius * 1.05, 3.0, 5.6), 2);
+            domeMat = MaterialClass.Metal;
+        }
+        else if (!isPolygonal && (arch == "church" || isChurchTitle))
+        {
+            if (isOrthodoxOrMission || tagSet.Contains("onion_or_ribbed_dome") || string.Equals(row.RoofForm, "dome", StringComparison.OrdinalIgnoreCase))
+            {
+                hasDome = true;
+                domeRadius = Math.Round(Math.Clamp(Math.Min(w, d) * 0.22, 2.0, 4.4), 2);
+                domeHeight = Math.Round(Math.Clamp(domeRadius * 1.15, 2.4, 5.0), 2);
+                domeMat = string.Equals(roofMat, MaterialClass.Terracotta, StringComparison.OrdinalIgnoreCase)
+                    ? MaterialClass.Terracotta
+                    : MaterialClass.CopperPatina;
+                hasCupola = true;
+            }
+            else
+            {
+                hasTower = true;
+                towerPos = "front_center";
+                towerSides = 4;
+                towerRadius = Math.Round(Math.Clamp(Math.Min(w, d) * 0.14, 1.8, 2.8), 2);
+                towerHeight = Math.Round(Math.Clamp(ridge + 2.2, 10.5, 17.5), 2);
+                hasSpire = true;
+                spireHeight = Math.Round(Math.Clamp(w * 0.42, 6.5, 11.5), 2);
+            }
+        }
+        else if (!isPolygonal && isCourthouse)
+        {
+            hasDome = true;
+            domeRadius = Math.Round(Math.Clamp(Math.Min(w, d) * 0.22, 2.4, 5.0), 2);
+            domeHeight = Math.Round(Math.Clamp(domeRadius * 1.05, 2.6, 5.5), 2);
+            domeMat = MaterialClass.CopperPatina;
+            hasCupola = true;
+        }
+        else if (!isPolygonal && isVictorian)
+        {
+            hasTower = true;
+            towerPos = "corner_se";
+            towerSides = 8;
+            towerRadius = Math.Round(Math.Clamp(Math.Min(w, d) * 0.14, 1.6, 2.4), 2);
+            towerHeight = Math.Round(Math.Clamp(eave + 2.8, 8.5, 13.0), 2);
+            hasSpire = true;
+            spireHeight = 3.8;
+        }
+        else if (!isPolygonal && !isCoveredBridge && !hasFortBastion)
+        {
+            if (string.Equals(row.RoofForm, "dome", StringComparison.OrdinalIgnoreCase) && arch is "civic_hall" or "grand_estate" && w >= 18.0)
+            {
+                hasDome = true;
+                domeRadius = Math.Round(Math.Clamp(Math.Min(w, d) * 0.18, 2.0, 3.8), 2);
+                domeHeight = Math.Round(Math.Clamp(domeRadius * 0.95, 2.0, 4.0), 2);
+                domeMat = MaterialClass.CopperPatina;
+                hasCupola = true;
+            }
+            else if (arch is "civic_hall" or "railroad_depot" or "barn" or "industrial_mill" && w >= 14.0)
+            {
+                hasCupola = true;
+            }
+        }
+
+        // 3. Front-face mutual exclusion: Ornate Arcade OR Wrap Porch OR Classical Portico OR Simple Porch
+        bool hasFrontCenterTower = hasTower && string.Equals(towerPos, "front_center", StringComparison.OrdinalIgnoreCase);
+        bool hasOrnateArcade = !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFrontCenterTower && !hasFortBastion
+            && w >= 10.5
+            && (tagSet.Contains("ornate_arcade") || tagSet.Contains("arch_extrusion"))
+            && (arch is "civic_hall" or "courthouse" or "grand_estate" or "railroad_depot" or "mansard_mansion"
+                || ArcadeTitleRegex.IsMatch(matchTitle));
+        int arcadeBays = Math.Clamp((int)Math.Round(w / 3.8), 3, 7);
+        bool isDoubleTierArcade = hasOrnateArcade && eave >= 6.4
+            && (arch is "grand_estate" or "civic_hall" || DoubleTierTitleRegex.IsMatch(matchTitle));
+
+        bool hasWrapPorch = !hasOrnateArcade && !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion && !hasFrontCenterTower
+            && (isVictorian || (arch == "grand_estate" && !GrandPorticoTitleRegex.IsMatch(matchTitle) && w >= 12.0));
+        bool hasPortico = !hasOrnateArcade && !hasWrapPorch && !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion && !hasFrontCenterTower
+            && (isCourthouse || GrandPorticoTitleRegex.IsMatch(matchTitle) || (arch == "church" && w >= 12.0));
+        bool hasPorch = !hasOrnateArcade && !hasWrapPorch && !hasPortico && !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion && !hasFrontCenterTower
+            && (arch is "cabin" or "standard" or "rowhouse");
+        int bayWindowCount = !hasOrnateArcade && !hasWrapPorch && !hasPortico && !isPolygonal && !isCoveredBridge && !isLighthouse && !hasFortBastion
+            && (isVictorian || isMansard) ? 2 : 0;
+
+        // 4. Roof normalization
+        string rawRoof = (row.RoofForm ?? "gable").Trim().ToLowerInvariant();
+        string compilerRoofForm;
+        string displayRoofForm;
+        if (isMansard)
+        {
+            compilerRoofForm = "hip";
+            displayRoofForm = "mansard";
+        }
+        else if (rawRoof == "flat")
+        {
+            compilerRoofForm = "hip";
+            displayRoofForm = "flat";
+            ridge = Math.Min(ridge, eave + 1.45);
+        }
+        else if (rawRoof == "dome")
+        {
+            compilerRoofForm = "hip";
+            displayRoofForm = hasDome ? "dome" : "hip";
+        }
+        else if (rawRoof is "hip" or "gambrel" or "gable")
+        {
+            compilerRoofForm = rawRoof;
+            displayRoofForm = rawRoof;
+        }
+        else
+        {
+            compilerRoofForm = "gable";
+            displayRoofForm = "gable";
+        }
+
+        // 5. KnownGeometryLimits — list ONLY still-unimplemented tags (never ornate_arcade, battered_grade, cruciform_plan, fort_bastion, arch_extrusion)
+        var knownLimits = new List<string>();
+        foreach (var tag in rawTags)
+        {
+            if (isPolygonal && string.Equals(tag, "polygon_wall_loop", StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (UnimplementedPrimitiveNotes.TryGetValue(tag, out var note) && !knownLimits.Contains(note, StringComparer.Ordinal))
+                knownLimits.Add(note);
+        }
+
+        // 6. Openings, dormers, chimney, provenance
+        int frontBays = isCoveredBridge ? 0 : Math.Clamp((int)Math.Round(w / 3.4), 2, 7);
+        var openings = frontBays > 0
+            ? ArchitecturalDetailExtractor.BuildRhythmicOpenings(w, d, frontBays)
+            : [];
+
+        int dormers = (isCoveredBridge || isLighthouse || isPolygonal || displayRoofForm == "flat")
+            ? 0
+            : isMansard
+                ? 3
+                : (arch is "grand_estate" or "victorian_turret" && compilerRoofForm is "gable" or "gambrel" && w >= 12.0 ? 2 : 0);
+
+        string? chimneySide = (isCoveredBridge || isLighthouse || isPolygonal || hasFortBastion || arch == "church")
+            ? null
+            : "west";
+
+        string surveyId = string.IsNullOrWhiteSpace(row.SurveyId) ? row.ItemId.ToUpperInvariant() : row.SurveyId.Trim();
+        string stateRegion = string.IsNullOrWhiteSpace(row.StateRegion) ? "USA" : row.StateRegion.Trim();
+        string sheetsSuffix = row.SheetCount switch
+        {
+            <= 0 => "",
+            1 => " (1 sheet)",
+            _ => $" ({row.SheetCount} sheets)",
+        };
+        string subtitle = $"{surveyId} · {stateRegion}{sheetsSuffix}";
+        string archive = row.Collection.Equals("HAER", StringComparison.OrdinalIgnoreCase) || surveyId.StartsWith("HAER", StringComparison.OrdinalIgnoreCase)
+            ? "LoC HAER"
+            : row.Collection.Equals("HALS", StringComparison.OrdinalIgnoreCase) || surveyId.StartsWith("HALS", StringComparison.OrdinalIgnoreCase)
+                ? "LoC HALS"
+                : "LoC HABS";
+        string sheetCitation = row.SheetCount > 0
+            ? $"LoC {surveyId} · {row.SheetCount} Measured Drawing Sheet{(row.SheetCount == 1 ? "" : "s")}"
+            : $"LoC {surveyId} · Archival Measured Record";
+
+        string seatTag = string.IsNullOrWhiteSpace(row.Seat) ? "loc-discovery-db" : row.Seat.Trim();
+        var provenance = new ProvenanceReceipt(
+            Archive: archive,
+            SurveyId: surveyId,
+            BuildingId: row.ItemId,
+            SourceUrl: string.IsNullOrWhiteSpace(row.SourceUrl) ? $"https://www.loc.gov/item/{row.ItemId}/" : row.SourceUrl.Trim(),
+            License: "Public Domain (Library of Congress HABS/HAER/HALS)",
+            SheetCitation: sheetCitation,
+            ReconciliationMaxDeltaMm: 0.0,
+            ReconciliationGateMm: 25.0,
+            SolverStatus: "PARAMETRIC_ESTIMATE",
+            CompilationMethod: "parametric-habs-discovery",
+            EvidenceTags: [arch, row.Category, stateRegion, $"gpu:{seatTag}"],
+            CompiledAtUtc: compiledUtc);
+
+        var extSpec = new ExtravagantFeatureSpec(
+            Archetype: arch,
+            HasTower: hasTower,
+            TowerRadiusM: towerRadius,
+            TowerHeightM: towerHeight,
+            TowerSides: towerSides,
+            TowerPosition: towerPos,
+            HasDome: hasDome,
+            DomeRadiusM: domeRadius,
+            DomeHeightM: domeHeight,
+            DomeMaterial: domeMat,
+            HasCupola: hasCupola,
+            HasSpire: hasSpire,
+            SpireHeightM: spireHeight,
+            HasWrapPorch: hasWrapPorch,
+            IsMansardRoof: isMansard,
+            BayWindowCount: bayWindowCount,
+            SecondWing: null,
+            HasWarmInteriorLighting: true,
+            BuildingCategory: row.Category,
+            StateRegion: stateRegion,
+            YearBuilt: row.YearBuilt.Trim(),
+            ComplexityTier: string.IsNullOrWhiteSpace(row.Complexity) ? "Standard" : row.Complexity.Trim(),
+            KnownGeometryLimits: knownLimits,
+            HasOrnateArcade: hasOrnateArcade,
+            ArcadeBays: arcadeBays,
+            IsDoubleTierArcade: isDoubleTierArcade,
+            HasBatteredGrade: hasBatteredGrade,
+            HasCornerButtresses: hasCornerButtresses,
+            HasCruciformPlan: hasCruciformPlan,
+            HasFortBastion: hasFortBastion);
+
+        var footprint = new MassingFootprintInput(
+            BuildingId: row.ItemId,
+            Title: row.ShortTitle,
+            Subtitle: subtitle,
+            WidthM: Math.Round(w, 2),
+            DepthM: Math.Round(d, 2),
+            EaveHeightM: Math.Round(eave, 2),
+            RidgeHeightM: Math.Round(ridge, 2),
+            RidgeAxis: w >= d ? "x" : "z",
+            RoofForm: compilerRoofForm,
+            LowerWallMaterial: lowerMat,
+            UpperWallMaterial: upperMat,
+            RoofMaterial: roofMat,
+            HasFoundationPlinth: !isCoveredBridge,
+            HasPorch: hasPorch,
+            HasPortico: hasPortico,
+            ChimneySide: chimneySide,
+            DormerCount: dormers,
+            IncludeInterior: !isCoveredBridge && !isLighthouse,
+            Openings: openings,
+            SecondaryWing: null,
+            Provenance: provenance,
+            Extravagant: extSpec);
+
+        return (footprint, displayRoofForm, knownLimits);
+    }
+
+    private static string ExtractCleanShortTitle(string fullTitle)
+    {
+        if (string.IsNullOrWhiteSpace(fullTitle)) return "";
+        int depth = 0;
+        int cut = fullTitle.Length;
+        for (int i = 0; i < fullTitle.Length; i++)
+        {
+            char ch = fullTitle[i];
+            if (ch == '(') depth++;
+            else if (ch == ')' && depth > 0) depth--;
+            else if (ch == ',' && depth == 0)
+            {
+                cut = i;
+                break;
+            }
+        }
+        return fullTitle[..cut].Trim();
+    }
+
+    private static string BuildMatchTitle(string fullTitle, string shortTitle)
+    {
+        if (string.IsNullOrWhiteSpace(fullTitle)) return shortTitle;
+        // Include optional 2nd comma segment only if it names a sub-building rather than a street address or county
+        int depth = 0;
+        int firstComma = -1;
+        int secondComma = fullTitle.Length;
+        for (int i = 0; i < fullTitle.Length; i++)
+        {
+            char ch = fullTitle[i];
+            if (ch == '(') depth++;
+            else if (ch == ')' && depth > 0) depth--;
+            else if (ch == ',' && depth == 0)
+            {
+                if (firstComma < 0) firstComma = i;
+                else { secondComma = i; break; }
+            }
+        }
+        if (firstComma < 0 || firstComma + 1 >= fullTitle.Length)
+            return shortTitle;
+        string second = fullTitle[(firstComma + 1)..secondComma].Trim();
+        if (string.IsNullOrWhiteSpace(second) || second.Length > 60 || AddressSegmentRegex.IsMatch(second))
+            return shortTitle;
+        return $"{shortTitle}, {second}";
+    }
+
+    private static bool IsNonArchitecturalTitle(string shortTitle)
+    {
+        if (shortTitle.StartsWith("Town of ", StringComparison.OrdinalIgnoreCase)
+            || shortTitle.StartsWith("City of ", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+        if (NonArchitecturalTitleRegex.IsMatch(shortTitle))
+            return true;
+        if (DecorativeGateOrFenceRegex.IsMatch(shortTitle) && !ArchitecturalBuildingWordRegex.IsMatch(shortTitle))
+            return true;
+        return false;
+    }
+
+    private static string NormalizeTitleKey(string shortTitle)
+    {
+        string stripped = Regex.Replace(shortTitle ?? "", @"\s*\([^)]*\)\s*", " ");
+        stripped = Regex.Replace(stripped, @"\s+complex\b", "", RegexOptions.IgnoreCase);
+        return Regex.Replace(stripped, @"\s+", " ").Trim().ToLowerInvariant();
+    }
+
+    private static string SanitizeWallMaterial(string? raw, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return fallback;
+        string m = raw.Trim().ToLowerInvariant();
+        if (m is MaterialClass.Glass or MaterialClass.WarmPlaster) return fallback;
+        return MaterialPalette.All.ContainsKey(m) ? m : fallback;
+    }
+
+    private static string SanitizeRoofMaterial(string? raw)
+    {
+        string m = (raw ?? "").Trim().ToLowerInvariant();
+        return m switch
+        {
+            MaterialClass.Shingle or MaterialClass.Slate or MaterialClass.Metal
+                or MaterialClass.CopperPatina or MaterialClass.Terracotta or MaterialClass.Timber => m,
+            MaterialClass.Brick => MaterialClass.Terracotta,
+            MaterialClass.Stone or MaterialClass.Concrete or MaterialClass.Limestone => MaterialClass.Slate,
+            MaterialClass.WroughtIron => MaterialClass.Metal,
+            _ => MaterialClass.Shingle,
+        };
+    }
+
+    private static List<string> ParseStringArray(string? json)
+    {
+        var list = new List<string>();
+        if (string.IsNullOrWhiteSpace(json)) return list;
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.ValueKind != JsonValueKind.Array) return list;
+            foreach (var el in doc.RootElement.EnumerateArray())
+            {
+                if (el.ValueKind == JsonValueKind.String)
+                {
+                    string s = (el.GetString() ?? "").Trim();
+                    if (!string.IsNullOrEmpty(s))
+                        list.Add(s);
+                }
+            }
+        }
+        catch (JsonException)
+        {
+            // Ignore malformed tags JSON cleanly
+        }
+        return list;
     }
 
     private static object CompileAndExportOne(
@@ -320,12 +1094,12 @@ public static class HabsCatalogBuilder
         Directory.CreateDirectory(bDir);
 
         string irJson = ir.ToJson();
-        File.WriteAllText(Path.Combine(bDir, "model.archtwin.json"), irJson, Encoding.UTF8);
+        File.WriteAllText(Path.Combine(bDir, "model.archtwin.json"), irJson, Utf8NoBom);
         File.WriteAllBytes(Path.Combine(bDir, "model.glb"), glb);
         File.WriteAllBytes(Path.Combine(bDir, "model.stl"), stl);
-        File.WriteAllText(Path.Combine(bDir, "model.obj"), obj.ObjText, Encoding.UTF8);
-        File.WriteAllText(Path.Combine(bDir, "model.mtl"), obj.MtlText, Encoding.UTF8);
-        File.WriteAllText(Path.Combine(bDir, "model.blueprint"), bp, Encoding.UTF8);
+        File.WriteAllText(Path.Combine(bDir, "model.obj"), obj.ObjText, Utf8NoBom);
+        File.WriteAllText(Path.Combine(bDir, "model.mtl"), obj.MtlText, Utf8NoBom);
+        File.WriteAllText(Path.Combine(bDir, "model.blueprint"), bp, Utf8NoBom);
 
         string glbSha = Sha256Hex(glb);
         string stlSha = Sha256Hex(stl);

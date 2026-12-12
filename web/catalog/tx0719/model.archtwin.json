@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "tx0719",
@@ -21,8 +21,8 @@
       "Texas",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "1f5716801ee140fe67be5d84d3775b826123ac625f61a7b57f42d65e46ea43a5"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "1a109197fe95f6f458e5b13123b4bdbdb0b1d31763b9599d927e96eb993399b2"
   },
   "envelope": {
     "widthM": 32,

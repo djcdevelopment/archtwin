@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "wi0814",
@@ -21,8 +21,8 @@
       "Wisconsin",
       "gpu:i7-tool-5070"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "aa76f768f50f0e947deb92d4b93829623c326c0b949549ab8eded2066920c39b"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "374d49aa3b5108159ca20a5e0f359844bdc570b37d3cfbc3a456cd0f3b43affb"
   },
   "envelope": {
     "widthM": 28,

@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "dc0938",
@@ -21,8 +21,8 @@
       "District of Columbia",
       "gpu:am4-tool-4070ti"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "29bb62c5fed1dfe8c99bf060d92544d596b0680d99c26b92509c7e92011cb90a"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "31513c0c9a6cfb922ffe4ed7ff399ff9ef1517f7fd6017256ed66a00869cf75c"
   },
   "envelope": {
     "widthM": 14.5,

@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "tn0304",
@@ -19,8 +19,8 @@
       "ocr:chimney-east",
       "meta:log-walls"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "b1db48adc103332fb5da67a41cc7dfc3ed6f5d9cda8ab89dd98a7bbc3756908d"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "53bd05149fb634702c9812094aca4c87e6e55685fa8d961fa01d50384f3d5a38"
   },
   "envelope": {
     "widthM": 7.9463,

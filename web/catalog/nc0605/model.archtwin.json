@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "nc0605",
@@ -21,8 +21,8 @@
       "North Carolina",
       "gpu:am4-tool-4070ti"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "9a56ff6906edcd900c349025b0d01d549d1968da36cc23db1fbec9370e2d61f8"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "5203cabb7968ca2a63f568556df69c7596185c979c2c01a46a17f15ad702bd85"
   },
   "envelope": {
     "widthM": 10.5,

@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "pa0119",
@@ -20,8 +20,8 @@
       "roof-slate",
       "ocr:chimney-east"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "ce5c4069909da37dc5a8c7d846a8de91b2cda3b0acd6d503bb8aa0a8f162b6d2"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "4b494a0e4d58e565f042ee06818d96cb884c29dc63a283a334214ce2a79a1355"
   },
   "envelope": {
     "widthM": 9.0849,

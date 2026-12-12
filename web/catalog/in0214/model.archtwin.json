@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "in0214",
@@ -21,8 +21,8 @@
       "Indiana",
       "gpu:am4-tool-4070ti"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "5abb2f04d1ddcd3359fbc85c7dd751db0a31bb764bd3ae60f17cd69b39f3e7b1"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "46e32321f5d2dd5004d1c949f8087956d4f8b777f78a79130c2501fca8172105"
   },
   "envelope": {
     "widthM": 12.8,

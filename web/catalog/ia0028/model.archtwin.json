@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "ia0028",
@@ -21,8 +21,8 @@
       "Iowa",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "5dc3cf69f2d764da9a53b834d24e0e010fe9012a5e1f5c356b5b542dd7f3b21f"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "6bea1e6b21d34f39461339f4f88aab1ef679218a677068e838fc00568f9f909b"
   },
   "envelope": {
     "widthM": 32,

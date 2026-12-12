@@ -5,3 +5,4 @@ artifacts/
 .worktrees/
 *.user
 .DS_Store
+data/

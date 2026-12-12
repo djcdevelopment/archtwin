@@ -213,20 +213,33 @@
     return STATE_ABBR[stateName] || (stateName.length <= 4 ? stateName : stateName.slice(0, 2).toUpperCase());
   }
 
-  // Map 13 manifest sub-categories into 8 concise editorial tabs
+  // Map manifest sub-categories into 8 concise editorial tabs
   function consolidateCategory(b) {
     const rawCat = String(b.category || b.buildingCategory || '').trim();
     const titleText = `${b.title || ''} ${b.archetype || ''} ${b.subtitle || ''}`.toLowerCase();
 
     if (rawCat === 'Lighthouses & Towers') return 'Lighthouses';
-    if (rawCat === 'Octagon & Round Houses' || rawCat === 'Round & Polygonal Barns') return 'Octagon & Round';
-    if (rawCat === 'Civic & Monumental Domes' || rawCat === 'Civic & Monumental') return 'Domes';
-    if (rawCat === 'Mansard Mansions' || rawCat === 'Victorian Turret Estates' || rawCat === 'Depots & Grand Estates' || rawCat === 'Mansions & Estates') {
+    if (rawCat === 'Octagon & Round Houses' || rawCat === 'Round & Polygonal Barns' || rawCat === 'Octagon & Round') {
+      return 'Octagon & Round';
+    }
+    if (rawCat === 'Civic & Monumental Domes' || rawCat === 'Civic & Monumental' || rawCat === 'Civic & Domes') {
+      return 'Domes';
+    }
+    if (
+      rawCat === 'Mansard Mansions'
+      || rawCat === 'Victorian Turret Estates'
+      || rawCat === 'Depots & Grand Estates'
+      || rawCat === 'Mansions & Estates'
+      || rawCat === 'Mansions & Victorian'
+    ) {
       return 'Mansions';
     }
     if (rawCat === 'Churches & Steeples') return 'Churches';
     if (rawCat === 'Agricultural & Barns' || rawCat === 'Barns & Mills') return 'Barns & Mills';
-    if (rawCat === 'Bridges & Engineering') return 'Bridges & Forts';
+    if (rawCat === 'Bridges & Engineering' || rawCat === 'Forts & Military') return 'Bridges & Forts';
+    if (rawCat === 'Industrial & Civil') {
+      return /\b(depot|railroad_depot|station|terminal)\b/.test(titleText) ? 'Mansions' : 'Barns & Mills';
+    }
     if (rawCat === 'Forts & Stone Mills') {
       return /\bmill\b/.test(titleText) ? 'Barns & Mills' : 'Bridges & Forts';
     }
@@ -236,11 +249,11 @@
 
     if (/lighthouse|tower|beacon|watchtower/.test(titleText)) return 'Lighthouses';
     if (/octagon|round\s+barn|polygonal/.test(titleText)) return 'Octagon & Round';
-    if (/capitol|courthouse|rotunda|dome|civic|observatory/.test(titleText)) return 'Domes';
+    if (/capitol|courthouse|rotunda|dome|civic|observatory|\b(market|hall|bathhouse|bank)\b/.test(titleText)) return 'Domes';
     if (/church|chapel|steeple|cathedral|meetinghouse|mission/.test(titleText)) return 'Churches';
-    if (/bridge|viaduct|truss|fort\b/.test(titleText)) return 'Bridges & Forts';
+    if (/bridge|viaduct|truss|\b(fort|arsenal|armory|castle)\b/.test(titleText)) return 'Bridges & Forts';
     if (/barn|mill|elevator|granary|gambrel/.test(titleText)) return 'Barns & Mills';
-    if (/mansion|manor|estate|plantation|victorian|mansard|depot|chateau/.test(titleText)) return 'Mansions';
+    if (/mansion|manor|estate|plantation|victorian|mansard|depot|chateau|\b(hotel|lodge|inn)\b/.test(titleText)) return 'Mansions';
     return 'Cabins';
   }
 

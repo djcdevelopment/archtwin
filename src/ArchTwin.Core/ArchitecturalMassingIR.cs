@@ -131,7 +131,14 @@ public sealed record ExtravagantFeatureSpec(
     string StateRegion = "USA",
     string YearBuilt = "",
     string ComplexityTier = "Standard",
-    IReadOnlyList<string>? KnownGeometryLimits = null);
+    IReadOnlyList<string>? KnownGeometryLimits = null,
+    bool HasOrnateArcade = false,
+    int ArcadeBays = 5,
+    bool IsDoubleTierArcade = false,
+    bool HasBatteredGrade = false,
+    bool HasCornerButtresses = false,
+    bool HasCruciformPlan = false,
+    bool HasFortBastion = false);
 
 public sealed record MassingFootprintInput(
     string BuildingId,

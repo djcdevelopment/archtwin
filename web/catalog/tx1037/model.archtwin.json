@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "tx1037",
@@ -22,8 +22,8 @@
       "meta:chimney-east",
       "meta:wing-north"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "4579eced47a6d06e6c155391132b14dc3b2daf46de5e191cf2b4757d6ac89de0"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "eba7ed87a4426aba3f1b2ac12fd8cb74b30384458bb858c817c7203688f9da2c"
   },
   "envelope": {
     "widthM": 14.8778,

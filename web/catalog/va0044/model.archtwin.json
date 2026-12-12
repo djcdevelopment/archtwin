@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "va0044",
@@ -21,8 +21,8 @@
       "meta:portico",
       "meta:dormers"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "f3005b01c163fa8459b3f199c7b7f9c955ac5cabf53f13ba4d00c42bd852c2c5"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "2a8c10542f367ec727d6de6a6c94e16ba2f09616ce58bb1c21dd9f4057ce63ef"
   },
   "envelope": {
     "widthM": 8.4648,

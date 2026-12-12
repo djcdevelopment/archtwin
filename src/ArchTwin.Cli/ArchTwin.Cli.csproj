@@ -9,5 +9,6 @@
   <ItemGroup>
     <ProjectReference Include="..\ArchTwin.Core\ArchTwin.Core.csproj" />
     <ProjectReference Include="..\ArchTwin.Adapters.Valheim\ArchTwin.Adapters.Valheim.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.12" />
   </ItemGroup>
 </Project>

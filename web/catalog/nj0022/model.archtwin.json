@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "nj0022",
@@ -21,8 +21,8 @@
       "New Jersey",
       "gpu:am4-tool-4070ti"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "bf06a5da5fcfc2bb68922a8946823ba89cc5f9a682ab4a0dec9b1a363ca5d841"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "d7e55d5157edfb4d0254fe39ce9080f51c65e9175f97e52c0ad88cba6cd8f5fb"
   },
   "envelope": {
     "widthM": 18.3,

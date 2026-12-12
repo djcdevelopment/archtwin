@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "al0352",
@@ -21,8 +21,8 @@
       "Alabama",
       "gpu:i7-tool-5070"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "fc52ad3d06c5458bf895c06decff2aec71318e59bd30369093f0d63b55b8087c"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "42d8f8b257b6e4cf7444f4af913f70b86da1be8a4d2bc8d980894b882c61fdb2"
   },
   "envelope": {
     "widthM": 24,

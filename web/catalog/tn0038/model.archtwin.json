@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "tn0038",
@@ -21,8 +21,8 @@
       "Tennessee",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "d794cbe09fa6e6814ef3b88813250dca5c74b3952b93ce54586bc670d0d7b2de"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "e0466ecce0f4553c978dd89b917414fa57d87611ca70b8482a048a390e0c9246"
   },
   "envelope": {
     "widthM": 24,

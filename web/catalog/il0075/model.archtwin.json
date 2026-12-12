@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "il0075",
@@ -21,8 +21,8 @@
       "Illinois",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "527664213aa5f73200fc0211fe2b3f6bfe951e712fdfa614b60d6b0835068629"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "4d189c55058526e7c0cde7c9132f5f20c3bd0bb1b67381f26612c9e0ea896f26"
   },
   "envelope": {
     "widthM": 12.5,

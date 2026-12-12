@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "wi0110",
@@ -21,8 +21,8 @@
       "Wisconsin",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "0d019d24a1ac1f0636b94812060cc4c0e4973073be8e0ef30161b56951840b7d"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "041d1e00961e4c47557efceb34b1fdf17a6835f872822c742e8d3b45e3f9045a"
   },
   "envelope": {
     "widthM": 12.5,

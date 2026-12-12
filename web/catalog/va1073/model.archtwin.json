@@ -1,4 +1,4 @@
-﻿{
+{
   "schema": "ArchTwinMassingIR.v1",
   "coordinateSystem": "right-handed-y-up-meters",
   "buildingId": "va1073",
@@ -21,8 +21,8 @@
       "Virginia",
       "gpu:am4-vllm"
     ],
-    "compiledAtUtc": "2026-12-12T04:48:16Z",
-    "irSha256": "8d2f20d63453c4b4d76a7467a05e436d9b091e14aebcaa22a7fac9417656061a"
+    "compiledAtUtc": "2026-12-12T08:23:09Z",
+    "irSha256": "efac99ca28e3ad691e627b56b01b50ec6bf54dc7c673dd11a539bf147515aed3"
   },
   "envelope": {
     "widthM": 24.4,

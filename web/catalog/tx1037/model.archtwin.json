@@ -1,0 +1,1621 @@
+﻿{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "tx1037",
+  "title": "Bastrop Park Stone Cabin #4",
+  "subtitle": "Load-Bearing Red Sandstone Cabin \u00B7 Bastrop, TX (1935)",
+  "provenance": {
+    "archive": "LoC HABS",
+    "surveyId": "HABS TX-3522-B",
+    "buildingId": "tx1037",
+    "sourceUrl": "https://www.loc.gov/item/tx1037/",
+    "license": "Public Domain (Library of Congress HABS)",
+    "sheetCitation": "LoC HABS TX-3522-B \u00B7 Measured Drawings 1\u20135 of 5 (2003 Peterson Prize)",
+    "reconciliationMaxDeltaMm": 14,
+    "reconciliationGateMm": 25,
+    "solverStatus": "SOLVED",
+    "compilationMethod": "measured-fit",
+    "evidenceTags": [
+      "meta:masonry-walls",
+      "roof-shingle",
+      "meta:porch",
+      "meta:chimney-east",
+      "meta:wing-north"
+    ],
+    "compiledAtUtc": "2026-12-12T03:38:54Z",
+    "irSha256": "de30f0fc125e0cd2388b78f861a1bf7f370ca36d7829b4d30941567e072b4985"
+  },
+  "envelope": {
+    "widthM": 14.8778,
+    "depthM": 9.169,
+    "eaveHeightM": 2.95,
+    "ridgeHeightM": 4.65,
+    "roofPitchDeg": 20.35,
+    "roofForm": "gable",
+    "stories": 1
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 2.95
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 4.65
+    }
+  ],
+  "elements": [
+    {
+      "id": "ground-slab",
+      "role": "floor_slab",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS TX-3522-B:floor-l1",
+      "center": [
+        7.4389,
+        0.12000000000000001,
+        4.5845
+      ],
+      "size": [
+        14.8778,
+        0.16,
+        9.169
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-pier0",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-pier0",
+      "center": [
+        1.422225,
+        1.5750000000000002,
+        9.029
+      ],
+      "size": [
+        2.84445,
+        2.75,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-pier1",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-pier1",
+      "center": [
+        5.416675,
+        1.5750000000000002,
+        9.029
+      ],
+      "size": [
+        2.844450000000001,
+        2.75,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-pier2",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-pier2",
+      "center": [
+        9.461125000000001,
+        1.5750000000000002,
+        9.029
+      ],
+      "size": [
+        2.844450000000002,
+        2.75,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-pier3",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-pier3",
+      "center": [
+        13.455575,
+        1.5750000000000002,
+        9.029
+      ],
+      "size": [
+        2.84445,
+        2.75,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-win-south-l0-apron",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-win-south-l0-apron",
+      "center": [
+        3.41945,
+        0.65,
+        9.029
+      ],
+      "size": [
+        1.1499999999999995,
+        0.9000000000000001,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-win-south-l0-lintel",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-win-south-l0-lintel",
+      "center": [
+        3.41945,
+        2.7,
+        9.029
+      ],
+      "size": [
+        1.1499999999999995,
+        0.5,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-win-south-l0-glazing",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-win-south-l0-glazing",
+      "center": [
+        3.41945,
+        1.7750000000000001,
+        9.029
+      ],
+      "size": [
+        1.1499999999999995,
+        1.35,
+        0.05000000000000071
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-door-south-lintel",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-door-south-lintel",
+      "center": [
+        7.4389,
+        2.6500000000000004,
+        9.029
+      ],
+      "size": [
+        1.1999999999999993,
+        0.6000000000000001,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-win-south-r0-apron",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-win-south-r0-apron",
+      "center": [
+        11.458350000000001,
+        0.65,
+        9.029
+      ],
+      "size": [
+        1.1499999999999986,
+        0.9000000000000001,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-win-south-r0-lintel",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-win-south-r0-lintel",
+      "center": [
+        11.458350000000001,
+        2.7,
+        9.029
+      ],
+      "size": [
+        1.1499999999999986,
+        0.5,
+        0.27999999999999936
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "south-s1-win-south-r0-glazing",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-win-south-r0-glazing",
+      "center": [
+        11.458350000000001,
+        1.7750000000000001,
+        9.029
+      ],
+      "size": [
+        1.1499999999999986,
+        1.35,
+        0.05000000000000071
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-pier0",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-pier0",
+      "center": [
+        0.4125,
+        1.5750000000000002,
+        0.14
+      ],
+      "size": [
+        0.825,
+        2.75,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-pier1",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-pier1",
+      "center": [
+        4.41945,
+        1.5750000000000002,
+        0.14
+      ],
+      "size": [
+        4.8889000000000005,
+        2.75,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-pier2",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-pier2",
+      "center": [
+        10.45835,
+        1.5750000000000002,
+        0.14
+      ],
+      "size": [
+        4.888900000000001,
+        2.75,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-pier3",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-pier3",
+      "center": [
+        14.4653,
+        1.5750000000000002,
+        0.14
+      ],
+      "size": [
+        0.8250000000000011,
+        2.75,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-win-north-0-apron",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-win-north-0-apron",
+      "center": [
+        1.4,
+        0.65,
+        0.14
+      ],
+      "size": [
+        1.15,
+        0.9000000000000001,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-win-north-0-lintel",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-win-north-0-lintel",
+      "center": [
+        1.4,
+        2.7,
+        0.14
+      ],
+      "size": [
+        1.15,
+        0.5,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-win-north-0-glazing",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-win-north-0-glazing",
+      "center": [
+        1.4,
+        1.7750000000000001,
+        0.14
+      ],
+      "size": [
+        1.15,
+        1.35,
+        0.04999999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-win-north-1-apron",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-win-north-1-apron",
+      "center": [
+        7.4389,
+        0.65,
+        0.14
+      ],
+      "size": [
+        1.1499999999999995,
+        0.9000000000000001,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-win-north-1-lintel",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-win-north-1-lintel",
+      "center": [
+        7.4389,
+        2.7,
+        0.14
+      ],
+      "size": [
+        1.1499999999999995,
+        0.5,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-win-north-1-glazing",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-win-north-1-glazing",
+      "center": [
+        7.4389,
+        1.7750000000000001,
+        0.14
+      ],
+      "size": [
+        1.1499999999999995,
+        1.35,
+        0.04999999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-win-north-2-apron",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-win-north-2-apron",
+      "center": [
+        13.4778,
+        0.65,
+        0.14
+      ],
+      "size": [
+        1.1499999999999986,
+        0.9000000000000001,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-win-north-2-lintel",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-win-north-2-lintel",
+      "center": [
+        13.4778,
+        2.7,
+        0.14
+      ],
+      "size": [
+        1.1499999999999986,
+        0.5,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "north-s1-win-north-2-glazing",
+      "role": "opening_frame",
+      "material": "glass",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-win-north-2-glazing",
+      "center": [
+        13.4778,
+        1.7750000000000001,
+        0.14
+      ],
+      "size": [
+        1.1499999999999986,
+        1.35,
+        0.04999999999999999
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "west-s1-solid",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "west-s1-solid",
+      "center": [
+        0.14,
+        1.5750000000000002,
+        4.5845
+      ],
+      "size": [
+        0.28,
+        2.75,
+        9.169
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "east-s1-solid",
+      "role": "wall_exterior",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "east-s1-solid",
+      "center": [
+        14.7378,
+        1.5750000000000002,
+        4.5845
+      ],
+      "size": [
+        0.27999999999999936,
+        2.75,
+        9.169
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "partition-left",
+      "role": "wall_interior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS TX-3522-B:interior-partition",
+      "center": [
+        7.4389,
+        1.5750000000000002,
+        2.1572500000000003
+      ],
+      "size": [
+        0.15000000000000036,
+        2.75,
+        3.7545
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "partition-right",
+      "role": "wall_interior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS TX-3522-B:interior-partition",
+      "center": [
+        7.4389,
+        1.5750000000000002,
+        7.011750000000001
+      ],
+      "size": [
+        0.15000000000000036,
+        2.75,
+        3.754500000000001
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "partition-lintel",
+      "role": "wall_interior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS TX-3522-B:interior-partition",
+      "center": [
+        7.4389,
+        2.625,
+        4.5845
+      ],
+      "size": [
+        0.15000000000000036,
+        0.6499999999999999,
+        1.0999999999999996
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "hearth",
+      "role": "hearth",
+      "material": "hearth_masonry",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS TX-3522-B:hearth",
+      "center": [
+        0.8300000000000001,
+        0.7,
+        4.5845
+      ],
+      "size": [
+        1.4,
+        1,
+        1.0999999999999996
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "chimney-shaft",
+      "role": "chimney",
+      "material": "brick",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HABS TX-3522-B:chimney",
+      "center": [
+        0.8300000000000001,
+        2.85,
+        4.5845
+      ],
+      "size": [
+        0.8500000000000001,
+        5.3,
+        0.8499999999999996
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "roof-gable-near",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gable:near",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": -0.35,
+      "extrudeMax": 15.2278,
+      "profile2D": [
+        [
+          -0.35,
+          2.73
+        ],
+        [
+          4.5845,
+          4.430000000000001
+        ],
+        [
+          4.5845,
+          4.65
+        ],
+        [
+          -0.35,
+          2.95
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "roof-gable-far",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gable:far",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": -0.35,
+      "extrudeMax": 15.2278,
+      "profile2D": [
+        [
+          4.5845,
+          4.430000000000001
+        ],
+        [
+          9.519,
+          2.73
+        ],
+        [
+          9.519,
+          2.95
+        ],
+        [
+          4.5845,
+          4.65
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "roof-gable-gable-near",
+      "role": "gable_end",
+      "material": "stone",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gable:gable-near",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 0,
+      "extrudeMax": 0.28,
+      "profile2D": [
+        [
+          0,
+          2.95
+        ],
+        [
+          9.169,
+          2.95
+        ],
+        [
+          4.5845,
+          4.54
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "roof-gable-gable-far",
+      "role": "gable_end",
+      "material": "stone",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gable:gable-far",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 14.597800000000001,
+      "extrudeMax": 14.8778,
+      "profile2D": [
+        [
+          0,
+          2.95
+        ],
+        [
+          9.169,
+          2.95
+        ],
+        [
+          4.5845,
+          4.54
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-wing-floor",
+      "role": "floor_slab",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        7.4389,
+        0.11,
+        -2
+      ],
+      "size": [
+        7,
+        0.22,
+        4
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-wing-wall-w",
+      "role": "wing_wall",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        4.0589,
+        1.5750000000000002,
+        -2
+      ],
+      "size": [
+        0.2400000000000002,
+        2.75,
+        4
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-wing-wall-e",
+      "role": "wing_wall",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        10.8189,
+        1.5750000000000002,
+        -2
+      ],
+      "size": [
+        0.2400000000000002,
+        2.75,
+        4
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-wing-wall-n",
+      "role": "wing_wall",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        7.4389,
+        1.5750000000000002,
+        -3.88
+      ],
+      "size": [
+        7,
+        2.75,
+        0.2400000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-wing-roof-shed",
+      "role": "wing_roof",
+      "material": "shingle",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "tx1037",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 3.9389000000000003,
+      "extrudeMax": 10.9389,
+      "profile2D": [
+        [
+          0,
+          3.95
+        ],
+        [
+          -4.25,
+          2.95
+        ],
+        [
+          -4.25,
+          3.1500000000000004
+        ],
+        [
+          0,
+          4.15
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-porch-deck",
+      "role": "porch_deck",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        7.4389,
+        0.12,
+        10.169
+      ],
+      "size": [
+        6,
+        0.24,
+        2
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-porch-col-0",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        4.6889,
+        1.5950000000000002,
+        10.969000000000001
+      ],
+      "size": [
+        0.1999999999999993,
+        2.71,
+        0.1999999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-porch-col-1",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        7.4389,
+        1.5950000000000002,
+        10.969000000000001
+      ],
+      "size": [
+        0.1999999999999993,
+        2.71,
+        0.1999999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-porch-col-2",
+      "role": "column",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        10.1889,
+        1.5950000000000002,
+        10.969000000000001
+      ],
+      "size": [
+        0.1999999999999993,
+        2.71,
+        0.1999999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-porch-beam",
+      "role": "beam",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        7.4389,
+        3.0600000000000005,
+        10.969000000000001
+      ],
+      "size": [
+        6,
+        0.2200000000000002,
+        0.1999999999999993
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-porch-roof",
+      "role": "portico_roof",
+      "material": "shingle",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "tx1037",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 4.2889,
+      "extrudeMax": 10.5889,
+      "profile2D": [
+        [
+          9.169,
+          3.1700000000000004
+        ],
+        [
+          11.369,
+          3.0500000000000003
+        ],
+        [
+          11.369,
+          3.2
+        ],
+        [
+          9.169,
+          3.3200000000000003
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-porch-step-0",
+      "role": "stair",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        7.4389,
+        0.18,
+        11.319
+      ],
+      "size": [
+        3,
+        0.12,
+        0.3000000000000007
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    },
+    {
+      "id": "tx1037-porch-step-1",
+      "role": "stair",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "tx1037",
+      "center": [
+        7.4389,
+        0.06,
+        11.619000000000002
+      ],
+      "size": [
+        3,
+        0.12,
+        0.3000000000000007
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0
+    }
+  ]
+}

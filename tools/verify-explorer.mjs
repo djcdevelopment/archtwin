@@ -376,9 +376,11 @@ async function main() {
     };
 
     // 7. Local .archtwin.json upload via file picker
-    const sampleFile = path.join(WEB_DIR, 'catalog/va0044-sample/model.archtwin.json');
+    const sampleFile = path.join(WEB_DIR, 'catalog/va0044/model.archtwin.json');
     await page.setInputFiles('#ir-file-input', sampleFile);
     await page.waitForFunction(() => window.ArchTwinDebug.getState().activeBuildId === 'va0044', { timeout: 6000 });
+    await page.waitForTimeout(160);
+    await page.screenshot({ path: path.join(ARTIFACTS_DIR, 'explorer-va0044.png'), fullPage: false, type: 'png' });
     const dropStatus = await page.locator('#export-status').innerText();
     checks.local_ir_upload = {
       ok: /Loaded local IR/i.test(dropStatus),

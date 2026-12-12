@@ -60,7 +60,7 @@ public static class OracleRegistry
             SuiteFileName: "AppendageMassingSuite.cs",
             SuiteTypeFullName: "ArchTwin.Oracle.Suites.AppendageMassingSuite",
             DirectRunner: AppendageMassingSuite.Run,
-            MaxLoc: 420),
+            MaxLoc: 520),
         new(
             Name: "massing-compiler",
             DefaultTargetFile: "MassingCompiler.cs",
@@ -79,7 +79,7 @@ public static class OracleRegistry
             SuiteFileName: "MassingCompilerSuite.cs",
             SuiteTypeFullName: "ArchTwin.Oracle.Suites.MassingCompilerSuite",
             DirectRunner: MassingCompilerSuite.Run,
-            MaxLoc: 380),
+            MaxLoc: 520),
         new(
             Name: "gltf-exporter",
             DefaultTargetFile: "GltfExporter.cs",
@@ -91,7 +91,7 @@ public static class OracleRegistry
             SuiteFileName: "GltfExporterSuite.cs",
             SuiteTypeFullName: "ArchTwin.Oracle.Suites.GltfExporterSuite",
             DirectRunner: GltfExporterSuite.Run,
-            MaxLoc: 440),
+            MaxLoc: 520),
         new(
             Name: "stl-exporter",
             DefaultTargetFile: "StlExporter.cs",

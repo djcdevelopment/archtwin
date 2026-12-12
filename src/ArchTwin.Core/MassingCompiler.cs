@@ -21,30 +21,45 @@ public static class MassingCompiler
         var elements = new List<MassElement>();
 
         string prov = string.IsNullOrWhiteSpace(input.Provenance.SurveyId) ? input.BuildingId : input.Provenance.SurveyId;
+        string archType = (input.Extravagant?.Archetype ?? "standard").Trim().ToLowerInvariant();
+        bool isPolygonalBody = archType is "octagon_house" or "round_barn";
+        bool isMansard = input.Extravagant?.IsMansardRoof == true
+            || string.Equals(input.RoofForm, "mansard", StringComparison.OrdinalIgnoreCase);
 
-        // 2. Foundation & Ground Slab
-        if (input.HasFoundationPlinth)
+        if (isPolygonalBody)
         {
+            BuildPolygonalEnvelope(elements, input, prov, archType == "octagon_house" ? 8 : 16, w, d, wallT, baseY, wallTopY, level2Y, stories);
+        }
+        else
+        {
+            // 2. Foundation & Ground Slab
+            if (input.HasFoundationPlinth)
+            {
+                elements.Add(MassElement.BoxBounds(
+                    "foundation-plinth", ElementRole.Foundation, MaterialClass.Stone, 0,
+                    0.0, w, 0.0, baseY - 0.16, 0.0, d, $"{prov}:foundation"));
+            }
             elements.Add(MassElement.BoxBounds(
-                "foundation-plinth", ElementRole.Foundation, MaterialClass.Stone, 0,
-                0.0, w, 0.0, baseY - 0.16, 0.0, d, $"{prov}:foundation"));
+                "ground-slab", ElementRole.FloorSlab, MaterialClass.Timber, 1,
+                0.0, w, Math.Max(0.0, baseY - 0.16), baseY, 0.0, d, $"{prov}:floor-l1"));
+
+            // 3. Exterior Walls with pierced openings
+            BuildExteriorWalls(elements, input, w, d, wallT, baseY, wallTopY, level2Y, stories);
+
+            // 4. Interior architecture
+            if (input.IncludeInterior)
+            {
+                BuildInterior(elements, input, w, d, wallT, baseY, wallTopY, level2Y, stories);
+            }
+
+            // 5. Roof (skip duplicate gable when ExtravagantFormBuilder emits a clean Mansard roof!)
+            if (!isMansard)
+                RoofMassingBuilder.AppendRoofAndDormers(elements, input, wallTopY);
         }
-        elements.Add(MassElement.BoxBounds(
-            "ground-slab", ElementRole.FloorSlab, MaterialClass.Timber, 1,
-            0.0, w, Math.Max(0.0, baseY - 0.16), baseY, 0.0, d, $"{prov}:floor-l1"));
 
-        // 3. Exterior Walls with pierced openings
-        BuildExteriorWalls(elements, input, w, d, wallT, baseY, wallTopY, level2Y, stories);
-
-        // 4. Interior architecture
-        if (input.IncludeInterior)
-        {
-            BuildInterior(elements, input, w, d, wallT, baseY, wallTopY, level2Y, stories);
-        }
-
-        // 5. Roof & Appendages
-        RoofMassingBuilder.AppendRoofAndDormers(elements, input, wallTopY);
+        // 5b. Appendages & Extravagant Architectural Features
         AppendageMassingBuilder.AppendWingsAndPortico(elements, input, baseY, wallTopY);
+        ExtravagantFormBuilder.AppendExtravagantFeatures(elements, input, baseY, wallTopY);
 
         // 6. Envelope, FloorLevels, SHA256
         var levels = new List<FloorLevelMarker>
@@ -69,6 +84,132 @@ public static class MassingCompiler
 
         string sha = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(draft.ToJson()))).ToLowerInvariant();
         return draft with { Provenance = draft.Provenance with { IrSha256 = sha } };
+    }
+
+    private static void BuildPolygonalEnvelope(
+        List<MassElement> elements,
+        MassingFootprintInput input,
+        string prov,
+        int sides,
+        double w, double d, double wallT,
+        double baseY, double wallTopY, double level2Y, int stories)
+    {
+        double cx = w * 0.5, cz = d * 0.5;
+        double outerR = Math.Max(2.2, Math.Min(w, d) * 0.5);
+        double apothem = outerR * Math.Cos(Math.PI / sides);
+        double faceLen = 2.0 * outerR * Math.Sin(Math.PI / sides) + wallT * 0.45;
+        double ridgeY = Math.Max(wallTopY + 1.4, input.RidgeHeightM);
+
+        // Foundation & Floor slabs (polygonal cylinders)
+        if (input.HasFoundationPlinth && baseY > 0.22)
+        {
+            elements.Add(MassElement.Cylinder("poly-foundation", ElementRole.Foundation, MaterialClass.Stone, 0,
+                cx, 0.0, cz, outerR + 0.08, outerR + 0.08, baseY - 0.16, sides, 180.0 / sides, $"{prov}:foundation"));
+        }
+        elements.Add(MassElement.Cylinder("poly-floor-l1", ElementRole.FloorSlab, MaterialClass.Timber, 1,
+            cx, Math.Max(0.0, baseY - 0.16), cz, outerR, outerR, 0.16, sides, 180.0 / sides, $"{prov}:floor-l1"));
+
+        // Perimeter faceted walls with recessed sash windows + front south entry door (hollow interior for Floor Slice!)
+        for (int s = 1; s <= stories; s++)
+        {
+            double y0 = s == 1 ? baseY : level2Y;
+            double y1 = s == 1 ? (stories >= 2 ? level2Y : wallTopY) : wallTopY;
+            double sh = y1 - y0;
+            string mat = s == 1 ? input.LowerWallMaterial : input.UpperWallMaterial;
+
+            for (int i = 0; i < sides; i++)
+            {
+                double ang = (2.0 * Math.PI * i / sides) + (Math.PI * 0.5); // i=0 faces +Z South!
+                double nx = Math.Cos(ang), nz = Math.Sin(ang);
+                double wallR = apothem - wallT * 0.5;
+                double wx = cx + wallR * nx;
+                double wz = cz + wallR * nz;
+                double yawDeg = Math.Atan2(nx, nz) * 180.0 / Math.PI;
+
+                bool isSouthDoor = s == 1 && i == 0;
+                bool hasWin = !isSouthDoor && (sides <= 8 || i % 2 == 0) && faceLen >= 1.8 && sh >= 1.8;
+
+                if (!isSouthDoor && !hasWin)
+                {
+                    elements.Add(MassElement.Box($"poly-w-s{s}-{i}", ElementRole.ExteriorWall, mat, s,
+                        wx, (y0 + y1) * 0.5, wz, faceLen, sh, wallT, yawDeg, $"{prov}:poly-wall"));
+                    continue;
+                }
+
+                double opW = isSouthDoor ? Math.Min(1.25, faceLen * 0.35) : Math.Min(1.20, faceLen * 0.38);
+                double opBot = isSouthDoor ? y0 : y0 + Math.Clamp(0.85, 0.5, sh * 0.38);
+                double opTop = isSouthDoor ? Math.Min(y1 - 0.25, y0 + 2.15) : Math.Min(y1 - 0.25, opBot + 1.30);
+                double pierW = (faceLen - opW) * 0.5;
+                double tx = Math.Cos(yawDeg * Math.PI / 180.0), tz = -Math.Sin(yawDeg * Math.PI / 180.0);
+                double off = (opW + pierW) * 0.5;
+
+                if (pierW >= 0.08)
+                {
+                    elements.Add(MassElement.Box($"poly-pl-s{s}-{i}", ElementRole.ExteriorWall, mat, s,
+                        wx - tx * off, (y0 + y1) * 0.5, wz - tz * off, pierW, sh, wallT, yawDeg, $"{prov}:poly-wall"));
+                    elements.Add(MassElement.Box($"poly-pr-s{s}-{i}", ElementRole.ExteriorWall, mat, s,
+                        wx + tx * off, (y0 + y1) * 0.5, wz + tz * off, pierW, sh, wallT, yawDeg, $"{prov}:poly-wall"));
+                }
+                if (!isSouthDoor && opBot - y0 >= 0.06)
+                {
+                    elements.Add(MassElement.Box($"poly-ap-s{s}-{i}", ElementRole.ExteriorWall, mat, s,
+                        wx, (y0 + opBot) * 0.5, wz, opW, opBot - y0, wallT, yawDeg, $"{prov}:poly-wall"));
+                }
+                if (y1 - opTop >= 0.06)
+                {
+                    elements.Add(MassElement.Box($"poly-ln-s{s}-{i}", ElementRole.ExteriorWall, mat, s,
+                        wx, (opTop + y1) * 0.5, wz, opW, y1 - opTop, wallT, yawDeg, $"{prov}:poly-wall"));
+                }
+                if (!isSouthDoor)
+                {
+                    elements.Add(MassElement.Box($"poly-gl-s{s}-{i}", ElementRole.OpeningFrame, MaterialClass.Glass, s,
+                        wx, (opBot + opTop) * 0.5, wz, opW, opTop - opBot, 0.05, yawDeg, $"{prov}:window"));
+                }
+            }
+        }
+
+        // Hollow interior: central core partitions, hearth, Level 2 ring floor & stairs
+        if (input.IncludeInterior)
+        {
+            double innerR = Math.Max(1.0, apothem - wallT - 0.15);
+            elements.Add(MassElement.BoxBounds("poly-part-1", ElementRole.InteriorWall, MaterialClass.WarmPlaster, 1,
+                cx - 0.08, cx + 0.08, baseY, wallTopY, cz - innerR * 0.75, cz - 0.65, $"{prov}:interior"));
+            elements.Add(MassElement.BoxBounds("poly-part-2", ElementRole.InteriorWall, MaterialClass.WarmPlaster, 1,
+                cx - 0.08, cx + 0.08, baseY, wallTopY, cz + 0.65, cz + innerR * 0.75, $"{prov}:interior"));
+            elements.Add(MassElement.BoxBounds("poly-hearth", ElementRole.Hearth, MaterialClass.HearthMasonry, 1,
+                cx - 0.65, cx + 0.65, baseY, baseY + 1.0, cz - 0.55, cz + 0.55, $"{prov}:hearth"));
+            if (stories >= 2)
+            {
+                elements.Add(MassElement.Cylinder("poly-floor-l2", ElementRole.FloorSlab, MaterialClass.Timber, 2,
+                    cx, level2Y - 0.18, cz, outerR - wallT, outerR - wallT, 0.18, sides, 180.0 / sides, $"{prov}:floor-l2"));
+                for (int t = 0; t < 8; t++)
+                {
+                    double ty0 = baseY + t * ((level2Y - 0.18 - baseY) / 8.0);
+                    double ty1 = baseY + (t + 1) * ((level2Y - 0.18 - baseY) / 8.0);
+                    elements.Add(MassElement.BoxBounds($"poly-stair-{t}", ElementRole.Stair, MaterialClass.Timber, 1,
+                        cx + 0.7, cx + 1.8, ty0, ty1, cz - 1.2 + t * 0.30, cz - 0.9 + t * 0.30, $"{prov}:stair"));
+                }
+            }
+        }
+
+        // Authentic faceted 8-sided / 16-sided octagonal or gambrel round roof (ZERO rectangular gable collision!)
+        double roofR = outerR + 0.45;
+        double roofH = ridgeY - wallTopY;
+        double rotOff = 180.0 / sides;
+        if (string.Equals(input.RoofForm, "gambrel", StringComparison.OrdinalIgnoreCase) && roofH >= 2.2)
+        {
+            double knH = roofH * 0.55;
+            double knR = roofR * 0.66;
+            elements.Add(MassElement.Cylinder("poly-roof-lower", ElementRole.RoofSlope, input.RoofMaterial, 99,
+                cx, wallTopY, cz, roofR, knR, knH, sides, rotOff, $"{prov}:poly-gambrel"));
+            elements.Add(MassElement.Cylinder("poly-roof-upper", ElementRole.RoofSlope, input.RoofMaterial, 99,
+                cx, wallTopY + knH, cz, knR, Math.Max(0.45, roofR * 0.14), roofH - knH, sides, rotOff, $"{prov}:poly-gambrel"));
+        }
+        else
+        {
+            elements.Add(MassElement.Cylinder("poly-roof-hip", ElementRole.RoofSlope, input.RoofMaterial, 99,
+                cx, wallTopY, cz, roofR, Math.Max(0.45, roofR * 0.14), roofH, sides, rotOff, $"{prov}:poly-roof"));
+        }
     }
 
     private static void BuildExteriorWalls(

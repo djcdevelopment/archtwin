@@ -192,6 +192,6 @@ public static class Program
                 dir = dir.Parent;
             }
         }
-        return "/home/derek/work/archtwin";
+        return Directory.GetCurrentDirectory();
     }
 }

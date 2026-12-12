@@ -311,14 +311,22 @@ public static class AppendageMassingBuilder
             $"{prov}-portico-deck", ElementRole.PorchDeck, MaterialClass.Stone, 1,
             doorX - hw, doorX + hw, 0, deckTop, input.DepthM, frontZ, prov));
 
-        // 4 Classical Columns
+        // 4 Classical Stone Columns (entasis cylindrical shafts + plinth base + capital abacus)
         double[] colXs = [doorX - hw + 0.30, doorX - hw * 0.35, doorX + hw * 0.35, doorX + hw - 0.30];
+        double colH = Math.Max(0.4, porticoTopY - deckTop);
+        double capH = Math.Min(0.14, colH * 0.08);
         for (int i = 0; i < colXs.Length; i++)
         {
             double cx = colXs[i];
             elements.Add(MassElement.BoxBounds(
-                $"{prov}-portico-col-{i}", ElementRole.Column, MaterialClass.Stone, 1,
-                cx - 0.14, cx + 0.14, deckTop, porticoTopY, colZ - 0.14, colZ + 0.14, prov));
+                $"{prov}-portico-base-{i}", ElementRole.Column, MaterialClass.Limestone, 1,
+                cx - 0.20, cx + 0.20, deckTop, deckTop + capH, colZ - 0.20, colZ + 0.20, prov));
+            elements.Add(MassElement.Cylinder(
+                $"{prov}-portico-col-{i}", ElementRole.Column, MaterialClass.Limestone, 1,
+                cx, deckTop + capH, colZ, 0.165, 0.140, Math.Max(0.2, colH - capH * 2.0), 14, 0.0, prov));
+            elements.Add(MassElement.BoxBounds(
+                $"{prov}-portico-cap-{i}", ElementRole.Column, MaterialClass.Limestone, 1,
+                cx - 0.19, cx + 0.19, porticoTopY - capH, porticoTopY, colZ - 0.19, colZ + 0.19, prov));
         }
 
         // Entablature beams
@@ -376,14 +384,16 @@ public static class AppendageMassingBuilder
             $"{prov}-porch-deck", ElementRole.PorchDeck, MaterialClass.Stone, 1,
             cx - hw, cx + hw, 0, deckTop, input.DepthM, frontZ, prov));
 
-        // 3 Column posts
+        // 3 Turned Wood Porch Columns
         double[] colXs = [cx - hw + 0.25, cx, cx + hw - 0.25];
+        double postMat = input.UpperWallMaterial == MaterialClass.PaintedClapboard ? 1 : 0;
+        string colMat = postMat > 0 ? MaterialClass.PaintedClapboard : MaterialClass.Timber;
         for (int i = 0; i < colXs.Length; i++)
         {
             double px = colXs[i];
-            elements.Add(MassElement.BoxBounds(
-                $"{prov}-porch-col-{i}", ElementRole.Column, MaterialClass.Timber, 1,
-                px - 0.10, px + 0.10, deckTop, porchTopY, colZ - 0.10, colZ + 0.10, prov));
+            elements.Add(MassElement.Cylinder(
+                $"{prov}-porch-col-{i}", ElementRole.Column, colMat, 1,
+                px, deckTop, colZ, 0.11, 0.095, Math.Max(0.2, porchTopY - deckTop), 10, 0.0, prov));
         }
 
         // Beam

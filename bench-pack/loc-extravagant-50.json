@@ -1,0 +1,1559 @@
+﻿{
+  "schema": "ArchTwinLocHarvest.v1",
+  "harvestedAtUtc": "2026-12-12T04:03:36Z",
+  "totalCount": 44,
+  "records": [
+    {
+      "id": "il0901",
+      "surveyId": "HABS IL-1212",
+      "title": "Grosse Point Lighthouse, 2601 Sheridan Road, Evanston, Cook County, IL",
+      "sourceUrl": "https://www.loc.gov/item/il0901/",
+      "location": "Illinois, Cook County, Evanston",
+      "stateRegion": "Illinois",
+      "yearBuilt": "1872",
+      "archetypeHint": "lighthouse",
+      "categoryHint": "Lighthouses \u0026 Towers",
+      "subjects": [
+        "boat \u0026 ship industry",
+        "lighthouses",
+        "maritime",
+        "navigation",
+        "commemoration",
+        "circular buildings",
+        "marine accidents",
+        "commerce",
+        "brick buildings"
+      ],
+      "dates": [
+        "Building/structure dates: 1872-1873 Initial Construction",
+        "Building/structure dates: 1935 Subsequent Work",
+        "Building/structure dates: 1984 Subsequent Work",
+        "Building/structure dates: 1914 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 15",
+      "notes": [
+        "2003 Charles E. Peterson Prize, Entry",
+        "Significance: The Grosse Point lighthouse played a significant role in the development of maritime commerce on the Great Lakes.  It was the leading historic navigational aid into the port of Chicago, helping make it one of the most important inland cities to the shipping industry.",
+        "Unprocessed Field note material exists for this structure: N842",
+        "Survey number: HABS IL-1212",
+        "Building/structure dates: 1872-1873 Initial Construction",
+        "Building/structure dates: 1935 Subsequent Work",
+        "Building/structure dates: 1984 Subsequent Work",
+        "Building/structure dates: 1914 Subsequent Work"
+      ]
+    },
+    {
+      "id": "nc0605",
+      "surveyId": "HABS NC-357-C",
+      "title": "Cape Hatteras Lighthouse, Oil House, 46379 Lighthouse Road, Buxton, Dare County, NC",
+      "sourceUrl": "https://www.loc.gov/item/nc0605/",
+      "location": "North Carolina--Dare County--Buxton",
+      "stateRegion": "North Carolina",
+      "yearBuilt": "1892",
+      "archetypeHint": "lighthouse",
+      "categoryHint": "Lighthouses \u0026 Towers",
+      "subjects": [
+        "national parks \u0026 reserves",
+        "light stations",
+        "maritime",
+        "navigation",
+        "oil houses",
+        "electrical apparatus",
+        "brick buildings"
+      ],
+      "dates": [
+        "Significance: The Oil House at the Cape Hatteras Light Station was constructed in 1892 (at the same time as the addition to the nearby Double Keeper\u0027s Quarters) in order to store oil for the adjacent Lighthouse. Rectangular in plan, it was built of load-bearing brick masonry construction, with wood framing used to support the roof. Originally windowless, three windows were inserted at some point in the 1930s. The Lighthouse was electrified in 1934, with the Oil House converted to an electrical generating station. The building\u0027s original metal door was removed by 1946. As of 2016, the Oil House served as storage and a visitor contact station for Cape Hatteras National Seashore.",
+        "Building/structure dates: 1892 Initial Construction",
+        "Building/structure dates: after. 1930- before. 1939 Subsequent Work",
+        "Building/structure dates: after. 1930- before. 1939 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 2 | Measured Drawing(s): 1 | Photo Caption Page(s): 1",
+      "notes": [
+        "Significance: The Oil House at the Cape Hatteras Light Station was constructed in 1892 (at the same time as the addition to the nearby Double Keeper\u0027s Quarters) in order to store oil for the adjacent Lighthouse. Rectangular in plan, it was built of load-bearing brick masonry construction, with wood framing used to support the roof. Originally windowless, three windows were inserted at some point in the 1930s. The Lighthouse was electrified in 1934, with the Oil House converted to an electrical generating station. The building\u0027s original metal door was removed by 1946. As of 2016, the Oil House served as storage and a visitor contact station for Cape Hatteras National Seashore.",
+        "Unprocessed Field note material exists for this structure: N2234",
+        "Survey number: HABS NC-357-C",
+        "Building/structure dates: 1892 Initial Construction",
+        "Building/structure dates: after. 1930- before. 1939 Subsequent Work",
+        "Building/structure dates: after. 1930- before. 1939 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 78000266"
+      ]
+    },
+    {
+      "id": "ny1544",
+      "surveyId": "HABS NY-6286",
+      "title": "Hudson-Athens Lighthouse, Hudson River, Athens, Greene County, NY",
+      "sourceUrl": "https://www.loc.gov/item/ny1544/",
+      "location": "New York, Greene County, Athens",
+      "stateRegion": "New York",
+      "yearBuilt": "1874",
+      "archetypeHint": "lighthouse",
+      "categoryHint": "Lighthouses \u0026 Towers",
+      "subjects": [
+        "maritime",
+        "lighthouses"
+      ],
+      "dates": [
+        "Significance: It was completed in 1874, and is one of 7 lighthouses built along the Hudson River by the Coast Guard to aid navigation. This Second-Empire building is now in the National Register. Lightkeepers lived in the 2-story dwelling from its completion until 1949. Since that time the light has been run on a timer and the building left unattended. Alterations to the lighthouse are few. Changes were mostly mechanical...",
+        "Building/structure dates: 1874 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 9",
+      "notes": [
+        "1987 Charles E. Peterson Prize, Honorable Mention",
+        "Significance: It was completed in 1874, and is one of 7 lighthouses built along the Hudson River by the Coast Guard to aid navigation. This Second-Empire building is now in the National Register. Lightkeepers lived in the 2-story dwelling from its completion until 1949. Since that time the light has been run on a timer and the building left unattended. Alterations to the lighthouse are few. Changes were mostly mechanical...",
+        "Unprocessed Field note material exists for this structure: FN-411",
+        "Survey number: HABS NY-6286",
+        "Building/structure dates: 1874 Initial Construction",
+        "National Register of Historic Places NRIS Number: 79003796"
+      ]
+    },
+    {
+      "id": "wi0665",
+      "surveyId": "HABS WI-358",
+      "title": "North Point Lighthouse, Milwaukee, Milwaukee County, WI",
+      "sourceUrl": "https://www.loc.gov/item/wi0665/",
+      "location": "Wisconsin, Milwaukee County, Milwaukee",
+      "stateRegion": "Wisconsin",
+      "yearBuilt": "1855",
+      "archetypeHint": "lighthouse",
+      "categoryHint": "Lighthouses \u0026 Towers",
+      "subjects": [
+        "boat \u0026 ship industry",
+        "lighthouses",
+        "maritime",
+        "safety",
+        "conservation \u0026 restoration",
+        "brick buildings"
+      ],
+      "dates": [
+        "Building/structure dates: 1855 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 4",
+      "notes": [
+        "2003 Charles E. Peterson Prize, Entry",
+        "Significance: The North Point Lighthouse represents a time within Milwaukee history when maritime travel was quite vital to the economy.  It was in an era when waterways were the proverbial \u0022highways\u0022 between the cities.  The North Point Lighthouse, along with approximately 88 other lighthouses, facilitated the intercity travel between: Chicago, Milwaukee, Green Bay and beyond.  With this in mind, the birth of the North Point Lighthouse made Milwaukee a more prominent \u0022dot on the map.\u0022",
+        "Unprocessed Field note material exists for this structure: N894",
+        "Survey number: HABS WI-358",
+        "Building/structure dates: 1855 Initial Construction"
+      ]
+    },
+    {
+      "id": "ma0894",
+      "surveyId": "HABS MA-2-22",
+      "title": "Lighthouse, Cedar Point Scituate Harbor, Scituate, Plymouth County, MA",
+      "sourceUrl": "https://www.loc.gov/item/ma0894/",
+      "location": "Massachusetts, Plymouth County, Scituate",
+      "stateRegion": "Massachusetts",
+      "yearBuilt": "1810",
+      "archetypeHint": "lighthouse",
+      "categoryHint": "Lighthouses \u0026 Towers",
+      "subjects": [
+        "maritime",
+        "navigation",
+        "lighthouses"
+      ],
+      "dates": [
+        "Building/structure dates: 1810 Initial Construction",
+        "Building/structure dates: 1860 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 2 | Measured Drawing(s): 6",
+      "notes": [
+        "Unprocessed Field note material exists for this structure: FN-2",
+        "Survey number: HABS MA-2-22",
+        "Building/structure dates: 1810 Initial Construction",
+        "Building/structure dates: 1860 Subsequent Work"
+      ]
+    },
+    {
+      "id": "dc0938",
+      "surveyId": "HABS DC-808",
+      "title": "Octagon House, Ice House, 1799 New York Avenue Northwest, Washington, District of Columbia, DC",
+      "sourceUrl": "https://www.loc.gov/item/dc0938/",
+      "location": "District of Columbia--District of Columbia--Washington",
+      "stateRegion": "District of Columbia",
+      "yearBuilt": "1799",
+      "archetypeHint": "octagon_house",
+      "categoryHint": "Octagon \u0026 Round Houses",
+      "subjects": [
+        "houses",
+        "octagonal buildings",
+        "presidents\u0027 spouses",
+        "u.s. presidents",
+        "icehouses"
+      ],
+      "dates": [
+        "Significance: The Octagon, designed by Dr. WIlliam Thornton, architect of the U.S. Capitol Building and other Washington structures, was built by Colonel John Tayloe III between 1799 \u0026 1801 as a winter town house...The house was an important center of social life in the capitol\u0027s earliest years, visited often by Presidents and others of note, and served as the residence for President and Dolley Madison after the burning of the White House by the British in the War of 1812. The Treaty of Ghent ending the war was signed in the house...The house is currently owned by the American Architectural Foundation and administered as an accredited museum. The building and site are a registered National Historic Landmark.",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 4",
+      "notes": [
+        "1993 Charles E. Peterson Prize, Entry",
+        "Significance: The Octagon, designed by Dr. WIlliam Thornton, architect of the U.S. Capitol Building and other Washington structures, was built by Colonel John Tayloe III between 1799 \u0026 1801 as a winter town house...The house was an important center of social life in the capitol\u0027s earliest years, visited often by Presidents and others of note, and served as the residence for President and Dolley Madison after the burning of the White House by the British in the War of 1812. The Treaty of Ghent ending the war was signed in the house...The house is currently owned by the American Architectural Foundation and administered as an accredited museum. The building and site are a registered National Historic Landmark.",
+        "Unprocessed Field note material exists for this structure: N142",
+        "Survey number: HABS DC-808",
+        "National Register of Historic Places NRIS Number: 66000863"
+      ]
+    },
+    {
+      "id": "il0075",
+      "surveyId": "HABS IL-180",
+      "title": "Octagon House, Mendota, LaSalle County, IL",
+      "sourceUrl": "https://www.loc.gov/item/il0075/",
+      "location": "Illinois, LaSalle County, Mendota",
+      "stateRegion": "Illinois",
+      "yearBuilt": "1853",
+      "archetypeHint": "octagon_house",
+      "categoryHint": "Octagon \u0026 Round Houses",
+      "subjects": [
+        "houses",
+        "octagonal buildings",
+        "domestic life"
+      ],
+      "dates": [
+        "Building/structure dates: ca. 1853 Initial Construction",
+        "Building/structure dates: ca. 19t1 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 3 | Measured Drawing(s): 2 | Data Page(s): 4",
+      "notes": [
+        "Unprocessed Field note material exists for this structure: FN-156",
+        "Survey number: HABS IL-180",
+        "Building/structure dates: ca. 1853 Initial Construction",
+        "Building/structure dates: ca. 19t1 Subsequent Work"
+      ]
+    },
+    {
+      "id": "wi0110",
+      "surveyId": "HABS WI-14",
+      "title": "Octagonal House, East South Street, Elkhorn, Walworth County, WI",
+      "sourceUrl": "https://www.loc.gov/item/wi0110/",
+      "location": "Wisconsin, Walworth County, Elkhorn",
+      "stateRegion": "Wisconsin",
+      "yearBuilt": "1851",
+      "archetypeHint": "octagon_house",
+      "categoryHint": "Octagon \u0026 Round Houses",
+      "subjects": [
+        "houses"
+      ],
+      "dates": [
+        "Building/structure dates: 1851 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 1 | Measured Drawing(s): 6 | Data Page(s): 2",
+      "notes": [
+        "Significance: This unusual house of another day was conceived by an eccentric named Edward Elderkin, a young lawyer from the eastern states, who had emigrated to this little city in the wilderness in 1839.  Many a community in the state of Wisconsin has one of these freak houses and Elkhorn is no exception.  It was once the proud mansion of a large estate, but today it has only a door-yard garden surrounding it with a couple of age old spruce trees thrown in for good measure.  Very little more can be said about this unusual domicile.",
+        "Unprocessed Field note material exists for this structure: FN-15",
+        "Survey number: HABS WI-14",
+        "Building/structure dates: 1851 Initial Construction"
+      ]
+    },
+    {
+      "id": "mn0049",
+      "surveyId": "HABS MN-29-32",
+      "title": "Octagonal House, Washington Avenue, Afton, Washington County, MN",
+      "sourceUrl": "https://www.loc.gov/item/mn0049/",
+      "location": "Minnesota, Washington County, Afton",
+      "stateRegion": "Minnesota",
+      "yearBuilt": "1855",
+      "archetypeHint": "octagon_house",
+      "categoryHint": "Octagon \u0026 Round Houses",
+      "subjects": [
+        "houses"
+      ],
+      "dates": [
+        "Building/structure dates: 1855 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 3 | Measured Drawing(s): 9 | Data Page(s): 2",
+      "notes": [
+        "Unprocessed Field note material exists for this structure: FN-6",
+        "Survey number: HABS MN-29-32",
+        "Building/structure dates: 1855 Initial Construction"
+      ]
+    },
+    {
+      "id": "md2161",
+      "surveyId": "HALS MD-27",
+      "title": "Doughoregan Manor, 3500 Manor Road, Ellicott City, Howard County, MD",
+      "sourceUrl": "https://www.loc.gov/item/md2161/",
+      "location": "Maryland--Howard County--Ellicott City",
+      "stateRegion": "Maryland",
+      "yearBuilt": "1727",
+      "archetypeHint": "round_barn",
+      "categoryHint": "Round \u0026 Polygonal Barns",
+      "subjects": [
+        "agricultural facilities",
+        "sawmills",
+        "storehouses",
+        "slave houses",
+        "ponds",
+        "tobacco industry",
+        "rivers",
+        "log buildings",
+        "fields",
+        "cupolas",
+        "stone buildings",
+        "driveways",
+        "gardens",
+        "tobacco",
+        "plantation houses",
+        "greek revival architectural elements",
+        "chapels",
+        "hyphens",
+        "estates",
+        "horses",
+        "agricultural land",
+        "colonial architectural elements",
+        "wooden buildings",
+        "lawns",
+        "blacksmithing",
+        "barns",
+        "pastures",
+        "laundry",
+        "springhouses",
+        "plantations",
+        "slavery",
+        "slave quarters",
+        "stables",
+        "cows",
+        "african americans",
+        "georgian architectural elements",
+        "icehouses",
+        "founding fathers",
+        "manor houses",
+        "gatehouses",
+        "bank barns",
+        "outbuildings",
+        "domestic life",
+        "tobacco plantations",
+        "blacksmith shops",
+        "brick buildings",
+        "trees",
+        "terraces",
+        "tobacco barns",
+        "forests",
+        "agriculture"
+      ],
+      "dates": [
+        "Significance: Taken as the whole, the design of the Doughoregan landscape may be aptly termed \u0022Georgian.\u0022 The distinct separation of the Doughoregan landscape into formal, functional, and naturalistic sectors ordered around a prominent country residence is indicative of plantations during the eighteenth and nineteenth centuries. Numerous colonial Chesapeake terraced gardens survive today in varying degrees of preservation, restoration, and/or reconstruction. Similarly, an impressive number of formal manor houses also survive, as do collections and isolated examples of slave quarters and other eighteenth- and early-nineteenth-century agricultural buildings. What is distinctive about the landscape at Doughoregan is that it encompasses all of these elements while also retaining its surrounding fields and woods that were representative of the rural Maryland estate. The survival of so many elements that make up the collective landscape is uncommon. While certainly the landscape has been altered over the last three centuries, there are many features that have survived that make Doughoregan a uniquely intact historic landscape.\n\nOver the past three centuries, Doughoregan has undergone numerous alterations to the built environment and landscape as well as substantial reductions in the original property boundaries. Despite these alterations, Doughoregan remains an excellent example of an eighteenth-century Maryland plantation, retaining its manor house and many of its original domestic and agricultural buildings, as well as notable landscape features such as gardens, terraces, walls, paths, roads, and agricultural fields. It has been described as \u0022the most complete Eighteenth Century farm still extant in its Eighteenth Century form.\u0022 It has also maintained a high degree of historic integrity in its setting, feeling, and association that is perhaps unique in Maryland. Furthermore, because Doughoregan has remained a working farm in the possession of the Carroll family for its entire existence, it successfully illustrates changes in architecture, landscape design, domestic improvements, land use and crop diversity, advancement in agriculture, changes in the available labor force, and religious freedom in colonial and post-Colonial Maryland as reflected in the built environment.",
+        "Building/structure dates: ca. 1727- ca. 1740 Initial Construction",
+        "Building/structure dates: 1760 Subsequent Work",
+        "Building/structure dates: 1780 Subsequent Work",
+        "Building/structure dates: 1813 Subsequent Work",
+        "Building/structure dates: 1835 Subsequent Work",
+        "Building/structure dates: 1830-1860 Subsequent Work",
+        "Building/structure dates: 1702- ca. 1832 Initial Construction",
+        "Building/structure dates: ca. 1832- 1866 Subsequent Work",
+        "Building/structure dates: 1866-1911 Subsequent Work",
+        "Building/structure dates: 1911-1968 Subsequent Work",
+        "Building/structure dates: 1968-2017 Subsequent Work",
+        "Documentation compiled after 2000"
+      ],
+      "description": "Photo(s): 46 | Color Transparencies: 6 | Measured Drawing(s): 6 | Data Page(s): 101 | Photo Caption Page(s): 4",
+      "notes": [
+        "For additional documentation, see also HABS MD-230 and HABS MD-230-A",
+        "Significance: Taken as the whole, the design of the Doughoregan landscape may be aptly termed \u0022Georgian.\u0022 The distinct separation of the Doughoregan landscape into formal, functional, and naturalistic sectors ordered around a prominent country residence is indicative of plantations during the eighteenth and nineteenth centuries. Numerous colonial Chesapeake terraced gardens survive today in varying degrees of preservation, restoration, and/or reconstruction. Similarly, an impressive number of formal manor houses also survive, as do collections and isolated examples of slave quarters and other eighteenth- and early-nineteenth-century agricultural buildings. What is distinctive about the landscape at Doughoregan is that it encompasses all of these elements while also retaining its surrounding fields and woods that were representative of the rural Maryland estate. The survival of so many elements that make up the collective landscape is uncommon. While certainly the landscape has been altered over the last three centuries, there are many features that have survived that make Doughoregan a uniquely intact historic landscape.\n\nOver the past three centuries, Doughoregan has undergone numerous alterations to the built environment and landscape as well as substantial reductions in the original property boundaries. Despite these alterations, Doughoregan remains an excellent example of an eighteenth-century Maryland plantation, retaining its manor house and many of its original domestic and agricultural buildings, as well as notable landscape features such as gardens, terraces, walls, paths, roads, and agricultural fields. It has been described as \u0022the most complete Eighteenth Century farm still extant in its Eighteenth Century form.\u0022 It has also maintained a high degree of historic integrity in its setting, feeling, and association that is perhaps unique in Maryland. Furthermore, because Doughoregan has remained a working farm in the possession of the Carroll family for its entire existence, it successfully illustrates changes in architecture, landscape design, domestic improvements, land use and crop diversity, advancement in agriculture, changes in the available labor force, and religious freedom in colonial and post-Colonial Maryland as reflected in the built environment.",
+        "Unprocessed Field note material exists for this structure: N171",
+        "Survey number: HALS MD-27",
+        "Building/structure dates: ca. 1727- ca. 1740 Initial Construction",
+        "Building/structure dates: 1760 Subsequent Work",
+        "Building/structure dates: 1780 Subsequent Work",
+        "Building/structure dates: 1813 Subsequent Work",
+        "Building/structure dates: 1835 Subsequent Work",
+        "Building/structure dates: 1830-1860 Subsequent Work",
+        "Building/structure dates: 1702- ca. 1832 Initial Construction",
+        "Building/structure dates: ca. 1832- 1866 Subsequent Work",
+        "Building/structure dates: 1866-1911 Subsequent Work",
+        "Building/structure dates: 1911-1968 Subsequent Work",
+        "Building/structure dates: 1968-2017 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 71000376"
+      ]
+    },
+    {
+      "id": "pa0118",
+      "surveyId": "HABS PA-258",
+      "title": "Konig-Speicher Farm, North side of Church Road, south of Tulpehocken Creek, North Heidelberg Township (moved to Willow Street, Lenhartsville, Berks County), Mount Pleasant, Berks County, PA",
+      "sourceUrl": "https://www.loc.gov/item/pa0118/",
+      "location": "Pennsylvania, Berks County, Mount Pleasant",
+      "stateRegion": "Pennsylvania",
+      "yearBuilt": "1750",
+      "archetypeHint": "round_barn",
+      "categoryHint": "Round \u0026 Polygonal Barns",
+      "subjects": [
+        "domestic life",
+        "moving of structures",
+        "farms",
+        "log buildings",
+        "octagonal buildings",
+        "agriculture"
+      ],
+      "dates": [
+        "Building/structure dates: ca. 1750 Initial Construction",
+        "Building/structure dates: ca. 1825 Subsequent Work",
+        "Building/structure dates: 1976 Subsequent Work",
+        "Building/structure dates: 1976 Demolished",
+        "Building/structure dates: 1815-1820 Subsequent Work",
+        "Building/structure dates: 1856 Subsequent Work",
+        "Building/structure dates: ca. 1850 Subsequent Work",
+        "Building/structure dates: ca. 1860 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 3 | Measured Drawing(s): 1 | Data Page(s): 12 | Photo Caption Page(s): 1",
+      "notes": [
+        "Significance: In this example of a Pennsylvania German farm, the ensemble of farm buildings (termed die Bauerei) is compactly sited and takes advantage of the rolling contour of the land in an aesthetically pleasing and functionally convenient way. The two-and-a-half-story log house, which could date from the mid-eighteenth century, has a spring running through the basement. The nearby farmhouse might have resembled the log house at one time; it was doubled in size by a frame addition, probably in the mid-nineteenth century. The outdoor bake oven and octagonal smokehouse are rare outbuildings.",
+        "Survey number: HABS PA-258",
+        "Building/structure dates: ca. 1750 Initial Construction",
+        "Building/structure dates: ca. 1825 Subsequent Work",
+        "Building/structure dates: 1976 Subsequent Work",
+        "Building/structure dates: 1976 Demolished",
+        "Building/structure dates: 1815-1820 Subsequent Work",
+        "Building/structure dates: 1856 Subsequent Work",
+        "Building/structure dates: ca. 1850 Subsequent Work",
+        "Building/structure dates: ca. 1860 Subsequent Work"
+      ]
+    },
+    {
+      "id": "md1575",
+      "surveyId": "HABS MD-1080-D",
+      "title": "Glen Echo Park, Chautauqua Tower, 7300 MacArthur Boulevard, Glen Echo, Montgomery County, MD",
+      "sourceUrl": "https://www.loc.gov/item/md1575/",
+      "location": "Maryland--Montgomery County--Glen Echo",
+      "stateRegion": "Maryland",
+      "yearBuilt": "1891",
+      "archetypeHint": "round_barn",
+      "categoryHint": "Round \u0026 Polygonal Barns",
+      "subjects": [
+        "stone buildings (freestone)",
+        "chautaquas",
+        "recreation",
+        "towers",
+        "circular buildings"
+      ],
+      "dates": [
+        "Building/structure dates: 1891 Initial Construction",
+        "Building/structure dates: 1914 Subsequent Work",
+        "Building/structure dates: after 1970 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 24 | Color Transparencies: 1 | Measured Drawing(s): 6 | Data Page(s): 31 | Photo Caption Page(s): 4",
+      "notes": [
+        "Significance: The substantial, three-story tower is the only intact structure remaining from the late nineteenth-century Chautauqua community based at Glen Echo, Maryland. The stonework reinforces the tower\u0027s significance as it alone conveys the massive scale of the Chautauqua building campaign and the picturesque quality of the site overall. The Chautauqua Tower, known during the period as one of the gate towers, was constructed of stone in 1891 shortly after Edward and Edmund Baltzley deeded part of their land holdings to the National Chautauqua of Glen Echo. The Baltzley brothers also hired a well-established architect from Philadelphia, Pennsylvania, Theophilus Parsons Chandler, to design several of the earliest Glen Echo Chautauqua structures, including the Amphitheater.  In addition, Chandler drew up plans for a hotel that was never realized. However, it was a local architect named Victor E. Mindeleff who was responsible for the gate tower and for some of the other buildings on the Glen Echo Chautauqua grounds. Mindeleff was remembered as someone with a reputation for creating rustic stone structures and so his milieu fit in well with the Baltzleys\u0027s desire to capitalize on the \u0022rugged grandeur of the glen.\u0022",
+        "Unprocessed Field note material exists for this structure: N696",
+        "Survey number: HABS MD-1080-D",
+        "Building/structure dates: 1891 Initial Construction",
+        "Building/structure dates: 1914 Subsequent Work",
+        "Building/structure dates: after 1970 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 84001850"
+      ]
+    },
+    {
+      "id": "ma0103",
+      "surveyId": "HABS MA-674",
+      "title": "Shaker Church Family Round Barn, U.S. Route 20, Hancock, Berkshire County, MA",
+      "sourceUrl": "https://www.loc.gov/item/ma0103/",
+      "location": "Massachusetts--Berkshire County--Hancock",
+      "stateRegion": "Massachusetts",
+      "yearBuilt": "1780",
+      "archetypeHint": "round_barn",
+      "categoryHint": "Round \u0026 Polygonal Barns",
+      "subjects": [
+        "barns",
+        "circular buildings",
+        "shakers"
+      ],
+      "dates": [
+        "Significance: The Hancock Shakers were organized between 1780 and 1790. The Round Stone Barn was built 1826, and was described thirty years later as a \u0022grand architectural curiosity...visited as a curiosity by thousands of people\u0022 (Holland 1855). Around 1870, the barn was accidentally burnt out so the framing of the structure was replaced. More recently a new cattle shed was erected to the south to furnish larger accommodations and to avoid re-constructing the cattle floor with reinforced concrete as required by the new Sanitary Code of the State of Massachusetts.",
+        "Building/structure dates: 1826 Initial Construction",
+        "Building/structure dates: 1864 Subsequent Work",
+        "Building/structure dates: after 1900 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 22 | Measured Drawing(s): 2 | Data Page(s): 3",
+      "notes": [
+        "Significance: The Hancock Shakers were organized between 1780 and 1790. The Round Stone Barn was built 1826, and was described thirty years later as a \u0022grand architectural curiosity...visited as a curiosity by thousands of people\u0022 (Holland 1855). Around 1870, the barn was accidentally burnt out so the framing of the structure was replaced. More recently a new cattle shed was erected to the south to furnish larger accommodations and to avoid re-constructing the cattle floor with reinforced concrete as required by the new Sanitary Code of the State of Massachusetts.",
+        "Survey number: HABS MA-674",
+        "Building/structure dates: 1826 Initial Construction",
+        "Building/structure dates: 1864 Subsequent Work",
+        "Building/structure dates: after 1900 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 68000037"
+      ]
+    },
+    {
+      "id": "ak0069",
+      "surveyId": "HABS AK-39-A",
+      "title": "Holy Assumption Russian Orthodox Church, Church, Mission \u0026 Overland Streets, Kenai, Kenai Peninsula Borough, AK",
+      "sourceUrl": "https://www.loc.gov/item/ak0069/",
+      "location": "Alaska--Kenai Peninsula Borough--Kenai",
+      "stateRegion": "Alaska",
+      "yearBuilt": "1894",
+      "archetypeHint": "courthouse",
+      "categoryHint": "Civic \u0026 Monumental Domes",
+      "subjects": [
+        "religions",
+        "bell towers",
+        "log buildings",
+        "schools",
+        "orthodox churches",
+        "iconostasis",
+        "courthouses",
+        "onion domes"
+      ],
+      "dates": [
+        "Significance: One of the oldest Russian Orthodox churches in Alaska, Holy Assumption Church has a high, square, pyramidal-roofed nave framed by two gable-roofed sections. The belltower, 81\u0027 to the top of its cross, was added five years after initial construction. The log church, now clad with beveled siding, was built in 1894-95. / The Holy Assumption Russian Orthodox Church was built in 1895-96 according to a common rural Russian design. In 1900, the bell tower and the fence around the church were both completed. Since then, minor changes have been made to the exterior, including a series of modifications to the bell tower windows. Aside from these alterations, this classic, Russian-style village church looks much the same today as it did in 1905.",
+        "Building/structure dates:    1894- 1895 Initial Construction",
+        "Building/structure dates: 1900 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 7 | Color Transparencies: 3 | Measured Drawing(s): 5 | Data Page(s): 10 | Photo Caption Page(s): 2",
+      "notes": [
+        "Significance: One of the oldest Russian Orthodox churches in Alaska, Holy Assumption Church has a high, square, pyramidal-roofed nave framed by two gable-roofed sections. The belltower, 81\u0027 to the top of its cross, was added five years after initial construction. The log church, now clad with beveled siding, was built in 1894-95. / The Holy Assumption Russian Orthodox Church was built in 1895-96 according to a common rural Russian design. In 1900, the bell tower and the fence around the church were both completed. Since then, minor changes have been made to the exterior, including a series of modifications to the bell tower windows. Aside from these alterations, this classic, Russian-style village church looks much the same today as it did in 1905.",
+        "Unprocessed Field note material exists for this structure: FN-12",
+        "Survey number: HABS AK-39-A",
+        "Building/structure dates:    1894- 1895 Initial Construction",
+        "Building/structure dates: 1900 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 70000898"
+      ]
+    },
+    {
+      "id": "tx0719",
+      "surveyId": "HABS TX-3400",
+      "title": "Colorado County Courthouse, Courthouse Square, Columbus, Colorado County, TX",
+      "sourceUrl": "https://www.loc.gov/item/tx0719/",
+      "location": "Texas, Colorado County, Columbus",
+      "stateRegion": "Texas",
+      "yearBuilt": "1890",
+      "archetypeHint": "courthouse",
+      "categoryHint": "Civic \u0026 Monumental Domes",
+      "subjects": [
+        "courthouses"
+      ],
+      "dates": [
+        "Significance: Built in 1890 by prominent Texas architect Eugene T. Heiner, it is a production of the political atmosphere in Texas and the prosperity of the community in the late 19th century. The availability of state funding for each county to construct a courthouse encouraged a surge in courthouse architecture. It reflects the style of the period with its combination of French Second Empire, Renaissance Revival, and Italianate influences. The roof and tower of the courthouse were destroyed in a storm in 1909 and were replaced with Classical detailing and a center dome. At this time an interior stained glass dome. At this time an interior stained glass dome was placed in the district courtroom. This courthouse is an excellent example of an evolution of stylistic trends and has represented the focal point for Colorado County civic life for over 100 years.",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 9 | Measured Drawing(s): 23 | Data Page(s): 30 | Photo Caption Page(s): 1",
+      "notes": [
+        "1993 Charles E. Peterson Prize, Second Place",
+        "Significance: Built in 1890 by prominent Texas architect Eugene T. Heiner, it is a production of the political atmosphere in Texas and the prosperity of the community in the late 19th century. The availability of state funding for each county to construct a courthouse encouraged a surge in courthouse architecture. It reflects the style of the period with its combination of French Second Empire, Renaissance Revival, and Italianate influences. The roof and tower of the courthouse were destroyed in a storm in 1909 and were replaced with Classical detailing and a center dome. At this time an interior stained glass dome. At this time an interior stained glass dome was placed in the district courtroom. This courthouse is an excellent example of an evolution of stylistic trends and has represented the focal point for Colorado County civic life for over 100 years.",
+        "Unprocessed Field note material exists for this structure: N116",
+        "Survey number: HABS TX-3400"
+      ]
+    },
+    {
+      "id": "oh0045",
+      "surveyId": "HABS OH-51",
+      "title": "Old Montgomery County Courthouse, Third \u0026 Main Streets, Dayton, Montgomery County, OH",
+      "sourceUrl": "https://www.loc.gov/item/oh0045/",
+      "location": "Ohio, Montgomery County, Dayton",
+      "stateRegion": "Ohio",
+      "yearBuilt": "1850",
+      "archetypeHint": "courthouse",
+      "categoryHint": "Civic \u0026 Monumental Domes",
+      "subjects": [
+        "courthouses"
+      ],
+      "dates": [
+        "Building/structure dates: ca. 1850 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 35 | Measured Drawing(s): 8 | Data Page(s): 11 | Photo Caption Page(s): 3",
+      "notes": [
+        "Significance: This Greek Revival building, erected 1847-1850, is of architectural interest because of its handsome interior and exterior features. The Court House lawn was the scene of an address by Abraham Lincoln in 1859.",
+        "Survey number: HABS OH-51",
+        "Building/structure dates: ca. 1850 Initial Construction"
+      ]
+    },
+    {
+      "id": "al0352",
+      "surveyId": "HABS AL-437",
+      "title": "Old Madison County Court House, Court Square, Huntsville, Madison County, AL",
+      "sourceUrl": "https://www.loc.gov/item/al0352/",
+      "location": "Alabama, Madison County, Huntsville",
+      "stateRegion": "Alabama",
+      "yearBuilt": "1835",
+      "archetypeHint": "courthouse",
+      "categoryHint": "Civic \u0026 Monumental Domes",
+      "subjects": [
+        "cupolas",
+        "doric order",
+        "military headquarters",
+        "columns",
+        "war (civil war)",
+        "porticoes (porches)",
+        "domes",
+        "greek revival architectural elements",
+        "houses",
+        "courthouses"
+      ],
+      "dates": [
+        "Building/structure dates:    1835- 1840 Initial Construction",
+        "Building/structure dates: 1914 Demolished",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 3 | Measured Drawing(s): 7 | Data Page(s): 4",
+      "notes": [
+        "Survey number: HABS AL-437",
+        "Building/structure dates:    1835- 1840 Initial Construction",
+        "Building/structure dates: 1914 Demolished"
+      ]
+    },
+    {
+      "id": "mo0107",
+      "surveyId": "HABS MO-31-8",
+      "title": "Old St. Louis Courthouse, Fourth to Broadway, Market to Chestnut Streets, Saint Louis, Independent City, MO",
+      "sourceUrl": "https://www.loc.gov/item/mo0107/",
+      "location": "Missouri, Independent City, Saint Louis",
+      "stateRegion": "Missouri",
+      "yearBuilt": "1862",
+      "archetypeHint": "courthouse",
+      "categoryHint": "Civic \u0026 Monumental Domes",
+      "subjects": [
+        "courthouses"
+      ],
+      "dates": [
+        "Building/structure dates: 1862 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 10 | Measured Drawing(s): 50 | Data Page(s): 5 | Photo Caption Page(s): 1",
+      "notes": [
+        "Unprocessed Field note material exists for this structure: FN-6, FN-8",
+        "Survey number: HABS MO-31-8",
+        "Building/structure dates: 1862 Initial Construction"
+      ]
+    },
+    {
+      "id": "ri0341",
+      "surveyId": "HABS RI-313",
+      "title": "Chateau-sur-Mer, Bellevue Avenue, Newport, Newport County, RI",
+      "sourceUrl": "https://www.loc.gov/item/ri0341/",
+      "location": "Rhode Island, Newport County, Newport",
+      "stateRegion": "Rhode Island",
+      "yearBuilt": "1851",
+      "archetypeHint": "mansard_mansion",
+      "categoryHint": "Mansard Mansions",
+      "subjects": [
+        "second empire architectural elements",
+        "domestic life",
+        "porches",
+        "towers",
+        "historic house museums",
+        "houses",
+        "stone carving",
+        "mansard roofs"
+      ],
+      "dates": [
+        "Significance: \u0022Chateau-sur-Mer,\u0022 its lodge, entrance arch, and greenhouse were built in 1851-1852 by the Newport contractor Seth C. Bradford for William Shepard Wetmore, merchant in the China trade. His son, George Peabody Wetmore, greatly enlarged the house in successive major campaigns in the 1870s and 1880s under Richard Morris Hunt, with interior decoration by Luigi Frullini. Wetmore further developed the outbuildings and grounds. His daughters, Edith and Maude Wetmore, maintained the house in proper style until their deaths. The estate was sold at auction in 1969 to The Preservation Society of Newport County.",
+        "Building/structure dates: 1854 Initial Construction",
+        "Building/structure dates: 1870-1880 Subsequent Work",
+        "Building/structure dates: 1903",
+        "Building/structure dates: ca. 1920 Subsequent Work",
+        "Building/structure dates: ca. 1930 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 34 | Measured Drawing(s): 12 | Data Page(s): 17 | Photo Caption Page(s): 2",
+      "notes": [
+        "Significance: \u0022Chateau-sur-Mer,\u0022 its lodge, entrance arch, and greenhouse were built in 1851-1852 by the Newport contractor Seth C. Bradford for William Shepard Wetmore, merchant in the China trade. His son, George Peabody Wetmore, greatly enlarged the house in successive major campaigns in the 1870s and 1880s under Richard Morris Hunt, with interior decoration by Luigi Frullini. Wetmore further developed the outbuildings and grounds. His daughters, Edith and Maude Wetmore, maintained the house in proper style until their deaths. The estate was sold at auction in 1969 to The Preservation Society of Newport County.",
+        "Unprocessed Field note material exists for this structure: FN-50",
+        "Survey number: HABS RI-313",
+        "Building/structure dates: 1854 Initial Construction",
+        "Building/structure dates: 1870-1880 Subsequent Work",
+        "Building/structure dates: 1903",
+        "Building/structure dates: ca. 1920 Subsequent Work",
+        "Building/structure dates: ca. 1930 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 68000002"
+      ]
+    },
+    {
+      "id": "ma0016",
+      "surveyId": "HABS MA-699",
+      "title": "Captain Edward Penniman Barn, Fort Hill Road, Eastham, Barnstable County, MA",
+      "sourceUrl": "https://www.loc.gov/item/ma0016/",
+      "location": "Massachusetts--Barnstable County--Eastham",
+      "stateRegion": "Massachusetts",
+      "yearBuilt": "1867",
+      "archetypeHint": "mansard_mansion",
+      "categoryHint": "Mansard Mansions",
+      "subjects": [
+        "barns",
+        "second empire architectural elements",
+        "mission 66\u0022 program",
+        "cupolas",
+        "mansard roofs",
+        "clapboard siding"
+      ],
+      "dates": [
+        "Building/structure dates: 1867-1868 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 3 | Measured Drawing(s): 4 | Data Page(s): 3 | Photo Caption Page(s): 1",
+      "notes": [
+        "Significance: This French Second Empire style barn, an unusual style of architecture for Cape Cod, is at the rear of the Edward Penniman house.",
+        "Unprocessed Field note material exists for this structure: FN-275",
+        "Survey number: HABS MA-699",
+        "Building/structure dates: 1867-1868 Initial Construction",
+        "National Register of Historic Places NRIS Number: 76000155"
+      ]
+    },
+    {
+      "id": "nj0021",
+      "surveyId": "HABS NJ-860",
+      "title": "Fryer\u0027s Cottage, 9 Perry Street, Cape May, Cape May County, NJ",
+      "sourceUrl": "https://www.loc.gov/item/nj0021/",
+      "location": "New Jersey, Cape May County, Cape May",
+      "stateRegion": "New Jersey",
+      "yearBuilt": "1879",
+      "archetypeHint": "mansard_mansion",
+      "categoryHint": "Mansard Mansions",
+      "subjects": [
+        "second empire architectural elements",
+        "villas",
+        "domestic life",
+        "structural frames",
+        "dormers",
+        "mansard roofs"
+      ],
+      "dates": [
+        "Building/structure dates: 1879 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 2 | Color Transparencies: 1 | Measured Drawing(s): 1 | Data Page(s): 3 | Photo Caption Page(s): 2",
+      "notes": [
+        "Significance: Interesting Second Empire structure with notable tile-trimmed porch. Designed by influential architect Frank Furness.",
+        "Survey number: HABS NJ-860",
+        "Building/structure dates: 1879 Initial Construction",
+        "National Register of Historic Places NRIS Number: 70000383"
+      ]
+    },
+    {
+      "id": "nj0022",
+      "surveyId": "HABS NJ-851",
+      "title": "George Hildreth House, 17 Jackson Street, Cape May, Cape May County, NJ",
+      "sourceUrl": "https://www.loc.gov/item/nj0022/",
+      "location": "New Jersey--Cape May County--Cape May",
+      "stateRegion": "New Jersey",
+      "yearBuilt": "1882",
+      "archetypeHint": "mansard_mansion",
+      "categoryHint": "Mansard Mansions",
+      "subjects": [
+        "second empire architectural elements",
+        "cornices",
+        "domestic life",
+        "structural frames",
+        "houses",
+        "two-tiered porches",
+        "mansard roofs",
+        "clapboard siding"
+      ],
+      "dates": [
+        "Building/structure dates: 1882 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Color Transparencies: 2 | Measured Drawing(s): 1 | Data Page(s): 3 | Photo Caption Page(s): 1",
+      "notes": [
+        "Significance: Interesting example of Second Empire style residence.",
+        "Survey number: HABS NJ-851",
+        "Building/structure dates: 1882 Initial Construction",
+        "National Register of Historic Places NRIS Number: 70000383"
+      ]
+    },
+    {
+      "id": "md1464",
+      "surveyId": "HABS MD-1103",
+      "title": "Norris-Higgins House, 10806 Keswick Street, Garrett Park, Montgomery County, MD",
+      "sourceUrl": "https://www.loc.gov/item/md1464/",
+      "location": "Maryland, Montgomery County, Garrett Park",
+      "stateRegion": "Maryland",
+      "yearBuilt": "1892",
+      "archetypeHint": "victorian_turret",
+      "categoryHint": "Victorian Turret Estates",
+      "subjects": [
+        "houses",
+        "suburban life",
+        "railroad industry"
+      ],
+      "dates": [
+        "Significance: Built ca. 1892, the house is one of the original homes in the railroad suburb of Garrett Park.  More modest than some of the other original houses, it is representative of the range of sizes and styles that made up the town in its earliest years.  The Queen Anne/Shingle Style design is evident in the asymmetry of the roof line and such elements as the hooded gable dormer and \u0022Queen Anne sash\u0022 at the front facade; the turret with \u0022bell-cast\u0022 roof; and the decorative trim of the full-width front porch.  These features have been well preserved.  The original owner, Eppa R. Norris, served on the Town Council from 1901-1905, and the second owner, David Bissett (also spelled \u0022Bisset\u0022), served from 1906-1912, and from 1919-1921.",
+        "Building/structure dates: 1892 Initial Construction",
+        "Building/structure dates: ca. 1902 Subsequent Work",
+        "Building/structure dates: after 1950 Subsequent Work",
+        "Building/structure dates: before 1950 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 8 | Data Page(s): 21",
+      "notes": [
+        "1996 Charles E. Peterson Prize, Entry",
+        "Significance: Built ca. 1892, the house is one of the original homes in the railroad suburb of Garrett Park.  More modest than some of the other original houses, it is representative of the range of sizes and styles that made up the town in its earliest years.  The Queen Anne/Shingle Style design is evident in the asymmetry of the roof line and such elements as the hooded gable dormer and \u0022Queen Anne sash\u0022 at the front facade; the turret with \u0022bell-cast\u0022 roof; and the decorative trim of the full-width front porch.  These features have been well preserved.  The original owner, Eppa R. Norris, served on the Town Council from 1901-1905, and the second owner, David Bissett (also spelled \u0022Bisset\u0022), served from 1906-1912, and from 1919-1921.",
+        "Unprocessed Field note material exists for this structure: N618",
+        "Survey number: HABS MD-1103",
+        "Building/structure dates: 1892 Initial Construction",
+        "Building/structure dates: ca. 1902 Subsequent Work",
+        "Building/structure dates: after 1950 Subsequent Work",
+        "Building/structure dates: before 1950 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 75000910"
+      ]
+    },
+    {
+      "id": "oh2024",
+      "surveyId": "HABS OH-626",
+      "title": "C. H. Burroughs House, 1010 Chapel Street, Cincinnati, Hamilton County, OH",
+      "sourceUrl": "https://www.loc.gov/item/oh2024/",
+      "location": "Ohio--Hamilton County--Cincinnati",
+      "stateRegion": "Ohio",
+      "yearBuilt": "1888",
+      "archetypeHint": "victorian_turret",
+      "categoryHint": "Victorian Turret Estates",
+      "subjects": [
+        "clubs (associations)",
+        "porticoes (porches)",
+        "masonry (building materials)",
+        "renaissance revival architectural elements",
+        "domestic life",
+        "queen anne revival architectural elements",
+        "african americans",
+        "houses",
+        "women",
+        "turrets (towers)",
+        "brick buildings"
+      ],
+      "dates": [
+        "Building/structure dates: 1888 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 13 | Data Page(s): 11",
+      "notes": [
+        "2019 Charles E. Peterson Prize, Entry",
+        "Significance: The Cincinnati Federation of Colored Women\u0027s Clubs is one of the oldest African-American women\u0026#8217;s organizations in the United States. The organization was established on May 6, 1904 by Mrs. Mary Fletcher Ross who brought eight separate women\u0027s clubs together under one organization. In 1925, club members purchased the property and by 1946 had paid off its mortgage \u0027  this was heralded as an uncommon accomplishment for any women\u0027s organization during the period.\n\nFor more than a century, the Club House has been used to educate and protect Black Cincinnatians. At one point, the Club House provided temporary housing to young women who came to Cincinnati seeking work. Having a suitable property that was used to provide services aligned with the organization\u0027s goals was a source of pride for the Federation and Cincinnati\u0027s black women.\n\nThe Samuel Hannaford-designed mansion was once the residence of Cincinnati\u0027s first Mayor, John B. Mosby, and now serves as the only city Federation clubhouse remaining in Ohio. The Clubhouse design combines elements of Queen Anne and Romanesque Revival architectural modes, featuring characteristic elements such as\u0026#8203; a cylindrical corner turret flanking a gabled entrance portico. Throughout the facility, many rooms feature highly detailed Rookwood fireplaces, brass chandeliers, large bay windows, and original trim work. Although the house has been converted into a social club, it still retains sufficient original structural integrity to qualify for designation as a historic site.\n\nThe Cincinnati Federation of Colored Women\u0027s Clubs has remained active in the Walnut Hills neighborhood over the years by serving the community through various means. Since its founding, the women have established daycare centers, cultural art groups for girls, and have offered scholarship awards.\n\nThe organization also provides clothes and food for families in need, and its volunteers offer a variety of services to\u0026#8203; local schools, hospitals and retirement homes. The home is used during most of the week for various social, education, and outreach events. The Clubhouse was listed on the National Register of Historic Places in 1980.",
+        "Unprocessed Field note material exists for this structure: N2406",
+        "Survey number: HABS OH-626",
+        "Building/structure dates: 1888 Initial Construction",
+        "National Register of Historic Places NRIS Number: 80003039"
+      ]
+    },
+    {
+      "id": "il0905",
+      "surveyId": "HABS IL-1215",
+      "title": "Anna \u0026 William Hinckley House, 202 East Fourth Street, Hinsdale, DuPage County, IL",
+      "sourceUrl": "https://www.loc.gov/item/il0905/",
+      "location": "Illinois, DuPage County, Hinsdale",
+      "stateRegion": "Illinois",
+      "yearBuilt": "1886",
+      "archetypeHint": "victorian_turret",
+      "categoryHint": "Victorian Turret Estates",
+      "subjects": [],
+      "dates": [
+        "Significance: The Hinckley House is an impressively scaled and richly detailed Queen Anne residence located in the village of Hinsdale, Illinois...The house was built in 1886 for Anne and William Hinckley and is a classic example of American Queen Anne domestic architecture. Its characteristic wood shingle and clapboard siding, asymmetrical massing, rich details and corner turret are all indicative of this style. Approximately during the first or second decade of the twentieth century, a significant exterior renovation occurred. These changes are largely visible in the replacement of the original Queen Anne porch with a Classical Revival porch and rich Ionic columns, the truncation of the steeply pitched conical roof over the turret and replacement with a shallower cone, the removal of some Slick Style details from the gables, and some other minor modifications. It is likely the renovations occurred after 1906 when the third owner, the Barnhart family, occupied the house. The interior retains its custom millwork, art glass windows, and attractive details throughout.",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 9",
+      "notes": [
+        "Significance: The Hinckley House is an impressively scaled and richly detailed Queen Anne residence located in the village of Hinsdale, Illinois...The house was built in 1886 for Anne and William Hinckley and is a classic example of American Queen Anne domestic architecture. Its characteristic wood shingle and clapboard siding, asymmetrical massing, rich details and corner turret are all indicative of this style. Approximately during the first or second decade of the twentieth century, a significant exterior renovation occurred. These changes are largely visible in the replacement of the original Queen Anne porch with a Classical Revival porch and rich Ionic columns, the truncation of the steeply pitched conical roof over the turret and replacement with a shallower cone, the removal of some Slick Style details from the gables, and some other minor modifications. It is likely the renovations occurred after 1906 when the third owner, the Barnhart family, occupied the house. The interior retains its custom millwork, art glass windows, and attractive details throughout.",
+        "Unprocessed Field note material exists for this structure: N960",
+        "Survey number: HABS IL-1215"
+      ]
+    },
+    {
+      "id": "in0475",
+      "surveyId": "HABS IN-306-A",
+      "title": "National Home for Disabled Volunteer Soldiers, Marion Branch, Building Nos. 19 \u0026 20, 1700 East 38th Street, Marion, Grant County, IN",
+      "sourceUrl": "https://www.loc.gov/item/in0475/",
+      "location": "Indiana--Grant County--Marion",
+      "stateRegion": "Indiana",
+      "yearBuilt": "1889",
+      "archetypeHint": "victorian_turret",
+      "categoryHint": "Victorian Turret Estates",
+      "subjects": [
+        "queen anne revival architectural elements",
+        "soldiers\u0027 homes",
+        "military hospitals"
+      ],
+      "dates": [
+        "Significance: Building Nos. 19 \u0026 20 is the original hospital administration building and kitchen/dining room service ell at the Marion Branch of the National Home for Disabled Volunteer Soldiers (NHDVS), established in 1889. The NHDVS was a federal institution authorized by Congress in 1865 and charged with caring for Civil War veterans disabled by their military service. By 1930 the system had eleven branches and became part of the new Veterans Administration. Congressman George Steele of the 11th Indiana Congressional District successfully promoted the creation of this Branch in Grant County with the promise of an on-site natural gas well for free heating and lighting. The Marion Branch was the seventh NHDVS branch and featured a picturesque campus of winding avenues and red brick Queen Anne buildings with wide porches and ornamental balustrades. The original buildings were designed by the Dayton, Ohio architectural firm of Peters and Burns.\n\nBuilding Nos. 19 \u0026 20 is oriented east-to-west at the center of a multi-part hospital structure and connected by a narrow corridor. Nearly identical wings to the north and south (Buildings No. 21 and 22) are also connected to the rest of the hospital by narrow enclosed corridors (Figure 1). Building No. 19 has the appearance of a Queen Anne residential structure with wrap-around porches and decorative tower and turrets. It housed administrative functions for the hospital such as offices, file rooms, and other staff spaces. Building No. 20 housed the hospital kitchen, dining room, and support spaces in a more utilitarian and symmetrical structure with a rectangular footprint and hipped roof (Figure 2). In 1921, the Marion Branch became the Marion National Sanitarium, a facility dedicated to the treatment of World War I neuropsychiatric cases, including what was then called shell shock and other mental disorders. The emphasis throughout the NHDVS had been shifting from residential campuses to more sophisticated medical care for veterans. The hospital and numerous other buildings were renovated at this time.\n\nAfter 1930 the Marion Branch continued to specialize in psychiatric care as part of the Veterans Administration. The original hospital and many of the barracks were still used for patients until new psychiatric facilities were built on the west side of the site. Since vacated during the 1990s, Building Nos. 19 \u0026 20 has fallen into severe disrepair and will be demolished during 2012.",
+        "Building/structure dates: 1890-1891 Initial Construction",
+        "Building/structure dates: 1920-1921 Subsequent Work",
+        "Building/structure dates: 2012 Demolished",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 14 | Color Transparencies: 1 | Data Page(s): 18 | Photo Caption Page(s): 2",
+      "notes": [
+        "Additional overview documentation in HABS No. IN-306.  Additional individual documentation in HABS No. IN-306-B through HABS No. IN-306-AR.",
+        "Significance: Building Nos. 19 \u0026 20 is the original hospital administration building and kitchen/dining room service ell at the Marion Branch of the National Home for Disabled Volunteer Soldiers (NHDVS), established in 1889. The NHDVS was a federal institution authorized by Congress in 1865 and charged with caring for Civil War veterans disabled by their military service. By 1930 the system had eleven branches and became part of the new Veterans Administration. Congressman George Steele of the 11th Indiana Congressional District successfully promoted the creation of this Branch in Grant County with the promise of an on-site natural gas well for free heating and lighting. The Marion Branch was the seventh NHDVS branch and featured a picturesque campus of winding avenues and red brick Queen Anne buildings with wide porches and ornamental balustrades. The original buildings were designed by the Dayton, Ohio architectural firm of Peters and Burns.\n\nBuilding Nos. 19 \u0026 20 is oriented east-to-west at the center of a multi-part hospital structure and connected by a narrow corridor. Nearly identical wings to the north and south (Buildings No. 21 and 22) are also connected to the rest of the hospital by narrow enclosed corridors (Figure 1). Building No. 19 has the appearance of a Queen Anne residential structure with wrap-around porches and decorative tower and turrets. It housed administrative functions for the hospital such as offices, file rooms, and other staff spaces. Building No. 20 housed the hospital kitchen, dining room, and support spaces in a more utilitarian and symmetrical structure with a rectangular footprint and hipped roof (Figure 2). In 1921, the Marion Branch became the Marion National Sanitarium, a facility dedicated to the treatment of World War I neuropsychiatric cases, including what was then called shell shock and other mental disorders. The emphasis throughout the NHDVS had been shifting from residential campuses to more sophisticated medical care for veterans. The hospital and numerous other buildings were renovated at this time.\n\nAfter 1930 the Marion Branch continued to specialize in psychiatric care as part of the Veterans Administration. The original hospital and many of the barracks were still used for patients until new psychiatric facilities were built on the west side of the site. Since vacated during the 1990s, Building Nos. 19 \u0026 20 has fallen into severe disrepair and will be demolished during 2012.",
+        "Survey number: HABS IN-306-A",
+        "Building/structure dates: 1890-1891 Initial Construction",
+        "Building/structure dates: 1920-1921 Subsequent Work",
+        "Building/structure dates: 2012 Demolished",
+        "National Register of Historic Places NRIS Number: 99000833"
+      ]
+    },
+    {
+      "id": "ct0736",
+      "surveyId": "HABS CT-480",
+      "title": "Avon Congregational Church, 6 West Main Street, Avon, Hartford County, CT",
+      "sourceUrl": "https://www.loc.gov/item/ct0736/",
+      "location": "Connecticut--Hartford County--Avon",
+      "stateRegion": "Connecticut",
+      "yearBuilt": "1819",
+      "archetypeHint": "church",
+      "categoryHint": "Churches \u0026 Steeples",
+      "subjects": [
+        "bells",
+        "pilasters",
+        "pediments",
+        "arches",
+        "protestant churches",
+        "clapboard siding",
+        "framing drawings",
+        "fanlights",
+        "religions",
+        "sandstone foundations",
+        "pews",
+        "steeples",
+        "churches",
+        "meeting houses",
+        "congregational churches"
+      ],
+      "dates": [
+        "Significance: The Avon Congregational Church Meeting House, built in 1819, is considered to be among the finest works of skilled local architect/builder David Hoadley. He designed numerous churches and residences in the New Haven and Middlesex counties of Connecticut that demonstrate noted skill and knowledge of the refined architectural styles of the early nineteenth century. As with many master builders of the period, Hoadley relied uponbuilder\u0027s guides of the period. In fact, his design for Avon Meeting House closely resembles a design by Asher Benjamin featured in \u0022The American Builder\u0027s Companion.\u0022 With its soaring steeple and elegant Federal period architectural detailing, the building represents the quintessential New England meeting house. Also emblematic is its location on the Town Green, situated at a busy intersection within the Central Connecticut town of Avon, population approximately 18,000.\n\nThe significance of this nearly 200-year-old church is reflected in its listing on the National Register of Historic Places. In recognition of its importance, as-built architectural drawings were completed in 1993 by Avon Congregational Church longtime member and retired engineer Chester A. Case, Jr. Mr. Case\u0027s drawings, included as part of the HABS documentation, show the interior and exterior of the meeting house in extraordinary detail. They document the design of a New England meeting house by a prominent designer of the early 1800s, reflecting the prevailing taste in high-style ecclesiastical design of the period.",
+        "Building/structure dates: 1819  Initial Construction",
+        "Building/structure dates: 1858 Subsequent Work",
+        "Building/structure dates: 1833 Subsequent Work",
+        "Building/structure dates: 1854 Subsequent Work",
+        "Building/structure dates: ca. 1985 Subsequent Work",
+        "Building/structure dates: 1869 Subsequent Work",
+        "Building/structure dates: 1919 Subsequent Work",
+        "Building/structure dates: 1936 Subsequent Work",
+        "Building/structure dates: 1949 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 17 | Data Page(s): 6",
+      "notes": [
+        "Significance: The Avon Congregational Church Meeting House, built in 1819, is considered to be among the finest works of skilled local architect/builder David Hoadley. He designed numerous churches and residences in the New Haven and Middlesex counties of Connecticut that demonstrate noted skill and knowledge of the refined architectural styles of the early nineteenth century. As with many master builders of the period, Hoadley relied uponbuilder\u0027s guides of the period. In fact, his design for Avon Meeting House closely resembles a design by Asher Benjamin featured in \u0022The American Builder\u0027s Companion.\u0022 With its soaring steeple and elegant Federal period architectural detailing, the building represents the quintessential New England meeting house. Also emblematic is its location on the Town Green, situated at a busy intersection within the Central Connecticut town of Avon, population approximately 18,000.\n\nThe significance of this nearly 200-year-old church is reflected in its listing on the National Register of Historic Places. In recognition of its importance, as-built architectural drawings were completed in 1993 by Avon Congregational Church longtime member and retired engineer Chester A. Case, Jr. Mr. Case\u0027s drawings, included as part of the HABS documentation, show the interior and exterior of the meeting house in extraordinary detail. They document the design of a New England meeting house by a prominent designer of the early 1800s, reflecting the prevailing taste in high-style ecclesiastical design of the period.",
+        "Survey number: HABS CT-480",
+        "Building/structure dates: 1819  Initial Construction",
+        "Building/structure dates: 1858 Subsequent Work",
+        "Building/structure dates: 1833 Subsequent Work",
+        "Building/structure dates: 1854 Subsequent Work",
+        "Building/structure dates: ca. 1985 Subsequent Work",
+        "Building/structure dates: 1869 Subsequent Work",
+        "Building/structure dates: 1919 Subsequent Work",
+        "Building/structure dates: 1936 Subsequent Work",
+        "Building/structure dates: 1949 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 72001342"
+      ]
+    },
+    {
+      "id": "vi0117",
+      "surveyId": "HABS VI-1",
+      "title": "Steeple Building, Company Street, Christiansted, St. Croix, VI",
+      "sourceUrl": "https://www.loc.gov/item/vi0117/",
+      "location": "Virgin Islands (US)--St. Croix--Christiansted",
+      "stateRegion": "Virgin Islands",
+      "yearBuilt": "1750",
+      "archetypeHint": "church",
+      "categoryHint": "Churches \u0026 Steeples",
+      "subjects": [
+        "exhibitions",
+        "baking",
+        "galleries \u0026 museums",
+        "trade",
+        "religions",
+        "lutheran churches",
+        "stone buildings",
+        "adaptive reuse",
+        "storage",
+        "restoration (process)"
+      ],
+      "dates": [
+        "Significance: This church was built by the government of the Danish West Indies and Guinea Company. As the building that housed the established church of the colony, it was an integral part of the architecture of the Danish colonial venture, and it is an interesting example of Lutheran architecture in the 18th century.",
+        "Building/structure dates: 1750-1753 Initial Construction",
+        "Building/structure dates: 1917 Subsequent Work",
+        "Building/structure dates: 1933 Subsequent Work",
+        "Building/structure dates: 1961-1963 Subsequent Work",
+        "Building/structure dates: ca. 1780- ca. 1789 Subsequent Work",
+        "Building/structure dates: 1793-1796 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 12 | Measured Drawing(s): 15 | Data Page(s): 6",
+      "notes": [
+        "Significance: This church was built by the government of the Danish West Indies and Guinea Company. As the building that housed the established church of the colony, it was an integral part of the architecture of the Danish colonial venture, and it is an interesting example of Lutheran architecture in the 18th century.",
+        "Unprocessed Field note material exists for this structure: FN-1",
+        "Survey number: HABS VI-1",
+        "Building/structure dates: 1750-1753 Initial Construction",
+        "Building/structure dates: 1917 Subsequent Work",
+        "Building/structure dates: 1933 Subsequent Work",
+        "Building/structure dates: 1961-1963 Subsequent Work",
+        "Building/structure dates: ca. 1780- ca. 1789 Subsequent Work",
+        "Building/structure dates: 1793-1796 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 66000077"
+      ]
+    },
+    {
+      "id": "va2437",
+      "surveyId": "HABS VA-1553",
+      "title": "Grace Methodist Episcopal Church, 37729 Brooks Lane, Lincoln, Loudoun County, VA",
+      "sourceUrl": "https://www.loc.gov/item/va2437/",
+      "location": "Virginia--Loudoun County--Lincoln",
+      "stateRegion": "Virginia",
+      "yearBuilt": "1885",
+      "archetypeHint": "church",
+      "categoryHint": "Churches \u0026 Steeples",
+      "subjects": [
+        "plaster walls",
+        "church schools",
+        "cornerstones",
+        "religions",
+        "tongue-and-groove joints",
+        "brick chimneys",
+        "choir stalls",
+        "stone buildings (freestone)",
+        "limestone",
+        "pulpits",
+        "african americans",
+        "pews",
+        "native red stone",
+        "steeples",
+        "transoms",
+        "country life",
+        "methodist episcopal churches",
+        "schools",
+        "rural schools",
+        "double-hung windows",
+        "gable roofs",
+        "quakers",
+        "vocational schools",
+        "wood floors",
+        "bells",
+        "shutters",
+        "attics"
+      ],
+      "dates": [
+        "Significance: The Grace Methodist Episcopal Church (Grace Church) was dedicated on July 30, 1885, under the pastorate of Reverend John Bean, a circuit rider, whose churches included those in Middleburg, Leesburg, Lincoln, and Bluemont, Virginia. The congregation was formally organized in 1872 by newly emancipated and freeborn African Americans. Services were originally held in the former \u0022Lincoln Colored School\u0022 located just across the small tributary of Goose Creek behind the church until breaking ground on the new church in 1884. The structure was built of local fieldstone and is an excellent example of regional stone architecture. The first floor provided an open sanctuary space with\nseveral raised platforms for the pulpit, choir, and piano. The basement level was used for vocational classes. The church served Lincoln\u0027s African American community for many decades but has stood vacant since 1951. Today it is owned by the Friends of Grace Multicultural Center (Friends of Grace) who have ancestral ties to the congregation and are committed to the cultural and historical preservation of the Grace Heritage Site.",
+        "Building/structure dates: 1884 Initial Construction",
+        "Building/structure dates: 2004 Subsequent Work",
+        "Building/structure dates: 2005 Subsequent Work",
+        "Building/structure dates: 2019 Subsequent Work",
+        "Building/structure dates: 2022 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 1 | Data Page(s): 17",
+      "notes": [
+        "2022 Leicester B. Holland Prize, First Place",
+        "Significance: The Grace Methodist Episcopal Church (Grace Church) was dedicated on July 30, 1885, under the pastorate of Reverend John Bean, a circuit rider, whose churches included those in Middleburg, Leesburg, Lincoln, and Bluemont, Virginia. The congregation was formally organized in 1872 by newly emancipated and freeborn African Americans. Services were originally held in the former \u0022Lincoln Colored School\u0022 located just across the small tributary of Goose Creek behind the church until breaking ground on the new church in 1884. The structure was built of local fieldstone and is an excellent example of regional stone architecture. The first floor provided an open sanctuary space with\nseveral raised platforms for the pulpit, choir, and piano. The basement level was used for vocational classes. The church served Lincoln\u0027s African American community for many decades but has stood vacant since 1951. Today it is owned by the Friends of Grace Multicultural Center (Friends of Grace) who have ancestral ties to the congregation and are committed to the cultural and historical preservation of the Grace Heritage Site.",
+        "Unprocessed Field note material exists for this structure: N2544",
+        "Survey number: HABS VA-1553",
+        "Building/structure dates: 1884 Initial Construction",
+        "Building/structure dates: 2004 Subsequent Work",
+        "Building/structure dates: 2005 Subsequent Work",
+        "Building/structure dates: 2019 Subsequent Work",
+        "Building/structure dates: 2022 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 82001822"
+      ]
+    },
+    {
+      "id": "ny1323",
+      "surveyId": "HABS NY-5725",
+      "title": "St. John\u0027s Episcopal Church \u0026 Parish House, 210 North Cayuga Street, Ithaca, Tompkins County, NY",
+      "sourceUrl": "https://www.loc.gov/item/ny1323/",
+      "location": "New York--Tompkins County--Ithaca",
+      "stateRegion": "New York",
+      "yearBuilt": "1859",
+      "archetypeHint": "church",
+      "categoryHint": "Churches \u0026 Steeples",
+      "subjects": [
+        "gothic revival architectural elements",
+        "cast stone",
+        "protestant churches",
+        "lancet windows",
+        "religions",
+        "reredoses",
+        "choir stalls",
+        "parish houses",
+        "quatrefoils",
+        "steeples",
+        "tracery",
+        "hammer-beam roofs",
+        "episcopal churches",
+        "stained glass",
+        "metal roofing"
+      ],
+      "dates": [
+        "Significance: Two of Tompkins County\u0027s best examples of Gothic Revival Architecture are the Second County Courthouse and St. John\u0027s Episcopal Church. The church, situated right across DeWitt Park, was built by architect Peter Apgar in 1859.\n\nBeing the first brick church erected in the city of Ithaca, St. John\u0026#8217;s featured a rectangular floor plan with 32 pews and a wooden tower and a pointed arch motif that was typical of the neo-Gothic style. The adjoining parish house was built in 1888 and the nave was extended about fifteen feet to the west in 1892.\n\nDuring the same year,a wooden hammerbeam ceiling was installed,supporting the timber Gothic arch vaulted roof. The intricate forms of the hammerbeam detail reminded worshippers of the hull of a ship, a traditional symbol which alludes to the shelter provided by Noah\u0027s ark during the great Biblical flood. A lancet arch,stained glass window with tracery, and other symbols as well  as geometric and organic designs are located between every hammerbeam.\n\nLater in 1913, the church was extended again to the west, adding what is today the choir stalls and sanctuary,and a wooden ceiling like the one installed in 1892.\n\nSt. John\u0026#8217;s Episcopal Church is listed on the State and National Registers of Historic Places and situated within the locally designated DeWitt Park Historic District.",
+        "Building/structure dates: 1859 Initial Construction",
+        "Building/structure dates: 1892 Subsequent Work",
+        "Building/structure dates: 1913 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 14 | Color Transparencies: 2 | Measured Drawing(s): 1 | Photo Caption Page(s): 2",
+      "notes": [
+        "2022 Leicester B. Holland Prize, Entry",
+        "Significance: Two of Tompkins County\u0027s best examples of Gothic Revival Architecture are the Second County Courthouse and St. John\u0027s Episcopal Church. The church, situated right across DeWitt Park, was built by architect Peter Apgar in 1859.\n\nBeing the first brick church erected in the city of Ithaca, St. John\u0026#8217;s featured a rectangular floor plan with 32 pews and a wooden tower and a pointed arch motif that was typical of the neo-Gothic style. The adjoining parish house was built in 1888 and the nave was extended about fifteen feet to the west in 1892.\n\nDuring the same year,a wooden hammerbeam ceiling was installed,supporting the timber Gothic arch vaulted roof. The intricate forms of the hammerbeam detail reminded worshippers of the hull of a ship, a traditional symbol which alludes to the shelter provided by Noah\u0027s ark during the great Biblical flood. A lancet arch,stained glass window with tracery, and other symbols as well  as geometric and organic designs are located between every hammerbeam.\n\nLater in 1913, the church was extended again to the west, adding what is today the choir stalls and sanctuary,and a wooden ceiling like the one installed in 1892.\n\nSt. John\u0026#8217;s Episcopal Church is listed on the State and National Registers of Historic Places and situated within the locally designated DeWitt Park Historic District.",
+        "Unprocessed Field note material exists for this structure: N2542",
+        "Survey number: HABS NY-5725",
+        "Building/structure dates: 1859 Initial Construction",
+        "Building/structure dates: 1892 Subsequent Work",
+        "Building/structure dates: 1913 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 71000561"
+      ]
+    },
+    {
+      "id": "va0257",
+      "surveyId": "HABS VA-11-10",
+      "title": "Old Stone Church, U.S. Route 11, Fort Defiance, Augusta County, VA",
+      "sourceUrl": "https://www.loc.gov/item/va0257/",
+      "location": "Virginia, Augusta County, Fort Defiance",
+      "stateRegion": "Virginia",
+      "yearBuilt": "1747",
+      "archetypeHint": "church",
+      "categoryHint": "Churches \u0026 Steeples",
+      "subjects": [
+        "presbyterian churches",
+        "religious architectural elements",
+        "porches",
+        "arch doors",
+        "sash windows",
+        "stone",
+        "jerkinhead roofs",
+        "steeples",
+        "religious services"
+      ],
+      "dates": [
+        "Significance: The Old Stone Church was constructed in 1747 to 1749 for the Scotch-Irish Presbyterian congregation led by the Reverend John Craig from its beginnings in 1740 until his death in 1774. The original church building was made of logs and, along with the historic cemetery, was located east of present-day State Route 11 and to the rear of the stone church.\n\nThe Old Stone Church was expanded over time, first remodeled in 1855 and then altered with the addition of the transepts and steeple in 1921. The fellowship center, known as John Craig Hall, was built in 1956. Some years later, in 1968, the sanctuary was restored. Changes made at this included the moving of the Moller pipe organ to the balcony and the installation of a high pulpit and sounding board. The Session House was originally on the north side of the church, but it was removed and reconstructed in its current place adjacent to the building.\n\nIn addition to the congregation, the Old Stone Church served the student population of Augusta Military Academy until the school closed in 1984.",
+        "Building/structure dates: 1747 Initial Construction",
+        "Building/structure dates: 1922 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 3 | Measured Drawing(s): 9 | Data Page(s): 4",
+      "notes": [
+        "Significance: The Old Stone Church was constructed in 1747 to 1749 for the Scotch-Irish Presbyterian congregation led by the Reverend John Craig from its beginnings in 1740 until his death in 1774. The original church building was made of logs and, along with the historic cemetery, was located east of present-day State Route 11 and to the rear of the stone church.\n\nThe Old Stone Church was expanded over time, first remodeled in 1855 and then altered with the addition of the transepts and steeple in 1921. The fellowship center, known as John Craig Hall, was built in 1956. Some years later, in 1968, the sanctuary was restored. Changes made at this included the moving of the Moller pipe organ to the balcony and the installation of a high pulpit and sounding board. The Session House was originally on the north side of the church, but it was removed and reconstructed in its current place adjacent to the building.\n\nIn addition to the congregation, the Old Stone Church served the student population of Augusta Military Academy until the school closed in 1984.",
+        "Unprocessed Field note material exists for this structure: FN-6",
+        "Survey number: HABS VA-11-10",
+        "Building/structure dates: 1747 Initial Construction",
+        "Building/structure dates: 1922 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 73001994"
+      ]
+    },
+    {
+      "id": "pa3662",
+      "surveyId": "HAER PA-491",
+      "title": "Pleasantville Covered Bridge, Spanning Little Manatawny Creek at Covered Bridge Road (State Route 1030), Manatawny, Berks County, PA",
+      "sourceUrl": "https://www.loc.gov/item/pa3662/",
+      "location": "Pennsylvania--Berks County--Manatawny",
+      "stateRegion": "Pennsylvania",
+      "yearBuilt": "1852",
+      "archetypeHint": "covered_bridge",
+      "categoryHint": "Bridges \u0026 Engineering",
+      "subjects": [
+        "transportation",
+        "burr arch trusses",
+        "covered bridges",
+        "vehicular bridges"
+      ],
+      "dates": [
+        "Building/structure dates: 1852 Initial Construction",
+        "Building/structure dates: 1856 Subsequent Work",
+        "Documentation compiled after 1968"
+      ],
+      "description": "Photo(s): 9 | Color Transparencies: 1 | Measured Drawing(s): 6 | Data Page(s): 8 | Photo Caption Page(s): 1",
+      "notes": [
+        "Significance: One of five remaining covered wooden bridges in Berks County, the bridge is a contributing resource in the Oley Township Historic District. It is distinctive for its two-phase construction: an arch-stiffened pony truss completed in 1852 and covered by a different builder in 1856. With its three sets of stiffening arches, the bridge is a unique adaptation of Theodore\u0027s Burr\u0027s patented truss form.",
+        "Unprocessed Field note material exists for this structure: N584",
+        "Survey number: HAER PA-491",
+        "Building/structure dates: 1852 Initial Construction",
+        "Building/structure dates: 1856 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 81000533"
+      ]
+    },
+    {
+      "id": "wi0814",
+      "surveyId": "HAER WI-117",
+      "title": "Cedarburg Covered Bridge, Spanning Cedar Creek on a bypassed section of Covered Bridge Road, Cedarburg, Ozaukee County, WI",
+      "sourceUrl": "https://www.loc.gov/item/wi0814/",
+      "location": "Wisconsin--Ozaukee County--Cedarburg",
+      "stateRegion": "Wisconsin",
+      "yearBuilt": "1876",
+      "archetypeHint": "covered_bridge",
+      "categoryHint": "Bridges \u0026 Engineering",
+      "subjects": [
+        "transportation",
+        "wood shingles",
+        "covered bridges",
+        "town lattice trusses",
+        "vehicular bridges",
+        "clerestories",
+        "board \u0026 batten siding",
+        "pedestrian bridges",
+        "stone abutments",
+        "concrete piers"
+      ],
+      "dates": [
+        "Significance: The Cedarburg Covered Bridge is the last historic covered bridge in the state of Wisconsin. Also known as the Cedar Creek Bridge, it was built by the Town of Cedarburg in 1876. The bridge has a single-span Town lattice truss that sits on a supplemental center pier.",
+        "Building/structure dates: 1876 Initial Construction",
+        "Building/structure dates: 1927 Subsequent Work",
+        "Documentation compiled after 1968"
+      ],
+      "description": "Photo(s): 9 | Measured Drawing(s): 5 | Data Page(s): 10 | Photo Caption Page(s): 2",
+      "notes": [
+        "For additional documentation, see HABS WI-28-12.",
+        "Significance: The Cedarburg Covered Bridge is the last historic covered bridge in the state of Wisconsin. Also known as the Cedar Creek Bridge, it was built by the Town of Cedarburg in 1876. The bridge has a single-span Town lattice truss that sits on a supplemental center pier.",
+        "Survey number: HAER WI-117",
+        "Building/structure dates: 1876 Initial Construction",
+        "Building/structure dates: 1927 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 73000092"
+      ]
+    },
+    {
+      "id": "in0214",
+      "surveyId": "HAER IN-33",
+      "title": "Busching Covered Bridge, Spanning Laughery Creek at Covered Bridge Road, Versailles, Ripley County, IN",
+      "sourceUrl": "https://www.loc.gov/item/in0214/",
+      "location": "Indiana, Ripley County, Versailles",
+      "stateRegion": "Indiana",
+      "yearBuilt": "1885",
+      "archetypeHint": "covered_bridge",
+      "categoryHint": "Bridges \u0026 Engineering",
+      "subjects": [
+        "transportation",
+        "bridge construction",
+        "covered bridges",
+        "vehicular bridges",
+        "howe trusses"
+      ],
+      "dates": [
+        "Building/structure dates: 1885 Initial Construction",
+        "Documentation compiled after 1968"
+      ],
+      "description": "Measured Drawing(s): 3 | Data Page(s): 4",
+      "notes": [
+        "Part of Indiana Recording Project of HAER/Ball State University, sponsored by Indian Historical Society, Historic Landmarks Foundation of Indiana, and Ball State University",
+        "Significance: The Busching Bridge was constructed in 1885 by Thomas A. Hardman and has been in continuous use since that date. The timbers for the superstructure are said to have been cut from the site of the local Baptist church. A 170 foot clear span over Laughery Creek utilizing a modified Howe truss is the dominant feature of the bridge. This truss clearly expresses its sophisticated design by varying the dimensions of the structural members in accordance with the changing loads and resulting forces.",
+        "Survey number: HAER IN-33",
+        "Building/structure dates: 1885 Initial Construction",
+        "National Register of Historic Places NRIS Number: 100003509"
+      ]
+    },
+    {
+      "id": "nj0548",
+      "surveyId": "HABS NJ-442",
+      "title": "Covered Bridge, Wickecheoke Creek, Sergeantsville, Hunterdon County, NJ",
+      "sourceUrl": "https://www.loc.gov/item/nj0548/",
+      "location": "New Jersey, Hunterdon County, Sergeantsville",
+      "stateRegion": "New Jersey",
+      "yearBuilt": "1872",
+      "archetypeHint": "covered_bridge",
+      "categoryHint": "Bridges \u0026 Engineering",
+      "subjects": [
+        "vehicular bridges",
+        "transportation",
+        "covered bridges",
+        "queen-post trusses"
+      ],
+      "dates": [
+        "Significance: This bridge was ordered built by the Board of Freeholders in 1872.  Joseph Smith, representative of Delaware Township on the board, was given supervision of the building. The designer and chief carpenter was Charles Ogden Holcombe.",
+        "Building/structure dates: 1872 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 2 | Measured Drawing(s): 6 | Data Page(s): 3",
+      "notes": [
+        "Significance: This bridge was ordered built by the Board of Freeholders in 1872.  Joseph Smith, representative of Delaware Township on the board, was given supervision of the building. The designer and chief carpenter was Charles Ogden Holcombe.",
+        "Unprocessed Field note material exists for this structure: FN-324",
+        "Survey number: HABS NJ-442",
+        "Building/structure dates: 1872 Initial Construction",
+        "National Register of Historic Places NRIS Number: 74001165"
+      ]
+    },
+    {
+      "id": "ia0028",
+      "surveyId": "HABS IA-30-2",
+      "title": "Covered Bridge, Carlisle, Warren County, IA",
+      "sourceUrl": "https://www.loc.gov/item/ia0028/",
+      "location": "Iowa, Warren County, Carlisle",
+      "stateRegion": "Iowa",
+      "yearBuilt": "1882",
+      "archetypeHint": "covered_bridge",
+      "categoryHint": "Bridges \u0026 Engineering",
+      "subjects": [
+        "vehicular bridges",
+        "transportation",
+        "covered bridges",
+        "howe trusses"
+      ],
+      "dates": [
+        "Building/structure dates: 1882 Initial Construction",
+        "Building/structure dates: after. 1965- before. 1969 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 2 | Measured Drawing(s): 4",
+      "notes": [
+        "Unprocessed Field note material exists for this structure: FN-2",
+        "Survey number: HABS IA-30-2",
+        "Building/structure dates: 1882 Initial Construction",
+        "Building/structure dates: after. 1965- before. 1969 Subsequent Work"
+      ]
+    },
+    {
+      "id": "nh0134",
+      "surveyId": "HAER NH-3",
+      "title": "Sugar River Grist Mill \u0026 Saw Mill, 159 Main Street, Claremont, Sullivan County, NH",
+      "sourceUrl": "https://www.loc.gov/item/nh0134/",
+      "location": "New Hampshire, Sullivan County, Claremont",
+      "stateRegion": "New Hampshire",
+      "yearBuilt": "1856",
+      "archetypeHint": "fort_mill",
+      "categoryHint": "Forts \u0026 Stone Mills",
+      "subjects": [
+        "sawmills",
+        "gristmills",
+        "wooden buildings",
+        "brick buildings",
+        "storage facilities"
+      ],
+      "dates": [
+        "Building/structure dates: 1856 Initial Construction",
+        "Building/structure dates: 1918 Subsequent Work",
+        "Building/structure dates: 1940",
+        "Documentation compiled after 1968"
+      ],
+      "description": "Photo(s): 17 | Measured Drawing(s): 6 | Data Page(s): 2 | Photo Caption Page(s): 3",
+      "notes": [
+        "Significance: Benjamin Tyler, one of the first settlers of Claremont, established grist and saw mills on  this site as early as 1775. A group of Claremont businessmen bought the property in 1854 and constructed the existing two story, Greek Revival grist mill. The following year (1856), the saw mill, a two story clapboard structure was added. The grist mill was equipped with 8 run of stone, 4 flouring bolts, and 8 or more Tyler turbine water wheels...",
+        "Unprocessed Field note material exists for this structure: FN-4",
+        "Survey number: HAER NH-3",
+        "Building/structure dates: 1856 Initial Construction",
+        "Building/structure dates: 1918 Subsequent Work",
+        "Building/structure dates: 1940"
+      ]
+    },
+    {
+      "id": "oh0415",
+      "surveyId": "HAER OH-25",
+      "title": "Mount Healthy Mill, Covered Bridge Road, Mount Healthy, Hamilton County, OH",
+      "sourceUrl": "https://www.loc.gov/item/oh0415/",
+      "location": "Ohio--Hamilton County--Mount Healthy",
+      "stateRegion": "Ohio",
+      "yearBuilt": "1820",
+      "archetypeHint": "fort_mill",
+      "categoryHint": "Forts \u0026 Stone Mills",
+      "subjects": [
+        "chutes",
+        "sawmills",
+        "gristmills",
+        "grain bins"
+      ],
+      "dates": [
+        "Building/structure dates: ca. 1820- ca. 1830 Initial Construction",
+        "Building/structure dates: ca. 1898 Subsequent Work",
+        "Building/structure dates: after 1981 Demolished",
+        "Documentation compiled after 1968"
+      ],
+      "description": "Photo(s): 24 | Measured Drawing(s): 14 | Data Page(s): 4 | Photo Caption Page(s): 2",
+      "notes": [
+        "Significance: Mount Healthy Mill is an early nineteenth century saw mill, later converted to a grist mill.  The predominant remaining element is a five-story wooden structure in which the original grain bins and chutes are still in place.",
+        "Survey number: HAER OH-25",
+        "Building/structure dates: ca. 1820- ca. 1830 Initial Construction",
+        "Building/structure dates: ca. 1898 Subsequent Work",
+        "Building/structure dates: after 1981 Demolished"
+      ]
+    },
+    {
+      "id": "fl0132",
+      "surveyId": "HABS FL-44",
+      "title": "Fort Jefferson, Garden Key, Key West, Monroe County, FL",
+      "sourceUrl": "https://www.loc.gov/item/fl0132/",
+      "location": "Florida--Monroe County--Key West",
+      "stateRegion": "Florida",
+      "yearBuilt": "1861",
+      "archetypeHint": "fort_mill",
+      "categoryHint": "Forts \u0026 Stone Mills",
+      "subjects": [
+        "terrepleins",
+        "artillery (weaponry)",
+        "ruins",
+        "military organizations",
+        "casemates",
+        "barracks",
+        "parade grounds",
+        "national parks \u0026 reserves",
+        "masonry (building materials)",
+        "magazines (military buildings)",
+        "officers\u0027 quarters",
+        "monuments \u0026 memorials",
+        "brick",
+        "graffiti",
+        "lighthouses",
+        "bastions",
+        "forts \u0026 fortifications"
+      ],
+      "dates": [
+        "Building/structure dates: 1861 Subsequent Work",
+        "Building/structure dates: 1865 Subsequent Work",
+        "Building/structure dates:    1872- 1873 Subsequent Work",
+        "Building/structure dates: 1846 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 56 | Color Transparencies: 2 | Measured Drawing(s): 4 | Data Page(s): 16 | Photo Caption Page(s): 5",
+      "notes": [
+        "Fort Jefferson was part of Fort Jefferson National Monument from 1935 to 1992. Since then it has been part of Dry Tortugas National Park. The address for the survey has been updated to reflect this change.",
+        "Significance: As initially designed by Chief Engineer of the U.S. Army General Joseph Totten, Fort Jefferson was to have independent free-standing powder magazines on the Parade Ground, with small, readily accessible magazines occupying two casemates of each long curtain wall and in each tower bastion. The bastions, located to each corner of the fort, project outward to allow defensive fire in many directions. The bastions also contain a granite spiral stairway providing access to all three tiers of the fort. Totten\u0027s plans for the fort were approved by the Secretary of War on November 16, 1846. However, the final plans for the Large and Small magazines that were to serve as the main and secondary powder storage facilities were not developed until 1861, and their construction not begun until 1865. In fact, when Superintending Engineer, Montgomery C. Meigs arrived in November 1860 he reported that not a single gun could be found. By January of the following year, however, the first guns had arrived. This occurred shortly after Florida announced its secession from the Union and only months before the outbreak of the Civil War. Thus, through out the Civil War, when Fort Jefferson served as a coastal blockade for Union naval forces and a military prison, the curtain and tower bastion magazines provided the only viable powder storage. Despite armament upgrades in 1872-73, advancements in weaponry made Fort Jefferson obsolete, and the military abandoned\nt in 1876.",
+        "Unprocessed Field note material exists for this structure: N2286",
+        "Survey number: HABS FL-44",
+        "Building/structure dates: 1861 Subsequent Work",
+        "Building/structure dates: 1865 Subsequent Work",
+        "Building/structure dates:    1872- 1873 Subsequent Work",
+        "Building/structure dates: 1846 Initial Construction",
+        "National Register of Historic Places NRIS Number: 70000069, 01000228"
+      ]
+    },
+    {
+      "id": "md1313",
+      "surveyId": "HABS MD-307-D",
+      "title": "Fort Washington, Fort, 13551 Fort Washington Road, Fort Washington Forest, Prince George\u0027s County, MD",
+      "sourceUrl": "https://www.loc.gov/item/md1313/",
+      "location": "Maryland--Prince George\u0027s County--Fort Washington Forest",
+      "stateRegion": "Maryland",
+      "yearBuilt": "1809",
+      "archetypeHint": "fort_mill",
+      "categoryHint": "Forts \u0026 Stone Mills",
+      "subjects": [
+        "recreation",
+        "military headquarters",
+        "military education",
+        "adaptive reuse",
+        "medical aspects of war",
+        "national parks \u0026 reserves",
+        "brick buildings",
+        "magazines (military buildings)",
+        "building deterioration",
+        "war (civil war)",
+        "forts \u0026 fortifications"
+      ],
+      "dates": [
+        "Significance: Fort Washington\u0027s predecessor, Fort Warburton, was completed in December 1809 to guard the Potomac River entrance to the Capital City.  During the War of 1812, on August 27, 1814, it was destroyed by its garrison to prevent the capture of its equipment and munitions by enemy forces.  In less than two weeks Major Pierre L\u0027Enfant was hired by the U.S. government to clear the remains and to construct new defenses, to be named Fort Washington.  L\u0027Enfant worked on them briefly before he was replaced by Lieutenant Colonel Walker Armistead, chief engineer of the Alexandria District, who completed the new fort on October 2, 1824.  The fort was remodeled during the 1840\u0027s to correct deficiencies in the original design.  During the Civil War, it was held by Union forces under the command of Captain Joseph A. Haskins.  It was the only garrison for the National Capital until a circle of forts was built around the city in the 1860\u0027s.  From 1875 to 1921 it was a military post and headquarters for the defenses of the Potomac. Until 1939 the 3rd Battalion, 12th Infantry, and the Honor Guard for the Military District of Washington were stationed at the fort.  During World War II, the fort was the home of the Officer\u0027s Candidate School of the Adjutant General\u0027s Corps.  From 1944 until 1946, it was a Veteran\u0027s Administration Hospital.  In 1946, the fort was turned over to the Department of the Interior for use as a park.",
+        "Building/structure dates: 1809 Initial Construction",
+        "Building/structure dates: 1814 Demolished",
+        "Building/structure dates: 1824 Initial Construction",
+        "Building/structure dates: after. 1840- before. 1850 Subsequent Work",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 60 | Measured Drawing(s): 27 | Photo Caption Page(s): 7",
+      "notes": [
+        "Significance: Fort Washington\u0027s predecessor, Fort Warburton, was completed in December 1809 to guard the Potomac River entrance to the Capital City.  During the War of 1812, on August 27, 1814, it was destroyed by its garrison to prevent the capture of its equipment and munitions by enemy forces.  In less than two weeks Major Pierre L\u0027Enfant was hired by the U.S. government to clear the remains and to construct new defenses, to be named Fort Washington.  L\u0027Enfant worked on them briefly before he was replaced by Lieutenant Colonel Walker Armistead, chief engineer of the Alexandria District, who completed the new fort on October 2, 1824.  The fort was remodeled during the 1840\u0027s to correct deficiencies in the original design.  During the Civil War, it was held by Union forces under the command of Captain Joseph A. Haskins.  It was the only garrison for the National Capital until a circle of forts was built around the city in the 1860\u0027s.  From 1875 to 1921 it was a military post and headquarters for the defenses of the Potomac. Until 1939 the 3rd Battalion, 12th Infantry, and the Honor Guard for the Military District of Washington were stationed at the fort.  During World War II, the fort was the home of the Officer\u0027s Candidate School of the Adjutant General\u0027s Corps.  From 1944 until 1946, it was a Veteran\u0027s Administration Hospital.  In 1946, the fort was turned over to the Department of the Interior for use as a park.",
+        "Unprocessed Field note material exists for this structure: N264",
+        "Unprocessed Field note material exists for this structure: N691",
+        "Survey number: HABS MD-307-D",
+        "Building/structure dates: 1809 Initial Construction",
+        "Building/structure dates: 1814 Demolished",
+        "Building/structure dates: 1824 Initial Construction",
+        "Building/structure dates: after. 1840- before. 1850 Subsequent Work",
+        "National Register of Historic Places NRIS Number: 66000965"
+      ]
+    },
+    {
+      "id": "il0907",
+      "surveyId": "HABS IL-1217",
+      "title": "Riverside Railroad Depot, 90 Bloomingbank Road, Riverside, Cook County, IL",
+      "sourceUrl": "https://www.loc.gov/item/il0907/",
+      "location": "Illinois--Cook County--Riverside",
+      "stateRegion": "Illinois",
+      "yearBuilt": "2004",
+      "archetypeHint": "grand_estate",
+      "categoryHint": "Depots \u0026 Grand Estates",
+      "subjects": [
+        "railroad stations",
+        "transportation"
+      ],
+      "dates": [
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 7",
+      "notes": [
+        "2004 Charles E. Peterson Prize, Entry",
+        "Significance: The Chicago, Burlington and Quincy Railroad Riverside Station, also known as the Riverside Railroad Depot (Riverside Historical Landmark), is in the Village of Riverside, Illinois. The turn of the century railroad depot is largely intact; except for damage caused by an accident in 1911. The station was restored and renovated in 1977-78 by Harry Weese and Associates of Chicago. In 1970, the village was designated a National Historic Landmark district. Noteworthy for its being one of the first totally planned communities in the country. The original plan is basically intact and the village retains much of its historic character. The village was a concept of the Riverside Improvement Company which hired prominent landscape architect Frederick Law Olmsted and his architect partner Calvert Vaux in the late 1880\u0027s to design a \u0022rural community\u0022 which would be an \u0022environment for civilized living\u0022 at the banks of the Des Plaines River. The area has several unique features; elevation, a full-grown forest, the Des Plaines River and the Chicago, Burlington and Quincy Railroad.",
+        "Unprocessed Field note material exists for this structure: N962",
+        "Survey number: HABS IL-1217",
+        "National Register of Historic Places NRIS Number: 69000055"
+      ]
+    },
+    {
+      "id": "tx0547",
+      "surveyId": "HABS TX-269",
+      "title": "Southern Pacific Railroad Depot, Hearne, Robertson County, TX",
+      "sourceUrl": "https://www.loc.gov/item/tx0547/",
+      "location": "Texas, Robertson County, Hearne",
+      "stateRegion": "Texas",
+      "yearBuilt": "1901",
+      "archetypeHint": "grand_estate",
+      "categoryHint": "Depots \u0026 Grand Estates",
+      "subjects": [],
+      "dates": [
+        "Documentation compiled after 1933"
+      ],
+      "description": "Measured Drawing(s): 7",
+      "notes": [
+        "Significance: The Hearne Railroad Depot was constructed in 1901 as a joint project of the Houston and Texas Central and the International and Great Northern Railroads. The Building is a single story frame structure on a concrete base. The two decorative towers, the \u0022stick style\u0022 design, size and interior details all reflect the importance of this junction and of passenger traffic at this period. The building was designed with its two long walls parallel to the tracks, and an interlock signaling room facing north at the apex of the plan. There was a baggage room and a ticket office that served separate waiting rooms for black and white passengers. The building no longer serves passenger traffic but us used for communications and signaling operations by the Southern Pacific Railroad.",
+        "Survey number: HABS TX-269"
+      ]
+    },
+    {
+      "id": "va1073",
+      "surveyId": "HABS VA-305",
+      "title": "Kenmore, 1201 Washington Avenue, Fredericksburg, Fredericksburg, VA",
+      "sourceUrl": "https://www.loc.gov/item/va1073/",
+      "location": "Virginia, Fredericksburg, Fredericksburg",
+      "stateRegion": "Virginia",
+      "yearBuilt": "1752",
+      "archetypeHint": "grand_estate",
+      "categoryHint": "Depots \u0026 Grand Estates",
+      "subjects": [
+        "outbuildings",
+        "brick buildings",
+        "colonial architectural elements",
+        "historic house museums",
+        "people associated with politics \u0026 government",
+        "sash windows",
+        "paneled doors",
+        "paneling",
+        "plasterwork",
+        "porches",
+        "plantations"
+      ],
+      "dates": [
+        "Significance: Kenmore was built as a plantation house by Fielding Lewis and his wife, Betty Washington Lewis, soon after they acquired the property in 1752.  The original 863-acre plantation extended to the west of the thriving Tidewater port of Fredericksburg, Virginia, on the Rappahannock River.  Kenmore is best known for its elaborate plasterwork ceilings, reputed to be the finest of their kind in America.  The geometric floral designs were derived in part from Batty Langley\u0027s City and Country Builder\u0027s and Workman\u0027s Treasury of Designs (London, 1756).  The \u0022Stucco Man\u0022 who plastered Kenmore\u0027s ceilings also designed ceilings at Mount Vernon, the home of Betty Lewis\u0027 brother, George Washington.  The symmetrical Georgian design of Kenmore is characterized by two five-bay brick facades, a half-hipped roof, end chimneys, and a modillion cornice.  The river entry is distinguished by a finely executed one-story portico supported by aquia sandstone columns of the Tuscan order.  Thomas T. Waterman speculates that Kenmore was designed by architect John Ariss in The Mansions of Virginia, 1703-1776 (Chapel Hill, 1946).  Although little documentary evidence has been found to substantiate his claim.  Although Colonel Lewis\u0027 primary business was raising grain, tobacco and flax, he helped establish the Fredericksburg gunnery for the Continental Armies in 1775.  Lewis descendants sold Kenmore in 1797.  During the first half of the nineteenth century, Kenmore was owned by the Samuel Gordon family, who named the house after their ancestral home in Scotland, \u0022Kenmuir.\u0022  The William K. Howard family lived in Kenmore from 1881 until 1914 and restored the plaster ceilings to their original condition.  In 1922, Kenmore was acquired by the newly formed Kenmore Association.  The mansion and gardens were restored, flanking dependencies were reconstructed on their original sites, and the house was furnished.  Now a National Historic Landmark, Kenmore is open to the public as a house museum under the direction of the Association.",
+        "Building/structure dates: 1752 Initial Construction",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 63 | Color Transparencies: 5 | Measured Drawing(s): 19 | Data Page(s): 7 | Photo Caption Page(s): 5",
+      "notes": [
+        "Significance: Kenmore was built as a plantation house by Fielding Lewis and his wife, Betty Washington Lewis, soon after they acquired the property in 1752.  The original 863-acre plantation extended to the west of the thriving Tidewater port of Fredericksburg, Virginia, on the Rappahannock River.  Kenmore is best known for its elaborate plasterwork ceilings, reputed to be the finest of their kind in America.  The geometric floral designs were derived in part from Batty Langley\u0027s City and Country Builder\u0027s and Workman\u0027s Treasury of Designs (London, 1756).  The \u0022Stucco Man\u0022 who plastered Kenmore\u0027s ceilings also designed ceilings at Mount Vernon, the home of Betty Lewis\u0027 brother, George Washington.  The symmetrical Georgian design of Kenmore is characterized by two five-bay brick facades, a half-hipped roof, end chimneys, and a modillion cornice.  The river entry is distinguished by a finely executed one-story portico supported by aquia sandstone columns of the Tuscan order.  Thomas T. Waterman speculates that Kenmore was designed by architect John Ariss in The Mansions of Virginia, 1703-1776 (Chapel Hill, 1946).  Although little documentary evidence has been found to substantiate his claim.  Although Colonel Lewis\u0027 primary business was raising grain, tobacco and flax, he helped establish the Fredericksburg gunnery for the Continental Armies in 1775.  Lewis descendants sold Kenmore in 1797.  During the first half of the nineteenth century, Kenmore was owned by the Samuel Gordon family, who named the house after their ancestral home in Scotland, \u0022Kenmuir.\u0022  The William K. Howard family lived in Kenmore from 1881 until 1914 and restored the plaster ceilings to their original condition.  In 1922, Kenmore was acquired by the newly formed Kenmore Association.  The mansion and gardens were restored, flanking dependencies were reconstructed on their original sites, and the house was furnished.  Now a National Historic Landmark, Kenmore is open to the public as a house museum under the direction of the Association.",
+        "Unprocessed Field note material exists for this structure: FN-319",
+        "Survey number: HABS VA-305",
+        "Building/structure dates: 1752 Initial Construction",
+        "National Register of Historic Places NRIS Number: 69000325"
+      ]
+    },
+    {
+      "id": "tn0038",
+      "surveyId": "HABS TN-15",
+      "title": "McGavock House, 3130 McGavock Pike, Donelson, Davidson County, TN",
+      "sourceUrl": "https://www.loc.gov/item/tn0038/",
+      "location": "Tennessee, Davidson County, Donelson",
+      "stateRegion": "Tennessee",
+      "yearBuilt": "1859",
+      "archetypeHint": "grand_estate",
+      "categoryHint": "Depots \u0026 Grand Estates",
+      "subjects": [],
+      "dates": [
+        "Significance: The Two Rivers mansion, so named because of its position at the junction of the Stone\u0027s and Cumberland Rivers, is one of the earliest, most significant, and best preserved of the Italianate houses in Middle Tennessee.  It was built by David H. McGavock in 1859, on land inherited by his wife, Willie, from her father, William Harding, the original owner of the Two Rivers estate.",
+        "Documentation compiled after 1933"
+      ],
+      "description": "Photo(s): 10 | Measured Drawing(s): 10 | Data Page(s): 9 | Photo Caption Page(s): 1",
+      "notes": [
+        "Significance: The Two Rivers mansion, so named because of its position at the junction of the Stone\u0027s and Cumberland Rivers, is one of the earliest, most significant, and best preserved of the Italianate houses in Middle Tennessee.  It was built by David H. McGavock in 1859, on land inherited by his wife, Willie, from her father, William Harding, the original owner of the Two Rivers estate.",
+        "Unprocessed Field note material exists for this structure: FN-29",
+        "Survey number: HABS TN-15"
+      ]
+    }
+  ]
+}

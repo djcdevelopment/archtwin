@@ -1,0 +1,1233 @@
+﻿{
+  "schema": "ArchTwinMassingIR.v1",
+  "coordinateSystem": "right-handed-y-up-meters",
+  "buildingId": "in0214",
+  "title": "Busching Covered Bridge",
+  "subtitle": "Bridges \u0026 Engineering \u00B7 Indiana (1885)",
+  "provenance": {
+    "archive": "LoC HAER",
+    "surveyId": "HAER IN-33",
+    "buildingId": "in0214",
+    "sourceUrl": "https://www.loc.gov/item/in0214/",
+    "license": "Public Domain (Library of Congress HABS/HAER/HALS)",
+    "sheetCitation": "LoC HAER IN-33 \u00B7 Measured Drawing(s): 3 | Data Page(s): 4",
+    "reconciliationMaxDeltaMm": 0,
+    "reconciliationGateMm": 25,
+    "solverStatus": "PARAMETRIC_ESTIMATE",
+    "compilationMethod": "parametric-habs",
+    "evidenceTags": [
+      "covered_bridge",
+      "Bridges \u0026 Engineering",
+      "Indiana",
+      "gpu:am4-tool-4070ti"
+    ],
+    "compiledAtUtc": "2026-12-12T04:48:16Z",
+    "irSha256": "5abb2f04d1ddcd3359fbc85c7dd751db0a31bb764bd3ae60f17cd69b39f3e7b1"
+  },
+  "envelope": {
+    "widthM": 12.8,
+    "depthM": 6.2,
+    "eaveHeightM": 3.8,
+    "ridgeHeightM": 6.5,
+    "roofPitchDeg": 41.05,
+    "roofForm": "gambrel",
+    "stories": 1
+  },
+  "floorLevels": [
+    {
+      "storyIndex": 1,
+      "label": "Level 1",
+      "elevationM": 0.2
+    },
+    {
+      "storyIndex": 3,
+      "label": "Eave",
+      "elevationM": 3.8
+    },
+    {
+      "storyIndex": 99,
+      "label": "Ridge",
+      "elevationM": 6.5
+    }
+  ],
+  "elements": [
+    {
+      "id": "ground-slab",
+      "role": "floor_slab",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "HAER IN-33:floor-l1",
+      "center": [
+        6.4,
+        0.12000000000000001,
+        3.1
+      ],
+      "size": [
+        12.8,
+        0.16,
+        6.2
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "south-s1-solid",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "south-s1-solid",
+      "center": [
+        6.4,
+        2,
+        6.0600000000000005
+      ],
+      "size": [
+        12.8,
+        3.5999999999999996,
+        0.28000000000000025
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "north-s1-solid",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "north-s1-solid",
+      "center": [
+        6.4,
+        2,
+        0.14
+      ],
+      "size": [
+        12.8,
+        3.5999999999999996,
+        0.28
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "west-s1-solid",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "west-s1-solid",
+      "center": [
+        0.14,
+        2,
+        3.1
+      ],
+      "size": [
+        0.28,
+        3.5999999999999996,
+        6.2
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "east-s1-solid",
+      "role": "wall_exterior",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "east-s1-solid",
+      "center": [
+        12.66,
+        2,
+        3.1
+      ],
+      "size": [
+        0.27999999999999936,
+        3.5999999999999996,
+        6.2
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "roof-gambrel-lower-near",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gambrel:lower-near",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": -0.35,
+      "extrudeMax": 13.15,
+      "profile2D": [
+        [
+          -0.35,
+          3.5799999999999996
+        ],
+        [
+          1.364,
+          5.0920000000000005
+        ],
+        [
+          1.364,
+          5.312
+        ],
+        [
+          -0.35,
+          3.8
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "roof-gambrel-upper-near",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gambrel:upper-near",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": -0.35,
+      "extrudeMax": 13.15,
+      "profile2D": [
+        [
+          1.364,
+          5.0920000000000005
+        ],
+        [
+          3.1,
+          6.28
+        ],
+        [
+          3.1,
+          6.5
+        ],
+        [
+          1.364,
+          5.312
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "roof-gambrel-upper-far",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gambrel:upper-far",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": -0.35,
+      "extrudeMax": 13.15,
+      "profile2D": [
+        [
+          3.1,
+          6.28
+        ],
+        [
+          4.836,
+          5.0920000000000005
+        ],
+        [
+          4.836,
+          5.312
+        ],
+        [
+          3.1,
+          6.5
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "roof-gambrel-lower-far",
+      "role": "roof_slope",
+      "material": "shingle",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gambrel:lower-far",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": -0.35,
+      "extrudeMax": 13.15,
+      "profile2D": [
+        [
+          4.836,
+          5.0920000000000005
+        ],
+        [
+          6.55,
+          3.5799999999999996
+        ],
+        [
+          6.55,
+          3.8
+        ],
+        [
+          4.836,
+          5.312
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "roof-gambrel-gable-near",
+      "role": "gable_end",
+      "material": "timber",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gambrel:gable-near",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 0,
+      "extrudeMax": 0.28,
+      "profile2D": [
+        [
+          0,
+          3.8
+        ],
+        [
+          6.2,
+          3.8
+        ],
+        [
+          4.836,
+          5.202
+        ],
+        [
+          3.1,
+          6.39
+        ],
+        [
+          1.364,
+          5.202
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "roof-gambrel-gable-far",
+      "role": "gable_end",
+      "material": "timber",
+      "storyIndex": 99,
+      "primitiveKind": "extruded_poly",
+      "provenanceRef": "roof:gambrel:gable-far",
+      "yawDeg": 0,
+      "extrudeAxis": "x",
+      "extrudeMin": 12.520000000000001,
+      "extrudeMax": 12.8,
+      "profile2D": [
+        [
+          0,
+          3.8
+        ],
+        [
+          6.2,
+          3.8
+        ],
+        [
+          4.836,
+          5.202
+        ],
+        [
+          3.1,
+          6.39
+        ],
+        [
+          1.364,
+          5.202
+        ]
+      ],
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bd1",
+      "role": "floor_slab",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.4,
+        0.15000000000000002,
+        3.1
+      ],
+      "size": [
+        13.400000000000002,
+        0.30000000000000004,
+        6.2
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_ba1",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        -0.5,
+        0.1,
+        3.1
+      ],
+      "size": [
+        1.4,
+        0.2,
+        6.2
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_ba2",
+      "role": "foundation",
+      "material": "stone",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        13.3,
+        0.1,
+        3.1
+      ],
+      "size": [
+        1.3999999999999986,
+        0.2,
+        6.2
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt0n",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        0,
+        2,
+        0.22000000000000003
+      ],
+      "size": [
+        0.24,
+        3.5999999999999996,
+        0.24000000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt0s",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        0,
+        2,
+        5.98
+      ],
+      "size": [
+        0.24,
+        3.5999999999999996,
+        0.2400000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt1n",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.2,
+        2,
+        0.22000000000000003
+      ],
+      "size": [
+        0.2400000000000002,
+        3.5999999999999996,
+        0.24000000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt1s",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.2,
+        2,
+        5.98
+      ],
+      "size": [
+        0.2400000000000002,
+        3.5999999999999996,
+        0.2400000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt2n",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.4,
+        2,
+        0.22000000000000003
+      ],
+      "size": [
+        0.2400000000000002,
+        3.5999999999999996,
+        0.24000000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt2s",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.4,
+        2,
+        5.98
+      ],
+      "size": [
+        0.2400000000000002,
+        3.5999999999999996,
+        0.2400000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt3n",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        9.600000000000001,
+        2,
+        0.22000000000000003
+      ],
+      "size": [
+        0.23999999999999844,
+        3.5999999999999996,
+        0.24000000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt3s",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        9.600000000000001,
+        2,
+        5.98
+      ],
+      "size": [
+        0.23999999999999844,
+        3.5999999999999996,
+        0.2400000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt4n",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        12.8,
+        2,
+        0.22000000000000003
+      ],
+      "size": [
+        0.23999999999999844,
+        3.5999999999999996,
+        0.24000000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bt4s",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        12.8,
+        2,
+        5.98
+      ],
+      "size": [
+        0.23999999999999844,
+        3.5999999999999996,
+        0.2400000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bc1",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.4,
+        3.6799999999999997,
+        0.22000000000000003
+      ],
+      "size": [
+        12.8,
+        0.2400000000000002,
+        0.24000000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bc2",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.4,
+        0.32,
+        0.22000000000000003
+      ],
+      "size": [
+        12.8,
+        0.24,
+        0.24000000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bc3",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.4,
+        3.6799999999999997,
+        5.98
+      ],
+      "size": [
+        12.8,
+        0.2400000000000002,
+        0.2400000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_bc4",
+      "role": "bridge_truss",
+      "material": "timber",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.4,
+        0.32,
+        5.98
+      ],
+      "size": [
+        12.8,
+        0.24,
+        0.2400000000000002
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_li0",
+      "role": "interior_light",
+      "material": "warm_plaster",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.2,
+        2.6,
+        3.1
+      ],
+      "size": [
+        0.36,
+        0.28,
+        0.36
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_li1",
+      "role": "interior_light",
+      "material": "warm_plaster",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        6.4,
+        2.6,
+        3.1
+      ],
+      "size": [
+        0.36,
+        0.28,
+        0.36
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "in0214_li2",
+      "role": "interior_light",
+      "material": "warm_plaster",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        9.600000000000001,
+        2.6,
+        3.1
+      ],
+      "size": [
+        0.36,
+        0.28,
+        0.36
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    }
+  ]
+}

@@ -1,8 +1,136 @@
 // client_exporters.js — Zero-dependency client-side CAD & Valheim exporters for ArchTwinMassingIR.v1.
-// Used when user drops a custom .archtwin.json or when pre-compiled .NET 10 artifacts are absent.
+// Supports box, extruded_poly, frustum, cylinder, and dome primitives + all 17 canonical PBR materials.
 
 window.ArchTwinExporters = (() => {
   const te = new TextEncoder();
+
+  // Synchronized 1:1 with ArchTwin.Core.MaterialPalette
+  const MATERIAL_PALETTE = {
+    timber:            { r: 0.76, g: 0.59, b: 0.40, roughness: 0.78, metallic: 0.00, hex: '#C29666', label: 'Timber' },
+    log:               { r: 0.55, g: 0.37, b: 0.23, roughness: 0.85, metallic: 0.00, hex: '#8C5E3B', label: 'Hewn Log' },
+    stone:             { r: 0.58, g: 0.61, b: 0.65, roughness: 0.88, metallic: 0.00, hex: '#949CA6', label: 'Stone' },
+    brick:             { r: 0.66, g: 0.33, b: 0.25, roughness: 0.86, metallic: 0.00, hex: '#A85440', label: 'Brick' },
+    concrete:          { r: 0.67, g: 0.69, b: 0.71, roughness: 0.90, metallic: 0.00, hex: '#ABB0B5', label: 'Concrete' },
+    shingle:           { r: 0.32, g: 0.42, b: 0.52, roughness: 0.82, metallic: 0.00, hex: '#526B85', label: 'Shingle' },
+    slate:             { r: 0.24, g: 0.33, b: 0.44, roughness: 0.74, metallic: 0.05, hex: '#3D5470', label: 'Slate' },
+    metal:             { r: 0.48, g: 0.56, b: 0.64, roughness: 0.45, metallic: 0.55, hex: '#7A8FA3', label: 'Metal' },
+    glass:             { r: 0.55, g: 0.78, b: 0.88, roughness: 0.18, metallic: 0.10, hex: '#8CC7E0', label: 'Glazing' },
+    hearth_masonry:    { r: 0.74, g: 0.43, b: 0.31, roughness: 0.88, metallic: 0.00, hex: '#BD6E4F', label: 'Hearth Masonry' },
+    painted_clapboard: { r: 0.89, g: 0.87, b: 0.82, roughness: 0.72, metallic: 0.00, hex: '#E3DDD0', label: 'Painted Clapboard' },
+    barn_red:          { r: 0.60, g: 0.22, b: 0.17, roughness: 0.84, metallic: 0.00, hex: '#99382B', label: 'Barn Red Timber' },
+    limestone:         { r: 0.82, g: 0.79, b: 0.71, roughness: 0.82, metallic: 0.00, hex: '#D1C9B5', label: 'Carved Limestone' },
+    copper_patina:     { r: 0.32, g: 0.60, b: 0.52, roughness: 0.52, metallic: 0.45, hex: '#529985', label: 'Copper Patina' },
+    terracotta:        { r: 0.76, g: 0.38, b: 0.25, roughness: 0.80, metallic: 0.00, hex: '#C26140', label: 'Terracotta Tile' },
+    wrought_iron:      { r: 0.22, g: 0.25, b: 0.29, roughness: 0.42, metallic: 0.72, hex: '#38404A', label: 'Wrought Iron' },
+    warm_plaster:      { r: 0.91, g: 0.85, b: 0.73, roughness: 0.90, metallic: 0.00, hex: '#E8D9BA', label: 'Interior Plaster' },
+  };
+
+  function getMaterial(name) {
+    const key = (name || 'timber').toLowerCase();
+    return MATERIAL_PALETTE[key] || window.ArchTwinGeometry?.getMaterial?.(key) || MATERIAL_PALETTE.timber;
+  }
+
+  function signedVolume(verts, indices) {
+    let vol6 = 0;
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = verts[indices[i]], b = verts[indices[i + 1]], c = verts[indices[i + 2]];
+      vol6 += a[0] * (b[1] * c[2] - b[2] * c[1])
+            + a[1] * (b[2] * c[0] - b[0] * c[2])
+            + a[2] * (b[0] * c[1] - b[1] * c[0]);
+    }
+    return vol6 / 6.0;
+  }
+
+  function ensureOutwardWinding(verts, indices) {
+    if (signedVolume(verts, indices) < 0) {
+      for (let i = 0; i < indices.length; i += 3) {
+        const tmp = indices[i + 1];
+        indices[i + 1] = indices[i + 2];
+        indices[i + 2] = tmp;
+      }
+    }
+  }
+
+  // Standalone 1:1 parity with ArchTwin.Core.SolidMeshBuilder.BuildCylinder
+  function triangulateCylinder(el) {
+    const sides = Math.max(4, Math.min(32, Math.round(el.sides > 0 ? el.sides : 12)));
+    const rb = Math.max(0.04, Number(el.radiusBottom || 0));
+    const rt = Math.max(0.04, Number(el.radiusTop || 0));
+    const h = Math.max(0.04, Number(el.height || 0));
+    const c = el.center || [0, 0, 0];
+    const cx = Number(c[0]), by = Number(c[1]), cz = Number(c[2]);
+    const yaw = (Number(el.yawDeg || 0) * Math.PI) / 180.0;
+
+    const verts = new Array(sides * 2 + 2);
+    for (let i = 0; i < sides; i++) {
+      const a = yaw + (2.0 * Math.PI * i) / sides;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      verts[i] = [cx + rb * ca, by, cz + rb * sa];
+      verts[sides + i] = [cx + rt * ca, by + h, cz + rt * sa];
+    }
+    const botC = sides * 2;
+    const topC = sides * 2 + 1;
+    verts[botC] = [cx, by, cz];
+    verts[topC] = [cx, by + h, cz];
+
+    const idx = [];
+    for (let i = 0; i < sides; i++) {
+      const j = (i + 1) % sides;
+      idx.push(i, sides + i, sides + j);
+      idx.push(i, sides + j, j);
+      idx.push(botC, i, j);
+      idx.push(topC, sides + j, sides + i);
+    }
+    ensureOutwardWinding(verts, idx);
+    return { element: el, vertices: verts, indices: idx };
+  }
+
+  // Standalone 1:1 parity with ArchTwin.Core.SolidMeshBuilder.BuildDome
+  function triangulateDome(el) {
+    const sides = Math.max(6, Math.min(32, Math.round(el.sides > 0 ? el.sides : 16)));
+    const rings = Math.max(3, Math.min(12, Math.round(el.rings > 0 ? el.rings : 6)));
+    const r = Math.max(0.08, Number(el.radiusBottom || 0));
+    const h = Math.max(0.08, Number(el.height || 0));
+    const c = el.center || [0, 0, 0];
+    const cx = Number(c[0]), by = Number(c[1]), cz = Number(c[2]);
+
+    const verts = [];
+    for (let ri = 0; ri < rings; ri++) {
+      const phi = (Math.PI * 0.5 * ri) / rings;
+      const rr = Math.max(0.03, r * Math.cos(phi));
+      const yy = by + h * Math.sin(phi);
+      for (let si = 0; si < sides; si++) {
+        const a = (2.0 * Math.PI * si) / sides;
+        verts.push([cx + rr * Math.cos(a), yy, cz + rr * Math.sin(a)]);
+      }
+    }
+    const botC = verts.length;
+    verts.push([cx, by, cz]);
+    const apex = verts.length;
+    verts.push([cx, by + h, cz]);
+
+    const idx = [];
+    for (let si = 0; si < sides; si++) {
+      const sj = (si + 1) % sides;
+      idx.push(botC, si, sj);
+    }
+    for (let ri = 0; ri < rings - 1; ri++) {
+      const rowA = ri * sides;
+      const rowB = (ri + 1) * sides;
+      for (let si = 0; si < sides; si++) {
+        const sj = (si + 1) % sides;
+        idx.push(rowA + si, rowB + si, rowB + sj);
+        idx.push(rowA + si, rowB + sj, rowA + sj);
+      }
+    }
+    const topRow = (rings - 1) * sides;
+    for (let si = 0; si < sides; si++) {
+      const sj = (si + 1) % sides;
+      idx.push(topRow + si, apex, topRow + sj);
+    }
+    ensureOutwardWinding(verts, idx);
+    return { element: el, vertices: verts, indices: idx };
+  }
 
   function faceNormal(a, b, c) {
     const abx = b[0] - a[0], aby = b[1] - a[1], abz = b[2] - a[2];
@@ -15,7 +143,17 @@ window.ArchTwinExporters = (() => {
   }
 
   function ensureMeshes(ir, meshes) {
-    return meshes && meshes.length ? meshes : window.ArchTwinGeometry.triangulateAll(ir);
+    if (meshes && meshes.length) return meshes;
+    if (window.ArchTwinGeometry?.triangulateAll) {
+      return window.ArchTwinGeometry.triangulateAll(ir);
+    }
+    const els = Array.isArray(ir?.elements) ? ir.elements : [];
+    return els.map(el => {
+      const k = (el.primitiveKind || 'box').toLowerCase();
+      if (k === 'cylinder') return triangulateCylinder(el);
+      if (k === 'dome') return triangulateDome(el);
+      throw new Error(`ArchTwinGeometry required for primitiveKind '${el.primitiveKind}'.`);
+    });
   }
 
   // =========================================================================
@@ -23,20 +161,20 @@ window.ArchTwinExporters = (() => {
   // =========================================================================
   function exportGlb(ir, meshesIn) {
     const meshes = ensureMeshes(ir, meshesIn);
-    const geom = window.ArchTwinGeometry;
 
-    // Group elements by (role, material) for clean Blender/FreeCAD outliner hierarchy
     const groups = new Map();
     const matList = [];
     const matIndexMap = new Map();
 
-    const getMatIdx = (matName) => {
+    const getMatIdx = (matName, role) => {
       const k = (matName || 'timber').toLowerCase();
-      if (matIndexMap.has(k)) return matIndexMap.get(k);
-      const p = geom.getMaterial(k);
+      const isEmissive = (role || '').toLowerCase() === 'interior_light';
+      const cacheKey = isEmissive ? `${k}__emissive` : k;
+      if (matIndexMap.has(cacheKey)) return matIndexMap.get(cacheKey);
+      const p = getMaterial(k);
       const idx = matList.length;
       const matDef = {
-        name: p.label,
+        name: isEmissive ? `${p.label} (Warm Light)` : p.label,
         pbrMetallicRoughness: {
           baseColorFactor: [p.r, p.g, p.b, k === 'glass' ? 0.45 : 1.0],
           roughnessFactor: p.roughness,
@@ -44,8 +182,9 @@ window.ArchTwinExporters = (() => {
         },
       };
       if (k === 'glass') matDef.alphaMode = 'BLEND';
+      if (isEmissive) matDef.emissiveFactor = [0.95, 0.72, 0.35];
       matList.push(matDef);
-      matIndexMap.set(k, idx);
+      matIndexMap.set(cacheKey, idx);
       return idx;
     };
 
@@ -53,7 +192,7 @@ window.ArchTwinExporters = (() => {
       const role = m.element.role || 'solid';
       const mat = (m.element.material || 'timber').toLowerCase();
       const gKey = `${role}__${mat}`;
-      if (!groups.has(gKey)) groups.set(gKey, { name: `${role}_${mat}`, matIdx: getMatIdx(mat), items: [] });
+      if (!groups.has(gKey)) groups.set(gKey, { name: `${role}_${mat}`, matIdx: getMatIdx(mat, role), items: [] });
       groups.get(gKey).items.push(m);
     }
 
@@ -130,7 +269,7 @@ window.ArchTwinExporters = (() => {
           material: grp.matIdx,
         }],
       });
-      const nodeIdx = nodes.length + 1; // +1 because root node is index 0
+      const nodeIdx = nodes.length + 1;
       childNodeIndices.push(nodeIdx);
       nodes.push({ name: grp.name, mesh: meshIdx });
     }
@@ -174,21 +313,18 @@ window.ArchTwinExporters = (() => {
 
     const out = new Uint8Array(totalLength);
     const dv = new DataView(out.buffer);
-    // 12-byte GLB header
-    dv.setUint32(0, 0x46546C67, true); // 'glTF'
-    dv.setUint32(4, 2, true);          // version 2
+    dv.setUint32(0, 0x46546C67, true);
+    dv.setUint32(4, 2, true);
     dv.setUint32(8, totalLength, true);
 
-    // JSON chunk
     dv.setUint32(12, jsonChunkLen, true);
-    dv.setUint32(16, 0x4E4F534A, true); // 'JSON'
+    dv.setUint32(16, 0x4E4F534A, true);
     out.set(jsonRaw, 20);
     for (let i = 0; i < jsonPad; i++) out[20 + jsonRaw.byteLength + i] = 0x20;
 
-    // BIN chunk
     const binHeaderOff = 20 + jsonChunkLen;
     dv.setUint32(binHeaderOff, binByteLength, true);
-    dv.setUint32(binHeaderOff + 4, 0x004E4942, true); // 'BIN\0'
+    dv.setUint32(binHeaderOff + 4, 0x004E4942, true);
     let cur = binHeaderOff + 8;
     for (const c of binChunks) {
       out.set(c, cur);
@@ -202,12 +338,16 @@ window.ArchTwinExporters = (() => {
   // =========================================================================
   function exportStl(ir, meshesIn, scaleDivisor = 100.0) {
     const meshes = ensureMeshes(ir, meshesIn);
-    const bounds = window.ArchTwinGeometry.computeBounds(meshes);
-    const scale = 1000.0 / scaleDivisor; // 10 mm per meter at 1:100
-    const minY = bounds.minY;
-
+    let minY = Infinity;
     let triCount = 0;
-    for (const m of meshes) triCount += m.indices.length / 3;
+    for (const m of meshes) {
+      triCount += m.indices.length / 3;
+      for (const v of m.vertices) {
+        if (v[1] < minY) minY = v[1];
+      }
+    }
+    if (!Number.isFinite(minY)) minY = 0;
+    const scale = 1000.0 / scaleDivisor;
 
     const buf = new ArrayBuffer(84 + 50 * triCount);
     const bytes = new Uint8Array(buf);
@@ -218,7 +358,6 @@ window.ArchTwinExporters = (() => {
     bytes.set(hdr, 0);
     dv.setUint32(80, triCount, true);
 
-    // Right-handed +90 deg X rotation: (x, y, z) -> (x*s, -z*s, (y - minY)*s), det = +1
     const tf = (p) => [p[0] * scale, -p[2] * scale, (p[1] - minY) * scale];
     let off = 84;
     for (const m of meshes) {
@@ -240,11 +379,10 @@ window.ArchTwinExporters = (() => {
   }
 
   // =========================================================================
-  // 3. Wavefront OBJ + MTL — Right-handed Y-up meters with material library
+  // 3. Wavefront OBJ + MTL — Right-handed Y-up meters with 17-material library
   // =========================================================================
   function exportObjMtl(ir, meshesIn, mtlFileName = 'model.mtl') {
     const meshes = ensureMeshes(ir, meshesIn);
-    const geom = window.ArchTwinGeometry;
     const objLines = [
       `# ArchTwin Wavefront OBJ (${ir.schema || 'ArchTwinMassingIR.v1'})`,
       `# Building: ${ir.provenance?.surveyId || ir.buildingId || ''} - ${ir.title || ''}`,
@@ -288,7 +426,7 @@ window.ArchTwinExporters = (() => {
       '',
     ];
     for (const mat of usedMats) {
-      const p = geom.getMaterial(mat);
+      const p = getMaterial(mat);
       const spec = (1.0 - p.roughness) * 0.4;
       mtlLines.push(`newmtl ${mat}`);
       mtlLines.push(`Ka ${(p.r * 0.25).toFixed(4)} ${(p.g * 0.25).toFixed(4)} ${(p.b * 0.25).toFixed(4)}`);
@@ -309,18 +447,24 @@ window.ArchTwinExporters = (() => {
   function pickValheimPrefab(el) {
     const role = (el.role || '').toLowerCase();
     const mat = (el.material || '').toLowerCase();
+    const isMasonry = mat === 'stone' || mat === 'concrete' || mat === 'brick' || mat === 'limestone';
     if (role === 'foundation' || role === 'porch_deck') return 'stone_floor_2x2';
-    if (role === 'floor_slab') return (mat === 'concrete' || mat === 'stone' || mat === 'brick') ? 'stone_floor_2x2' : 'wood_floor';
+    if (role === 'floor_slab') return isMasonry ? 'stone_floor_2x2' : 'wood_floor';
     if (role === 'stair') return 'wood_stair';
     if (role === 'hearth') return 'hearth';
+    if (role === 'interior_light' || role === 'lantern') return 'piece_brazierceiling01';
     if (role === 'chimney') return 'stone_wall_2x1';
-    if (role === 'column') return (mat === 'stone' || mat === 'concrete' || mat === 'brick') ? 'stone_pillar' : 'wood_pole2';
-    if (role === 'beam') return 'wood_beam';
-    if (role === 'roof_slope' || role === 'wing_roof' || role === 'portico_roof') {
-      return (mat === 'slate' || mat === 'metal') ? 'darkwood_roof_45' : 'wood_roof_45';
+    if (role === 'arch') return 'stone_arch';
+    if (role === 'balustrade') return mat === 'wrought_iron' ? 'iron_grate' : 'wood_fence';
+    if (role === 'bridge_truss') return mat === 'wrought_iron' || mat === 'metal' ? 'wood_beam_iron' : 'wood_beam';
+    if (role === 'column') return isMasonry ? 'stone_pillar' : 'wood_pole2';
+    if (role === 'beam') return mat === 'wrought_iron' || mat === 'metal' ? 'wood_beam_iron' : 'wood_beam';
+    if (role === 'tower') return isMasonry ? 'stone_wall_4x2' : 'wood_wall';
+    if (role === 'dome' || role === 'cupola' || role === 'roof_slope' || role === 'wing_roof' || role === 'portico_roof') {
+      return (mat === 'slate' || mat === 'metal' || mat === 'copper_patina' || mat === 'terracotta') ? 'darkwood_roof_45' : 'wood_roof_45';
     }
-    if (role === 'opening_frame') return 'crystal_wall_1x1';
-    if (mat === 'stone' || mat === 'concrete' || mat === 'brick') return 'stone_wall_4x2';
+    if (role === 'opening_frame' || role === 'window_mullion' || mat === 'glass') return 'crystal_wall_1x1';
+    if (isMasonry) return 'stone_wall_4x2';
     if (mat === 'log') return 'wood_wall_log_4x0.5';
     return 'wood_wall';
   }
@@ -362,7 +506,7 @@ window.ArchTwinExporters = (() => {
           for (let iz = 0; iz < nz; iz++) {
             const px = minX + ((ix + 0.5) / nx) * sx;
             const py = minY + ((iy + 0.5) / ny) * sy;
-            const pz = -(minZ + ((iz + 0.5) / nz) * sz); // RH +Z South -> Unity LH +Z North
+            const pz = -(minZ + ((iz + 0.5) / nz) * sz);
             lines.push(`${prefab};Building;${fmt(px)};${fmt(py)};${fmt(pz)};0;${fmt(qy)};0;${fmt(qw)};`);
           }
         }
@@ -372,6 +516,9 @@ window.ArchTwinExporters = (() => {
   }
 
   return {
+    MATERIAL_PALETTE,
+    triangulateCylinder,
+    triangulateDome,
     exportGlb,
     exportStl,
     exportObjMtl,

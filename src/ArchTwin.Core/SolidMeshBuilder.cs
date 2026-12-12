@@ -37,6 +37,8 @@ public static class SolidMeshBuilder
             "box" => BuildBox(el),
             "extruded_poly" => BuildExtrudedPoly(el),
             "frustum" => BuildFrustum(el),
+            "cylinder" => BuildCylinder(el),
+            "dome" => BuildDome(el),
             _ => throw new ArgumentException($"Unsupported PrimitiveKind '{el.PrimitiveKind}' on element '{el.Id}'."),
         };
     }
@@ -204,6 +206,109 @@ public static class SolidMeshBuilder
         ];
         EnsureOutwardWinding(v, idx);
         return new ElementMesh(el.Id, el.Role, el.Material, el.StoryIndex, v, idx);
+    }
+
+    private static ElementMesh BuildCylinder(MassElement el)
+    {
+        if (el.Center is null || el.Center.Length != 3)
+            throw new ArgumentException($"Cylinder '{el.Id}' requires Center[3].");
+        int sides = Math.Clamp(el.Sides > 0 ? el.Sides : 12, 4, 32);
+        double rb = Math.Max(0.04, el.RadiusBottom);
+        double rt = Math.Max(0.04, el.RadiusTop);
+        double h = Math.Max(0.04, el.Height);
+        double cx = el.Center[0], by = el.Center[1], cz = el.Center[2];
+        double yaw = el.YawDeg * Math.PI / 180.0;
+
+        // Vertices: 0..sides-1 bottom ring, sides..2*sides-1 top ring, 2*sides bottom center, 2*sides+1 top center
+        var verts = new Vector3[sides * 2 + 2];
+        for (int i = 0; i < sides; i++)
+        {
+            double a = yaw + (2.0 * Math.PI * i / sides);
+            double ca = Math.Cos(a), sa = Math.Sin(a);
+            verts[i] = new((float)(cx + rb * ca), (float)by, (float)(cz + rb * sa));
+            verts[sides + i] = new((float)(cx + rt * ca), (float)(by + h), (float)(cz + rt * sa));
+        }
+        int botC = sides * 2;
+        int topC = sides * 2 + 1;
+        verts[botC] = new((float)cx, (float)by, (float)cz);
+        verts[topC] = new((float)cx, (float)(by + h), (float)cz);
+
+        var idx = new List<int>(sides * 12);
+        for (int i = 0; i < sides; i++)
+        {
+            int j = (i + 1) % sides;
+            // Side quad
+            idx.Add(i); idx.Add(sides + i); idx.Add(sides + j);
+            idx.Add(i); idx.Add(sides + j); idx.Add(j);
+            // Bottom cap
+            idx.Add(botC); idx.Add(i); idx.Add(j);
+            // Top cap
+            idx.Add(topC); idx.Add(sides + j); idx.Add(sides + i);
+        }
+        var idxArr = idx.ToArray();
+        EnsureOutwardWinding(verts, idxArr);
+        return new ElementMesh(el.Id, el.Role, el.Material, el.StoryIndex, verts, idxArr);
+    }
+
+    private static ElementMesh BuildDome(MassElement el)
+    {
+        if (el.Center is null || el.Center.Length != 3)
+            throw new ArgumentException($"Dome '{el.Id}' requires Center[3].");
+        int sides = Math.Clamp(el.Sides > 0 ? el.Sides : 16, 6, 32);
+        int rings = Math.Clamp(el.Rings > 0 ? el.Rings : 6, 3, 12);
+        double r = Math.Max(0.08, el.RadiusBottom);
+        double h = Math.Max(0.08, el.Height);
+        double cx = el.Center[0], by = el.Center[1], cz = el.Center[2];
+
+        // Rings 0..rings-1 (latitude phi from 0 to < pi/2), plus bottom center & top apex
+        var verts = new List<Vector3>(rings * sides + 2);
+        for (int ri = 0; ri < rings; ri++)
+        {
+            double phi = (Math.PI * 0.5) * ri / rings;
+            double rr = Math.Max(0.03, r * Math.Cos(phi));
+            double yy = by + h * Math.Sin(phi);
+            for (int si = 0; si < sides; si++)
+            {
+                double a = 2.0 * Math.PI * si / sides;
+                verts.Add(new((float)(cx + rr * Math.Cos(a)), (float)yy, (float)(cz + rr * Math.Sin(a))));
+            }
+        }
+        int botC = verts.Count;
+        verts.Add(new((float)cx, (float)by, (float)cz));
+        int apex = verts.Count;
+        verts.Add(new((float)cx, (float)(by + h), (float)cz));
+
+        var idx = new List<int>(rings * sides * 6 + sides * 6);
+        // Bottom cap
+        for (int si = 0; si < sides; si++)
+        {
+            int sj = (si + 1) % sides;
+            idx.Add(botC); idx.Add(si); idx.Add(sj);
+        }
+        // Latitude bands
+        for (int ri = 0; ri < rings - 1; ri++)
+        {
+            int rowA = ri * sides;
+            int rowB = (ri + 1) * sides;
+            for (int si = 0; si < sides; si++)
+            {
+                int sj = (si + 1) % sides;
+                idx.Add(rowA + si); idx.Add(rowB + si); idx.Add(rowB + sj);
+                idx.Add(rowA + si); idx.Add(rowB + sj); idx.Add(rowA + sj);
+            }
+        }
+        // Top apex fan
+        int topRow = (rings - 1) * sides;
+        for (int si = 0; si < sides; si++)
+        {
+            int sj = (si + 1) % sides;
+            idx.Add(topRow + si); idx.Add(apex); idx.Add(topRow + sj);
+        }
+
+        var vArr = verts.ToArray();
+        var idxArr = idx.ToArray();
+        EnsureOutwardWinding(vArr, idxArr);
+        return new ElementMesh(el.Id, el.Role, el.Material, el.StoryIndex, vArr, idxArr);
     }
 
     private static List<int> TriangulateSimplePolygon2D(List<(double U, double V)> pts)

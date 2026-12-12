@@ -1,19 +1,39 @@
 // massing_gl.js — Right-handed Y-up (+X East, +Y Up, +Z South) watertight IR triangulator
-// and WebGL2 fwidth() CAD floor-slicer with 4-Quad architectural sheet, picking, and E/Y/S gizmo.
+// (box, extruded_poly, frustum, cylinder, dome) and WebGL2 architectural shader + fwidth() CAD floor-slicer.
 
 window.ArchTwinGeometry = (() => {
+  // 17 canonical materials synchronized 1:1 with ArchTwin.Core.MaterialPalette
+  // texKind: 1=clapboard/timber, 2=log, 3=brick/hearth, 4=stone/limestone/concrete,
+  //          5=shingle/slate/terracotta, 6=metal/copper/iron, 7=glass mullions,
+  //          8=fluted stone/limestone column, 9=milled wood column/beam/truss,
+  //          10=warm_plaster, 11=interior_light
   const MATERIAL_PALETTE = {
-    timber: { r: 0.76, g: 0.59, b: 0.40, roughness: 0.78, metallic: 0.0, hex: '#C29666', label: 'Timber' },
-    log: { r: 0.55, g: 0.37, b: 0.23, roughness: 0.85, metallic: 0.0, hex: '#8C5E3B', label: 'Hewn Log' },
-    stone: { r: 0.58, g: 0.61, b: 0.65, roughness: 0.88, metallic: 0.0, hex: '#949CA6', label: 'Stone' },
-    brick: { r: 0.66, g: 0.33, b: 0.25, roughness: 0.86, metallic: 0.0, hex: '#A85440', label: 'Brick' },
-    concrete: { r: 0.67, g: 0.69, b: 0.71, roughness: 0.90, metallic: 0.0, hex: '#ABB0B5', label: 'Concrete' },
-    shingle: { r: 0.32, g: 0.42, b: 0.52, roughness: 0.82, metallic: 0.0, hex: '#526B85', label: 'Shingle' },
-    slate: { r: 0.24, g: 0.33, b: 0.44, roughness: 0.74, metallic: 0.05, hex: '#3D5470', label: 'Slate' },
-    metal: { r: 0.48, g: 0.56, b: 0.64, roughness: 0.45, metallic: 0.55, hex: '#7A8FA3', label: 'Metal' },
-    glass: { r: 0.55, g: 0.78, b: 0.88, roughness: 0.18, metallic: 0.10, hex: '#8CC7E0', label: 'Glazing' },
-    hearth_masonry: { r: 0.74, g: 0.43, b: 0.31, roughness: 0.88, metallic: 0.0, hex: '#BD6E4F', label: 'Hearth Masonry' },
+    timber:            { r: 0.76, g: 0.59, b: 0.40, roughness: 0.78, metallic: 0.00, hex: '#C29666', label: 'Timber',            texKind: 1 },
+    log:               { r: 0.55, g: 0.37, b: 0.23, roughness: 0.85, metallic: 0.00, hex: '#8C5E3B', label: 'Hewn Log',          texKind: 2 },
+    stone:             { r: 0.58, g: 0.61, b: 0.65, roughness: 0.88, metallic: 0.00, hex: '#949CA6', label: 'Stone',             texKind: 4 },
+    brick:             { r: 0.66, g: 0.33, b: 0.25, roughness: 0.86, metallic: 0.00, hex: '#A85440', label: 'Brick',             texKind: 3 },
+    concrete:          { r: 0.67, g: 0.69, b: 0.71, roughness: 0.90, metallic: 0.00, hex: '#ABB0B5', label: 'Concrete',          texKind: 4 },
+    shingle:           { r: 0.32, g: 0.42, b: 0.52, roughness: 0.82, metallic: 0.00, hex: '#526B85', label: 'Shingle',           texKind: 5 },
+    slate:             { r: 0.24, g: 0.33, b: 0.44, roughness: 0.74, metallic: 0.05, hex: '#3D5470', label: 'Slate',             texKind: 5 },
+    metal:             { r: 0.48, g: 0.56, b: 0.64, roughness: 0.45, metallic: 0.55, hex: '#7A8FA3', label: 'Metal',             texKind: 6 },
+    glass:             { r: 0.55, g: 0.78, b: 0.88, roughness: 0.18, metallic: 0.10, hex: '#8CC7E0', label: 'Glazing',           texKind: 7 },
+    hearth_masonry:    { r: 0.74, g: 0.43, b: 0.31, roughness: 0.88, metallic: 0.00, hex: '#BD6E4F', label: 'Hearth Masonry',    texKind: 3 },
+    painted_clapboard: { r: 0.89, g: 0.87, b: 0.82, roughness: 0.72, metallic: 0.00, hex: '#E3DDD0', label: 'Painted Clapboard', texKind: 1 },
+    barn_red:          { r: 0.60, g: 0.22, b: 0.17, roughness: 0.84, metallic: 0.00, hex: '#99382B', label: 'Barn Red Timber',   texKind: 1 },
+    limestone:         { r: 0.82, g: 0.79, b: 0.71, roughness: 0.82, metallic: 0.00, hex: '#D1C9B5', label: 'Carved Limestone',  texKind: 4 },
+    copper_patina:     { r: 0.32, g: 0.60, b: 0.52, roughness: 0.52, metallic: 0.45, hex: '#529985', label: 'Copper Patina',     texKind: 6 },
+    terracotta:        { r: 0.76, g: 0.38, b: 0.25, roughness: 0.80, metallic: 0.00, hex: '#C26140', label: 'Terracotta Tile',   texKind: 5 },
+    wrought_iron:      { r: 0.22, g: 0.25, b: 0.29, roughness: 0.42, metallic: 0.72, hex: '#38404A', label: 'Wrought Iron',      texKind: 6 },
+    warm_plaster:      { r: 0.91, g: 0.85, b: 0.73, roughness: 0.90, metallic: 0.00, hex: '#E8D9BA', label: 'Interior Plaster',  texKind: 10 },
   };
+
+  const INTERIOR_ROLES = new Set([
+    'floor_slab',
+    'wall_interior',
+    'stair',
+    'hearth',
+    'interior_light',
+  ]);
 
   function getMaterial(name) {
     const key = (name || 'timber').toLowerCase();
@@ -83,8 +103,6 @@ window.ArchTwinGeometry = (() => {
         indices[i + 1] = indices[i + 2];
         indices[i + 2] = tmp;
         if (edgeMasks) {
-          // Original tri (A,B,C): mask = [edgeBC, edgeCA, edgeAB]
-          // Swapped tri (A,C,B): opposite A is CB (=BC), opposite C is BA (=AB), opposite B is AC (=CA)
           const m = edgeMasks[i / 3];
           const t = m[1];
           m[1] = m[2];
@@ -108,9 +126,6 @@ window.ArchTwinGeometry = (() => {
       tf(-hx, -hy, -hz), tf(+hx, -hy, -hz), tf(+hx, -hy, +hz), tf(-hx, -hy, +hz),
       tf(-hx, +hy, -hz), tf(+hx, +hy, -hz), tf(+hx, +hy, +hz), tf(-hx, +hy, +hz),
     ];
-    // 6 quad faces split into (a,b,c) + (a,c,d):
-    // In (a,b,c): edgeBC=real(1), edgeCA=diag(0), edgeAB=real(1) -> [1,0,1]
-    // In (a,c,d): edgeCD=real(1), edgeDA=real(1), edgeAC=diag(0) -> [1,1,0]
     const idx = [
       0, 1, 2,  0, 2, 3,
       4, 7, 6,  4, 6, 5,
@@ -120,11 +135,111 @@ window.ArchTwinGeometry = (() => {
       0, 3, 7,  0, 7, 4,
     ];
     const masks = [];
-    for (let f = 0; f < 6; f++) {
-      masks.push([1, 0, 1], [1, 1, 0]);
-    }
+    for (let f = 0; f < 6; f++) masks.push([1, 0, 1], [1, 1, 0]);
     ensureOutwardWinding(v, idx, masks);
     return { element: el, vertices: v, indices: idx, edgeMasks: masks };
+  }
+
+  // Exact 1:1 parity with ArchTwin.Core.SolidMeshBuilder.BuildCylinder
+  function buildCylinder(el) {
+    if (!Array.isArray(el.center) || el.center.length !== 3) {
+      throw new Error(`Cylinder '${el.id}' requires center[3].`);
+    }
+    const sides = Math.max(4, Math.min(32, Math.round(el.sides > 0 ? el.sides : 12)));
+    const rb = Math.max(0.04, Number(el.radiusBottom || 0));
+    const rt = Math.max(0.04, Number(el.radiusTop || 0));
+    const h = Math.max(0.04, Number(el.height || 0));
+    const cx = Number(el.center[0]), by = Number(el.center[1]), cz = Number(el.center[2]);
+    const yaw = (Number(el.yawDeg || 0) * Math.PI) / 180.0;
+
+    // Vertices: 0..sides-1 bottom ring, sides..2*sides-1 top ring, 2*sides bottom center, 2*sides+1 top center
+    const verts = new Array(sides * 2 + 2);
+    for (let i = 0; i < sides; i++) {
+      const a = yaw + (2.0 * Math.PI * i) / sides;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      verts[i] = [cx + rb * ca, by, cz + rb * sa];
+      verts[sides + i] = [cx + rt * ca, by + h, cz + rt * sa];
+    }
+    const botC = sides * 2;
+    const topC = sides * 2 + 1;
+    verts[botC] = [cx, by, cz];
+    verts[topC] = [cx, by + h, cz];
+
+    const idx = [];
+    const masks = [];
+    for (let i = 0; i < sides; i++) {
+      const j = (i + 1) % sides;
+      // Side quad: (i, sides+i, sides+j) and (i, sides+j, j)
+      idx.push(i, sides + i, sides + j);
+      masks.push([1, 0, 1]);
+      idx.push(i, sides + j, j);
+      masks.push([1, 1, 0]);
+      // Bottom cap: (botC, i, j) -> rim (i,j) opposite botC
+      idx.push(botC, i, j);
+      masks.push([1, 0, 0]);
+      // Top cap: (topC, sides+j, sides+i) -> rim opposite topC
+      idx.push(topC, sides + j, sides + i);
+      masks.push([1, 0, 0]);
+    }
+    ensureOutwardWinding(verts, idx, masks);
+    return { element: el, vertices: verts, indices: idx, edgeMasks: masks };
+  }
+
+  // Exact 1:1 parity with ArchTwin.Core.SolidMeshBuilder.BuildDome
+  function buildDome(el) {
+    if (!Array.isArray(el.center) || el.center.length !== 3) {
+      throw new Error(`Dome '${el.id}' requires center[3].`);
+    }
+    const sides = Math.max(6, Math.min(32, Math.round(el.sides > 0 ? el.sides : 16)));
+    const rings = Math.max(3, Math.min(12, Math.round(el.rings > 0 ? el.rings : 6)));
+    const r = Math.max(0.08, Number(el.radiusBottom || 0));
+    const h = Math.max(0.08, Number(el.height || 0));
+    const cx = Number(el.center[0]), by = Number(el.center[1]), cz = Number(el.center[2]);
+
+    const verts = [];
+    for (let ri = 0; ri < rings; ri++) {
+      const phi = (Math.PI * 0.5 * ri) / rings;
+      const rr = Math.max(0.03, r * Math.cos(phi));
+      const yy = by + h * Math.sin(phi);
+      for (let si = 0; si < sides; si++) {
+        const a = (2.0 * Math.PI * si) / sides;
+        verts.push([cx + rr * Math.cos(a), yy, cz + rr * Math.sin(a)]);
+      }
+    }
+    const botC = verts.length;
+    verts.push([cx, by, cz]);
+    const apex = verts.length;
+    verts.push([cx, by + h, cz]);
+
+    const idx = [];
+    const masks = [];
+    // Bottom cap
+    for (let si = 0; si < sides; si++) {
+      const sj = (si + 1) % sides;
+      idx.push(botC, si, sj);
+      masks.push([1, 0, 0]);
+    }
+    // Latitude bands
+    for (let ri = 0; ri < rings - 1; ri++) {
+      const rowA = ri * sides;
+      const rowB = (ri + 1) * sides;
+      for (let si = 0; si < sides; si++) {
+        const sj = (si + 1) % sides;
+        idx.push(rowA + si, rowB + si, rowB + sj);
+        masks.push([1, 0, 1]);
+        idx.push(rowA + si, rowB + sj, rowA + sj);
+        masks.push([1, 1, 0]);
+      }
+    }
+    // Top apex fan
+    const topRow = (rings - 1) * sides;
+    for (let si = 0; si < sides; si++) {
+      const sj = (si + 1) % sides;
+      idx.push(topRow + si, apex, topRow + sj);
+      masks.push([1, 1, 1]);
+    }
+    ensureOutwardWinding(verts, idx, masks);
+    return { element: el, vertices: verts, indices: idx, edgeMasks: masks };
   }
 
   function buildExtrudedPoly(el) {
@@ -159,20 +274,16 @@ window.ArchTwinGeometry = (() => {
     const idx = [];
     const masks = [];
 
-    // Min cap (reversed: a, c, b)
     for (let i = 0; i < capTris.length; i += 3) {
       const a = capTris[i], b = capTris[i + 1], c = capTris[i + 2];
       idx.push(a, c, b);
-      // Tri (a, c, b): opposite a is cb, opposite c is ba, opposite b is ac
       masks.push([isPolyBoundary(c, b) ? 1 : 0, isPolyBoundary(b, a) ? 1 : 0, isPolyBoundary(a, c) ? 1 : 0]);
     }
-    // Max cap (a, b, c)
     for (let i = 0; i < capTris.length; i += 3) {
       const a = capTris[i], b = capTris[i + 1], c = capTris[i + 2];
       idx.push(n + a, n + b, n + c);
       masks.push([isPolyBoundary(b, c) ? 1 : 0, isPolyBoundary(c, a) ? 1 : 0, isPolyBoundary(a, b) ? 1 : 0]);
     }
-    // Side quads: (i, j, n+j) and (i, n+j, n+i)
     for (let i = 0; i < n; i++) {
       const j = (i + 1) % n;
       idx.push(i, j, n + j);
@@ -216,6 +327,8 @@ window.ArchTwinGeometry = (() => {
     if (kind === 'box') return buildBox(el);
     if (kind === 'extruded_poly') return buildExtrudedPoly(el);
     if (kind === 'frustum') return buildFrustum(el);
+    if (kind === 'cylinder') return buildCylinder(el);
+    if (kind === 'dome') return buildDome(el);
     throw new Error(`Unsupported primitiveKind '${el.primitiveKind}' on element '${el.id}'`);
   }
 
@@ -271,6 +384,7 @@ window.ArchTwinGeometry = (() => {
 
   return {
     MATERIAL_PALETTE,
+    INTERIOR_ROLES,
     getMaterial,
     triangulateElement,
     triangulateAll,
@@ -286,14 +400,16 @@ layout(location=0) in vec3 aPos;
 layout(location=1) in vec3 aNorm;
 layout(location=2) in vec3 aCol;
 layout(location=3) in vec3 aEdge;
-layout(location=4) in vec2 aMeta;
+layout(location=4) in vec4 aMeta; // alpha, selBoost, texKind, interiorFactor
+layout(location=5) in vec3 aAux;  // curvedFactor, localU, localV
 uniform vec3 uPivot, uRight, uUp, uForward;
-uniform float uD, uF, uW, uH, uR, uOrtho;
+uniform float uD, uF, uW, uH, uR, uOrtho, uNdcShiftY;
+out vec3 vWorldPos;
 out vec3 vNorm;
 out vec3 vCol;
 out vec3 vEdge;
-out float vWorldY;
-out vec2 vMeta;
+out vec4 vMeta;
+out vec3 vAux;
 void main() {
   vec3 dp = aPos - uPivot;
   float vx = dot(dp, uRight);
@@ -305,59 +421,350 @@ void main() {
   if (uOrtho > 0.5) {
     float s = uF / max(0.5, uD);
     float ndcZ = ((dist - zn) / (zf - zn)) * 2.0 - 1.0;
-    gl_Position = vec4(vx * (2.0 * s / uW), vy * (2.0 * s / uH), ndcZ, 1.0);
+    gl_Position = vec4(vx * (2.0 * s / uW), vy * (2.0 * s / uH) + uNdcShiftY, ndcZ, 1.0);
   } else {
-    gl_Position = vec4(vx * (2.0 * uF / uW), vy * (2.0 * uF / uH), ((zf + zn) * dist - 2.0 * zf * zn) / (zf - zn), dist);
+    gl_Position = vec4(vx * (2.0 * uF / uW), vy * (2.0 * uF / uH) + uNdcShiftY * dist, ((zf + zn) * dist - 2.0 * zf * zn) / (zf - zn), dist);
   }
+  vWorldPos = aPos;
   vNorm = aNorm;
   vCol = aCol;
   vEdge = aEdge;
-  vWorldY = aPos.y;
   vMeta = aMeta;
+  vAux = aAux;
 }`;
 
   const FS_SOLID = `#version 300 es
 precision highp float;
+in vec3 vWorldPos;
 in vec3 vNorm;
 in vec3 vCol;
 in vec3 vEdge;
-in float vWorldY;
-in vec2 vMeta;
+in vec4 vMeta;
+in vec3 vAux;
 uniform float uSliceY;
 uniform float uSliceActive;
+uniform float uWarmGlow;
+uniform vec3 uModelCenter;
+uniform float uModelRadius;
+uniform float uMinY;
+uniform float uMaxY;
 out vec4 fragColor;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+
+// Anti-aliased periodic line helper that fades smoothly before aliasing at distance
+float aaGridLine(float coord, float widthPx) {
+  float fw = max(fwidth(coord), 1e-4);
+  float d = abs(fract(coord - 0.5) - 0.5) / fw;
+  float line = 1.0 - smoothstep(widthPx * 0.45, widthPx * 0.45 + 1.15, d);
+  float fade = 1.0 - smoothstep(0.24, 0.56, fw);
+  return line * fade;
+}
+
 void main() {
-  if (vWorldY > uSliceY) discard;
+  if (vWorldPos.y > uSliceY) discard;
+
   vec3 n = normalize(gl_FrontFacing ? vNorm : -vNorm);
-  vec3 keyL = normalize(vec3(0.54, 0.78, 0.34));
-  vec3 fillL = normalize(vec3(-0.62, 0.38, -0.58));
-  vec3 hemi = mix(vec3(0.24, 0.29, 0.37), vec3(0.48, 0.54, 0.62), n.y * 0.5 + 0.5);
-  vec3 diff = max(dot(n, keyL), 0.0) * vec3(0.68, 0.64, 0.58)
-            + max(dot(n, fillL), 0.0) * vec3(0.20, 0.27, 0.36);
-  float spec = pow(max(dot(n, normalize(keyL + vec3(0.0, 0.42, 0.85))), 0.0), 26.0) * 0.11;
+  float alpha = vMeta.x;
+  float selBoost = vMeta.y;
+  float tk = vMeta.z;
+  float interiorFactor = vMeta.w;
+  float curved = vAux.x;
+  vec2 uv = vAux.yz;
+
+  // Horizontal tangent strictly parallel to eaves/wall plane for ANY facade or roof angle
+  float radLen = length(n.xz);
+  vec2 slopeDir = radLen > 0.03 ? (n.xz / radLen) : vec2(0.0, 1.0);
+  vec2 eaveTan = vec2(-slopeDir.y, slopeDir.x);
+  float ang = radLen > 0.01 ? atan(n.z, n.x) : 0.0;
+  float horizFlat = dot(vWorldPos.xz, eaveTan);
+  float horizCoord = curved > 0.5 ? (ang * 2.2) : horizFlat;
+
+  vec3 albedo = vCol;
+  float specMul = 0.11;
+  float specPow = 26.0;
+  vec3 emissive = vec3(0.0);
+
+  // --- Procedural World-Space Architectural Materials ---
+  if (tk > 0.5 && tk < 1.5) {
+    // 1: Clapboard / Timber / Barn Red (refined 0.22 m horizontal siding courses w/ smooth distance blend)
+    if (abs(n.y) < 0.84) {
+      float cy = vWorldPos.y / 0.22;
+      float f = fract(cy);
+      float fw = max(fwidth(cy), 1e-4);
+      float fade = 1.0 - smoothstep(0.22, 0.56, fw);
+      float groove = aaGridLine(cy, 0.95);
+      float bevel = mix(0.93, 1.045, f);
+      float plankVar = (hash21(vec2(floor(cy), floor(horizCoord * 0.35))) - 0.5) * 0.035;
+      albedo *= mix(1.0, bevel + plankVar, fade * 0.85);
+      albedo *= (1.0 - groove * 0.16);
+    } else {
+      // Deck / plank flooring
+      float px = vWorldPos.x / 0.22;
+      float groove = aaGridLine(px, 0.85);
+      float pVar = (hash21(vec2(floor(px), floor(vWorldPos.z * 0.5))) - 0.5) * 0.04;
+      albedo *= (1.0 + pVar) * (1.0 - groove * 0.13);
+    }
+  } else if (tk > 1.5 && tk < 2.5) {
+    // 2: Hewn Log (0.34 m rounded timber courses + subtle chinking)
+    if (abs(n.y) < 0.85) {
+      float cy = vWorldPos.y / 0.34;
+      float f = fract(cy);
+      float fw = max(fwidth(cy), 1e-4);
+      float fade = 1.0 - smoothstep(0.24, 0.58, fw);
+      float roundProf = sin(clamp((f - 0.08) / 0.84, 0.0, 1.0) * 3.14159);
+      float logVar = (hash21(vec2(floor(cy), 5.17)) - 0.5) * 0.08;
+      float chink = 1.0 - smoothstep(0.05, 0.12, min(f, 1.0 - f));
+      vec3 logTint = albedo * (0.80 + 0.28 * roundProf + logVar);
+      vec3 chinkCol = vec3(0.28, 0.23, 0.18);
+      albedo = mix(albedo, mix(logTint, chinkCol, chink * 0.56), fade);
+    }
+  } else if (tk > 2.5 && tk < 3.5) {
+    // 3: Brick / Hearth Masonry (refined running bond, ~40% softer mortar + moire-free fwidth blend)
+    if (abs(n.y) < 0.88) {
+      float rowCoord = vWorldPos.y / 0.088;
+      float rowIdx = floor(rowCoord);
+      float colCoord = horizCoord / 0.24 + mod(rowIdx, 2.0) * 0.5;
+      float colIdx = floor(colCoord);
+      float mH = aaGridLine(rowCoord, 0.95);
+      float mV = aaGridLine(colCoord, 0.85);
+      float mortar = max(mH, mV);
+      float fade = 1.0 - smoothstep(0.22, 0.54, max(fwidth(rowCoord), fwidth(colCoord)));
+      float jitter = (hash21(vec2(colIdx, rowIdx)) - 0.5) * 0.085;
+      vec3 brickCol = albedo * (1.0 + jitter * fade);
+      vec3 mortarCol = mix(albedo * 0.86, vec3(0.74, 0.71, 0.66), 0.52);
+      albedo = mix(brickCol, mortarCol, mortar * 0.28 * fade);
+    }
+  } else if (tk > 3.5 && tk < 4.5) {
+    // 4: Dressed Ashlar Stone / Limestone / Concrete walls (~40% softer joints, refined architectural scale)
+    if (abs(n.y) < 0.88) {
+      float rowCoord = vWorldPos.y / 0.30;
+      float rowIdx = floor(rowCoord);
+      float colCoord = horizCoord / 0.62 + mod(rowIdx, 2.0) * 0.5;
+      float colIdx = floor(colCoord);
+      float jH = aaGridLine(rowCoord, 0.95);
+      float jV = aaGridLine(colCoord, 0.88);
+      float joint = max(jH, jV);
+      float fade = 1.0 - smoothstep(0.22, 0.54, max(fwidth(rowCoord), fwidth(colCoord)));
+      float blockVar = (hash21(vec2(colIdx * 1.3, rowIdx * 2.1)) - 0.5) * 0.075;
+      float microGrain = (hash21(floor(vec2(horizCoord, vWorldPos.y) * 9.0)) - 0.5) * 0.022;
+      albedo = albedo * (1.0 + (blockVar + microGrain) * fade) * (1.0 - joint * 0.13 * fade);
+    } else {
+      float jX = aaGridLine(vWorldPos.x / 0.72, 0.85);
+      float jZ = aaGridLine(vWorldPos.z / 0.72, 0.85);
+      albedo *= (1.0 - max(jX, jZ) * 0.10);
+    }
+  } else if (tk > 4.5 && tk < 5.5) {
+    // 5: Shingle / Slate / Terracotta (strictly eave-parallel horizontal courses on gable/gambrel/hip/octagon/cone)
+    if (abs(n.y) < 0.94) {
+      float rowCoord = vWorldPos.y / 0.205;
+      float rowIdx = floor(rowCoord);
+      float eavePos = curved > 0.5 ? (ang * 3.6) : horizFlat;
+      float acrossCoord = eavePos / 0.25 + mod(rowIdx, 2.0) * 0.5;
+      float colIdx = floor(acrossCoord);
+      float cLine = aaGridLine(rowCoord, 1.05);
+      float sLine = aaGridLine(acrossCoord, 0.80);
+      float shVar = (hash21(vec2(colIdx, rowIdx)) - 0.5) * 0.095;
+      float fade = 1.0 - smoothstep(0.24, 0.56, fwidth(rowCoord));
+      float grad = mix(0.90, 1.05, fract(rowCoord));
+      albedo = albedo * mix(1.0, grad + shVar, fade * 0.85) * (1.0 - cLine * 0.22 - sLine * 0.09);
+    } else {
+      float jX = aaGridLine(vWorldPos.x / 0.45, 0.8);
+      float jZ = aaGridLine(vWorldPos.z / 0.45, 0.8);
+      albedo *= (1.0 - max(jX, jZ) * 0.09);
+    }
+    specMul = 0.14;
+  } else if (tk > 5.5 && tk < 6.5) {
+    // 6: Standing-Seam Metal / Copper Patina / Wrought Iron (ribs aligned straight ridge-to-eave along slope!)
+    float seamCoord;
+    if (abs(n.y) < 0.94) {
+      seamCoord = curved > 0.5 ? (ang * 18.0 / 6.2831853) : (horizFlat / 0.46);
+    } else {
+      seamCoord = vWorldPos.x / 0.46;
+    }
+    float rib = aaGridLine(seamCoord, 1.25);
+    float panelSheen = 0.95 + 0.08 * sin(fract(seamCoord) * 3.14159);
+    float patinaVar = (hash21(vec2(floor(seamCoord), floor(vWorldPos.y * 0.35))) - 0.5) * 0.055;
+    albedo = albedo * (panelSheen + patinaVar);
+    albedo = mix(albedo, albedo * 0.70, rib * 0.52);
+    specMul = 0.30;
+    specPow = 44.0;
+  } else if (tk > 6.5 && tk < 7.5) {
+    // 7: Window Glazing with crisp 2x3 historic muntin sash lattice + Warm Tungsten Interior Glow
+    vec2 fuv = max(fwidth(uv), vec2(0.002));
+    float borderX = max(1.0 - smoothstep(0.065, 0.065 + fuv.x * 1.4, uv.x),
+                        1.0 - smoothstep(0.065, 0.065 + fuv.x * 1.4, 1.0 - uv.x));
+    float borderY = max(1.0 - smoothstep(0.055, 0.055 + fuv.y * 1.4, uv.y),
+                        1.0 - smoothstep(0.055, 0.055 + fuv.y * 1.4, 1.0 - uv.y));
+    float frame = clamp(max(borderX, borderY), 0.0, 1.0);
+    float mVert = 1.0 - smoothstep(0.022, 0.022 + fuv.x * 1.4, abs(uv.x - 0.5));
+    float mH1 = 1.0 - smoothstep(0.018, 0.018 + fuv.y * 1.4, abs(uv.y - 0.3333));
+    float mH2 = 1.0 - smoothstep(0.018, 0.018 + fuv.y * 1.4, abs(uv.y - 0.6667));
+    float muntin = clamp(max(frame, max(mVert, max(mH1, mH2))), 0.0, 1.0);
+
+    vec3 skyReflect = mix(vec3(0.24, 0.42, 0.58), vec3(0.58, 0.80, 0.94), clamp(uv.y, 0.0, 1.0));
+    float glint = smoothstep(0.80, 0.98, 1.0 - abs((uv.x * 0.7 + uv.y * 0.5) - 0.72)) * 0.22;
+    vec3 paneCol = mix(albedo * 0.65, skyReflect, 0.68) + vec3(glint);
+
+    if (uWarmGlow > 0.5 && selBoost < 0.5) {
+      float paneWarm = 0.72 + 0.28 * (1.0 - abs(uv.x - 0.5) * 1.2) * (1.0 - uv.y * 0.35);
+      vec3 tungsten = mix(vec3(0.96, 0.60, 0.22), vec3(1.0, 0.82, 0.46), paneWarm);
+      paneCol = mix(paneCol, tungsten, 0.74);
+      emissive = tungsten * (0.48 * (1.0 - muntin));
+      alpha = mix(0.84, 0.96, muntin);
+    } else {
+      alpha = mix(alpha, 0.92, muntin);
+    }
+    vec3 sashColor = vec3(0.86, 0.84, 0.78);
+    albedo = mix(paneCol, sashColor, muntin);
+    specMul = mix(0.34, 0.08, muntin);
+    specPow = 48.0;
+  } else if (tk > 7.5 && tk < 8.5) {
+    // 8: Classical Fluted Stone / Limestone / Concrete Columns & Carved Plinths/Capitals (ZERO mortar grid!)
+    if (abs(n.y) < 0.88) {
+      float vGrad = mix(0.92, 1.05, clamp(uv.y, 0.0, 1.0));
+      if (uv.x < -0.5) {
+        // Carved smooth limestone plinth base or capital abacus (subtle classical molding bevel)
+        float moldBand = smoothstep(0.0, 0.25, uv.y) * 0.045 - smoothstep(0.75, 1.0, uv.y) * 0.035;
+        float fineGrain = (hash21(floor(vec2(horizFlat, vWorldPos.y) * 14.0)) - 0.5) * 0.02;
+        albedo = albedo * (vGrad + moldBand + fineGrain);
+      } else if (curved > 0.5) {
+        // Cylindrical classical 16-flute Doric/Ionic shaft + necking astragal rings
+        float flutePhase = ang * 16.0;
+        float fwF = max(fwidth(flutePhase), 1e-4);
+        float fFade = 1.0 - smoothstep(1.4, 3.6, fwF);
+        float shaftMask = smoothstep(0.025, 0.095, uv.y) * smoothstep(0.025, 0.095, 1.0 - uv.y);
+        float wave = cos(flutePhase);
+        float fluteShade = (wave * 0.085 + pow(max(0.0, wave), 4.0) * 0.04) * shaftMask * fFade;
+        float astragal = (1.0 - smoothstep(0.008, 0.024, abs(uv.y - 0.94)))
+                       + (1.0 - smoothstep(0.008, 0.024, abs(uv.y - 0.06)));
+        float vein = sin(ang * 3.0 + uv.y * 5.0) * 0.015;
+        float fineGrain = (hash21(floor(vec2(ang * 10.0, uv.y * 26.0))) - 0.5) * 0.022 * fFade;
+        albedo = albedo * (vGrad + fluteShade + vein + fineGrain) * (1.0 - clamp(astragal, 0.0, 1.0) * 0.13);
+      } else {
+        // Tall square stone pilaster / pier: 5 vertical recessed flutes + clean corner margins
+        float margin = smoothstep(0.08, 0.15, uv.x) * smoothstep(0.08, 0.15, 1.0 - uv.x);
+        float shaftMask = smoothstep(0.04, 0.10, uv.y) * smoothstep(0.04, 0.10, 1.0 - uv.y);
+        float flutePhase = (uv.x - 0.5) * 5.0 * 6.2831853;
+        float fFade = 1.0 - smoothstep(1.2, 3.2, max(fwidth(flutePhase), 1e-4));
+        float fluteShade = cos(flutePhase) * 0.065 * margin * shaftMask * fFade;
+        float fineGrain = (hash21(floor(uv * 24.0)) - 0.5) * 0.02;
+        albedo = albedo * (vGrad + fluteShade + fineGrain);
+      }
+      specMul = 0.16;
+      specPow = 34.0;
+    } else {
+      albedo *= 1.03;
+      specMul = 0.14;
+    }
+  } else if (tk > 8.5 && tk < 9.5) {
+    // 9: Milled Vertical Wood Columns, Posts, Beams & Bridge Trusses (ZERO horizontal clapboard!)
+    float across = curved > 0.5 ? (ang / 6.2831853 + 0.5) : clamp(uv.x, 0.0, 1.0);
+    float along = clamp(uv.y, 0.0, 1.0);
+    float freq = curved > 0.5 ? 24.0 : 16.0;
+    float fwG = max(fwidth(across * freq), 1e-4);
+    float gFade = 1.0 - smoothstep(0.45, 1.45, fwG);
+    float grain = (sin(across * freq * 6.2831853 + sin(along * 5.5) * 0.85) * 0.030
+                 + sin(across * freq * 2.4 * 6.2831853) * 0.014) * gFade;
+    float grad = mix(0.93, 1.045, along);
+    float trimShadow = 0.0;
+    if (curved > 0.5) {
+      // Turned cylindrical post astragal ring near base & capital
+      float collar = (1.0 - smoothstep(0.008, 0.025, abs(along - 0.93)))
+                   + (1.0 - smoothstep(0.008, 0.025, abs(along - 0.07)));
+      trimShadow = clamp(collar, 0.0, 1.0) * 0.12;
+    } else {
+      // Subtle chamfered corner edge bevel on square wood posts & beams
+      float edgeDist = min(uv.x, 1.0 - uv.x);
+      float chamfer = 1.0 - smoothstep(0.0, 0.10, edgeDist);
+      trimShadow = chamfer * 0.10;
+    }
+    albedo = albedo * (grad + grain) * (1.0 - trimShadow);
+    specMul = 0.13;
+    specPow = 28.0;
+  } else if (tk > 9.5 && tk < 10.5) {
+    // 10: Warm Interior Plaster with subtle chair-rail molding at ~1.05m
+    float rail = 1.0 - smoothstep(0.02, 0.05, abs(fract(vWorldPos.y / 2.8) - 0.36));
+    albedo *= (1.0 - rail * 0.08);
+  } else if (tk > 10.5) {
+    // 11: Interior Light / Lantern Beacon
+    if (uWarmGlow > 0.5) {
+      albedo = vec3(1.0, 0.86, 0.52);
+      emissive = vec3(0.95, 0.72, 0.34) * 0.78;
+    }
+  }
+
+  // --- Architectural Vertical Grounding AO & Elevation Highlight Gradient ---
+  float gradeH = max(0.0, vWorldPos.y - uMinY);
+  float groundAO = mix(0.86, 1.0, smoothstep(0.0, 0.82, gradeH));
+  float elevNorm = clamp(gradeH / max(1.0, uMaxY - uMinY), 0.0, 1.0);
+  float upperLift = mix(1.0, 1.055, smoothstep(0.30, 1.0, elevNorm));
+  float verticalDepth = groundAO * upperLift;
+
+  // --- Studio Architectural 3-Point + Sky/Ground Hemisphere Lighting ---
+  vec3 keyL = normalize(vec3(0.54, 0.78, 0.36));
+  vec3 fillL = normalize(vec3(-0.64, 0.40, -0.56));
+  vec3 rimL = normalize(vec3(-0.22, 0.35, 0.88));
+
+  vec3 hemiGround = uWarmGlow > 0.5 ? vec3(0.24, 0.23, 0.29) : vec3(0.20, 0.25, 0.34);
+  vec3 hemiSky = vec3(0.52, 0.58, 0.68);
+  vec3 hemi = mix(hemiGround, hemiSky, smoothstep(-0.75, 0.85, n.y));
+
+  vec3 keyCol = uWarmGlow > 0.5 ? vec3(0.72, 0.66, 0.58) : vec3(0.68, 0.66, 0.62);
+  vec3 diff = max(dot(n, keyL), 0.0) * keyCol
+            + max(dot(n, fillL), 0.0) * vec3(0.21, 0.28, 0.38)
+            + max(dot(n, rimL), 0.0) * vec3(0.10, 0.14, 0.20);
+
+  vec3 halfVec = normalize(keyL + vec3(0.0, 0.44, 0.84));
+  float spec = pow(max(dot(n, halfVec), 0.0), specPow) * specMul;
+
+  vec3 baseLit = albedo * (hemi + diff) * verticalDepth + vec3(spec) + emissive;
+
+  // --- Warm Interior Hearth / Dollhouse Bounce Light (especially rich in Floor Slice cutaway!) ---
+  if (uWarmGlow > 0.5 && selBoost < 0.5) {
+    float distCenter = length(vWorldPos.xz - uModelCenter.xz) / max(1.5, uModelRadius);
+    float radialWarm = clamp(1.15 - distCenter * 0.75, 0.15, 1.0);
+    float sliceBoost = uSliceActive > 0.5 ? 1.35 : 0.72;
+    float interiorMask = max(interiorFactor, (!gl_FrontFacing ? 0.65 : 0.0));
+    if (interiorMask > 0.05) {
+      vec3 warmBounce = vec3(1.0, 0.72, 0.38) * (0.26 * radialWarm * sliceBoost * interiorMask);
+      baseLit += albedo * warmBounce + warmBounce * 0.16;
+    }
+  }
+
+  if (!gl_FrontFacing) baseLit *= 0.84;
+  baseLit = clamp(baseLit, 0.0, 1.0);
+
+  // --- Crisp fwidth() CAD Creases (softened on smooth curved cylinders/domes & fluted columns) ---
   vec3 fw = max(fwidth(vEdge), vec3(1e-4));
   vec3 d = vEdge / fw;
   float edge = 1.0 - smoothstep(0.55, 1.55, min(min(d.x, d.y), d.z));
-  vec3 baseLit = clamp(vCol * (hemi + diff) + vec3(spec), 0.0, 1.0);
-  if (!gl_FrontFacing) baseLit *= 0.82;
-  // Blueprint CAD dark crease lines (plus subtle cyan highlight on selected)
-  vec3 edgeCol = vMeta.y > 0.5 ? vec3(0.96, 0.62, 0.04) : vec3(0.05, 0.10, 0.17);
-  vec3 col = mix(baseLit, edgeCol, edge * (vMeta.y > 0.5 ? 0.55 : 0.42));
-  // Architectural section poché highlight right at the horizontal slice plane
+  float isColumnTex = (tk > 7.5 && tk < 9.5) ? 1.0 : 0.0;
+  float creaseWeight = selBoost > 0.5 ? 0.56 : (curved > 0.5 ? (isColumnTex > 0.5 ? 0.05 : 0.12) : 0.34);
+  if (tk > 6.5 && tk < 7.5) creaseWeight *= 0.5;
+  vec3 edgeCol = selBoost > 0.5 ? vec3(0.96, 0.62, 0.04) : vec3(0.05, 0.10, 0.17);
+  vec3 col = mix(baseLit, edgeCol, edge * creaseWeight);
+
+  // --- Architectural Section Poché Glow right at the Horizontal Floor-Slice Plane ---
   if (uSliceActive > 0.5) {
-    float cutDist = uSliceY - vWorldY;
-    if (cutDist >= 0.0 && cutDist < 0.075) {
-      float band = 1.0 - smoothstep(0.0, 0.075, cutDist);
-      col = mix(col, vec3(0.96, 0.62, 0.04), band * 0.85);
+    float cutDist = uSliceY - vWorldPos.y;
+    if (cutDist >= 0.0 && cutDist < 0.085) {
+      float band = 1.0 - smoothstep(0.0, 0.085, cutDist);
+      col = mix(col, vec3(0.98, 0.66, 0.09), band * 0.88);
     }
   }
-  fragColor = vec4(col, vMeta.x);
+
+  fragColor = vec4(col, alpha);
 }`;
 
   const VS_PLANE = `#version 300 es
 layout(location=0) in vec3 aPos;
 uniform vec3 uPivot, uRight, uUp, uForward;
-uniform float uD, uF, uW, uH, uR, uOrtho;
+uniform float uD, uF, uW, uH, uR, uOrtho, uNdcShiftY;
 void main() {
   vec3 dp = aPos - uPivot;
   float vx = dot(dp, uRight);
@@ -369,9 +776,9 @@ void main() {
   if (uOrtho > 0.5) {
     float s = uF / max(0.5, uD);
     float ndcZ = ((dist - zn) / (zf - zn)) * 2.0 - 1.0;
-    gl_Position = vec4(vx * (2.0 * s / uW), vy * (2.0 * s / uH), ndcZ, 1.0);
+    gl_Position = vec4(vx * (2.0 * s / uW), vy * (2.0 * s / uH) + uNdcShiftY, ndcZ, 1.0);
   } else {
-    gl_Position = vec4(vx * (2.0 * uF / uW), vy * (2.0 * uF / uH), ((zf + zn) * dist - 2.0 * zf * zn) / (zf - zn), dist);
+    gl_Position = vec4(vx * (2.0 * uF / uW), vy * (2.0 * uF / uH) + uNdcShiftY * dist, ((zf + zn) * dist - 2.0 * zf * zn) / (zf - zn), dist);
   }
 }`;
 
@@ -407,6 +814,26 @@ void main() { fragColor = uColor; }`;
     return p;
   }
 
+  function computeBoxLocalUV(el, pt, nx, ny, nz) {
+    const c = el.center || [0, 0, 0];
+    const s = el.size || [1, 1, 1];
+    const sx = Math.max(0.01, Math.abs(s[0]));
+    const sy = Math.max(0.01, Math.abs(s[1]));
+    const sz = Math.max(0.01, Math.abs(s[2]));
+    const rad = -((el.yawDeg || 0) * Math.PI) / 180.0;
+    const cos = Math.cos(rad), sin = Math.sin(rad);
+    const dx = pt[0] - c[0], dy = pt[1] - c[1], dz = pt[2] - c[2];
+    const lx = dx * cos + dz * sin;
+    const ly = dy;
+    const lz = -dx * sin + dz * cos;
+    const lnx = Math.abs(nx * cos + nz * sin);
+    const lny = Math.abs(ny);
+    const lnz = Math.abs(-nx * sin + nz * cos);
+    if (lnz >= lnx && lnz >= lny) return [lx / sx + 0.5, ly / sy + 0.5];
+    if (lnx >= lny) return [lz / sz + 0.5, ly / sy + 0.5];
+    return [lx / sx + 0.5, lz / sz + 0.5];
+  }
+
   function create(container, glCanvas, overlayCanvas, callbacks = {}) {
     const gl = glCanvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true, alpha: true });
     const ctx = overlayCanvas.getContext('2d');
@@ -420,10 +847,14 @@ void main() { fragColor = uColor; }`;
       progSolid = linkProgram(gl, VS_SOLID, FS_SOLID);
       progPlane = linkProgram(gl, VS_PLANE, FS_PLANE);
       if (progSolid && progPlane) {
-        ['uPivot', 'uRight', 'uUp', 'uForward', 'uD', 'uF', 'uW', 'uH', 'uR', 'uOrtho', 'uSliceY', 'uSliceActive']
-          .forEach(k => { uSolid[k] = gl.getUniformLocation(progSolid, k); });
-        ['uPivot', 'uRight', 'uUp', 'uForward', 'uD', 'uF', 'uW', 'uH', 'uR', 'uOrtho', 'uColor']
-          .forEach(k => { uPlane[k] = gl.getUniformLocation(progPlane, k); });
+        [
+          'uPivot', 'uRight', 'uUp', 'uForward', 'uD', 'uF', 'uW', 'uH', 'uR', 'uOrtho',
+          'uNdcShiftY', 'uSliceY', 'uSliceActive', 'uWarmGlow', 'uModelCenter', 'uModelRadius',
+          'uMinY', 'uMaxY',
+        ].forEach(k => { uSolid[k] = gl.getUniformLocation(progSolid, k); });
+        [
+          'uPivot', 'uRight', 'uUp', 'uForward', 'uD', 'uF', 'uW', 'uH', 'uR', 'uOrtho', 'uNdcShiftY', 'uColor',
+        ].forEach(k => { uPlane[k] = gl.getUniformLocation(progPlane, k); });
         vboOpaque = gl.createBuffer();
         vboGlass = gl.createBuffer();
         vboPlane = gl.createBuffer();
@@ -444,12 +875,13 @@ void main() { fragColor = uColor; }`;
       zoom: 1.0,
       viewMode: 'iso', // 'iso' | 'front' | 'plan' | '4-quad'
       sliceY: Infinity,
+      warmGlow: true,
       isolatedMaterial: null,
       selectedId: null,
       gizmoHits: [],
       dpr: 1,
-      cssW: 760,
-      cssH: 480,
+      cssW: 960,
+      cssH: 640,
     };
 
     function getCameraBasis(yaw, pitch) {
@@ -474,10 +906,39 @@ void main() { fragColor = uColor; }`;
       const scale = cam.ortho ? (f / Math.max(0.5, state.D)) : (f / dist);
       return {
         x: vp.x + vp.w * 0.5 + vx * scale,
-        y: vp.y + vp.h * 0.5 - vy * scale,
+        y: vp.y + vp.h * 0.5 + (vp.shiftY || 0) - vy * scale,
         depth: dist,
         scale,
       };
+    }
+
+    function computeSmoothNormal(el, pt, flatN) {
+      const kind = (el.primitiveKind || 'box').toLowerCase();
+      if (kind === 'cylinder' && Math.abs(flatN[1]) < 0.94 && Array.isArray(el.center)) {
+        const cx = Number(el.center[0]), cz = Number(el.center[2]);
+        const rb = Math.max(0.04, Number(el.radiusBottom || 0));
+        const rt = Math.max(0.04, Number(el.radiusTop || 0));
+        const h = Math.max(0.04, Number(el.height || 0));
+        const rx = pt[0] - cx, rz = pt[2] - cz;
+        const rl = Math.hypot(rx, rz);
+        if (rl > 1e-4) {
+          const dr = rb - rt;
+          const sl = Math.hypot(h, dr) || 1;
+          return [(rx / rl) * (h / sl), dr / sl, (rz / rl) * (h / sl)];
+        }
+      } else if (kind === 'dome' && Array.isArray(el.center)) {
+        const cx = Number(el.center[0]), by = Number(el.center[1]), cz = Number(el.center[2]);
+        const r = Math.max(0.08, Number(el.radiusBottom || 0));
+        const h = Math.max(0.08, Number(el.height || 0));
+        if (flatN[1] < -0.92 && pt[1] <= by + 0.015) return flatN;
+        const dx = (pt[0] - cx) / (r * r);
+        const dy = Math.max(0.0, pt[1] - by) / (h * h);
+        const dz = (pt[2] - cz) / (r * r);
+        const dl = Math.hypot(dx, dy, dz);
+        if (dl > 1e-5) return [dx / dl, dy / dl, dz / dl];
+        return [0, 1, 0];
+      }
+      return flatN;
     }
 
     function rebuildBuffers() {
@@ -487,13 +948,22 @@ void main() { fragColor = uColor; }`;
       const dimCol = [0.09, 0.13, 0.21];
       const selCol = [0.99, 0.85, 0.42];
       const isoMat = state.isolatedMaterial ? state.isolatedMaterial.toLowerCase() : null;
+      const geom = window.ArchTwinGeometry;
+
+      const STONE_LIKE = new Set(['stone', 'limestone', 'concrete']);
+      const WOOD_LIKE = new Set(['timber', 'painted_clapboard', 'barn_red', 'log']);
+      const POST_BEAM_ROLES = new Set(['column', 'beam', 'balustrade', 'bridge_truss']);
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
       let idxSeed = 0;
       for (const m of state.meshes) {
         const el = m.element;
         const matKey = (el.material || 'timber').toLowerCase();
-        const pal = window.ArchTwinGeometry.getMaterial(matKey);
+        const role = (el.role || '').toLowerCase();
+        const kind = (el.primitiveKind || 'box').toLowerCase();
+        const pal = geom.getMaterial(matKey);
         const isGlass = matKey === 'glass';
+        const isLight = role === 'interior_light';
         const isSel = state.selectedId && el.id === state.selectedId;
         const isIsoMatch = !isoMat || matKey === isoMat;
 
@@ -507,14 +977,27 @@ void main() { fragColor = uColor; }`;
             pal.b * 0.20 + dimCol[2] * 0.80,
           ];
         } else {
-          // Subtle deterministic per-solid tonal variation so adjoining wall/stair segments read distinctly
-          const jitter = 0.95 + (((idxSeed * 2654435761) >>> 0) % 11) * 0.01;
+          const jitter = 0.96 + (((idxSeed * 2654435761) >>> 0) % 9) * 0.01;
           col = [Math.min(1, pal.r * jitter), Math.min(1, pal.g * jitter), Math.min(1, pal.b * jitter)];
         }
 
-        const alpha = isGlass ? (isoMat && !isIsoMatch ? 0.15 : 0.48) : 1.0;
+        const alpha = isGlass ? (isoMat && !isIsoMatch ? 0.16 : 0.56) : 1.0;
         const selBoost = isSel ? 1.0 : 0.0;
+        let texKind;
+        if (isLight) {
+          texKind = 11.0;
+        } else if (isoMat && !isIsoMatch) {
+          texKind = 0.0;
+        } else if (POST_BEAM_ROLES.has(role) && STONE_LIKE.has(matKey)) {
+          texKind = 8.0; // Classical fluted stone/limestone/concrete column or carved plinth/capital
+        } else if (POST_BEAM_ROLES.has(role) && WOOD_LIKE.has(matKey)) {
+          texKind = 9.0; // Milled vertical/axial wood column, post, beam, or bridge truss
+        } else {
+          texKind = pal.texKind || 0.0;
+        }
+        const interiorFactor = isLight ? 1.6 : (geom.INTERIOR_ROLES.has(role) || matKey === 'warm_plaster' ? 1.0 : 0.0);
         const target = isGlass ? glassVerts : opaqueVerts;
+        const cylSides = Math.round(el.sides > 0 ? el.sides : 12);
 
         const verts = m.vertices;
         const indices = m.indices;
@@ -528,24 +1011,72 @@ void main() { fragColor = uColor; }`;
           let nz = abx * acy - aby * acx;
           const nl = Math.hypot(nx, ny, nz) || 1;
           nx /= nl; ny /= nl; nz /= nl;
+          const flatN = [nx, ny, nz];
+
+          // Smooth curved normals for round cylinders (sides >= 10) & domes; keep octagons/squares crisp planar facets!
+          const isCurvedTri = (kind === 'cylinder' && cylSides >= 10 && Math.abs(ny) < 0.94) ||
+                              (kind === 'dome' && !(ny < -0.92 && a[1] <= Number(el.center?.[1] || 0) + 0.015));
+          const curvedVal = isCurvedTri ? 1.0 : 0.0;
+
+          const nA = isCurvedTri ? computeSmoothNormal(el, a, flatN) : flatN;
+          const nB = isCurvedTri ? computeSmoothNormal(el, b, flatN) : flatN;
+          const nC = isCurvedTri ? computeSmoothNormal(el, c, flatN) : flatN;
+
+          let uvA = [0.5, 0.5], uvB = [0.5, 0.5], uvC = [0.5, 0.5];
+          if (isGlass) {
+            if (kind === 'box') {
+              uvA = computeBoxLocalUV(el, a, nx, ny, nz);
+              uvB = computeBoxLocalUV(el, b, nx, ny, nz);
+              uvC = computeBoxLocalUV(el, c, nx, ny, nz);
+            } else if (kind === 'cylinder' && Array.isArray(el.center)) {
+              const by = Number(el.center[1]), h = Math.max(0.04, Number(el.height || 1));
+              uvA = [0.0, (a[1] - by) / h];
+              uvB = [0.0, (b[1] - by) / h];
+              uvC = [1.0, (c[1] - by) / h];
+              if (Math.abs(a[1] - c[1]) < 0.01) { uvA[0] = 0.0; uvB[0] = 1.0; uvC[0] = 1.0; }
+            }
+          } else if (texKind === 8.0 || texKind === 9.0) {
+            if (kind === 'cylinder' && Array.isArray(el.center)) {
+              const by = Number(el.center[1]), h = Math.max(0.04, Number(el.height || 1));
+              uvA = [0.5, clamp01((a[1] - by) / h)];
+              uvB = [0.5, clamp01((b[1] - by) / h)];
+              uvC = [0.5, clamp01((c[1] - by) / h)];
+            } else if (kind === 'box') {
+              const s = el.size || [1, 1, 1];
+              const sx = Math.abs(s[0]), sy = Math.abs(s[1]), sz = Math.abs(s[2]);
+              uvA = computeBoxLocalUV(el, a, nx, ny, nz);
+              uvB = computeBoxLocalUV(el, b, nx, ny, nz);
+              uvC = computeBoxLocalUV(el, c, nx, ny, nz);
+              if (texKind === 8.0 && sy <= 0.45) {
+                // Signal carved smooth limestone plinth/capital (no flutes, no mortar grid)
+                uvA = [-1.0, uvA[1]];
+                uvB = [-1.0, uvB[1]];
+                uvC = [-1.0, uvC[1]];
+              } else if (texKind === 9.0 && Math.max(sx, sz) > sy * 1.35) {
+                // Horizontal wood beam: orient grain along the beam's long axis
+                uvA = [uvA[1], uvA[0]];
+                uvB = [uvB[1], uvB[0]];
+                uvC = [uvC[1], uvC[0]];
+              }
+            }
+          }
 
           const mk = masks ? masks[t / 3] : [1, 1, 1];
-          const e0 = mk[0] ? 0.0 : 10.0; // edge opposite A (BC)
-          const e1 = mk[1] ? 0.0 : 10.0; // edge opposite B (CA)
-          const e2 = mk[2] ? 0.0 : 10.0; // edge opposite C (AB)
+          const e0 = mk[0] ? 0.0 : 10.0;
+          const e1 = mk[1] ? 0.0 : 10.0;
+          const e2 = mk[2] ? 0.0 : 10.0;
 
-          // Vertex A: (1+e0, 0+e1, 0+e2)
-          target.push(a[0], a[1], a[2], nx, ny, nz, col[0], col[1], col[2], 1 + e0, e1, e2, alpha, selBoost);
-          // Vertex B: (0+e0, 1+e1, 0+e2)
-          target.push(b[0], b[1], b[2], nx, ny, nz, col[0], col[1], col[2], e0, 1 + e1, e2, alpha, selBoost);
-          // Vertex C: (0+e0, 0+e1, 1+e2)
-          target.push(c[0], c[1], c[2], nx, ny, nz, col[0], col[1], col[2], e0, e1, 1 + e2, alpha, selBoost);
+          target.push(
+            a[0], a[1], a[2], nA[0], nA[1], nA[2], col[0], col[1], col[2], 1 + e0, e1, e2, alpha, selBoost, texKind, interiorFactor, curvedVal, uvA[0], uvA[1],
+            b[0], b[1], b[2], nB[0], nB[1], nB[2], col[0], col[1], col[2], e0, 1 + e1, e2, alpha, selBoost, texKind, interiorFactor, curvedVal, uvB[0], uvB[1],
+            c[0], c[1], c[2], nC[0], nC[1], nC[2], col[0], col[1], col[2], e0, e1, 1 + e2, alpha, selBoost, texKind, interiorFactor, curvedVal, uvC[0], uvC[1]
+          );
         }
         idxSeed++;
       }
 
-      opaqueCount = opaqueVerts.length / 14;
-      glassCount = glassVerts.length / 14;
+      opaqueCount = opaqueVerts.length / 19;
+      glassCount = glassVerts.length / 19;
 
       gl.bindBuffer(gl.ARRAY_BUFFER, vboOpaque);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(opaqueVerts), gl.STATIC_DRAW);
@@ -555,28 +1086,44 @@ void main() { fragColor = uColor; }`;
 
     function bindSolidAttribs(vbo) {
       gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-      const stride = 14 * 4;
+      const stride = 19 * 4;
       gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0); gl.enableVertexAttribArray(0);
       gl.vertexAttribPointer(1, 3, gl.FLOAT, false, stride, 12); gl.enableVertexAttribArray(1);
       gl.vertexAttribPointer(2, 3, gl.FLOAT, false, stride, 24); gl.enableVertexAttribArray(2);
       gl.vertexAttribPointer(3, 3, gl.FLOAT, false, stride, 36); gl.enableVertexAttribArray(3);
-      gl.vertexAttribPointer(4, 2, gl.FLOAT, false, stride, 48); gl.enableVertexAttribArray(4);
+      gl.vertexAttribPointer(4, 4, gl.FLOAT, false, stride, 48); gl.enableVertexAttribArray(4);
+      gl.vertexAttribPointer(5, 3, gl.FLOAT, false, stride, 64); gl.enableVertexAttribArray(5);
+    }
+
+    function disableSolidExtraAttribs() {
+      gl.disableVertexAttribArray(1);
+      gl.disableVertexAttribArray(2);
+      gl.disableVertexAttribArray(3);
+      gl.disableVertexAttribArray(4);
+      gl.disableVertexAttribArray(5);
     }
 
     function getActiveViewports() {
       const w = state.cssW, h = state.cssH;
       if (state.viewMode === '4-quad') {
-        const hw = Math.floor(w / 2), hh = Math.floor(h / 2);
+        // Reserve clean top (64px) and bottom (106px) bands for floating Matterport HUDs
+        const topPad = Math.min(66, Math.floor(h * 0.11));
+        const botPad = Math.min(108, Math.floor(h * 0.18));
+        const usableH = Math.max(180, h - topPad - botPad);
+        const hw = Math.floor(w / 2);
+        const hh = Math.floor(usableH / 2);
         return [
-          { id: 'iso', title: 'ISO 3D · ORBIT', x: 0, y: 0, w: hw, h: hh, yaw: state.yaw, pitch: state.pitch, zoom: state.zoom * 0.92, ortho: false, interactive: true },
-          { id: 'front', title: 'SOUTH ELEVATION (FRONT)', x: hw, y: 0, w: w - hw, h: hh, yaw: 0, pitch: 0.001, zoom: state.zoom * 0.88, ortho: true, interactive: false },
-          { id: 'side', title: 'EAST ELEVATION (SIDE)', x: 0, y: hh, w: hw, h: h - hh, yaw: Math.PI * 0.5, pitch: 0.001, zoom: state.zoom * 0.88, ortho: true, interactive: false },
-          { id: 'plan', title: 'FLOOR PLAN (TOP-DOWN)', x: hw, y: hh, w: w - hw, h: h - hh, yaw: 0, pitch: Math.PI * 0.5 - 0.0005, zoom: state.zoom * 0.88, ortho: true, interactive: false },
+          { id: 'iso', title: 'ISO 3D · ORBIT', x: 0, y: topPad, w: hw, h: hh, shiftY: 0, yaw: state.yaw, pitch: state.pitch, zoom: state.zoom * 0.90, ortho: false, interactive: true },
+          { id: 'front', title: 'SOUTH ELEVATION (FRONT)', x: hw, y: topPad, w: w - hw, h: hh, shiftY: 0, yaw: 0, pitch: 0.001, zoom: state.zoom * 0.86, ortho: true, interactive: false },
+          { id: 'side', title: 'EAST ELEVATION (SIDE)', x: 0, y: topPad + hh, w: hw, h: usableH - hh, shiftY: 0, yaw: Math.PI * 0.5, pitch: 0.001, zoom: state.zoom * 0.86, ortho: true, interactive: false },
+          { id: 'plan', title: 'FLOOR PLAN (TOP-DOWN)', x: hw, y: topPad + hh, w: w - hw, h: usableH - hh, shiftY: 0, yaw: 0, pitch: Math.PI * 0.5 - 0.0005, zoom: state.zoom * 0.86, ortho: true, interactive: false },
         ];
       }
       const ortho = state.viewMode === 'front' || state.viewMode === 'plan';
+      // Shift building gently upward so it sits centered above the floating bottom Floor Slice dock
+      const shiftY = callbacks.cleanThumb ? 0 : -Math.min(28, Math.round(h * 0.032));
       return [
-        { id: state.viewMode, title: null, x: 0, y: 0, w, h, yaw: state.yaw, pitch: state.pitch, zoom: state.zoom, ortho, interactive: true },
+        { id: state.viewMode, title: null, x: 0, y: 0, w, h, shiftY, yaw: state.yaw, pitch: state.pitch, zoom: callbacks.cleanThumb ? 1.24 : state.zoom, ortho, interactive: true },
       ];
     }
 
@@ -594,6 +1141,8 @@ void main() { fragColor = uColor; }`;
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
       const fPx = Math.min(gw, gh) * 0.92 * cam.zoom;
+      const ndcShiftY = (-(vp.shiftY || 0) * 2.0) / Math.max(1, vp.h);
+
       const setCommonUniforms = (u) => {
         gl.uniform3f(u.uPivot, state.pivot[0], state.pivot[1], state.pivot[2]);
         gl.uniform3f(u.uRight, cam.right[0], cam.right[1], cam.right[2]);
@@ -605,13 +1154,14 @@ void main() { fragColor = uColor; }`;
         gl.uniform1f(u.uH, gh);
         gl.uniform1f(u.uR, state.R);
         gl.uniform1f(u.uOrtho, cam.ortho ? 1.0 : 0.0);
+        gl.uniform1f(u.uNdcShiftY, ndcShiftY);
       };
 
       gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LEQUAL);
       gl.disable(gl.CULL_FACE);
 
-      // 0. Depth-tested CAD blueprint ground grid at y = min(0, minY)
+      // 0. Depth-tested blueprint CAD ground grid
       if (state.meshes.length > 0) {
         const b = state.bounds;
         const gridY = Math.min(0, b.minY) - 0.01;
@@ -622,34 +1172,33 @@ void main() { fragColor = uColor; }`;
         const gz0 = Math.floor((b.minZ - pad) / step) * step;
         const gz1 = Math.ceil((b.maxZ + pad) / step) * step;
         const gridPts = [];
-        for (let x = gx0; x <= gx1 + 0.001; x += step) {
-          gridPts.push(x, gridY, gz0, x, gridY, gz1);
-        }
-        for (let z = gz0; z <= gz1 + 0.001; z += step) {
-          gridPts.push(gx0, gridY, z, gx1, gridY, z);
-        }
+        for (let x = gx0; x <= gx1 + 0.001; x += step) gridPts.push(x, gridY, gz0, x, gridY, gz1);
+        for (let z = gz0; z <= gz1 + 0.001; z += step) gridPts.push(gx0, gridY, z, gx1, gridY, z);
+
         gl.useProgram(progPlane);
         setCommonUniforms(uPlane);
-        gl.uniform4f(uPlane.uColor, 0.22, 0.74, 0.97, 0.14);
+        gl.uniform4f(uPlane.uColor, 0.22, 0.74, 0.97, 0.13);
         gl.bindBuffer(gl.ARRAY_BUFFER, vboPlane);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(gridPts), gl.DYNAMIC_DRAW);
         gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
         gl.enableVertexAttribArray(0);
-        gl.disableVertexAttribArray(1);
-        gl.disableVertexAttribArray(2);
-        gl.disableVertexAttribArray(3);
-        gl.disableVertexAttribArray(4);
+        disableSolidExtraAttribs();
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         gl.depthMask(false);
         gl.drawArrays(gl.LINES, 0, gridPts.length / 3);
       }
 
-      // 1. Opaque CAD solids
+      // 1. Opaque CAD solids with procedural architectural surface shaders
       gl.useProgram(progSolid);
       setCommonUniforms(uSolid);
       gl.uniform1f(uSolid.uSliceY, sliceVal);
       gl.uniform1f(uSolid.uSliceActive, sliceActive ? 1.0 : 0.0);
+      gl.uniform1f(uSolid.uWarmGlow, state.warmGlow ? 1.0 : 0.0);
+      gl.uniform3f(uSolid.uModelCenter, state.defaultPivot[0], state.defaultPivot[1], state.defaultPivot[2]);
+      gl.uniform1f(uSolid.uModelRadius, Math.max(2.0, state.R));
+      gl.uniform1f(uSolid.uMinY, state.bounds.minY);
+      gl.uniform1f(uSolid.uMaxY, state.bounds.maxY);
       gl.disable(gl.BLEND);
       gl.depthMask(true);
       if (opaqueCount > 0) {
@@ -657,7 +1206,7 @@ void main() { fragColor = uColor; }`;
         gl.drawArrays(gl.TRIANGLES, 0, opaqueCount);
       }
 
-      // 2. Translucent glazing
+      // 2. Glazing (procedural 2x3 historic muntins + warm tungsten glow)
       if (glassCount > 0) {
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -686,10 +1235,7 @@ void main() { fragColor = uColor; }`;
         gl.bufferData(gl.ARRAY_BUFFER, quad, gl.DYNAMIC_DRAW);
         gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
         gl.enableVertexAttribArray(0);
-        gl.disableVertexAttribArray(1);
-        gl.disableVertexAttribArray(2);
-        gl.disableVertexAttribArray(3);
-        gl.disableVertexAttribArray(4);
+        disableSolidExtraAttribs();
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         gl.depthMask(false);
@@ -724,6 +1270,26 @@ void main() { fragColor = uColor; }`;
       }
     }
 
+    function drawDimPill(text, x, y, align = 'center') {
+      ctx.font = '600 10.5px ui-monospace, monospace';
+      const tw = ctx.measureText(text).width + 10;
+      const th = 17;
+      let bx = x - tw * 0.5;
+      if (align === 'left') bx = x;
+      else if (align === 'right') bx = x - tw;
+      const by = y - th * 0.5;
+      ctx.fillStyle = 'rgba(9, 14, 26, 0.80)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, tw, th, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#7DD3FC';
+      ctx.textAlign = 'left';
+      ctx.fillText(text, bx + 5, by + 12);
+    }
+
     function drawOverlaySubView(vp, cam, sliceActive, showDims) {
       ctx.save();
       ctx.beginPath();
@@ -733,7 +1299,6 @@ void main() { fragColor = uColor; }`;
       const b = state.bounds;
       const gridY = Math.min(0, b.minY);
 
-      // Warm amber cut-plane perimeter ring at Y = sliceY
       if (sliceActive) {
         const sp = 0.75;
         const corners = [
@@ -751,14 +1316,13 @@ void main() { fragColor = uColor; }`;
         ctx.closePath();
         ctx.stroke();
 
-        // Slice elevation tag only in single-viewport mode (4-Quad displays elevation in Plan corner badge)
         if (showDims) {
           const midFront = projectPoint([(b.minX + b.maxX) * 0.5, state.sliceY, b.minZ - sp], vp, cam);
           const label = `Floor Slice Y = ${state.sliceY.toFixed(2)} m`;
           ctx.font = '600 11px ui-monospace, monospace';
           const tw = ctx.measureText(label).width + 14;
-          const lx = Math.max(vp.x + 10, Math.min(vp.x + vp.w - tw - 10, midFront.x - tw * 0.5));
-          const ly = Math.max(vp.y + 24, Math.min(vp.y + vp.h - 24, midFront.y - 12));
+          const lx = Math.max(vp.x + 12, Math.min(vp.x + vp.w - tw - 12, midFront.x - tw * 0.5));
+          const ly = Math.max(vp.y + 72, Math.min(vp.y + vp.h - 118, midFront.y - 12));
           ctx.fillStyle = 'rgba(11, 17, 32, 0.90)';
           ctx.strokeStyle = 'rgba(245, 158, 11, 0.90)';
           ctx.lineWidth = 1;
@@ -776,44 +1340,33 @@ void main() { fragColor = uColor; }`;
         const env = state.ir.envelope || {};
         const W = env.widthM || b.width;
         const D = env.depthM || b.depth;
-        const H = env.ridgeHeightM || b.maxY;
-        const dimOff = 1.25;
-        ctx.font = '600 11px ui-monospace, monospace';
+        const H = Math.max(env.ridgeHeightM || 0, b.maxY);
+        const dimOff = Math.max(1.2, Math.min(2.6, Math.max(b.width, b.depth) * 0.08));
 
         // Width along South (+Z) front
         const w0 = projectPoint([b.minX, gridY, b.maxZ + dimOff], vp, cam);
         const w1 = projectPoint([b.maxX, gridY, b.maxZ + dimOff], vp, cam);
-        drawArrowLine(w0, w1, '#38BDF8');
-        ctx.fillStyle = '#38BDF8';
-        ctx.textAlign = 'center';
-        ctx.fillText(`${W.toFixed(2)} m length`, (w0.x + w1.x) * 0.5, (w0.y + w1.y) * 0.5 + 15);
+        drawArrowLine(w0, w1, 'rgba(56, 189, 248, 0.85)');
+        drawDimPill(`${W.toFixed(2)} m length`, (w0.x + w1.x) * 0.5, (w0.y + w1.y) * 0.5 + 14, 'center');
 
         // Depth along East (+X) side
         if (state.viewMode !== 'front') {
           const d0 = projectPoint([b.maxX + dimOff, gridY, b.maxZ], vp, cam);
           const d1 = projectPoint([b.maxX + dimOff, gridY, b.minZ], vp, cam);
-          drawArrowLine(d0, d1, '#38BDF8');
-          ctx.textAlign = 'left';
-          ctx.fillText(`${D.toFixed(2)} m span`, (d0.x + d1.x) * 0.5 + 8, (d0.y + d1.y) * 0.5 + 4);
+          drawArrowLine(d0, d1, 'rgba(56, 189, 248, 0.85)');
+          drawDimPill(`${D.toFixed(2)} m span`, (d0.x + d1.x) * 0.5 + 10, (d0.y + d1.y) * 0.5, 'left');
         }
 
-        // Ridge Height along East-North corner (auto-flips text left if near right viewport edge)
+        // Height along East-North corner
         if (state.viewMode !== 'plan') {
           const h0 = projectPoint([b.maxX + dimOff, 0, b.minZ], vp, cam);
           const h1 = projectPoint([b.maxX + dimOff, b.maxY, b.minZ], vp, cam);
-          drawArrowLine(h0, h1, '#38BDF8');
-          const hLbl = `${H.toFixed(2)} m ridge`;
-          const hW = ctx.measureText(hLbl).width;
-          const rightX = Math.max(h0.x, h1.x) + 8;
-          if (rightX + hW <= vp.x + vp.w - 8) {
-            ctx.textAlign = 'left';
-            ctx.fillText(hLbl, rightX, (h0.y + h1.y) * 0.5 + 4);
-          } else {
-            ctx.textAlign = 'right';
-            ctx.fillText(hLbl, Math.min(h0.x, h1.x) - 8, (h0.y + h1.y) * 0.5 + 4);
-          }
+          drawArrowLine(h0, h1, 'rgba(56, 189, 248, 0.85)');
+          const hLbl = `${H.toFixed(2)} m height`;
+          const rightX = Math.max(h0.x, h1.x) + 10;
+          const align = (rightX + 95 <= vp.x + vp.w - 10) ? 'left' : 'right';
+          drawDimPill(hLbl, align === 'left' ? rightX : Math.min(h0.x, h1.x) - 10, (h0.y + h1.y) * 0.5, align);
         }
-        ctx.textAlign = 'left';
       }
 
       // 4-Quad sub-viewport corner label
@@ -823,15 +1376,15 @@ void main() { fragColor = uColor; }`;
           : vp.title;
         ctx.font = '600 10px ui-monospace, monospace';
         const tw = ctx.measureText(title).width + 14;
-        ctx.fillStyle = 'rgba(11, 17, 32, 0.84)';
+        ctx.fillStyle = 'rgba(11, 17, 32, 0.86)';
         ctx.strokeStyle = '#24324A';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(vp.x + 8, vp.y + 8, tw, 20, 4);
+        ctx.roundRect(vp.x + 10, vp.y + 8, tw, 20, 4);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = vp.id === 'iso' ? '#38BDF8' : '#CBD5E1';
-        ctx.fillText(title, vp.x + 15, vp.y + 21);
+        ctx.fillText(title, vp.x + 17, vp.y + 21);
       }
 
       ctx.restore();
@@ -840,13 +1393,14 @@ void main() { fragColor = uColor; }`;
     function drawAxisGizmo() {
       state.gizmoHits = [];
       if (state.viewMode === '4-quad') return;
-      const gx = state.cssW - 48, gy = 48, len = 24;
+      // Positioned cleanly beneath top-right floating view/lighting toolbar
+      const gx = state.cssW - 48, gy = 98, len = 23;
       const cam = getCameraBasis(state.yaw, state.pitch);
       ctx.save();
       ctx.fillStyle = 'rgba(11, 17, 32, 0.78)';
-      ctx.strokeStyle = '#24324A';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
       ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(gx, gy, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(gx, gy, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
       const projAxis = (vx, vy, vz) => ({
         x: vx * cam.right[0] + vy * cam.right[1] + vz * cam.right[2],
@@ -864,7 +1418,7 @@ void main() { fragColor = uColor; }`;
         ctx.strokeStyle = a.col; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(ex, ey); ctx.stroke();
         ctx.fillStyle = a.col;
-        ctx.beginPath(); ctx.arc(ex, ey, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(ex, ey, 4.2, 0, Math.PI * 2); ctx.fill();
         ctx.font = 'bold 10px ui-monospace, monospace';
         ctx.fillText(a.lbl, ex + (a.v.x >= 0 ? 6 : -13), ey + (a.v.y >= 0 ? -3 : 11));
         state.gizmoHits.push({ x: ex, y: ey, id: a.id, yaw: a.yaw, pitch: a.pitch, mode: a.mode });
@@ -878,25 +1432,37 @@ void main() { fragColor = uColor; }`;
       ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
+      if (glActive) {
+        gl.disable(gl.SCISSOR_TEST);
+        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      }
+
       const sliceActive = Number.isFinite(state.sliceY) && state.sliceY < state.bounds.maxY - 0.05;
       const sliceVal = sliceActive ? state.sliceY : 1e6;
       const vps = getActiveViewports();
 
       for (const vp of vps) {
         const cam = { ...getCameraBasis(vp.yaw, vp.pitch), zoom: vp.zoom, ortho: vp.ortho };
-        if (glActive) {
-          drawGLSubView(vp, cam, sliceVal, sliceActive);
-        }
-        drawOverlaySubView(vp, cam, sliceActive, state.viewMode !== '4-quad');
+        if (glActive) drawGLSubView(vp, cam, sliceVal, sliceActive);
+        if (!callbacks.cleanThumb) drawOverlaySubView(vp, cam, sliceActive, state.viewMode !== '4-quad');
       }
 
-      if (state.viewMode === '4-quad') {
-        const hw = Math.floor(w / 2), hh = Math.floor(h / 2);
-        ctx.strokeStyle = '#24324A';
-        ctx.lineWidth = 1.5;
+      if (callbacks.cleanThumb) return;
+
+      if (state.viewMode === '4-quad' && vps.length === 4) {
+        const topY = vps[0].y;
+        const botY = vps[2].y + vps[2].h;
+        const midX = vps[1].x;
+        const midY = vps[2].y;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.lineWidth = 1.25;
         ctx.beginPath();
-        ctx.moveTo(hw + 0.5, 0); ctx.lineTo(hw + 0.5, h);
-        ctx.moveTo(0, hh + 0.5); ctx.lineTo(w, hh + 0.5);
+        ctx.moveTo(midX + 0.5, topY); ctx.lineTo(midX + 0.5, botY);
+        ctx.moveTo(0, midY + 0.5); ctx.lineTo(w, midY + 0.5);
+        ctx.moveTo(0, topY + 0.5); ctx.lineTo(w, topY + 0.5);
+        ctx.moveTo(0, botY + 0.5); ctx.lineTo(w, botY + 0.5);
         ctx.stroke();
       } else {
         drawAxisGizmo();
@@ -918,7 +1484,6 @@ void main() { fragColor = uColor; }`;
       render();
     }
 
-    // Ray-triangle Möller–Trumbore picking respecting uSliceY
     function pickElementAt(cssX, cssY) {
       const vps = getActiveViewports();
       const vp = vps.find(v => cssX >= v.x && cssX <= v.x + v.w && cssY >= v.y && cssY <= v.y + v.h);
@@ -926,7 +1491,7 @@ void main() { fragColor = uColor; }`;
       const cam = getCameraBasis(vp.yaw, vp.pitch);
       const f = Math.min(vp.w, vp.h) * 0.92 * vp.zoom;
       const px = cssX - (vp.x + vp.w * 0.5);
-      const py = (vp.y + vp.h * 0.5) - cssY;
+      const py = (vp.y + vp.h * 0.5 + (vp.shiftY || 0)) - cssY;
       let rayO, rayD;
       if (vp.ortho) {
         const s = f / Math.max(0.5, state.D);
@@ -988,7 +1553,6 @@ void main() { fragColor = uColor; }`;
       return bestEl;
     }
 
-    // Pointer interaction (orbit, pan, zoom, gizmo snap, solid pick)
     let drag = null;
     overlayCanvas.addEventListener('contextmenu', e => e.preventDefault());
     overlayCanvas.addEventListener('pointerdown', (e) => {
@@ -1037,7 +1601,6 @@ void main() { fragColor = uColor; }`;
       drag = null;
 
       if (!wasMoved) {
-        // Check axis gizmo hits first
         for (const g of state.gizmoHits) {
           if (Math.hypot(cx - g.x, cy - g.y) <= 13) {
             state.yaw = g.yaw;
@@ -1072,8 +1635,8 @@ void main() { fragColor = uColor; }`;
       const b = state.bounds;
       state.defaultPivot = [(b.minX + b.maxX) * 0.5, (b.minY + b.maxY) * 0.5, (b.minZ + b.maxZ) * 0.5];
       state.pivot = [...state.defaultPivot];
-      state.R = Math.max(b.width, b.height, b.depth, 3.0) * 0.58;
-      state.D = Math.max(7.5, state.R * 2.15);
+      state.R = Math.max(Math.hypot(b.width, b.height, b.depth) * 0.52, 2.5);
+      state.D = Math.max(8.5, state.R * 2.12);
       state.selectedId = null;
       state.isolatedMaterial = null;
       state.sliceY = b.maxY + 0.5;
@@ -1088,20 +1651,20 @@ void main() { fragColor = uColor; }`;
       state.pivot = [...state.defaultPivot];
       if (m === 'iso') {
         state.yaw = 0.62;
-        state.pitch = 0.44;
-        state.zoom = 1.05;
+        state.pitch = 0.42;
+        state.zoom = 1.04;
       } else if (m === 'front') {
         state.yaw = 0;
         state.pitch = 0.001;
-        state.zoom = 1.12;
+        state.zoom = 1.08;
       } else if (m === 'plan') {
         state.yaw = 0;
         state.pitch = Math.PI * 0.5 - 0.0005;
-        state.zoom = 1.12;
+        state.zoom = 1.08;
       } else if (m === '4-quad') {
         state.yaw = 0.62;
-        state.pitch = 0.44;
-        state.zoom = 1.22;
+        state.pitch = 0.42;
+        state.zoom = 1.18;
       }
       if (notify) callbacks.onViewModeChange?.(m);
       render();
@@ -1109,6 +1672,11 @@ void main() { fragColor = uColor; }`;
 
     function setSliceY(y) {
       state.sliceY = Number.isFinite(y) ? y : state.bounds.maxY + 0.5;
+      render();
+    }
+
+    function setWarmGlow(enabled) {
+      state.warmGlow = Boolean(enabled);
       render();
     }
 
@@ -1129,6 +1697,7 @@ void main() { fragColor = uColor; }`;
       setModel,
       setViewMode,
       setSliceY,
+      setWarmGlow,
       setIsolatedMaterial,
       clearSelection,
       render,
@@ -1137,6 +1706,7 @@ void main() { fragColor = uColor; }`;
         glActive,
         viewMode: state.viewMode,
         sliceY: state.sliceY,
+        warmGlow: state.warmGlow,
         bounds: state.bounds,
         isolatedMaterial: state.isolatedMaterial,
         selectedId: state.selectedId,

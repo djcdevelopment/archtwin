@@ -18,6 +18,13 @@ public static class MaterialClass
     public const string Metal = "metal";
     public const string Glass = "glass";
     public const string HearthMasonry = "hearth_masonry";
+    public const string PaintedClapboard = "painted_clapboard";
+    public const string BarnRed = "barn_red";
+    public const string Limestone = "limestone";
+    public const string CopperPatina = "copper_patina";
+    public const string Terracotta = "terracotta";
+    public const string WroughtIron = "wrought_iron";
+    public const string WarmPlaster = "warm_plaster";
 }
 
 /// <summary>
@@ -42,6 +49,15 @@ public static class ElementRole
     public const string WingWall = "wing_wall";
     public const string WingRoof = "wing_roof";
     public const string OpeningFrame = "opening_frame";
+    public const string Tower = "tower";
+    public const string Dome = "dome";
+    public const string Cupola = "cupola";
+    public const string Lantern = "lantern";
+    public const string Arch = "arch";
+    public const string Balustrade = "balustrade";
+    public const string WindowMullion = "window_mullion";
+    public const string InteriorLight = "interior_light";
+    public const string BridgeTruss = "bridge_truss";
 }
 
 public sealed record MaterialVisual(float R, float G, float B, float Roughness, float Metallic, string Hex, string Label);
@@ -60,6 +76,13 @@ public static class MaterialPalette
         [MaterialClass.Metal] = new(0.48f, 0.56f, 0.64f, 0.45f, 0.55f, "#7A8FA3", "Metal"),
         [MaterialClass.Glass] = new(0.55f, 0.78f, 0.88f, 0.18f, 0.10f, "#8CC7E0", "Glazing"),
         [MaterialClass.HearthMasonry] = new(0.74f, 0.43f, 0.31f, 0.88f, 0.0f, "#BD6E4F", "Hearth Masonry"),
+        [MaterialClass.PaintedClapboard] = new(0.89f, 0.87f, 0.82f, 0.72f, 0.0f, "#E3DDD0", "Painted Clapboard"),
+        [MaterialClass.BarnRed] = new(0.60f, 0.22f, 0.17f, 0.84f, 0.0f, "#99382B", "Barn Red Timber"),
+        [MaterialClass.Limestone] = new(0.82f, 0.79f, 0.71f, 0.82f, 0.0f, "#D1C9B5", "Carved Limestone"),
+        [MaterialClass.CopperPatina] = new(0.32f, 0.60f, 0.52f, 0.52f, 0.45f, "#529985", "Copper Patina"),
+        [MaterialClass.Terracotta] = new(0.76f, 0.38f, 0.25f, 0.80f, 0.0f, "#C26140", "Terracotta Tile"),
+        [MaterialClass.WroughtIron] = new(0.22f, 0.25f, 0.29f, 0.42f, 0.72f, "#38404A", "Wrought Iron"),
+        [MaterialClass.WarmPlaster] = new(0.91f, 0.85f, 0.73f, 0.90f, 0.0f, "#E8D9BA", "Interior Plaster"),
     };
 
     public static MaterialVisual Get(string material) =>
@@ -85,6 +108,31 @@ public sealed record WingInput(
     string WallMaterial,
     string RoofMode);
 
+public sealed record ExtravagantFeatureSpec(
+    string Archetype = "standard",
+    bool HasTower = false,
+    double TowerRadiusM = 2.4,
+    double TowerHeightM = 12.0,
+    int TowerSides = 12,
+    string TowerPosition = "front_center",
+    bool HasDome = false,
+    double DomeRadiusM = 3.2,
+    double DomeHeightM = 3.4,
+    string DomeMaterial = MaterialClass.CopperPatina,
+    bool HasCupola = false,
+    bool HasSpire = false,
+    double SpireHeightM = 6.0,
+    bool HasWrapPorch = false,
+    bool IsMansardRoof = false,
+    int BayWindowCount = 0,
+    WingInput? SecondWing = null,
+    bool HasWarmInteriorLighting = true,
+    string BuildingCategory = "Historic Structures",
+    string StateRegion = "USA",
+    string YearBuilt = "",
+    string ComplexityTier = "Standard",
+    IReadOnlyList<string>? KnownGeometryLimits = null);
+
 public sealed record MassingFootprintInput(
     string BuildingId,
     string Title,
@@ -106,7 +154,8 @@ public sealed record MassingFootprintInput(
     bool IncludeInterior,
     IReadOnlyList<WallOpeningInput> Openings,
     WingInput? SecondaryWing,
-    ProvenanceReceipt Provenance);
+    ProvenanceReceipt Provenance,
+    ExtravagantFeatureSpec? Extravagant = null);
 
 public sealed record ProvenanceReceipt(
     string Archive,
@@ -143,6 +192,8 @@ public sealed record FloorLevelMarker(
 /// - "box": Center[3], Size[3], YawDeg
 /// - "extruded_poly": ExtrudeAxis ("x"|"y"|"z"), ExtrudeMin, ExtrudeMax, Profile2D (CCW 2D loop)
 /// - "frustum": BaseMinX, BaseMaxX, BaseMinZ, BaseMaxZ, BaseY, TopMinX, TopMaxX, TopMinZ, TopMaxZ, TopY
+/// - "cylinder": Center[3] (base center x,baseY,z), RadiusBottom, RadiusTop, Height, Sides (6..24)
+/// - "dome": Center[3] (base center x,baseY,z), RadiusBottom, Height, Sides (8..24), Rings (4..8)
 /// </summary>
 public sealed record MassElement(
     string Id,
@@ -167,7 +218,12 @@ public sealed record MassElement(
     double TopMaxX = 0.0,
     double TopMinZ = 0.0,
     double TopMaxZ = 0.0,
-    double TopY = 0.0)
+    double TopY = 0.0,
+    double RadiusBottom = 0.0,
+    double RadiusTop = 0.0,
+    double Height = 0.0,
+    int Sides = 0,
+    int Rings = 0)
 {
     public static MassElement Box(
         string id, string role, string material, int storyIndex,
@@ -201,6 +257,30 @@ public sealed record MassElement(
         new(id, role, material, storyIndex, "frustum", provenanceRef,
             BaseMinX: baseMinX, BaseMaxX: baseMaxX, BaseMinZ: baseMinZ, BaseMaxZ: baseMaxZ, BaseY: baseY,
             TopMinX: topMinX, TopMaxX: topMaxX, TopMinZ: topMinZ, TopMaxZ: topMaxZ, TopY: topY);
+
+    public static MassElement Cylinder(
+        string id, string role, string material, int storyIndex,
+        double cx, double baseY, double cz,
+        double radiusBottom, double radiusTop, double height,
+        int sides = 12, double yawDeg = 0.0, string provenanceRef = "") =>
+        new(id, role, material, storyIndex, "cylinder", provenanceRef,
+            Center: [cx, baseY, cz], YawDeg: yawDeg,
+            RadiusBottom: Math.Max(0.04, radiusBottom),
+            RadiusTop: Math.Max(0.04, radiusTop),
+            Height: Math.Max(0.04, height),
+            Sides: Math.Clamp(sides, 4, 32));
+
+    public static MassElement Dome(
+        string id, string role, string material, int storyIndex,
+        double cx, double baseY, double cz,
+        double radiusBottom, double height,
+        int sides = 16, int rings = 6, string provenanceRef = "") =>
+        new(id, role, material, storyIndex, "dome", provenanceRef,
+            Center: [cx, baseY, cz],
+            RadiusBottom: Math.Max(0.08, radiusBottom),
+            Height: Math.Max(0.08, height),
+            Sides: Math.Clamp(sides, 6, 32),
+            Rings: Math.Clamp(rings, 3, 12));
 }
 
 public sealed record ArchitecturalMassingIR(

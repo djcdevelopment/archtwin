@@ -22,8 +22,8 @@
       "meta:chimney-east",
       "meta:wing-north"
     ],
-    "compiledAtUtc": "2026-12-12T03:38:54Z",
-    "irSha256": "de30f0fc125e0cd2388b78f861a1bf7f370ca36d7829b4d30941567e072b4985"
+    "compiledAtUtc": "2026-12-12T04:48:16Z",
+    "irSha256": "4579eced47a6d06e6c155391132b14dc3b2daf46de5e191cf2b4757d6ac89de0"
   },
   "envelope": {
     "widthM": 14.8778,
@@ -81,7 +81,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-pier0",
@@ -112,7 +117,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-pier1",
@@ -143,7 +153,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-pier2",
@@ -174,7 +189,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-pier3",
@@ -205,7 +225,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-win-south-l0-apron",
@@ -236,7 +261,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-win-south-l0-lintel",
@@ -267,7 +297,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-win-south-l0-glazing",
@@ -298,7 +333,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-door-south-lintel",
@@ -329,7 +369,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-win-south-r0-apron",
@@ -360,7 +405,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-win-south-r0-lintel",
@@ -391,7 +441,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "south-s1-win-south-r0-glazing",
@@ -422,7 +477,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-pier0",
@@ -453,7 +513,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-pier1",
@@ -484,7 +549,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-pier2",
@@ -515,7 +585,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-pier3",
@@ -546,7 +621,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-win-north-0-apron",
@@ -577,7 +657,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-win-north-0-lintel",
@@ -608,7 +693,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-win-north-0-glazing",
@@ -639,7 +729,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-win-north-1-apron",
@@ -670,7 +765,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-win-north-1-lintel",
@@ -701,7 +801,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-win-north-1-glazing",
@@ -732,7 +837,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-win-north-2-apron",
@@ -763,7 +873,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-win-north-2-lintel",
@@ -794,7 +909,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "north-s1-win-north-2-glazing",
@@ -825,7 +945,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "west-s1-solid",
@@ -856,7 +981,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "east-s1-solid",
@@ -887,7 +1017,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "partition-left",
@@ -918,7 +1053,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "partition-right",
@@ -949,7 +1089,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "partition-lintel",
@@ -980,7 +1125,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "hearth",
@@ -1011,7 +1161,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "chimney-shaft",
@@ -1042,7 +1197,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "roof-gable-near",
@@ -1082,7 +1242,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "roof-gable-far",
@@ -1122,7 +1287,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "roof-gable-gable-near",
@@ -1158,7 +1328,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "roof-gable-gable-far",
@@ -1194,7 +1369,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-wing-floor",
@@ -1225,7 +1405,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-wing-wall-w",
@@ -1256,7 +1441,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-wing-wall-e",
@@ -1287,7 +1477,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-wing-wall-n",
@@ -1318,7 +1513,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-wing-roof-shed",
@@ -1358,7 +1558,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-porch-deck",
@@ -1389,24 +1594,24 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-porch-col-0",
       "role": "column",
       "material": "timber",
       "storyIndex": 1,
-      "primitiveKind": "box",
+      "primitiveKind": "cylinder",
       "provenanceRef": "tx1037",
       "center": [
         4.6889,
-        1.5950000000000002,
+        0.24,
         10.969000000000001
-      ],
-      "size": [
-        0.1999999999999993,
-        2.71,
-        0.1999999999999993
       ],
       "yawDeg": 0,
       "extrudeMin": 0,
@@ -1420,24 +1625,24 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0.11,
+      "radiusTop": 0.095,
+      "height": 2.71,
+      "sides": 10,
+      "rings": 0
     },
     {
       "id": "tx1037-porch-col-1",
       "role": "column",
       "material": "timber",
       "storyIndex": 1,
-      "primitiveKind": "box",
+      "primitiveKind": "cylinder",
       "provenanceRef": "tx1037",
       "center": [
         7.4389,
-        1.5950000000000002,
+        0.24,
         10.969000000000001
-      ],
-      "size": [
-        0.1999999999999993,
-        2.71,
-        0.1999999999999993
       ],
       "yawDeg": 0,
       "extrudeMin": 0,
@@ -1451,24 +1656,24 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0.11,
+      "radiusTop": 0.095,
+      "height": 2.71,
+      "sides": 10,
+      "rings": 0
     },
     {
       "id": "tx1037-porch-col-2",
       "role": "column",
       "material": "timber",
       "storyIndex": 1,
-      "primitiveKind": "box",
+      "primitiveKind": "cylinder",
       "provenanceRef": "tx1037",
       "center": [
         10.1889,
-        1.5950000000000002,
+        0.24,
         10.969000000000001
-      ],
-      "size": [
-        0.1999999999999993,
-        2.71,
-        0.1999999999999993
       ],
       "yawDeg": 0,
       "extrudeMin": 0,
@@ -1482,7 +1687,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0.11,
+      "radiusTop": 0.095,
+      "height": 2.71,
+      "sides": 10,
+      "rings": 0
     },
     {
       "id": "tx1037-porch-beam",
@@ -1513,7 +1723,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-porch-roof",
@@ -1553,7 +1768,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-porch-step-0",
@@ -1584,7 +1804,12 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     },
     {
       "id": "tx1037-porch-step-1",
@@ -1615,7 +1840,120 @@
       "topMaxX": 0,
       "topMinZ": 0,
       "topMaxZ": 0,
-      "topY": 0
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "tx1037_li0",
+      "role": "interior_light",
+      "material": "warm_plaster",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        3.71945,
+        2.18,
+        4.5845
+      ],
+      "size": [
+        0.36,
+        0.28,
+        0.36
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "tx1037_li1",
+      "role": "interior_light",
+      "material": "warm_plaster",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        7.4389,
+        2.18,
+        4.5845
+      ],
+      "size": [
+        0.36,
+        0.28,
+        0.36
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
+    },
+    {
+      "id": "tx1037_li2",
+      "role": "interior_light",
+      "material": "warm_plaster",
+      "storyIndex": 1,
+      "primitiveKind": "box",
+      "provenanceRef": "",
+      "center": [
+        11.15835,
+        2.18,
+        4.5845
+      ],
+      "size": [
+        0.36,
+        0.28,
+        0.36
+      ],
+      "yawDeg": 0,
+      "extrudeMin": 0,
+      "extrudeMax": 0,
+      "baseMinX": 0,
+      "baseMaxX": 0,
+      "baseMinZ": 0,
+      "baseMaxZ": 0,
+      "baseY": 0,
+      "topMinX": 0,
+      "topMaxX": 0,
+      "topMinZ": 0,
+      "topMaxZ": 0,
+      "topY": 0,
+      "radiusBottom": 0,
+      "radiusTop": 0,
+      "height": 0,
+      "sides": 0,
+      "rings": 0
     }
   ]
 }
